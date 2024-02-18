@@ -1,0 +1,63 @@
+import React, { useState } from "react";
+import Input from "@/components/input";
+import Sidebar from "@/components/sidebar";
+import Button from "@/components/button";
+import Image from "next/image";
+
+const ForgotPassword: React.FC = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleEmailChange = (value: string) => {
+    setEmail(value);
+  };
+
+  const handlePasswordChange = (value: string) => {
+    setPassword(value);
+  };
+
+  return (
+    <div className="flex w-full">
+      <Sidebar />
+
+      <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
+        <div className="flex w-full justify-end">
+          <h6 className="h6-font">
+            Already have an account? <span className="span-font">Sign In</span>
+          </h6>
+        </div>
+        <form className="mt-40">
+          <h1 className="h1-font">Relax, we have you covered.</h1>
+          <p className="forgot-e mt-1">
+            Provide your email address to reset the password.
+          </p>
+         <div className="mt-5">
+         <Input
+            type="text"
+            placeholder="Input your email in here"
+            value={email}
+            onChange={handleEmailChange}
+            label="Email"
+          />
+         </div>
+
+          <div className="flex justify-center mt-5">
+            <Button
+              className="w-full text-center text-white mt-5 p-3 rounded signIn-font"
+              text="Send password reset email"
+            />
+          </div>
+        </form>
+
+        <div className="mt-5">
+          <p className="text-center rem-font mt-5">
+            Remember account password?
+            <span className="rem-font-span"> Login</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ForgotPassword;
