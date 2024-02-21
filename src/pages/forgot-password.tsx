@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import Input from "@/components/input";
 import Sidebar from "@/components/sidebar";
 import Button from "@/components/button";
-import Image from "next/image";
 
 const ForgotPassword: React.FC = () => {
   const [email, setEmail] = useState("");
