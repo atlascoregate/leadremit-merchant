@@ -11,7 +11,7 @@ export default function Sidebar({ show, setter }) {
   // Define our base class
   const className =
     "bg-black w-[250px] transition-[margin-left] ease-in-out duration-500 fixed md:static top-0 bottom-0 left-0 z-40";
-  // Append class based on state of sidebar visiblity
+  // Append class based on state of sidebar visibility
   const appendClass = show ? " ml-0" : " ml-[-250px] md:ml-0";
 
   // Clickable menu items
@@ -46,22 +46,19 @@ export default function Sidebar({ show, setter }) {
     />
   );
 
-  return (
-    <>
-      <div className={`${className}${appendClass}`}>
-        <div className="p-2 flex">
-          <Link href="/">
-            <Image
-              src="/images/sarepay-logo.svg"
-              alt="Image 1"
-              className="box-image"
-              width={10}
-              height={10}
-              priority
-            />
-          </Link>
-        </div>
-        <div className="flex flex-col">
+  // Conditional rendering based on route
+  const renderBusinessSidebar = () => {
+    if (router.pathname === "/dashboard/business") {
+      return (
+        <>
+          {/* Replace with content specific to your business */}
+          <h2 className="text-white">KYC</h2>
+          <h2 className="text-white">Yes</h2>
+        </>
+      );
+    } else {
+      return (
+        <>
           <MenuItem
             name="Home"
             route="/dashboard"
@@ -175,7 +172,27 @@ export default function Sidebar({ show, setter }) {
               />
             }
           />
+        </>
+      );
+    }
+  };
+
+  return (
+    <>
+      <div className={`${className}${appendClass}`}>
+        <div className="p-2 flex">
+          <Link href="/">
+            <Image
+              src="/images/sarepay-logo.svg"
+              alt="Image 1"
+              className="box-image"
+              width={10}
+              height={10}
+              priority
+            />
+          </Link>
         </div>
+        <div className="flex flex-col">{renderBusinessSidebar()}</div>
       </div>
       {show ? <ModalOverlay /> : <></>}
     </>
