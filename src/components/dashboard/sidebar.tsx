@@ -18,6 +18,8 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
     backgroundImage: `url(${backgroundImageUrl})`,
     backgroundSize: "cover",
     height: "100vh",
+    width: "25%",
+    padding: "2rem",
   };
   const router = useRouter();
 
@@ -33,10 +35,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
         onClick={() => {
           setter((oldVal) => !oldVal);
         }}
-        className="flex"
+        className="flex mt-10"
       >
-        <div>{icon}</div>
-        <div>{name}</div>
+        <div className="mr-5">{icon}</div>
+        <div className="menuItemText">{name}</div>
       </Link>
     );
   };
@@ -68,8 +70,9 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               <Image
                 src="/images/dashboard/home.svg"
                 alt="Home"
-                width={10}
-                height={10}
+                className="menuDash"
+                width={20}
+                height={20}
                 priority
               />
             }
@@ -81,8 +84,9 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               <Image
                 src="/images/dashboard/business.svg"
                 alt="Image 1"
-                width={10}
-                height={10}
+                className="menuDash"
+                width={20}
+                height={20}
                 priority
               />
             }
@@ -94,8 +98,9 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               <Image
                 src="/images/dashboard/disbursement.svg"
                 alt="Image 1"
-                width={24}
-                height={0}
+                className="menuDash"
+                width={20}
+                height={20}
                 priority
               />
             }
@@ -107,8 +112,9 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               <Image
                 src="/images/dashboard/collections.svg"
                 alt="Collections"
-                width={10}
-                height={10}
+                className="menuDash"
+                width={20}
+                height={20}
                 priority
               />
             }
@@ -120,8 +126,9 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               <Image
                 src="/images/dashboard/ecommerce.svg"
                 alt="ECommerce"
-                width={10}
-                height={10}
+                className="menuDash"
+                width={20}
+                height={20}
                 priority
               />
             }
@@ -134,8 +141,9 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               <Image
                 src="/images/dashboard/logout.svg"
                 alt="Loan"
-                width={10}
-                height={10}
+                className="menuDash"
+                width={20}
+                height={20}
                 priority
               />
             }
@@ -147,25 +155,28 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               <Image
                 src="/images/dashboard/settings.svg"
                 alt="Settings"
-                width={10}
-                height={10}
+                className="menuDash"
+                width={20}
+                height={20}
                 priority
               />
             }
           />
-          <MenuItem
-            name="Log Out"
-            route="/contact"
-            icon={
-              <Image
-                src="/images/dashboard/logout.svg"
-                alt="Log Out"
-                width={10}
-                height={10}
-                priority
-              />
-            }
-          />
+          <div className="mt-20">
+            <MenuItem
+              name="Log Out"
+              route="/contact"
+              icon={
+                <Image
+                  src="/images/dashboard/logout.svg"
+                  alt="Log Out"
+                  width={20}
+                  height={20}
+                  priority
+                />
+              }
+            />
+          </div>
         </>
       );
     }
@@ -179,13 +190,14 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
             <Image
               src="/images/sarepay-logo.svg"
               alt="Image 1"
-              width={40}
-              height={40}
+              width={150}
+              height={150}
               priority
             />
           </Link>
         </div>
-        <div className="flex flex-col">{renderBusinessSidebar()}</div>
+
+        <div className="flex flex-col mt-20">{renderBusinessSidebar()}</div>
       </div>
       {show ? <ModalOverlay /> : <></>}
     </>

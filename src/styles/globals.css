@@ -353,3 +353,9 @@ font-family: "OpenSansBold";
   font-family: "OpenSansRegular";
   font-size: 12px;
 }
+
+.menuItemText{
+  color:#9499A1;
+  font-family: "OpenSansRegular";
+}
+
