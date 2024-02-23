@@ -1,15 +1,17 @@
-// @/components/Layout/index.js
-import React, { useState } from 'react'
-import Head from 'next/head'
-import Sidebar from './Sidebar';
-import MenuBarMobile from './MenuBarMobile';
+import React, { useState, ReactNode } from 'react';
+import Head from 'next/head';
+import Sidebar from './sidebar';
+import SideBarMobile from './sidebar-mobile';
 
-export default function Layout({ pageTitle, children }) {
-    // Concatenate page title (if exists) to site title
+interface LayoutProps {
+    pageTitle?: string;
+    children: ReactNode;
+}
+
+const Layout: React.FC<LayoutProps> = ({ pageTitle, children }) => {
     let titleConcat = "Responsive Sidebar Example";
-    if (pageTitle) titleConcat = pageTitle + " | " + titleConcat;
+    if (pageTitle) titleConcat = `${pageTitle} | ${titleConcat}`;
 
-    // Mobile sidebar visibility state
     const [showSidebar, setShowSidebar] = useState(false);
 
     return (
@@ -19,7 +21,7 @@ export default function Layout({ pageTitle, children }) {
             </Head>
             <div className="min-h-screen">
                 <div className="flex">
-                    <MenuBarMobile setter={setShowSidebar} />
+                    <SideBarMobile setter={setShowSidebar} />
                     <Sidebar show={showSidebar} setter={setShowSidebar} />
                     <div className="flex flex-col flex-grow w-screen md:w-full min-h-screen">
                         {children}
@@ -27,5 +29,7 @@ export default function Layout({ pageTitle, children }) {
                 </div>
             </div>
         </>
-    )
-}
+    );
+};
+
+export default Layout;

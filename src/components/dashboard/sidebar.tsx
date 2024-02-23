@@ -1,22 +1,28 @@
-// @/components/Layout/Sidebar.js
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 
 import Image from "next/image";
 
-export default function Sidebar({ show, setter }) {
+interface SidebarProps {
+  show: boolean;
+  setter: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+const Sidebar: React.FC<SidebarProps> = ({ show, setter }) => {
   const router = useRouter();
 
-  // Define our base class
   const className =
     "bg-black w-[250px] transition-[margin-left] ease-in-out duration-500 fixed md:static top-0 bottom-0 left-0 z-40";
-  // Append class based on state of sidebar visibility
+
   const appendClass = show ? " ml-0" : " ml-[-250px] md:ml-0";
 
-  // Clickable menu items
-  const MenuItem = ({ icon, name, route }) => {
-    // Highlight menu item based on currently displayed route
+  interface MenuItemProps {
+    icon: JSX.Element;
+    name: string;
+    route: string;
+  }
+  const MenuItem: React.FC<MenuItemProps> = ({ icon, name, route }) => {
     const colorClass =
       router.pathname === route
         ? "text-white"
@@ -28,6 +34,7 @@ export default function Sidebar({ show, setter }) {
         onClick={() => {
           setter((oldVal) => !oldVal);
         }}
+        passHref
         className={`flex gap-1 [&>*]:my-auto text-md pl-6 py-3 border-b-[1px] border-b-white/10 ${colorClass}`}
       >
         <div className="text-xl flex [&>*]:mx-auto w-[30px]">{icon}</div>
@@ -36,7 +43,6 @@ export default function Sidebar({ show, setter }) {
     );
   };
 
-  // Overlay to prevent clicks in background, also serves as our close button
   const ModalOverlay = () => (
     <div
       className={`flex md:hidden fixed top-0 right-0 bottom-0 left-0 bg-black/50 z-30`}
@@ -46,12 +52,10 @@ export default function Sidebar({ show, setter }) {
     />
   );
 
-  // Conditional rendering based on route
   const renderBusinessSidebar = () => {
     if (router.pathname === "/dashboard/business") {
       return (
         <>
-          {/* Replace with content specific to your business */}
           <h2 className="text-white">KYC</h2>
           <h2 className="text-white">Yes</h2>
         </>
@@ -181,7 +185,7 @@ export default function Sidebar({ show, setter }) {
     <>
       <div className={`${className}${appendClass}`}>
         <div className="p-2 flex">
-          <Link href="/dashboard">
+          <Link href="/dashboard" passHref>
             <Image
               src="/images/sarepay-logo.svg"
               alt="Image 1"
@@ -197,4 +201,6 @@ export default function Sidebar({ show, setter }) {
       {show ? <ModalOverlay /> : <></>}
     </>
   );
-}
+};
+
+export default Sidebar;

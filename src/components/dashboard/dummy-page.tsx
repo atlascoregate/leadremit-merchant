@@ -1,7 +1,11 @@
-import React from 'react'
-import Layout from './layout'
+import React from 'react';
+import Layout from './layout';
 
-export default function DummyPage({ title }) {
+interface DummyPageProps {
+    title: string;
+}
+
+const DummyPage: React.FC<DummyPageProps> = ({ title }) => {
     return (
         <Layout
             pageTitle={title}
@@ -12,5 +16,7 @@ export default function DummyPage({ title }) {
                 </div>
             </div>
         </Layout>
-    )
-}
+    );
+};
+
+export default DummyPage;
