@@ -28,20 +28,25 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
     name: string;
     route: string;
   }
+
+
   const MenuItem: React.FC<MenuItemProps> = ({ icon, name, route }) => {
+    const isActive = router.pathname === route; // Check if the route matches the current pathname
+    const activeClassName = isActive ? "dashActive" : ""; // Define the active className
     return (
       <Link
         href={route}
         onClick={() => {
           setter((oldVal) => !oldVal);
         }}
-        className="flex mt-10"
+        className={`flex mt-10 w-full ${activeClassName}`} // Apply the active className conditionally
       >
         <div className="mr-5">{icon}</div>
         <div className="menuItemText">{name}</div>
       </Link>
     );
   };
+
 
   const ModalOverlay = () => (
     <div

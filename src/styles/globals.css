@@ -359,3 +359,9 @@ font-family: "OpenSansBold";
   font-family: "OpenSansRegular";
 }
 
+.dashActive{
+padding: 0.5rem 0rem;
+  background-color: #00F56A;
+  border-radius: 5px;
+}
+
