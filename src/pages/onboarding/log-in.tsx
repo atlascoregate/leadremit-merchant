@@ -36,6 +36,7 @@ const LoginPage: React.FC = () => {
             value={username}
             onChange={handleUsernameChange}
             label="Email"
+            className="appInput"
           />
           <Input
             type="password"
@@ -43,6 +44,7 @@ const LoginPage: React.FC = () => {
             value={password}
             onChange={handlePasswordChange}
             label="Password"
+            className="appInput"
             showPasswordToggle
           />
           <h5 className="mt-5 flex justify-end forgot-font">

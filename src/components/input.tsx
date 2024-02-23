@@ -5,6 +5,7 @@ import Button from "./button";
 
 interface InputProps {
   type: string;
+  className: string;
   label: string;
   placeholder: string;
   value: string;
@@ -18,6 +19,7 @@ const Input: FC<InputProps> = ({
   value,
   onChange,
   label,
+  className,
   showPasswordToggle = false,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -27,7 +29,7 @@ const Input: FC<InputProps> = ({
   };
 
   return (
-    <div className="appInput">
+    <div className={className}>
       <label>{label}</label>
       <input
         type={showPassword && type === "password" ? "text" : type}
@@ -49,15 +51,6 @@ const Input: FC<InputProps> = ({
       )}
     </div>
   );
-};
-
-Input.propTypes = {
-  type: PropTypes.string.isRequired,
-  label: PropTypes.string.isRequired,
-  placeholder: PropTypes.string.isRequired,
-  value: PropTypes.string.isRequired,
-  onChange: PropTypes.func.isRequired,
-  showPasswordToggle: PropTypes.bool,
 };
 
 export default Input;

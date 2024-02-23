@@ -57,36 +57,87 @@ const RegisterPage: React.FC = () => {
             For the purpose of industry regulation, your details are required.
           </p>
 
-          <Input
-            type="text"
-            placeholder="Input your email here"
-            value={username}
-            onChange={handleUsernameChange}
-            label="Email"
-          />
+          <div className="flex flex-wrap mt-5">
+            <div className="w-full flex justify-between">
+              <div className="w-full sm:w-1/2 md:w-auto flex items-center mb-4 sm:mb-0">
+                <Input
+                  type="text"
+                  placeholder=""
+                  value={username}
+                  onChange={handleUsernameChange}
+                  label="Last Name"
+                  className="appInput"
+                />
+              </div>
+              <div className="w-full sm:w-1/2 md:w-auto flex items-center">
+                <Input
+                  type="text"
+                  placeholder=""
+                  value={username}
+                  onChange={handleUsernameChange}
+                  label="First Name"
+                  className="appInput"
+                />
+              </div>
+            </div>
 
-          <Input
-            type="password"
-            placeholder="Input your password here"
-            value={password}
-            onChange={handlePasswordChange}
-            label="Password"
-            showPasswordToggle
-          />
+            <Input
+              type="text"
+              placeholder=""
+              value={username}
+              onChange={handleUsernameChange}
+              label="Email"
+              className="appInput w-full"
+            />
+
+            <Input
+              type="number"
+              placeholder=""
+              value={username}
+              onChange={handleUsernameChange}
+              label="Phone Number"
+              className="appInput w-full"
+            />
+
+            <Input
+              type="text"
+              placeholder=""
+              value={username}
+              onChange={handleUsernameChange}
+              label="BVN"
+              className="appInput w-full"
+            />
+            <Input
+              type="password"
+              placeholder="Input your password here"
+              value={password}
+              onChange={handlePasswordChange}
+              label="Password"
+              className="appInput w-full"
+              showPasswordToggle
+            />
+            <Input
+              type="password"
+              placeholder="Input your password here"
+              value={password}
+              onChange={handlePasswordChange}
+              label="Password"
+              className="appInput w-full"
+              showPasswordToggle
+            />
+          </div>
 
           <Checkbox
             label="Are you a PEP (Politically Exposed Person)?"
             checked={isCheckedPEP}
             onChange={handleCheckboxPEPChange}
           />
-
+          <br />
           <Checkbox
             label="I consent to the collection and processing of my personal data in line with data regulations as described in the Sarepay Privacy Policy"
             checked={isCheckedConsent}
             onChange={handleCheckboxConsentChange}
           />
-
-          <Button ariaLabel="Register" text="Register" />
         </form>
       </div>
     </div>

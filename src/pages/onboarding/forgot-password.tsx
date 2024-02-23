@@ -36,6 +36,7 @@ const ForgotPassword: React.FC = () => {
           <div className="mt-5">
             <Input
               type="text"
+              className="appInput"
               placeholder="Input your email in here"
               value={email}
               onChange={handleEmailChange}

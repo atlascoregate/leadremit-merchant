@@ -196,6 +196,10 @@
   src: url("/fonts/Raleway/Raleway-ThinItalic.ttf") format("truetype");
 }
 
+body{
+  overflow: hidden;
+}
+
 .appInput {
   position: relative;
 }
@@ -234,6 +238,18 @@
   background: none;
   border: none;
   cursor: pointer;
+}
+
+.otpInput input {
+
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.otpInput input:focus {
+  outline: none;
+  border-color: #007bff;
 }
 
 .eye-icon {
@@ -329,4 +345,16 @@
   background-image: url('/images/background.png');
   width:20%;
   height:100vh;
+}
+
+.boxHeader{
+color:#1C192D;
+font-family: "OpenSansBold";
+
+}
+
+.boxDescription{
+  color:#1C192D;
+  font-family: "OpenSansRegular";
+  font-size: 12px;
 }

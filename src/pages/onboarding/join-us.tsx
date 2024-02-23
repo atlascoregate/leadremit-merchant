@@ -46,34 +46,40 @@ const JoinUsPage: React.FC = () => {
         <div className="mt-10">
           <h1 className="h1-font">Join Us!</h1>
           <p className="otp-e mt-1">Choose the best account type for you</p>
-          <BoxComponent
-            imageUrl1="/images/polygon.svg"
-            headerText="Starter Business"
-            descriptionText="For Started Business ."
-            firstItem="A government-issued ID"
-            secondItem="Bank Verification Number (BVN)"
-            thirdItem="Social media handle or website"
-            imageUrl2="/images/next-icon.svg"
-          />
-          <Input
-            type="text"
-            placeholder="Username"
-            value={username}
-            onChange={handleUsernameChange}
-            label="Username"
-          />
-          <Input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={handlePasswordChange}
-            label="Password"
-          />
-          <Checkbox
-            label="I agree to the terms and conditions"
-            checked={isChecked}
-            onChange={handleCheckboxChange}
-          />
+          <div className="mt-10">
+            <BoxComponent
+              imageUrl1="/images/polygon.svg"
+              headerText="Starter Business"
+              descriptionText="For Started Business."
+              firstItem="A government-issued ID"
+              secondItem="Bank Verification Number (BVN)"
+              thirdItem="Social media handle or website"
+              imageUrl2="/images/next-icon.svg"
+            />
+
+            <BoxComponent
+              imageUrl1="/images/polygon.svg"
+              headerText="Registered business account"
+              descriptionText="For registered businesses with corporate account information."
+              firstItem="A government-issued ID"
+              secondItem="Bank Verification Number (BVN)"
+              thirdItem="Social media handle or website"
+              fourthItem="Business Registration Number"
+              imageUrl2="/images/next-icon.svg"
+            />
+
+            <BoxComponent
+              imageUrl1="/images/polygon.svg"
+              headerText="Non-profit Entites"
+              descriptionText="For charity organisations, NGOs, Churches, Mosques and others."
+              firstItem="A government-issued ID"
+              secondItem="Bank Verification Number (BVN)"
+              thirdItem="Social media handle or website"
+              fourthItem="CAC documents"
+              fifthItem="Constitution/Memorandum of Guidance. "
+              imageUrl2="/images/next-icon.svg"
+            />
+          </div>
         </div>
       </div>
     </div>
