@@ -1,4 +1,5 @@
-import React, { useState, ChangeEvent } from 'react';
+import React, { FC, useState, ChangeEvent } from 'react';
+import PropTypes from 'prop-types';
 
 interface CheckboxProps {
   label: string;
@@ -6,14 +7,14 @@ interface CheckboxProps {
   onChange?: (checked: boolean) => void;
 }
 
-const Checkbox: React.FC<CheckboxProps> = ({ label, checked: defaultChecked = false, onChange }) => {
-  const [checked, setChecked] = useState<boolean>(defaultChecked);
+const Checkbox: FC<CheckboxProps> = ({ label, checked = false, onChange }) => {
+  const [isChecked, setChecked] = useState<boolean>(checked);
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const isChecked: boolean = event.target.checked;
-    setChecked(isChecked);
+    const newChecked = event.target.checked;
+    setChecked(newChecked);
     if (onChange) {
-      onChange(isChecked);
+      onChange(newChecked);
     }
   };
 
@@ -21,12 +22,18 @@ const Checkbox: React.FC<CheckboxProps> = ({ label, checked: defaultChecked = fa
     <label>
       <input
         type="checkbox"
-        checked={checked}
+        checked={isChecked}
         onChange={handleChange}
       />
       {label}
     </label>
   );
+};
+
+Checkbox.propTypes = {
+  label: PropTypes.string.isRequired,
+  checked: PropTypes.bool,
+  onChange: PropTypes.func,
 };
 
 export default Checkbox;

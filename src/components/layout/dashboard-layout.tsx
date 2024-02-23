@@ -1,14 +1,14 @@
 import React, { useState, ReactNode } from 'react';
 import Head from 'next/head';
-import Sidebar from './sidebar';
-import SideBarMobile from './sidebar-mobile';
+import Sidebar from '../dashboard/sidebar';
+import SideBarMobile from '../dashboard/sidebar-mobile';
 
-interface LayoutProps {
+interface DashboardLayoutProps {
     pageTitle?: string;
     children: ReactNode;
 }
 
-const Layout: React.FC<LayoutProps> = ({ pageTitle, children }) => {
+const DashboardLayout: React.FC<DashboardLayoutProps> = ({ pageTitle, children }) => {
     let titleConcat = "Responsive Sidebar Example";
     if (pageTitle) titleConcat = `${pageTitle} | ${titleConcat}`;
 
@@ -32,4 +32,4 @@ const Layout: React.FC<LayoutProps> = ({ pageTitle, children }) => {
     );
 };
 
-export default Layout;
+export default DashboardLayout;

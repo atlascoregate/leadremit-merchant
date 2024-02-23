@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { FC, useState } from "react";
+import PropTypes from "prop-types";
 import Image from "next/image";
 
 interface InputProps {
@@ -10,7 +11,7 @@ interface InputProps {
   showPasswordToggle?: boolean;
 }
 
-const Input: React.FC<InputProps> = ({
+const Input: FC<InputProps> = ({
   type,
   placeholder,
   value,
@@ -40,14 +41,22 @@ const Input: React.FC<InputProps> = ({
             alt={showPassword ? "Hide password" : "Show password"}
             className="eye-icon"
             width={24}
-            height={0}
+            height={24}
             priority
-
           />
         </button>
       )}
     </div>
   );
+};
+
+Input.propTypes = {
+  type: PropTypes.string.isRequired,
+  label: PropTypes.string.isRequired,
+  placeholder: PropTypes.string.isRequired,
+  value: PropTypes.string.isRequired,
+  onChange: PropTypes.func.isRequired,
+  showPasswordToggle: PropTypes.bool,
 };
 
 export default Input;

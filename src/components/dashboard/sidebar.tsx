@@ -4,12 +4,12 @@ import { useRouter } from "next/router";
 
 import Image from "next/image";
 
-interface SidebarProps {
+interface DashboardSidebarProps {
   show: boolean;
   setter: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ show, setter }) => {
+const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ show, setter }) => {
   const router = useRouter();
 
   const className =
@@ -203,4 +203,4 @@ const Sidebar: React.FC<SidebarProps> = ({ show, setter }) => {
   );
 };
 
-export default Sidebar;
+export default DashboardSidebar;

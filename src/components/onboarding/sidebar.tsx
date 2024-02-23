@@ -1,8 +1,8 @@
 import Image from "next/image";
 
-export default function Sidebar() {
-  const backgroundImageUrl = "/images/background.png";
-  const styles = {
+export default function OnboardingSidebar() {
+  const backgroundImageUrl: string = "/images/background.png";
+  const styles: React.CSSProperties = {
     backgroundImage: `url(${backgroundImageUrl})`,
     backgroundSize: "cover",
     height: "100vh",

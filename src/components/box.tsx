@@ -24,16 +24,15 @@ const BoxComponent: React.FC<BoxProps> = ({
     <div className="box-container flex">
       <Image
         src={imageUrl1}
-        alt="Image 1"
+        alt={headerText}
         className="box-image"
         width={24}
-        height={0}
         priority
       />
 
       <div>
         <h6>{headerText}</h6>
-        <h6>{descriptionText}</h6>
+        <p>{descriptionText}</p>
         <ul>
           <li>{firstItem}</li>
           <li>{secondItem}</li>
@@ -42,10 +41,9 @@ const BoxComponent: React.FC<BoxProps> = ({
       </div>
       <Image
         src={imageUrl2}
-        alt="Image 1"
+        alt={headerText}
         className="box-image"
         width={24}
-        height={0}
         priority
       />
     </div>
