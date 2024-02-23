@@ -181,7 +181,7 @@ export default function Sidebar({ show, setter }) {
     <>
       <div className={`${className}${appendClass}`}>
         <div className="p-2 flex">
-          <Link href="/">
+          <Link href="/dashboard">
             <Image
               src="/images/sarepay-logo.svg"
               alt="Image 1"
