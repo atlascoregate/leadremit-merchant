@@ -16,17 +16,20 @@ const LoginPage: React.FC = () => {
     setPassword(value);
   };
 
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+  };
+
   return (
     <div className="flex w-full">
       <Sidebar />
-
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
         <div className="flex w-full justify-end">
           <h6 className="h6-font">
             Don’t have an account? <span className="span-font">Sign Up</span>
           </h6>
         </div>
-        <form className="mt-40">
+        <form className="mt-40" onSubmit={handleSubmit}>
           <Input
             type="text"
             placeholder="Input your email in here"
@@ -49,6 +52,7 @@ const LoginPage: React.FC = () => {
             <Button
               className="w-4/5 text-center text-white mt-5 p-3 rounded signIn-font"
               text="Sign In"
+              ariaLabel="Sign In Button"
             />
           </div>
         </form>

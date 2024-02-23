@@ -1,42 +1,43 @@
-import React, { useState } from "react";
-import Input from "@/components/input";
+import React from "react";
 import Sidebar from "@/components/onboarding/sidebar";
 import Button from "@/components/button";
-import Image from "next/image";
 
-const OtpPage: React.FC = () => (
-  <div className="flex w-full">
-    <Sidebar />
-
-    <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
-      <div className="flex w-full justify-end">
-        <h6 className="h6-font">
-          Already have an account? <span className="span-font">Sign In</span>
-        </h6>
-      </div>
-      <form className="mt-40">
-        <h1 className="h1-font">OTP Verification</h1>
-        <p className="otp-e mt-1">
-          We will send you one time password this email address.
-        </p>
-        <h6 className="otp-email mt-1">( lagudatemitayo2019@gmail.com )</h6>
-
-        <div className="flex justify-center">
-          <Button
-            className="w-4/5 text-center text-white mt-5 p-3 rounded signIn-font"
-            text="Continue"
-          />
+const OtpPage: React.FC = () => {
+  return (
+    <div className="flex w-full">
+      <Sidebar />
+      <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
+        <div className="flex w-full justify-end">
+          <h6 className="h6-font">
+            Already have an account? <span className="span-font">Sign In</span>
+          </h6>
         </div>
-        <div className="mt-5">
-          <p className="text-center timer-font">00:120 Sec</p>
-          <p className="text-center timer-font mt-5">
-            Don’t receive code ?
-            <span className="timer-font-span"> RE-SEND</span>
+        <form className="mt-40">
+          <h1 className="h1-font">OTP Verification</h1>
+          <p className="otp-e mt-1">
+            We will send you one time password this email address.
           </p>
-        </div>
-      </form>
+          <h6 className="otp-email mt-1">( lagudatemitayo2019@gmail.com )</h6>
+       <form>
+       <div className="flex justify-center">
+            <Button
+              className="w-4/5 text-center text-white mt-5 p-3 rounded signIn-font"
+              text="Continue"
+              ariaLabel="Continue Button"
+            />
+          </div>
+       </form>
+          <div className="mt-5">
+            <p className="text-center timer-font">00:120 Sec</p>
+            <p className="text-center timer-font mt-5">
+              Don’t receive code ?{" "}
+              <span className="timer-font-span"> RE-SEND</span>
+            </p>
+          </div>
+        </form>
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 export default OtpPage;

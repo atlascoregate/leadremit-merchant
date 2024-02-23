@@ -1,6 +1,7 @@
 import React, { FC, useState } from "react";
 import PropTypes from "prop-types";
 import Image from "next/image";
+import Button from "./button";
 
 interface InputProps {
   type: string;
