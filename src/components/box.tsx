@@ -30,7 +30,6 @@ const BoxComponent: React.FC<BoxProps> = ({
         <Image
           src={imageUrl1}
           alt={headerText}
-          className="box-image"
           width={24}
           height={24}
           priority
@@ -51,7 +50,6 @@ const BoxComponent: React.FC<BoxProps> = ({
         <Image
           src={imageUrl2}
           alt={headerText}
-          className="box-image"
           width={24}
           height={24}
           priority

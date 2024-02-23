@@ -18,7 +18,7 @@ const DashboardSideBarMobile: React.FC<DashboardSideBarMobileProps> = ({ setter 
       <Image
         src="/images/dashboard/menu.svg"
         alt="Image 1"
-        className="box-image"
+       
         width={1}
         height={1}
         priority
@@ -31,7 +31,7 @@ const DashboardSideBarMobile: React.FC<DashboardSideBarMobileProps> = ({ setter 
       <Image
         src="/images/dashboard/ellipsis.svg"
         alt="Image 1"
-        className="box-image"
+       
         width={5}
         height={5}
         priority

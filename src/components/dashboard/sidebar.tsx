@@ -9,13 +9,17 @@ interface DashboardSidebarProps {
   setter: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ show, setter }) => {
+const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
+  show,
+  setter,
+}) => {
+  const backgroundImageUrl: string = "/images/background.png";
+  const styles: React.CSSProperties = {
+    backgroundImage: `url(${backgroundImageUrl})`,
+    backgroundSize: "cover",
+    height: "100vh",
+  };
   const router = useRouter();
-
-  const className =
-    "bg-black w-[250px] transition-[margin-left] ease-in-out duration-500 fixed md:static top-0 bottom-0 left-0 z-40";
-
-  const appendClass = show ? " ml-0" : " ml-[-250px] md:ml-0";
 
   interface MenuItemProps {
     icon: JSX.Element;
@@ -23,21 +27,15 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ show, setter }) => 
     route: string;
   }
   const MenuItem: React.FC<MenuItemProps> = ({ icon, name, route }) => {
-    const colorClass =
-      router.pathname === route
-        ? "text-white"
-        : "text-white/50 hover:text-white";
-
     return (
       <Link
         href={route}
         onClick={() => {
           setter((oldVal) => !oldVal);
         }}
-        passHref
-        className={`flex gap-1 [&>*]:my-auto text-md pl-6 py-3 border-b-[1px] border-b-white/10 ${colorClass}`}
+        className="flex"
       >
-        <div className="text-xl flex [&>*]:mx-auto w-[30px]">{icon}</div>
+        <div>{icon}</div>
         <div>{name}</div>
       </Link>
     );
@@ -45,7 +43,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ show, setter }) => 
 
   const ModalOverlay = () => (
     <div
-      className={`flex md:hidden fixed top-0 right-0 bottom-0 left-0 bg-black/50 z-30`}
+      className="flex md:hidden fixed top-0 right-0 bottom-0 left-0 bg-black/50 z-30"
       onClick={() => {
         setter((oldVal) => !oldVal);
       }}
@@ -70,7 +68,6 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ show, setter }) => 
               <Image
                 src="/images/dashboard/home.svg"
                 alt="Home"
-                className="box-image"
                 width={10}
                 height={10}
                 priority
@@ -84,7 +81,6 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ show, setter }) => 
               <Image
                 src="/images/dashboard/business.svg"
                 alt="Image 1"
-                className="box-image"
                 width={10}
                 height={10}
                 priority
@@ -98,7 +94,6 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ show, setter }) => 
               <Image
                 src="/images/dashboard/disbursement.svg"
                 alt="Image 1"
-                className="box-image"
                 width={24}
                 height={0}
                 priority
@@ -112,7 +107,6 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ show, setter }) => 
               <Image
                 src="/images/dashboard/collections.svg"
                 alt="Collections"
-                className="box-image"
                 width={10}
                 height={10}
                 priority
@@ -126,7 +120,6 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ show, setter }) => 
               <Image
                 src="/images/dashboard/ecommerce.svg"
                 alt="ECommerce"
-                className="box-image"
                 width={10}
                 height={10}
                 priority
@@ -141,7 +134,6 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ show, setter }) => 
               <Image
                 src="/images/dashboard/logout.svg"
                 alt="Loan"
-                className="box-image"
                 width={10}
                 height={10}
                 priority
@@ -155,7 +147,6 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ show, setter }) => 
               <Image
                 src="/images/dashboard/settings.svg"
                 alt="Settings"
-                className="box-image"
                 width={10}
                 height={10}
                 priority
@@ -169,7 +160,6 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ show, setter }) => 
               <Image
                 src="/images/dashboard/logout.svg"
                 alt="Log Out"
-                className="box-image"
                 width={10}
                 height={10}
                 priority
@@ -183,15 +173,14 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ show, setter }) => 
 
   return (
     <>
-      <div className={`${className}${appendClass}`}>
-        <div className="p-2 flex">
-          <Link href="/dashboard" passHref>
+      <div style={styles}>
+        <div className="">
+          <Link href="/dashboard">
             <Image
               src="/images/sarepay-logo.svg"
               alt="Image 1"
-              className="box-image"
-              width={10}
-              height={10}
+              width={40}
+              height={40}
               priority
             />
           </Link>
