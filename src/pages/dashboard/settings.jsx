@@ -1,6 +1,18 @@
-import React from 'react'
-import DummyPage from '../../components/dashboard/dummy-page'
+import React from "react";
+import Layout from "../../components/layout/dashboard-layout";
+import DashboardNavbar from "../../components/dashboard/navbar";
 
-export default function Settings() {
-    return <DummyPage title="Settings" />
-}
+const Settings = ({ title }) => {
+  return (
+    <Layout pageTitle={title}>
+      <div>
+        <DashboardNavbar />
+        <div>
+            <p>Settings</p>
+        </div>
+      </div>
+    </Layout>
+  );
+};
+
+export default Settings;

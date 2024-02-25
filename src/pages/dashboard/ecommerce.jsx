@@ -1,6 +1,18 @@
-import React from 'react'
-import DummyPage from '../../components/dashboard/dummy-page'
+import React from "react";
+import Layout from "../../components/layout/dashboard-layout";
+import DashboardNavbar from "../../components/dashboard/navbar";
 
-export default function Ecommerce() {
-    return <DummyPage title="Ecommerce" />
-}
+const Ecommerce = ({ title }) => {
+  return (
+    <Layout pageTitle={title}>
+      <div>
+        <DashboardNavbar />
+        <div>
+            <p>Ecommerce</p>
+        </div>
+      </div>
+    </Layout>
+  );
+};
+
+export default Ecommerce;
