@@ -312,6 +312,10 @@ body {
 .poppinsBold {
   font-family: "PoppinsBold";
 }
+
+.ashColor{
+  color:#9499A1;
+}
 .appInput label {
   display: block;
   margin-bottom: 5px;

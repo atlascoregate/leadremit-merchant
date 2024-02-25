@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-
 import Image from "next/image";
 
 interface DashboardSidebarProps {
@@ -29,7 +28,6 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
     route: string;
   }
 
-
   const MenuItem: React.FC<MenuItemProps> = ({ icon, name, route }) => {
     const isActive = router.pathname === route; // Check if the route matches the current pathname
     const activeClassName = isActive ? "dashActive" : ""; // Define the active className
@@ -47,7 +45,6 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
     );
   };
 
-
   const ModalOverlay = () => (
     <div
       className="flex md:hidden fixed top-0 right-0 bottom-0 left-0 bg-black/50 z-30"
@@ -61,8 +58,90 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
     if (router.pathname === "/dashboard/business") {
       return (
         <>
-          <h2 className="text-white">KYC</h2>
-          <h2 className="text-white">Yes</h2>
+          <div className="flex mt-10">
+            <Image
+              src="/images/arrow-back.svg"
+              alt="arrow-back"
+              width={5}
+              height={5}
+              priority
+            />
+            <p className="ml-3 openSansRegular ashColor text-sm">Main Menu</p>
+          </div>
+
+          <h1 className="mt-12 text-white openSansBold">Your Business</h1>
+
+          <MenuItem
+            name="Kyc Verification"
+            route="/dashboard"
+            icon={
+              <Image
+                src="/images/dashboard/kyc-verification.svg"
+                alt="Kyc Verification"
+                className="menuDash"
+                width={20}
+                height={20}
+                priority
+              />
+            }
+          />
+
+          <MenuItem
+            name="Webhook"
+            route="/dashboard"
+            icon={
+              <Image
+                src="/images/dashboard/webhook.svg"
+                alt="Webhook"
+                className="menuDash"
+                width={20}
+                height={20}
+                priority
+              />
+            }
+          />
+          <MenuItem
+            name="Sub Accounts"
+            route="/dashboard"
+            icon={
+              <Image
+                src="/images/dashboard/sub-accounts.svg"
+                alt="Sub Accounts"
+                className="menuDash"
+                width={20}
+                height={20}
+                priority
+              />
+            }
+          />
+          <MenuItem
+            name="Settlements Accounts"
+            route="/dashboard"
+            icon={
+              <Image
+                src="/images/dashboard/settlement-accounts.svg"
+                alt="Settlements Accounts"
+                className="menuDash"
+                width={20}
+                height={20}
+                priority
+              />
+            }
+          />
+          <MenuItem
+            name="Settlements History"
+            route="/dashboard"
+            icon={
+              <Image
+                src="/images/dashboard/settlement-history.svg"
+                alt="Settlements History"
+                className="menuDash"
+                width={20}
+                height={20}
+                priority
+              />
+            }
+          />
         </>
       );
     } else {
