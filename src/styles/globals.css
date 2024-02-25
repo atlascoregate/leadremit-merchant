@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Open Sans */
+
 @font-face {
   font-family: "OpenSansBold";
   src: url("/fonts/OpenSans/OpenSans-Bold.ttf") format("truetype");
@@ -62,6 +64,8 @@
   src: url("/fonts/OpenSans/OpenSans-SemiBoldItalic.ttf") format("truetype");
 }
 
+/* Inter */
+
 @font-face {
   font-family: "InterBlack";
   src: url("/fonts/Inter/Inter-Black.ttf") format("truetype");
@@ -111,6 +115,8 @@
   font-family: "InterThin";
   src: url("/fonts/Inter/Inter-Thin.ttf") format("truetype");
 }
+
+/* Raleway */
 
 @font-face {
   font-family: "RalewayBlack";
@@ -196,14 +202,116 @@
   src: url("/fonts/Raleway/Raleway-ThinItalic.ttf") format("truetype");
 }
 
-body{
+/* Poppins */
+
+@font-face {
+  font-family: "PoppinsBlack";
+  src: url("/fonts/Poppins/Poppins-Black.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "PoppinsBlackItalic";
+  src: url("/fonts/Poppins/Poppins-BlackItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "PoppinsBold";
+  src: url("/fonts/Poppins/Poppins-Bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "PoppinsBoldItalic";
+  src: url("/fonts/Poppins/Poppins-BoldItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "PoppinsExtraBold";
+  src: url("/fonts/Poppins/Poppins-ExtraBold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "PoppinsExtraBoldItalic";
+  src: url("/fonts/Poppins/Poppins-ExtraBoldItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "PoppinsExtraLight";
+  src: url("/fonts/Poppins/Poppins-ExtraLight.ttf") format("truetype");
+}
+@font-face {
+  font-family: "PoppinsExtraLightItalic";
+  src: url("/fonts/Poppins/Poppins-ExtraLightItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "PoppinsItalics";
+  src: url("/fonts/Poppins/Poppins-Italic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "PoppinsLight";
+  src: url("/fonts/Poppins/Poppins-Light.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "PoppinsLightItalic";
+  src: url("/fonts/Poppins/Poppins-LightItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "PoppinsMedium";
+  src: url("/fonts/Poppins/Poppins-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "PoppinsMediumItalic";
+  src: url("/fonts/Poppins/Poppins-MediumItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "PoppinsRegular";
+  src: url("/fonts/Poppins/Poppins-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "PoppinsSemiBold";
+  src: url("/fonts/Poppins/Poppins-SemiBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "PoppinsSemiBoldItalic";
+  src: url("/fonts/Poppins/Poppins-SemiBoldItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "PoppinsThin";
+  src: url("/fonts/Poppins/Poppins-Thin.ttf") format("truetype");
+}
+@font-face {
+  font-family: "PoppinsThinItalic";
+  src: url("/fonts/Poppins/Poppins-ThinItalic.ttf") format("truetype");
+}
+body {
   overflow: hidden;
+  background-color: #f5f8fa;
 }
 
 .appInput {
   position: relative;
 }
 
+.openSansRegular {
+  font-family: "OpenSansRegular";
+}
+.openSansBold {
+  font-family: "OpenSansBold";
+}
+.ralewayRegular {
+  font-family: "RalewayRegular";
+}
+.ralewayBold {
+  font-family: "RalewayBold";
+}
+.poppinsRegular {
+  font-family: "PoppinsRegular";
+}
+.poppinsBold {
+  font-family: "PoppinsBold";
+}
 .appInput label {
   display: block;
   margin-bottom: 5px;
@@ -241,7 +349,6 @@ body{
 }
 
 .otpInput input {
-
   padding: 10px;
   border: 1px solid #ccc;
   border-radius: 5px;
@@ -330,38 +437,35 @@ body{
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-
 .box-text {
   font-size: 16px;
   margin-bottom: 10px;
 }
 
-.dashboardSideNav{
-  background-image: url('/images/background.png');
-  width:20%;
-  height:100vh;
+.dashboardSideNav {
+  background-image: url("/images/background.png");
+  width: 20%;
+  height: 100vh;
 }
 
-.boxHeader{
-color:#1C192D;
-font-family: "OpenSansBold";
-
+.boxHeader {
+  color: #1c192d;
+  font-family: "OpenSansBold";
 }
 
-.boxDescription{
-  color:#1C192D;
+.boxDescription {
+  color: #1c192d;
   font-family: "OpenSansRegular";
   font-size: 12px;
 }
 
-.menuItemText{
-  color:#9499A1;
+.menuItemText {
+  color: #9499a1;
   font-family: "OpenSansRegular";
 }
 
-.dashActive{
-padding: 0.5rem 0rem;
-  background-color: #00F56A;
+.dashActive {
+  padding: 0.5rem 0rem;
+  background-color: #00f56a;
   border-radius: 5px;
 }
-
