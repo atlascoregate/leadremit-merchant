@@ -300,6 +300,9 @@ body {
 .openSansBold {
   font-family: "OpenSansBold";
 }
+.openSansLight {
+  font-family: "OpenSansLight";
+}
 .ralewayRegular {
   font-family: "RalewayRegular";
 }
@@ -313,8 +316,17 @@ body {
   font-family: "PoppinsBold";
 }
 
-.ashColor{
-  color:#9499A1;
+.sarepayAsh {
+  color: #9499a1;
+}
+.sarepayGreen {
+  color: #17da7c;
+}
+.sarepayPrimary {
+  color: #164988;
+}
+.sarepayGrey {
+  color: #6e6893;
 }
 .appInput label {
   display: block;
@@ -472,4 +484,25 @@ body {
   padding: 0.5rem 0rem;
   background-color: #00f56a;
   border-radius: 5px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  padding: 8px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+.table th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+.table tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+.businessButton {
+  background-color: #164988;
 }

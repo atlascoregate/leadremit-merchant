@@ -1,14 +1,52 @@
 import React from "react";
-import Layout from "../../components/layout/dashboard-layout";
-import DashboardNavbar from "../../components/dashboard/navbar";
+import Layout from "@/components/layout/dashboard-layout";
+import DashboardNavbar from "@/components/dashboard/navbar";
+import Table from "@/components/table";
+import Button from "@/components/button";
+import Image from "next/image";
 
 const Business = ({ title }) => {
+  const data = [
+    {
+      id: 1,
+      img: (
+        <Image
+          src="/images/dropdown.svg"
+          alt="Dropdown-Img"
+          width={15}
+          height={15}
+          priority
+        />
+      ),
+      businessType:<p className="openSansBold text-sm">Starter Business </p>,
+      status: "Pending",
+      note: <p className="openSansLight text-xs">Lorem Ipsum</p>,
+      document: <p className="openSansLight text-xs">Driver License</p>,
+    },
+  ];
+
+  const columns = [
+    { key: "img", title: "" },
+    { key: "businessType", title: "BUSINESS TYPE" },
+    { key: "status", title: "STATUS" },
+    { key: "note", title: "NOTE" },
+    { key: "document", title: "DOCUMENT" },
+  ];
+
   return (
     <Layout pageTitle={title}>
       <div>
         <DashboardNavbar />
-        <div>
-            <p>Business</p>
+        <div className="p-10">
+          <div className="flex justify-between bg-white p-5">
+            <h6 className="sarepayGreen openSansBold">You are verified</h6>
+            <Button
+              className="openSansLight text-white businessButton text-xs p-2 rounded"
+              text="Submit New Document"
+              ariaLabel="Submit New Document"
+            />
+          </div>
+          <Table data={data} columns={columns} />
         </div>
       </div>
     </Layout>

@@ -66,7 +66,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               height={5}
               priority
             />
-            <p className="ml-3 openSansRegular ashColor text-sm">Main Menu</p>
+            <p className="ml-3 openSansRegular sarepayAsh text-sm">Main Menu</p>
           </div>
 
           <h1 className="mt-12 text-white openSansBold">Your Business</h1>
