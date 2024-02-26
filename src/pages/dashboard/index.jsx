@@ -1,6 +1,7 @@
 import React from "react";
 import Layout from "../../components/layout/dashboard-layout";
 import DashboardNavbar from "../../components/dashboard/navbar";
+import MyLineChart from "../../components/mylinechart"
 import Image from "next/image";
 
 const Home = ({ title }) => {
@@ -57,6 +58,9 @@ const Home = ({ title }) => {
                 Locked: <span className="poppinsBold text-xs"> ₦ </span>
               </p>
             </div>
+
+
+            <MyLineChart/>
           </div>
         </div>
       </div>
