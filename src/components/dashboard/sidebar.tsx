@@ -88,7 +88,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
 
           <MenuItem
             name="Webhook"
-            route="/dashboard"
+            route="/dashboard/webhook"
             icon={
               <Image
                 src="/images/dashboard/webhook.svg"
@@ -102,7 +102,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
           />
           <MenuItem
             name="Sub Accounts"
-            route="/dashboard"
+            route="/dashboard/sub-accounts"
             icon={
               <Image
                 src="/images/dashboard/sub-accounts.svg"
@@ -116,7 +116,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
           />
           <MenuItem
             name="Settlements Accounts"
-            route="/dashboard"
+            route="/dashboard/settlement-accounts"
             icon={
               <Image
                 src="/images/dashboard/settlement-accounts.svg"
@@ -130,7 +130,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
           />
           <MenuItem
             name="Settlements History"
-            route="/dashboard"
+            route="/dashboard/settlement-history"
             icon={
               <Image
                 src="/images/dashboard/settlement-history.svg"
