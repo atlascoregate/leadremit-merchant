@@ -1,11 +1,14 @@
 import React from "react";
-import Layout from "../../components/layout/dashboard-layout";
+import DashboardLayout from "../../components/layout/dashboard-layout";
 import DashboardNavbar from "../../components/dashboard/navbar";
 import MyLineChart from "../../components/mylinechart";
 import Image from "next/image";
-import DashboardLayout from "../../components/layout/dashboard-layout";
 
-const Home = ({ title }) => {
+interface HomeProps {
+  title: string;
+}
+
+const Home: React.FC<HomeProps> = ({ title }) => {
   return (
     <DashboardLayout pageTitle={title}>
       <div>
@@ -16,7 +19,7 @@ const Home = ({ title }) => {
             Here’s how your business is performing{" "}
           </p>
 
-          <div className="bg-white mt-5 rounded-2xl	p-5">
+          <div className="bg-white mt-5 rounded-2xl p-5">
             <div className="flex">
               <p className="mr-2 ralewayRegular text-xs"> My Balances</p>
               <Image
@@ -60,9 +63,8 @@ const Home = ({ title }) => {
               </p>
             </div>
 
-
             <div>
-            <MyLineChart/>
+              <MyLineChart />
             </div>
           </div>
         </div>

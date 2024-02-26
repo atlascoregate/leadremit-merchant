@@ -2,17 +2,21 @@ import React from "react";
 import Layout from "../../components/layout/dashboard-layout";
 import DashboardNavbar from "../../components/dashboard/navbar";
 
-const Webhook = ({ title }) => {
+interface SettingsProps {
+  title: string;
+}
+
+const Settings: React.FC<SettingsProps> = ({ title }) => {
   return (
     <Layout pageTitle={title}>
       <div>
         <DashboardNavbar />
         <div>
-            <p>Webhook</p>
+          <p>Settings</p>
         </div>
       </div>
     </Layout>
   );
 };
 
-export default Webhook;
+export default Settings;

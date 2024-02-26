@@ -2,17 +2,21 @@ import React from "react";
 import Layout from "../../components/layout/dashboard-layout";
 import DashboardNavbar from "../../components/dashboard/navbar";
 
-const Collections = ({ title }) => {
+interface SettlementAccountsProps {
+  title: string;
+}
+
+const SettlementAccounts: React.FC<SettlementAccountsProps> = ({ title }) => {
   return (
     <Layout pageTitle={title}>
       <div>
         <DashboardNavbar />
         <div>
-            <p>Collections</p>
+          <p>SettlementAccounts</p>
         </div>
       </div>
     </Layout>
   );
 };
 
-export default Collections;
+export default SettlementAccounts;

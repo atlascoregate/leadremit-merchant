@@ -5,7 +5,11 @@ import Table from "@/components/table";
 import Button from "@/components/button";
 import Image from "next/image";
 
-const Business = ({ title }) => {
+interface BusinessProps {
+  title: string;
+}
+
+const Business: React.FC<BusinessProps> = ({ title }) => {
   const data = [
     {
       id: 1,
@@ -18,7 +22,7 @@ const Business = ({ title }) => {
           priority
         />
       ),
-      businessType: <p className="openSansBold text-sm">Starter Business </p>,
+      businessType: <p className="openSansBold text-sm">Starter Business</p>,
       status: (
         <div className="activeButton flex rounded p-1 w-28">
           <Image
@@ -49,17 +53,17 @@ const Business = ({ title }) => {
       <div>
         <DashboardNavbar />
         <div className="p-10 ">
-         <div className="bg-white">
-         <div className="flex justify-between p-5">
-            <h6 className="sarepayGreen openSansBold">You are verified</h6>
-            <Button
-              className="openSansLight text-white businessButton text-xs p-2 rounded"
-              text="Submit New Document"
-              ariaLabel="Submit New Document"
-            />
+          <div className="bg-white">
+            <div className="flex justify-between p-5">
+              <h6 className="sarepayGreen openSansBold">You are verified</h6>
+              <Button
+                className="openSansLight text-white businessButton text-xs p-2 rounded"
+                text="Submit New Document"
+                ariaLabel="Submit New Document"
+              />
+            </div>
+            <Table data={data} columns={columns} />
           </div>
-          <Table data={data} columns={columns} />
-         </div>
         </div>
       </div>
     </Layout>

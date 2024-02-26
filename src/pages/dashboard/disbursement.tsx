@@ -2,17 +2,21 @@ import React from "react";
 import Layout from "../../components/layout/dashboard-layout";
 import DashboardNavbar from "../../components/dashboard/navbar";
 
-const Settings = ({ title }) => {
+interface DisbursementProps {
+  title: string;
+}
+
+const Disbursement: React.FC<DisbursementProps> = ({ title }) => {
   return (
     <Layout pageTitle={title}>
       <div>
         <DashboardNavbar />
         <div>
-            <p>Settings</p>
+          <p>Disbursement</p>
         </div>
       </div>
     </Layout>
   );
 };
 
-export default Settings;
+export default Disbursement;
