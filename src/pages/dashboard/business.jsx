@@ -48,8 +48,9 @@ const Business = ({ title }) => {
     <Layout pageTitle={title}>
       <div>
         <DashboardNavbar />
-        <div className="p-10">
-          <div className="flex justify-between bg-white p-5">
+        <div className="p-10 ">
+         <div className="bg-white">
+         <div className="flex justify-between p-5">
             <h6 className="sarepayGreen openSansBold">You are verified</h6>
             <Button
               className="openSansLight text-white businessButton text-xs p-2 rounded"
@@ -58,6 +59,7 @@ const Business = ({ title }) => {
             />
           </div>
           <Table data={data} columns={columns} />
+         </div>
         </div>
       </div>
     </Layout>

@@ -492,20 +492,20 @@ body {
 
 .table {
   width: 100%;
-  border-collapse: collapse;
+ 
 }
 .table th,
 .table td {
   padding: 8px;
-  border: 1px solid #ddd;
+ 
   text-align: left;
 }
 .table th {
-  background-color: #f2f2f2;
+  background-color:#F5F8FA;
   font-weight: bold;
 }
 .table tr:nth-child(even) {
-  background-color: #f2f2f2;
+  /* background-color: #f2f2f2; */
 }
 .businessButton {
   background-color: #164988;
