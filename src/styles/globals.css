@@ -328,6 +328,10 @@ body {
 .sarepayGrey {
   color: #6e6893;
 }
+.activeButton{
+  background-color: #E6E6F2;
+  color:#4A4AFF;
+}
 .appInput label {
   display: block;
   margin-bottom: 5px;

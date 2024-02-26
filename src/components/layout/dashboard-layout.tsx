@@ -1,4 +1,5 @@
 import React, { useState, ReactNode } from 'react';
+import Head from 'next/head';
 import Sidebar from '../dashboard/sidebar';
 import SideBarMobile from '../dashboard/sidebar-mobile';
 

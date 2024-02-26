@@ -1,12 +1,13 @@
 import React from "react";
 import Layout from "../../components/layout/dashboard-layout";
 import DashboardNavbar from "../../components/dashboard/navbar";
-import MyLineChart from "../../components/mylinechart"
+import MyLineChart from "../../components/mylinechart";
 import Image from "next/image";
+import DashboardLayout from "../../components/layout/dashboard-layout";
 
 const Home = ({ title }) => {
   return (
-    <Layout pageTitle={title}>
+    <DashboardLayout pageTitle={title}>
       <div>
         <DashboardNavbar />
         <div className="p-10">
@@ -60,11 +61,13 @@ const Home = ({ title }) => {
             </div>
 
 
+            <div>
             <MyLineChart/>
+            </div>
           </div>
         </div>
       </div>
-    </Layout>
+    </DashboardLayout>
   );
 };
 

@@ -18,8 +18,19 @@ const Business = ({ title }) => {
           priority
         />
       ),
-      businessType:<p className="openSansBold text-sm">Starter Business </p>,
-      status: "Pending",
+      businessType: <p className="openSansBold text-sm">Starter Business </p>,
+      status: (
+        <div className="activeButton flex rounded p-1 w-28">
+          <Image
+            src="/images/active-ellipsis.svg"
+            alt="Active Ellipsis"
+            width={10}
+            height={10}
+            priority
+          />
+          <p className="ml-2 openSansLight text-xs">Active</p>
+        </div>
+      ),
       note: <p className="openSansLight text-xs">Lorem Ipsum</p>,
       document: <p className="openSansLight text-xs">Driver License</p>,
     },
