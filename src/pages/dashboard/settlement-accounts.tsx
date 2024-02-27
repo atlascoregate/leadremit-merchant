@@ -3,6 +3,7 @@ import Layout from "@/components/layout/dashboard-layout";
 import DashboardNavbar from "@/components/dashboard/navbar";
 import Table from "@/components/table";
 import Image from "next/image";
+import Button from "@/components/button";
 
 interface SettlementAccountsProps {
   title: string;
@@ -12,131 +13,70 @@ const SettlementAccounts: React.FC<SettlementAccountsProps> = ({ title }) => {
   const data = [
     {
       sn: <p className="openSansLight text-xs">1</p>,
-      totalAmount: <p className="openSansLight text-xs">₦150,000.00</p>,
-      settlementDate: (
-        <p className="openSansLight text-xs">28 Dec, 2023 12:00:00</p>
+      accountName: <p className="openSansLight text-xs">Laguda temitayo Rahmon</p>,
+      accountNumber: (
+        <p className="openSansLight text-xs">0065511003 </p>
       ),
-      settlementStatus: (
-        <p className="ml-2 openSansLight text-xs pendingButton">Pending</p>
+      bank: (
+        <p className="ml-2 openSansLight text-xs pendingButton">Sterling Bank </p>
       ),
 
-      approvalStatus: (
+      status: (
         <p className="ml-2 openSansLight text-xs successButton">Successful</p>
       ),
-      dateCreated: (
-        <p className="openSansLight text-xs">28 Dec, 2023 04:23:08</p>
+
+    },
+    {
+      sn: <p className="openSansLight text-xs">1</p>,
+      accountName: <p className="openSansLight text-xs">Laguda temitayo Rahmon</p>,
+      accountNumber: (
+        <p className="openSansLight text-xs">0065511003 </p>
       ),
-      dateUpdated: (
-        <p className="openSansLight text-xs">28 Dec, 2023 04:23:08</p>
+      bank: (
+        <p className="ml-2 openSansLight text-xs pendingButton">Sterling Bank </p>
       ),
-      action: (
-        <Image
-          src="/images/eye-on.png"
-          alt="Dropdown-Img"
-          width={15}
-          height={15}
-          priority
-        />
+
+      status: (
+        <p className="ml-2 openSansLight text-xs successButton">Successful</p>
       ),
     },
     {
       sn: <p className="openSansLight text-xs">1</p>,
-      totalAmount: <p className="openSansLight text-xs">₦150,000.00</p>,
-      settlementDate: (
-        <p className="openSansLight text-xs">28 Dec, 2023 12:00:00</p>
+      accountName: <p className="openSansLight text-xs">Laguda temitayo Rahmon</p>,
+      accountNumber: (
+        <p className="openSansLight text-xs">0065511003 </p>
       ),
-      settlementStatus: (
-        <p className="ml-2 openSansLight text-xs pendingButton">Pending</p>
+      bank: (
+        <p className="ml-2 openSansLight text-xs pendingButton">Sterling Bank </p>
       ),
 
-      approvalStatus: (
+      status: (
         <p className="ml-2 openSansLight text-xs successButton">Successful</p>
-      ),
-      dateCreated: (
-        <p className="openSansLight text-xs">28 Dec, 2023 04:23:08</p>
-      ),
-      dateUpdated: (
-        <p className="openSansLight text-xs">28 Dec, 2023 04:23:08</p>
-      ),
-      action: (
-        <Image
-          src="/images/eye-on.png"
-          alt="Dropdown-Img"
-          width={15}
-          height={15}
-          priority
-        />
       ),
     },
     {
       sn: <p className="openSansLight text-xs">1</p>,
-      totalAmount: <p className="openSansLight text-xs">₦150,000.00</p>,
-      settlementDate: (
-        <p className="openSansLight text-xs">28 Dec, 2023 12:00:00</p>
+      accountName: <p className="openSansLight text-xs">Laguda temitayo Rahmon</p>,
+      accountNumber: (
+        <p className="openSansLight text-xs">0065511003 </p>
       ),
-      settlementStatus: (
-        <p className="ml-2 openSansLight text-xs pendingButton">Pending</p>
-      ),
-
-      approvalStatus: (
-        <p className="ml-2 openSansLight text-xs successButton">Successful</p>
-      ),
-      dateCreated: (
-        <p className="openSansLight text-xs">28 Dec, 2023 04:23:08</p>
-      ),
-      dateUpdated: (
-        <p className="openSansLight text-xs">28 Dec, 2023 04:23:08</p>
-      ),
-      action: (
-        <Image
-          src="/images/eye-on.png"
-          alt="Dropdown-Img"
-          width={15}
-          height={15}
-          priority
-        />
-      ),
-    },
-    {
-      sn: <p className="openSansLight text-xs">1</p>,
-      totalAmount: <p className="openSansLight text-xs">₦150,000.00</p>,
-      settlementDate: (
-        <p className="openSansLight text-xs">28 Dec, 2023 12:00:00</p>
-      ),
-      settlementStatus: (
-        <p className="ml-2 openSansLight text-xs pendingButton">Pending</p>
+      bank: (
+        <p className="ml-2 openSansLight text-xs pendingButton">Sterling Bank </p>
       ),
 
-      approvalStatus: (
+      status: (
         <p className="ml-2 openSansLight text-xs successButton">Successful</p>
-      ),
-      dateCreated: (
-        <p className="openSansLight text-xs">28 Dec, 2023 04:23:08</p>
-      ),
-      dateUpdated: (
-        <p className="openSansLight text-xs">28 Dec, 2023 04:23:08</p>
-      ),
-      action: (
-        <Image
-          src="/images/eye-on.png"
-          alt="Dropdown-Img"
-          width={15}
-          height={15}
-          priority
-        />
       ),
     },
   ];
 
   const columns = [
     { key: "sn", title: "S/N" },
-    { key: "totalAmount", title: "TOTAL AMOUNT" },
-    { key: "settlementDate", title: "SETTLEMENT DATE" },
-    { key: "settlementStatus", title: "SETTLEMENT STATUS" },
-    { key: "approvalStatus", title: "APPROVAL STATUS" },
-    { key: "dateCreated", title: "DATE CREATED" },
-    { key: "dateUpdated", title: "DATE UPDATED" },
-    { key: "action", title: "ACTION" },
+    { key: "accountName", title: "ACCOUNT NAME" },
+    { key: "accountNumber", title: "ACCOUNT NUMBER" },
+    { key: "bank", title: "BANK" },
+    { key: "status", title: "STATUS" },
+
   ];
 
   const handleInputChange = () => {
@@ -148,7 +88,7 @@ const SettlementAccounts: React.FC<SettlementAccountsProps> = ({ title }) => {
         <DashboardNavbar />
         <div className="p-10 ">
           <div className="bg-white">
-            <div className="">
+            <div className=" flex justify-between p-8">
               <div className="relative">
                 <input
                   type="text"
@@ -173,6 +113,13 @@ const SettlementAccounts: React.FC<SettlementAccountsProps> = ({ title }) => {
                   </svg>
                 </div>
               </div>
+
+
+              <Button
+                className="openSansLight text-white businessButton text-xs p-2 rounded"
+                text="Add Settlement Account"
+                ariaLabel="Add Settlement Account"
+              />
             </div>
             <Table data={data} columns={columns} />
           </div>

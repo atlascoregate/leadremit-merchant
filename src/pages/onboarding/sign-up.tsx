@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import Input from "@/components/input";
 import Sidebar from "@/components/onboarding/sidebar";
-import Button from "@/components/button";
 import Image from "next/image";
 import Checkbox from "@/components/checkbox";
 
