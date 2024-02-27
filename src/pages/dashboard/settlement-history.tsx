@@ -3,7 +3,6 @@ import Layout from "@/components/layout/dashboard-layout";
 import DashboardNavbar from "@/components/dashboard/navbar";
 import Table from "@/components/table";
 import Image from "next/image";
-import Input from "@/components/input";
 
 interface SettlementHistoryProps {
   title: string;
