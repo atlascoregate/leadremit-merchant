@@ -1,5 +1,4 @@
 import React, { useState, ReactNode } from 'react';
-import Head from 'next/head';
 import Sidebar from '../dashboard/sidebar';
 import SideBarMobile from '../dashboard/sidebar-mobile';
 
@@ -9,10 +8,7 @@ interface DashboardLayoutProps {
 }
 
 const DashboardLayout: React.FC<DashboardLayoutProps> = ({ pageTitle, children }) => {
-
-
     const [showSidebar, setShowSidebar] = useState(false);
-
     return (
         <>
             <div className="min-h-screen">

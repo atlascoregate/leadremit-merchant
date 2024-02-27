@@ -55,7 +55,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
   );
 
   const renderBusinessSidebar = () => {
-    if (router.pathname === "/dashboard/business") {
+    if (router.pathname === "/dashboard/kyc-verification" || "/dashboard/settlement-history" || "/dashboard/webhook" || "/dashboard/sub-accounts" || "/dashboard/settlement-accounts") {
       return (
         <>
           <div className="flex mt-10">
@@ -73,10 +73,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
 
           <MenuItem
             name="Kyc Verification"
-            route="/dashboard"
+            route="/dashboard/kyc-verification"
             icon={
               <Image
-                src="/images/dashboard/kyc-verification.svg"
+                src="/images/dashboard/business.svg"
                 alt="Kyc Verification"
                 className="menuDash"
                 width={20}

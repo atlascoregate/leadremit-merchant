@@ -11,7 +11,7 @@ const Webhook: React.FC<WebhookProps> = ({ title }) => {
     <Layout pageTitle={title}>
       <div>
         <DashboardNavbar />
-        <div>
+        <div className="p-25">
           <p>Webhook</p>
         </div>
       </div>

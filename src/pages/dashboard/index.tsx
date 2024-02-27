@@ -1,7 +1,7 @@
 import React from "react";
 import DashboardLayout from "../../components/layout/dashboard-layout";
 import DashboardNavbar from "../../components/dashboard/navbar";
-import MyLineChart from "../../components/mylinechart";
+import BarChart from "../../components/charts/bar-chart";
 import Image from "next/image";
 
 interface HomeProps {
@@ -63,8 +63,13 @@ const Home: React.FC<HomeProps> = ({ title }) => {
               </p>
             </div>
 
-            <div>
-              <MyLineChart />
+            <div className="w-full flex justify-between h-screen	">
+              <div className="2/4">
+                <BarChart />
+              </div>
+              <div className="w-2/5">
+                <BarChart />
+              </div>
             </div>
           </div>
         </div>
