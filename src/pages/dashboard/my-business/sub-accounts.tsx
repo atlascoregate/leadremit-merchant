@@ -1,6 +1,6 @@
 import React from "react";
-import Layout from "../../components/layout/dashboard-layout";
-import DashboardNavbar from "../../components/dashboard/navbar";
+import Layout from "../../../components/layout/dashboard-layout";
+import DashboardNavbar from "../../../components/dashboard/navbar";
 import Image from "next/image";
 import Button from "@/components/button";
 

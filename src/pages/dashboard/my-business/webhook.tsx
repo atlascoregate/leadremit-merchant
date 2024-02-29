@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import Layout from "../../components/layout/dashboard-layout";
-import DashboardNavbar from "../../components/dashboard/navbar";
+import Layout from "../../../components/layout/dashboard-layout";
+import DashboardNavbar from "../../../components/dashboard/navbar";
 import Checkbox from "@/components/checkbox";
 
 interface WebhookProps {

@@ -524,3 +524,41 @@ body {
 .businessButton {
   background-color: #164988;
 }
+
+/* components/FloatingLabelInput.module.css */
+
+.floatingInputContainer {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.floatingInput {
+  width: 100%;
+  padding: 1rem 0.5rem; 
+  border: none;
+  border-bottom: 1px solid #ccc;
+  outline: none;
+  background-color: transparent; 
+}
+
+.floatingInput:focus {
+  border-bottom-color: #007bff;}
+
+.floatingInputlabel {
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #777;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.floatingInput:focus + .floatingInputlabel,
+.floatingInput:not(:placeholder-shown) + .floatingInputlabel {
+  top: 0.5rem; /* Adjust label position */
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  color: #007bff;
+}
+

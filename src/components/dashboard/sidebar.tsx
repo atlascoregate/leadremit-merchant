@@ -29,15 +29,15 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
   }
 
   const MenuItem: React.FC<MenuItemProps> = ({ icon, name, route }) => {
-    const isActive = router.pathname === route; // Check if the route matches the current pathname
-    const activeClassName = isActive ? "dashActive" : ""; // Define the active className
+    const isActive = router.pathname === route;
+    const activeClassName = isActive ? "dashActive" : "";
     return (
       <Link
         href={route}
         onClick={() => {
           setter((oldVal) => !oldVal);
         }}
-        className={`flex mt-10 w-full ${activeClassName}`} // Apply the active className conditionally
+        className={`flex mt-10 w-full ${activeClassName}`}
       >
         <div className="mr-5">{icon}</div>
         <div className="menuItemText">{name}</div>
@@ -55,7 +55,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
   );
 
   const renderBusinessSidebar = () => {
-    if (router.pathname === "/dashboard/kyc-verification" || "/dashboard/settlement-history" || "/dashboard/webhook" || "/dashboard/sub-accounts" || "/dashboard/settlement-accounts") {
+    if (router.pathname.includes("/dashboard/my-business")) {
       return (
         <>
           <div className="flex mt-10">
@@ -73,7 +73,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
 
           <MenuItem
             name="Kyc Verification"
-            route="/dashboard/kyc-verification"
+            route="/dashboard/my-business/kyc-verification"
             icon={
               <Image
                 src="/images/dashboard/business.svg"
@@ -88,7 +88,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
 
           <MenuItem
             name="Webhook"
-            route="/dashboard/webhook"
+            route="/dashboard/my-business/webhook"
             icon={
               <Image
                 src="/images/dashboard/webhook.svg"
@@ -102,7 +102,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
           />
           <MenuItem
             name="Sub Accounts"
-            route="/dashboard/sub-accounts"
+            route="/dashboard/my-business/sub-accounts"
             icon={
               <Image
                 src="/images/dashboard/sub-accounts.svg"
@@ -116,7 +116,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
           />
           <MenuItem
             name="Settlements Accounts"
-            route="/dashboard/settlement-accounts"
+            route="/dashboard/my-business/settlement-accounts"
             icon={
               <Image
                 src="/images/dashboard/settlement-accounts.svg"
@@ -130,7 +130,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
           />
           <MenuItem
             name="Settlements History"
-            route="/dashboard/settlement-history"
+            route="/dashboard/my-business/settlement-history"
             icon={
               <Image
                 src="/images/dashboard/settlement-history.svg"
@@ -163,7 +163,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
           />
           <MenuItem
             name="Your Business"
-            route="/dashboard/business"
+            route="/dashboard/my-business/kyc-verification"
             icon={
               <Image
                 src="/images/dashboard/business.svg"
