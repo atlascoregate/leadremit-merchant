@@ -5,6 +5,7 @@ import Image from "next/image";
 import FloatingLabelInput from "@/components/floating-input";
 import UploadComponent from "../../../../components/upload-component";
 import Button from "@/components/button";
+import Link from "next/link";
 
 interface KYCFormProps {
   title: string;
@@ -20,7 +21,7 @@ const KYCForm: React.FC<KYCFormProps> = ({ title }) => {
       <div>
         <DashboardNavbar />
         <div className="px-20 py-8 overflow-scroll">
-          <div>
+          <Link href="/dashboard/my-business/kyc-verification">
             <Image
               src="/images/dashboard/green-arrowback.svg"
               alt="Back Arrow"
@@ -28,7 +29,7 @@ const KYCForm: React.FC<KYCFormProps> = ({ title }) => {
               height={50}
               priority
             />
-          </div>
+          </Link>
 
           <div className="bg-white m-20  p-10 mt-10 rounded">
             <FloatingLabelInput
@@ -72,11 +73,13 @@ const KYCForm: React.FC<KYCFormProps> = ({ title }) => {
               value={value}
               onChange={({ target }) => setValue(target.value)}
             />
-            <Button
-              className="w-4/5 text-center text-white mt-5 p-3 rounded signIn-font"
-              text="Save"
-              ariaLabel="Save Button"
-            />
+            <Link href="/dashboard/my-business/kyc-verification">
+              <Button
+                className="w-4/5 text-center text-white mt-5 p-3 rounded signIn-font"
+                text="Save"
+                ariaLabel="Save Button"
+              />
+            </Link>
           </div>
         </div>
       </div>
