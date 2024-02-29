@@ -536,7 +536,7 @@ body {
   width: 100%;
   padding: 1rem 0.5rem; 
   border: none;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid black;
   outline: none;
   background-color: transparent; 
 }
@@ -556,7 +556,7 @@ body {
 
 .floatingInput:focus + .floatingInputlabel,
 .floatingInput:not(:placeholder-shown) + .floatingInputlabel {
-  top: 0.5rem; /* Adjust label position */
+  top: 0.5rem; 
   transform: translateY(-50%);
   font-size: 0.75rem;
   color: #007bff;

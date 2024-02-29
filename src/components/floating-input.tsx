@@ -19,7 +19,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({ name, id, type,
         id={id}
         value={value}
         onChange={onChange}
-        className={`font-roboto tracking-body-large w-[360px] h-[40px] px-2 text-base text-gray-900 bg-transparent rounded-[4px] border-[1px] border-[#CAC4D0] focus:outline-none focus:border-[#6750A4] peer`}
+        className={`mb-5 tracking-body-large w-full h-16 px-2 text-base text-gray-900 bg-transparent rounded-[4px] border-[1px] border-[#CAC4D0] focus:outline-none focus:border-[#6750A4] peer`}
         required
       />
       <label
