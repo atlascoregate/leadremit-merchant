@@ -288,6 +288,7 @@
 body {
   overflow: hidden;
   background-color: #f5f8fa;
+  
 }
 
 .appInput {
@@ -512,11 +513,10 @@ body {
   padding: 15px;
 }
 .table td {
- border-bottom:1px solid #9499a1;
+  border-bottom: 1px solid #9499a1;
 }
 .table th {
   background-color: #f5f8fa;
- 
 }
 .table tr:nth-child(even) {
   /* background-color: #f2f2f2; */
@@ -525,7 +525,7 @@ body {
   background-color: #164988;
 }
 
-/* components/FloatingLabelInput.module.css */
+/* Floating Input Style */
 
 .floatingInputContainer {
   position: relative;
@@ -534,15 +534,16 @@ body {
 
 .floatingInput {
   width: 100%;
-  padding: 1rem 0.5rem; 
+  padding: 1rem 0.5rem;
   border: none;
   border-bottom: 1px solid black;
   outline: none;
-  background-color: transparent; 
+  background-color: transparent;
 }
 
 .floatingInput:focus {
-  border-bottom-color: #007bff;}
+  border-bottom-color: #007bff;
+}
 
 .floatingInputlabel {
   position: absolute;
@@ -556,9 +557,38 @@ body {
 
 .floatingInput:focus + .floatingInputlabel,
 .floatingInput:not(:placeholder-shown) + .floatingInputlabel {
-  top: 0.5rem; 
+  top: 0.5rem;
   transform: translateY(-50%);
   font-size: 0.75rem;
   color: #007bff;
 }
 
+/* Upload Component Style */
+
+.upload-container {
+  border: 2px dotted #ccc;
+  padding: 20px;
+  text-align: center;
+}
+
+.upload-button {
+  margin-bottom: 10px;
+}
+
+.upload-button label {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.upload-button label:hover {
+  background-color: #0056b3;
+}
+
+.upload-text p {
+  margin: 5px 0;
+  color: #888;
+}
