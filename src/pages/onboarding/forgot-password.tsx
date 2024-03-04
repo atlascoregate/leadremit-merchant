@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Input from "@/components/input";
 import Sidebar from "@/components/onboarding/sidebar";
 import Button from "@/components/button";
+import Link from "next/link";
 
 const ForgotPassword: React.FC = () => {
   const [email, setEmail] = useState("");
@@ -24,7 +25,7 @@ const ForgotPassword: React.FC = () => {
       <Sidebar />
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
         <div className="flex w-full justify-end">
-          <h6 className="h6-font">
+          <h6 className="interLight text-sm">
             Already have an account? <span className="span-font">Sign In</span>
           </h6>
         </div>
@@ -45,7 +46,7 @@ const ForgotPassword: React.FC = () => {
           </div>
           <div className="flex justify-center mt-5">
             <Button
-              className="w-full text-center text-white mt-5 p-3 rounded signIn-font"
+              className="w-full text-center text-white mt-5 p-3 rounded sarepayBlue"
               text="Send password reset email"
               ariaLabel="Send password reset email"
             />
@@ -54,7 +55,7 @@ const ForgotPassword: React.FC = () => {
         <div className="mt-5">
           <p className="text-center rem-font mt-5">
             Remember account password?
-            <span className="rem-font-span"> Login</span>
+            <Link href="/"><span className="rem-font-span"> Login</span></Link>
           </p>
         </div>
       </div>

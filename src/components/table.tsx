@@ -12,7 +12,7 @@ interface TableProps {
 
 const Table: React.FC<TableProps> = ({ data, columns }) => {
   return (
-    <table className="table">
+    <table className="table w-full">
       <thead>
         <tr className="openSansBold text-white sarepayGrey text-sm">
           {columns.map((column) => (

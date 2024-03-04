@@ -1,6 +1,7 @@
 import React, { useState, useRef, ChangeEvent, KeyboardEvent } from "react";
 import Sidebar from "@/components/onboarding/sidebar";
 import Button from "@/components/button";
+import Link from "next/link";
 
 const OtpPage: React.FC = () => {
   const [otp, setOTP] = useState<string[]>(["", "", "", ""]);
@@ -28,7 +29,7 @@ const OtpPage: React.FC = () => {
       <Sidebar />
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
         <div className="flex w-full justify-end">
-          <h6 className="h6-font">
+          <h6 className="interLight text-sm">
             Already have an account? <span className="span-font">Sign In</span>
           </h6>
         </div>
@@ -59,18 +60,18 @@ const OtpPage: React.FC = () => {
                 />
               ))}
             </div>
-            <div className="flex justify-center">
+            <Link href="/">
               <Button
-                className="w-4/5 text-center text-white mt-5 p-3 rounded signIn-font"
+                className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
                 text="Continue"
                 ariaLabel="Continue Button"
               />
-            </div>
+            </Link>
           </form>
           <div className="mt-5">
             <p className="text-center timer-font">00:120 Sec</p>
             <p className="text-center timer-font mt-5">
-              Don’t receive code ?{" "}
+              Don’t receive code ?
               <span className="timer-font-span"> RE-SEND</span>
             </p>
           </div>

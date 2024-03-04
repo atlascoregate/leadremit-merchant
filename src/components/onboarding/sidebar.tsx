@@ -13,8 +13,8 @@ export default function OnboardingSidebar() {
         <Image
           src="/images/sarepay-logo.svg"
           alt="Sarepay Logo"
-          width={100}
-          height={24}
+          width={150}
+          height={150}
           priority
         />
       </div>

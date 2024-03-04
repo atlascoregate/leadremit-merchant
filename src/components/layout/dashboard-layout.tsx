@@ -15,7 +15,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ pageTitle, children }
                 <div className="flex">
                     <SideBarMobile setter={setShowSidebar} />
                     <Sidebar show={showSidebar} setter={setShowSidebar} />
-                    <div className="flex flex-col flex-grow w-screen md:w-full min-h-screen">
+                    <div className="w-full h-screen overflow-x-scroll">
                         {children}
                     </div>
                 </div>

@@ -15,7 +15,7 @@ const UploadComponent: React.FC<UploadComponentProps> = ({ onFileChange }) => {
 
   return (
     <div className="upload-container flex w-full justify-between mb-5">
-      <div className="upload-image">
+      <div className="upload-image flex">
         <Image
           src="/images/dashboard/upload.svg"
           alt="Back Arrow"
@@ -23,11 +23,12 @@ const UploadComponent: React.FC<UploadComponentProps> = ({ onFileChange }) => {
           height={50}
           priority
         />
+        <div className="upload-text ml-2">
+        <h6 className="openSansRegular text-xs mb-2">Upload Proof of Address<span className="text-red-700	">*</span></h6>
+        <p className="openSansLight text-xs">JPG, PNG or PDF, file size no more than 10MB</p>
       </div>
-      <div className="upload-text">
-        <p>Upload Proof of Address*</p>
-        <p>JPG, PNG or PDF, file size no more than 10MB</p>
       </div>
+
       <div className="upload-button">
         <input type="file" id="fileInput" onChange={handleFileChange} />
       </div>

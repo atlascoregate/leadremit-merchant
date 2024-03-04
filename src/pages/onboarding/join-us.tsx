@@ -2,8 +2,11 @@ import React, { useState } from "react";
 import Sidebar from "@/components/onboarding/sidebar";
 import Image from "next/image";
 import BoxComponent from "@/components/box";
+import { useRouter } from "next/router";
+import Link from "next/link";
 
 const JoinUsPage: React.FC = () => {
+  const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [isChecked, setIsChecked] = useState(false);
@@ -20,12 +23,16 @@ const JoinUsPage: React.FC = () => {
     setPassword(value);
   };
 
+  const navigateBack = () => {
+    router.back();
+  };
+
   return (
     <div className="flex w-full">
       <Sidebar />
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
         <div className="flex w-full justify-between">
-          <div className="flex items-center">
+          <div className="flex items-center" onClick={navigateBack}>
             <Image
               src="/images/arrow-back.svg"
               alt="Arrow Back"
@@ -36,9 +43,13 @@ const JoinUsPage: React.FC = () => {
             />
             <span className="ml-2">Back</span>
           </div>
-          <h6 className="h6-font">
-            Already have an account? <span className="span-font">Sign In</span>
-          </h6>
+          <Link href="/">
+            {" "}
+            <h6 className="openSansRegular text-sm">
+              Already have an account?{" "}
+              <span className="span-font">Sign In</span>
+            </h6>
+          </Link>
         </div>
 
         <div className="mt-10">
