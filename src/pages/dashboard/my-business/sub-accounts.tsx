@@ -26,7 +26,7 @@ const SubAccounts: React.FC<SubAccountsProps> = ({ title }) => {
            </div>
 
             <h6 className="text-center pt-5 openSansBold">No Sub Account Found</h6>
-            <p className="text-center pt-2 openSansRegular text-sm">We couldn't find any sub account to this account</p>
+            <p className="text-center pt-2 openSansRegular text-sm">We couldnt find any sub account to this account</p>
            <div className="flex justify-center pt-5">
            <Button
               className="openSansLight text-white businessButton text-xs p-4 rounded"
