@@ -53,7 +53,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
     <Layout pageTitle={title}>
       <div>
         <DashboardNavbar />
-        <div className="p-10 ">
+        <div className="p-2 md:px-10 mt-20 md:mt-2">
           <div className="bg-white">
             <div className="flex justify-between p-5">
               <h6 className="sarepayGreen openSansBold">You are verified</h6>

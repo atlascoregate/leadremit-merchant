@@ -3,6 +3,7 @@ import Input from "@/components/input";
 import Sidebar from "@/components/onboarding/sidebar";
 import Button from "@/components/button";
 import Image from "next/image";
+import Link from "next/link";
 
 const LoginPage: React.FC = () => {
   const [username, setUsername] = useState("");
@@ -25,7 +26,7 @@ const LoginPage: React.FC = () => {
       <Sidebar />
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
         <div className="flex w-full justify-end">
-          <h6 className="h6-font">
+          <h6 className="interLight text-sm">
             Don’t have an account? <span className="span-font">Sign Up</span>
           </h6>
         </div>
@@ -50,13 +51,15 @@ const LoginPage: React.FC = () => {
           <h5 className="mt-5 flex justify-end forgot-font">
             Forgot Password?
           </h5>
+          <Link href="/dashboard">
           <div className="flex justify-center">
             <Button
-              className="w-4/5 text-center text-white mt-5 p-3 rounded signIn-font"
+              className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
               text="Sign In"
               ariaLabel="Sign In Button"
             />
           </div>
+          </Link>
         </form>
         <div className="flex justify-center mt-5">
           <Image
@@ -66,7 +69,7 @@ const LoginPage: React.FC = () => {
             height={24}
             priority
           />
-          <span>Your Info is safely secured</span>
+          <span className="ml-3 interLight infoGrey text-xs">Your Info is safely secured</span>
         </div>
       </div>
     </div>

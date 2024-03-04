@@ -20,7 +20,7 @@ const KYCForm: React.FC<KYCFormProps> = ({ title }) => {
     <Layout pageTitle={title}>
       <div>
         <DashboardNavbar />
-        <div className="px-20 py-8 overflow-scroll">
+        <div className="p-2 md:px-20 md:py-8 mt-20 md:mt-2">
           <Link href="/dashboard/my-business/kyc-verification">
             <Image
               src="/images/dashboard/green-arrowback.svg"
@@ -31,7 +31,7 @@ const KYCForm: React.FC<KYCFormProps> = ({ title }) => {
             />
           </Link>
 
-          <div className="bg-white m-20  p-10 mt-10 rounded">
+          <div className="bg-white p-2 md:m-20  md:p-10 mt-10 rounded">
             <FloatingLabelInput
               name="Starter Business"
               id="starterBusiness"
@@ -73,13 +73,13 @@ const KYCForm: React.FC<KYCFormProps> = ({ title }) => {
               value={value}
               onChange={({ target }) => setValue(target.value)}
             />
-            <Link href="/dashboard/my-business/kyc-verification">
+            <div className="flex justify-center w-full">
               <Button
-                className="w-4/5 text-center text-white mt-5 p-3 rounded signIn-font"
+                className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
                 text="Save"
                 ariaLabel="Save Button"
               />
-            </Link>
+            </div>
           </div>
         </div>
       </div>

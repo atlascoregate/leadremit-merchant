@@ -1,10 +1,13 @@
 import React, { useState } from "react";
+import { useRouter } from "next/router";
 import Input from "@/components/input";
 import Sidebar from "@/components/onboarding/sidebar";
 import Image from "next/image";
 import Checkbox from "@/components/checkbox";
+import Link from "next/link";
 
 const RegisterPage: React.FC = () => {
+  const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [isCheckedPEP, setIsCheckedPEP] = useState<boolean>(false);
@@ -29,13 +32,16 @@ const RegisterPage: React.FC = () => {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
   };
+  const navigateBack = () => {
+    router.back();
+  };
 
   return (
     <div className="flex w-full">
       <Sidebar />
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
         <div className="flex w-full justify-between">
-          <div className="flex items-center">
+          <div className="flex items-center" onClick={navigateBack}>
             <Image
               src="/images/arrow-back.svg"
               alt="Arrow Back"
@@ -46,9 +52,12 @@ const RegisterPage: React.FC = () => {
             />
             <span>Back</span>
           </div>
-          <h6 className="h6-font">
-            Already have an account? <span className="span-font">Sign In</span>
-          </h6>
+          <Link href="/">
+            <h6 className="openSansRegular text-sm">
+              Already have an account?
+              <span className="span-font">Sign In</span>
+            </h6>
+          </Link>
         </div>
         <form className="mt-10" onSubmit={handleSubmit}>
           <h1 className="h1-font">Register Individual Account!</h1>
@@ -58,7 +67,7 @@ const RegisterPage: React.FC = () => {
 
           <div className="flex flex-wrap mt-5">
             <div className="w-full flex justify-between">
-              <div className="w-full sm:w-1/2 md:w-auto flex items-center mb-4 sm:mb-0">
+              <div className="w-[48%]">
                 <Input
                   type="text"
                   placeholder=""
@@ -68,7 +77,7 @@ const RegisterPage: React.FC = () => {
                   className="appInput"
                 />
               </div>
-              <div className="w-full sm:w-1/2 md:w-auto flex items-center">
+              <div className="w-[48%]">
                 <Input
                   type="text"
                   placeholder=""
@@ -126,16 +135,20 @@ const RegisterPage: React.FC = () => {
             />
           </div>
 
-          <Checkbox
-            label="Are you a PEP (Politically Exposed Person)?"
-            checked={isCheckedPEP}
-            onChange={handleCheckboxPEPChange}
-          />
-          <br />
+          <div className="mt-5 mb-5">
+            <Checkbox
+              label="Are you a PEP (Politically Exposed Person)?"
+              checked={isCheckedPEP}
+              onChange={handleCheckboxPEPChange}
+              className="openSansRegular text-sm"
+            />
+          </div>
+
           <Checkbox
             label="I consent to the collection and processing of my personal data in line with data regulations as described in the Sarepay Privacy Policy"
             checked={isCheckedConsent}
             onChange={handleCheckboxConsentChange}
+            className="openSansLight text-xs"
           />
         </form>
       </div>
