@@ -18,7 +18,6 @@ export default function OnboardingSidebar() {
           priority
         />
       </div>
-      <div className="pt-20">"</div>
       <p className="text-white p-font">
         The passage experienced a surge in popularity
         <br /> during the 1960s when Letraset used it on their <br />
