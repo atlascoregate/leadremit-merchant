@@ -356,6 +356,14 @@ body {
   width: 6rem;
   text-align: center;
 }
+.failButton {
+  background-color: #B7241B80;
+  color:#B7241B;
+  padding: 4px;
+  border-radius: 999px;
+  width: 3rem;
+  text-align: center;
+}
 .appInput label {
   display: block;
   margin-bottom: 5px;

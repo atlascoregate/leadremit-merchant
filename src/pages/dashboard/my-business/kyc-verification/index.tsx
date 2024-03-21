@@ -58,12 +58,11 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
             <div className="flex justify-between p-5">
               <h6 className="sarepayGreen openSansBold">You are verified</h6>
               <Link href="/dashboard/my-business/kyc-verification/kyc-form">
-              
-              <Button
-                className="openSansLight text-white businessButton text-xs p-2 rounded"
-                text="Submit New Document"
-                ariaLabel="Submit New Document"
-              /></Link>
+                <Button
+                  className="openSansLight text-white businessButton text-xs p-2 rounded"
+                  text="Submit New Document"
+                  ariaLabel="Submit New Document"
+                /></Link>
             </div>
             <Table data={data} columns={columns} />
           </div>
