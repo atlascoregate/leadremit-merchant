@@ -3,6 +3,7 @@ import Layout from "@/components/layout/dashboard-layout";
 import DashboardNavbar from "@/components/dashboard/navbar";
 import Table from "@/components/table";
 import Image from "next/image";
+import Link from "next/link";
 
 interface SettlementHistoryProps {
   title: string;
@@ -30,13 +31,15 @@ const SettlementHistory: React.FC<SettlementHistoryProps> = ({ title }) => {
         <p className="openSansLight text-xs">28 Dec, 2023 04:23:08</p>
       ),
       action: (
-        <Image
+        <Link href="/dashboard/my-business/settlement-history-table" passHref>
+          <Image
           src="/images/eye-on.png"
           alt="Dropdown-Img"
           width={15}
           height={15}
           priority
         />
+        </Link>
       ),
     },
     {
@@ -59,13 +62,15 @@ const SettlementHistory: React.FC<SettlementHistoryProps> = ({ title }) => {
         <p className="openSansLight text-xs">28 Dec, 2023 04:23:08</p>
       ),
       action: (
+        
+        <Link href="/dashboard/my-business/settlement-history-table" passHref>
         <Image
           src="/images/eye-on.png"
           alt="Dropdown-Img"
           width={15}
           height={15}
           priority
-        />
+        /></Link>
       ),
     },
     {
@@ -88,6 +93,7 @@ const SettlementHistory: React.FC<SettlementHistoryProps> = ({ title }) => {
         <p className="openSansLight text-xs">28 Dec, 2023 04:23:08</p>
       ),
       action: (
+        <Link href="/dashboard/my-business/settlement-history-table" passHref>
         <Image
           src="/images/eye-on.png"
           alt="Dropdown-Img"
@@ -95,6 +101,7 @@ const SettlementHistory: React.FC<SettlementHistoryProps> = ({ title }) => {
           height={15}
           priority
         />
+        </Link>
       ),
     },
     {
@@ -117,6 +124,7 @@ const SettlementHistory: React.FC<SettlementHistoryProps> = ({ title }) => {
         <p className="openSansLight text-xs">28 Dec, 2023 04:23:08</p>
       ),
       action: (
+        <Link href="/dashboard/my-business/settlement-history-table" passHref>
         <Image
           src="/images/eye-on.png"
           alt="Dropdown-Img"
@@ -124,6 +132,7 @@ const SettlementHistory: React.FC<SettlementHistoryProps> = ({ title }) => {
           height={15}
           priority
         />
+        </Link>
       ),
     },
   ];
@@ -155,7 +164,7 @@ const SettlementHistory: React.FC<SettlementHistoryProps> = ({ title }) => {
                   id="searchInput"
                   name="searchInput"
                   placeholder="Enter your search query..."
-                  className="flex justify-center py-2 pl-10 pr-4 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 block w-5 sm:text-sm"
+                  className="flex justify-center py-2 pl-10 pr-4 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 w-full sm:text-sm"
                 />
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                   <svg

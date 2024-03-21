@@ -1,9 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import Layout from "@/components/layout/dashboard-layout";
 import DashboardNavbar from "@/components/dashboard/navbar";
 import Table from "@/components/table";
 import Image from "next/image";
 import Button from "@/components/button";
+import Modal from "@/components/modal";
+import FloatingLabelInput from "@/components/floating-input";
 
 interface SettlementAccountsProps {
   title: string;
@@ -82,20 +84,26 @@ const SettlementAccounts: React.FC<SettlementAccountsProps> = ({ title }) => {
   const handleInputChange = () => {
     console.log("nnn");
   };
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
+  const [value, setValue] = useState("");
   return (
     <Layout pageTitle={title}>
       <div>
         <DashboardNavbar />
-        <div className="p-10 ">
+        <div className="lg:p-10 mt-28 p-5">
           <div className="bg-white">
-            <div className=" flex justify-between p-8">
+            <div className=" flex justify-between lg:p-8 p-2">
               <div className="relative">
                 <input
                   type="text"
                   id="searchInput"
                   name="searchInput"
                   placeholder="Enter your search query..."
-                  className="flex justify-center py-2 pl-10 pr-4 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 block w-5 sm:text-sm"
+                  className="justify-center py-2 pl-10 pr-4 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 block sm:text-sm"
                 />
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                   <svg
@@ -119,7 +127,45 @@ const SettlementAccounts: React.FC<SettlementAccountsProps> = ({ title }) => {
                 className="openSansLight text-white businessButton text-xs p-2 rounded"
                 text="Add Settlement Account"
                 ariaLabel="Add Settlement Account"
+                onClick={openModal}
               />
+              <Modal isOpen={isModalOpen} onClose={closeModal}>
+                <div>
+
+
+                  <FloatingLabelInput
+                    name="Select Bank"
+                    id="selectBank"
+                    type="text"
+                    htmlFor="selectBank"
+                    value={value}
+                    onChange={({ target }) => setValue(target.value)}
+                  />
+                  <FloatingLabelInput
+                    name="Account Number"
+                    id="accountNumber"
+                    type="text"
+                    htmlFor="accountNumber"
+                    value={value}
+                    onChange={({ target }) => setValue(target.value)}
+                  />
+                  <FloatingLabelInput
+                    name="Account Name"
+                    id="accountName"
+                    type="text"
+                    htmlFor="accountName"
+                    value={value}
+                    onChange={({ target }) => setValue(target.value)}
+                  />
+
+                  <Button
+                    className="openSansLight text-white businessButton text-xs p-2 rounded"
+                    text="Submit"
+                    ariaLabel="Submit"
+
+                  />
+                </div>
+              </Modal>
             </div>
             <Table data={data} columns={columns} />
           </div>

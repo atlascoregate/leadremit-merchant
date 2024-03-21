@@ -25,6 +25,7 @@ const Checkbox: FC<CheckboxProps> = ({ label, checked = false, onChange,classNam
         type="checkbox"
         checked={isChecked}
         onChange={handleChange}
+        className='mr-2'
       />
       {label}
     </label>
