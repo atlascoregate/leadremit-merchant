@@ -18,7 +18,7 @@ export default function OnboardingSidebar() {
           priority
         />
       </div>
-      <p className="text-white p-font">
+      <p className="text-white p-font mt-40">
         The passage experienced a surge in popularity
         <br /> during the 1960s when Letraset used it on their <br />
         dry-transfer sheets, and again during the 90s as <br />
