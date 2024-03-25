@@ -7,7 +7,6 @@ interface LoginPayload {
   email:"",
   password:""
 }
-
 export function login(payload: LoginPayload) {
   return api.post(`${baseUrl}/auth/login`,payload);
 }
