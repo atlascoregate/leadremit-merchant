@@ -1,26 +1,26 @@
 import React, { FC, MouseEvent } from "react";
-import PropTypes from "prop-types";
 
 interface ButtonProps {
   text: string;
   className?: string;
   ariaLabel: string;
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+  disabled?: boolean; 
 }
 
-const Button: FC<ButtonProps> = ({ text, className, ariaLabel, onClick }) => {
+const Button: FC<ButtonProps> = ({ text, className, ariaLabel, onClick, disabled }) => {
   return (
-    <button type="submit" className={className} aria-label={ariaLabel} onClick={onClick}>
+    <button
+      type="submit"
+      className={className}
+      aria-label={ariaLabel}
+      onClick={onClick}
+      disabled={disabled} 
+    >
       {text}
     </button>
   );
 };
 
-Button.propTypes = {
-  text: PropTypes.string.isRequired,
-  className: PropTypes.string,
-  ariaLabel:  PropTypes.string.isRequired,
-  onClick: PropTypes.func,
-};
 
 export default Button;

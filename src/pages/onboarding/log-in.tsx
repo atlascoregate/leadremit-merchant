@@ -1,24 +1,35 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Input from "@/components/input";
 import Sidebar from "@/components/onboarding/sidebar";
 import Button from "@/components/button";
 import Image from "next/image";
-import Link from "next/link";
+import useAuthentication from "@/stores/useAuthentication";
+import { useRouter } from "next/router";
+
 
 const LoginPage: React.FC = () => {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+  const router = useRouter();
 
-  const handleUsernameChange = (value: string) => {
-    setUsername(value);
+  const { login, loginLoading } = useAuthentication();
+  const [user, setUser] = useState({
+    email: "",
+    password: "",
+  });
+
+  const handleChange = async (e:any) => {
+    setUser({ ...user, [e.target.name]: e.target.value });
   };
 
-  const handlePasswordChange = (value: string) => {
-    setPassword(value);
-  };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const handleSubmit = async (e:any) => {
+    e.preventDefault();
+    const payload = {
+      email: user.email,
+      password: user.password,
+    };
+    login(payload, () =>
+    router.push("/dashboard")
+    );
   };
 
   return (
@@ -34,16 +45,18 @@ const LoginPage: React.FC = () => {
           <Input
             type="text"
             placeholder="Input your email in here"
-            value={username}
-            onChange={handleUsernameChange}
+            value={user.email}
+            onChange={handleChange}
+            name={name}
             label="Email"
             className="appInput"
           />
           <Input
             type="password"
             placeholder="Input your password in here"
-            value={password}
-            onChange={handlePasswordChange}
+            value={user.password}
+            onChange={handleChange}
+            name={name}
             label="Password"
             className="appInput"
             showPasswordToggle
@@ -51,15 +64,14 @@ const LoginPage: React.FC = () => {
           <h5 className="mt-5 flex justify-end forgot-font">
             Forgot Password?
           </h5>
-          <Link href="/dashboard">
           <div className="flex justify-center">
             <Button
               className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
               text="Sign In"
               ariaLabel="Sign In Button"
+              disabled={loginLoading}
             />
           </div>
-          </Link>
         </form>
         <div className="flex justify-center mt-5">
           <Image
@@ -77,3 +89,4 @@ const LoginPage: React.FC = () => {
 };
 
 export default LoginPage;
+
