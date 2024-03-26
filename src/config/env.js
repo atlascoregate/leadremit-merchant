@@ -1,5 +1,5 @@
 const env = {
-    baseUrl: process.env.REACT_APP_BASE_URL,
+    baseUrl: process.env.SAREPAY_APP_STAGING,
 };
 
 export default env;

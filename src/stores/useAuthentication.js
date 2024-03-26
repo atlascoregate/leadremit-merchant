@@ -1,6 +1,6 @@
 import {create} from "zustand";
 import {
-  login,
+  signIn,
 } from "@/services/authentication";
 import { persist } from "zustand/middleware";
 import Notify from "@/util/Notify";
@@ -9,20 +9,20 @@ import api from "@/util/api";
 const initialState = {
   accessToken: null,
   user: null,
-  loginLoading: false,
+  signInLoading: false,
 };
 
 const useAuthentication = create(
   persist(
     (set, get) => ({
       ...initialState,
-      login: async (payload, callback) => {
+      signIn: async (payload, callback) => {
         set((state) => ({
           ...state,
-          loginLoading: true,
+          signInLoading: true,
         }));
         try {
-          const { user, token } = await login(payload);
+          const { user, token } = await signIn(payload);
           set((state) => ({
             ...state,
             user,
@@ -36,7 +36,7 @@ const useAuthentication = create(
         } finally {
           set((state) => ({
             ...state,
-            loginLoading: false,
+            signInLoading: false,
           }));
         }
       },
