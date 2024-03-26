@@ -5,12 +5,12 @@ import Button from "@/components/button";
 import Image from "next/image";
 import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
+import { toast } from 'sonner';
 
 
-const LoginPage: React.FC = () => {
+const SignInPage: React.FC = () => {
   const router = useRouter();
-
-  const { login, loginLoading } = useAuthentication();
+  const { signIn, signInLoading } = useAuthentication();
   const [user, setUser] = useState({
     email: "",
     password: "",
@@ -23,13 +23,15 @@ const LoginPage: React.FC = () => {
 
   const handleSubmit = async (e:any) => {
     e.preventDefault();
-    const payload = {
-      email: user.email,
-      password: user.password,
-    };
-    login(payload, () =>
-    router.push("/dashboard")
-    );
+ 
+      const payload = {
+        email: user.email,
+        password: user.password,
+      };
+      signIn(payload, () =>
+      router.push("/dashboard")
+      );
+  
   };
 
   return (
@@ -41,13 +43,13 @@ const LoginPage: React.FC = () => {
             Don’t have an account? <span className="span-font">Sign Up</span>
           </h6>
         </div>
-        <form className="mt-40" onSubmit={handleSubmit}>
+        <form className="mt-40">
           <Input
             type="text"
             placeholder="Input your email in here"
             value={user.email}
             onChange={handleChange}
-            name={name}
+            name="email"
             label="Email"
             className="appInput"
           />
@@ -56,7 +58,7 @@ const LoginPage: React.FC = () => {
             placeholder="Input your password in here"
             value={user.password}
             onChange={handleChange}
-            name={name}
+            name="password"
             label="Password"
             className="appInput"
             showPasswordToggle
@@ -69,7 +71,8 @@ const LoginPage: React.FC = () => {
               className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
               text="Sign In"
               ariaLabel="Sign In Button"
-              disabled={loginLoading}
+              disabled={signInLoading}
+              onClick={handleSubmit}
             />
           </div>
         </form>
@@ -88,5 +91,5 @@ const LoginPage: React.FC = () => {
   );
 };
 
-export default LoginPage;
+export default SignInPage;
 

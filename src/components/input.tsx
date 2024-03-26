@@ -4,7 +4,7 @@ import Image from "next/image";
 
 interface InputProps {
   type: string;
-  name: void;
+  name: string;
   className: string;
   label: string;
   placeholder: string;
@@ -37,7 +37,7 @@ const Input: FC<InputProps> = ({
         placeholder={placeholder}
         value={value}
         name={name}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e:any) => onChange(e)}
       />
       {showPasswordToggle && type === "password" && (
         <button onClick={togglePasswordVisibility}>
