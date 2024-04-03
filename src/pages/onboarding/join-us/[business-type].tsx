@@ -5,13 +5,30 @@ import Sidebar from "@/components/onboarding/sidebar";
 import Image from "next/image";
 import Checkbox from "@/components/checkbox";
 import Link from "next/link";
+import useAuthentication from "@/stores/useAuthentication";
 
 const RegisterPage: React.FC = () => {
   const router = useRouter();
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+  const { id } = router.query;
+  const { signUp, signUpLoading } = useAuthentication();
   const [isCheckedPEP, setIsCheckedPEP] = useState<boolean>(false);
   const [isCheckedConsent, setIsCheckedConsent] = useState<boolean>(false);
+
+  const [user, setUser] = useState({
+    lastname: "",
+    firstname: "",
+    email: "",
+    phone: "",
+    bvn: "",
+    business_type: "",
+    password: "",
+    password_confirmation: "",
+    agree_to_terms: ""
+  });
+
+  const handleChange = async (e: any) => {
+    setUser({ ...user, [e.target.name]: e.target.value });
+  };
 
   const handleCheckboxPEPChange = (checked: boolean) => {
     setIsCheckedPEP(checked);
@@ -21,16 +38,25 @@ const RegisterPage: React.FC = () => {
     setIsCheckedConsent(checked);
   };
 
-  const handleUsernameChange = (value: string) => {
-    setUsername(value);
-  };
+  const handleSubmit = async (e: any) => {
+    console.log("error")
+    e.preventDefault();
+    console.log("yes error")
+    const payload = {
+      lastname: user.lastname,
+      firstname: user.firstname,
+      email: user.email,
+      phone: user.phone,
+      bvn: user.bvn,
+      business_type: "starter",
+      password: user.password,
+      password_confirmation: user.password_confirmation,
+      agree_to_terms: true
+    };
+    signUp(payload, () =>
+      router.push("/dashboard")
+    );
 
-  const handlePasswordChange = (value: string) => {
-    setPassword(value);
-  };
-
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
   };
   const navigateBack = () => {
     router.back();
@@ -50,7 +76,7 @@ const RegisterPage: React.FC = () => {
               height={6}
               priority
             />
-            <span>Back</span>
+            <span>Back  {id}</span>
           </div>
           <Link href="/">
             <h6 className="openSansRegular text-sm">
@@ -69,20 +95,22 @@ const RegisterPage: React.FC = () => {
             <div className="w-full flex justify-between">
               <div className="w-[48%]">
                 <Input
+                  name="lastname"
                   type="text"
                   placeholder=""
-                  value={username}
-                  onChange={handleUsernameChange}
+                  value={user.lastname}
+                  onChange={handleChange}
                   label="Last Name"
                   className="appInput"
                 />
               </div>
               <div className="w-[48%]">
                 <Input
+                  name="firstname"
                   type="text"
                   placeholder=""
-                  value={username}
-                  onChange={handleUsernameChange}
+                  value={user.firstname}
+                  onChange={handleChange}
                   label="First Name"
                   className="appInput"
                 />
@@ -90,45 +118,50 @@ const RegisterPage: React.FC = () => {
             </div>
 
             <Input
-              type="text"
+              name="email"
+              type="email"
               placeholder=""
-              value={username}
-              onChange={handleUsernameChange}
+              value={user.email}
+              onChange={handleChange}
               label="Email"
               className="appInput w-full"
             />
 
             <Input
+              name="phone"
               type="number"
               placeholder=""
-              value={username}
-              onChange={handleUsernameChange}
+              value={user.phone}
+              onChange={handleChange}
               label="Phone Number"
               className="appInput w-full"
             />
 
             <Input
+              name="bvn"
               type="text"
               placeholder=""
-              value={username}
-              onChange={handleUsernameChange}
+              value={user.bvn}
+              onChange={handleChange}
               label="BVN"
               className="appInput w-full"
             />
             <Input
+              name="password"
               type="password"
               placeholder="Input your password here"
-              value={password}
-              onChange={handlePasswordChange}
+              value={user.password}
+              onChange={handleChange}
               label="Password"
               className="appInput w-full"
               showPasswordToggle
             />
             <Input
+              name="password_confirmation"
               type="password"
               placeholder="Input your password here"
-              value={password}
-              onChange={handlePasswordChange}
+              value={user.password_confirmation}
+              onChange={handleChange}
               label="Password"
               className="appInput w-full"
               showPasswordToggle
@@ -150,6 +183,10 @@ const RegisterPage: React.FC = () => {
             onChange={handleCheckboxConsentChange}
             className="openSansLight text-xs"
           />
+
+
+
+          <button type="submit">Sign Up</button>
         </form>
       </div>
     </div>

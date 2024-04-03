@@ -46,7 +46,7 @@ const JoinUsPage: React.FC = () => {
           <Link href="/">
             {" "}
             <h6 className="openSansRegular text-sm">
-              Already have an account?{" "}
+              Already have an account?
               <span className="span-font">Sign In</span>
             </h6>
           </Link>

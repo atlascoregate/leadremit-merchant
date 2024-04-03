@@ -1,6 +1,7 @@
 import {create} from "zustand";
 import {
   signIn,
+  signUp,
 } from "@/services/authentication";
 import { persist } from "zustand/middleware";
 import Notify from "@/util/Notify";
@@ -10,6 +11,7 @@ const initialState = {
   accessToken: null,
   user: null,
   signInLoading: false,
+  signUpLoading: false,
 };
 
 const useAuthentication = create(
@@ -37,6 +39,30 @@ const useAuthentication = create(
           set((state) => ({
             ...state,
             signInLoading: false,
+          }));
+        }
+      },
+      signUp: async (payload, callback) => {
+        set((state) => ({
+          ...state,
+          signUpLoading: true,
+        }));
+        try {
+          const { user, token } = await signUp(payload);
+          set((state) => ({
+            ...state,
+            user,
+            accessToken: token,
+          }));
+
+          Notify.success("Customer successfully signed up");
+          callback();
+        } catch (e) {
+          Notify.error(e.message);
+        } finally {
+          set((state) => ({
+            ...state,
+            signUpLoading: false,
           }));
         }
       },
