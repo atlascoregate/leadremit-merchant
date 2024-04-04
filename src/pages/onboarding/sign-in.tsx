@@ -46,7 +46,7 @@ const SignInPage: React.FC = () => {
         <form className="mt-40">
           <Input
             type="text"
-            placeholder="Input your email in here"
+            placeholder="input your email in here"
             value={user.email}
             onChange={handleChange}
             name="email"
@@ -55,7 +55,7 @@ const SignInPage: React.FC = () => {
           />
           <Input
             type="password"
-            placeholder="Input your password in here"
+            placeholder="input your password in here"
             value={user.password}
             onChange={handleChange}
             name="password"

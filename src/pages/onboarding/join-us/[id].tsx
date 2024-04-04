@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useRef } from "react";
 import { useRouter } from "next/router";
 import Input from "@/components/input";
 import Sidebar from "@/components/onboarding/sidebar";
@@ -6,6 +6,8 @@ import Image from "next/image";
 import Checkbox from "@/components/checkbox";
 import Link from "next/link";
 import useAuthentication from "@/stores/useAuthentication";
+import ReCAPTCHA from "react-google-recaptcha";
+
 
 const RegisterPage: React.FC = () => {
   const router = useRouter();
@@ -13,6 +15,8 @@ const RegisterPage: React.FC = () => {
   const { signUp, signUpLoading } = useAuthentication();
   const [isCheckedPEP, setIsCheckedPEP] = useState<boolean>(false);
   const [isCheckedConsent, setIsCheckedConsent] = useState<boolean>(false);
+  const recaptchaRef = React.useRef();
+
 
   const [user, setUser] = useState({
     lastname: "",
@@ -39,16 +43,16 @@ const RegisterPage: React.FC = () => {
   };
 
   const handleSubmit = async (e: any) => {
-    console.log("error")
+   
     e.preventDefault();
-    console.log("yes error")
+   
     const payload = {
       lastname: user.lastname,
       firstname: user.firstname,
       email: user.email,
       phone: user.phone,
       bvn: user.bvn,
-      business_type: "starter",
+      business_type: id,
       password: user.password,
       password_confirmation: user.password_confirmation,
       agree_to_terms: true
@@ -67,7 +71,7 @@ const RegisterPage: React.FC = () => {
       <Sidebar />
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
         <div className="flex w-full justify-between">
-          <div className="flex items-center" onClick={navigateBack}>
+        <div className="flex items-center" onClick={navigateBack}>
             <Image
               src="/images/arrow-back.svg"
               alt="Arrow Back"
@@ -76,13 +80,12 @@ const RegisterPage: React.FC = () => {
               height={6}
               priority
             />
-            <span>Back  {id}</span>
+            <span className="ml-2 infoGrey openSansLight">Back</span>
           </div>
           <Link href="/">
-            <h6 className="openSansRegular text-sm">
-              Already have an account?
-              <span className="span-font">Sign In</span>
-            </h6>
+          <h6 className="interLight text-sm">
+            Alread have an account? <span className="span-font">Sign In</span>
+          </h6>
           </Link>
         </div>
         <form className="mt-10" onSubmit={handleSubmit}>
@@ -149,7 +152,7 @@ const RegisterPage: React.FC = () => {
             <Input
               name="password"
               type="password"
-              placeholder="Input your password here"
+              placeholder="input your password here"
               value={user.password}
               onChange={handleChange}
               label="Password"
@@ -159,7 +162,7 @@ const RegisterPage: React.FC = () => {
             <Input
               name="password_confirmation"
               type="password"
-              placeholder="Input your password here"
+              placeholder="input your password here"
               value={user.password_confirmation}
               onChange={handleChange}
               label="Password"
@@ -167,26 +170,29 @@ const RegisterPage: React.FC = () => {
               showPasswordToggle
             />
           </div>
-
           <div className="mt-5 mb-5">
             <Checkbox
-              label="Are you a PEP (Politically Exposed Person)?"
+              label="Are you a PEP"
+              span="(Politically Exposed Person)?"
               checked={isCheckedPEP}
               onChange={handleCheckboxPEPChange}
-              className="openSansRegular text-sm"
+              className="openSansBold text-sm "
+              spanClassName="pepSpan"
             />
           </div>
-
+          <ReCAPTCHA
+        
+        sitekey="Your client site key"
+        onChange={handleSubmit}
+      />
           <Checkbox
-            label="I consent to the collection and processing of my personal data in line with data regulations as described in the Sarepay Privacy Policy"
+            label="I consent to the collection and processing of my personal data in line with data regulations as described in the"
+            span="Sarepay Privacy Policy"
             checked={isCheckedConsent}
             onChange={handleCheckboxConsentChange}
-            className="openSansLight text-xs"
+            className="openSansRegular text-sm"
+            spanClassName="privacySpan"
           />
-
-
-
-          <button type="submit">Sign Up</button>
         </form>
       </div>
     </div>

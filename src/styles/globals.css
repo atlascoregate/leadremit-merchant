@@ -142,10 +142,12 @@
   font-family: "RalewayExtraBold";
   src: url("/fonts/Raleway/Raleway-ExtraBold.ttf") format("truetype");
 }
+
 @font-face {
   font-family: "RalewayExtraBoldItalic";
   src: url("/fonts/Raleway/Raleway-ExtraBoldItalic.ttf") format("truetype");
 }
+
 @font-face {
   font-family: "RalewayExtraLight";
   src: url("/fonts/Raleway/Raleway-ExtraLight.ttf") format("truetype");
@@ -185,18 +187,22 @@
   font-family: "RalewayRegular";
   src: url("/fonts/Raleway/Raleway-Regular.ttf") format("truetype");
 }
+
 @font-face {
   font-family: "RalewaySemiBold";
   src: url("/fonts/Raleway/Raleway-SemiBold.ttf") format("truetype");
 }
+
 @font-face {
   font-family: "RalewaySemiBoldItalic";
   src: url("/fonts/Raleway/Raleway-SemiBoldItalic.ttf") format("truetype");
 }
+
 @font-face {
   font-family: "RalewayThin";
   src: url("/fonts/Raleway/Raleway-Thin.ttf") format("truetype");
 }
+
 @font-face {
   font-family: "RalewayThinItalic";
   src: url("/fonts/Raleway/Raleway-ThinItalic.ttf") format("truetype");
@@ -238,10 +244,12 @@
   font-family: "PoppinsExtraLight";
   src: url("/fonts/Poppins/Poppins-ExtraLight.ttf") format("truetype");
 }
+
 @font-face {
   font-family: "PoppinsExtraLightItalic";
   src: url("/fonts/Poppins/Poppins-ExtraLightItalic.ttf") format("truetype");
 }
+
 @font-face {
   font-family: "PoppinsItalics";
   src: url("/fonts/Poppins/Poppins-Italic.ttf") format("truetype");
@@ -261,30 +269,37 @@
   font-family: "PoppinsMedium";
   src: url("/fonts/Poppins/Poppins-Medium.ttf") format("truetype");
 }
+
 @font-face {
   font-family: "PoppinsMediumItalic";
   src: url("/fonts/Poppins/Poppins-MediumItalic.ttf") format("truetype");
 }
+
 @font-face {
   font-family: "PoppinsRegular";
   src: url("/fonts/Poppins/Poppins-Regular.ttf") format("truetype");
 }
+
 @font-face {
   font-family: "PoppinsSemiBold";
   src: url("/fonts/Poppins/Poppins-SemiBold.ttf") format("truetype");
 }
+
 @font-face {
   font-family: "PoppinsSemiBoldItalic";
   src: url("/fonts/Poppins/Poppins-SemiBoldItalic.ttf") format("truetype");
 }
+
 @font-face {
   font-family: "PoppinsThin";
   src: url("/fonts/Poppins/Poppins-Thin.ttf") format("truetype");
 }
+
 @font-face {
   font-family: "PoppinsThinItalic";
   src: url("/fonts/Poppins/Poppins-ThinItalic.ttf") format("truetype");
 }
+
 body {
   overflow: hidden;
   background-color: #f5f8fa;
@@ -297,24 +312,35 @@ body {
 .openSansRegular {
   font-family: "OpenSansRegular";
 }
+
 .openSansBold {
   font-family: "OpenSansBold";
 }
+
 .openSansLight {
   font-family: "OpenSansLight";
 }
+
+.openSansLight {
+  font-family: "OpenSansLight";
+}
+
 .ralewayRegular {
   font-family: "RalewayRegular";
 }
+
 .ralewayBold {
   font-family: "RalewayBold";
 }
+
 .poppinsRegular {
   font-family: "PoppinsRegular";
 }
+
 .poppinsBold {
   font-family: "PoppinsBold";
 }
+
 .interLight {
   font-family: "InterLight";
 }
@@ -322,26 +348,33 @@ body {
 .sarepayAsh {
   color: #9499a1;
 }
+
 .sarepayGreen {
   color: #17da7c;
 }
+
 .sarepayPrimary {
   color: #164988;
 }
+
 .sarepayGrey {
   color: #6e6893;
 }
-.infoGrey{
- color: #8692A6;
+
+.infoGrey {
+  color: #8692A6;
 }
+
 .bg-sarepay {
   background-image: url("/images/background.png");
   height: 100vh;
 }
+
 .activeButton {
   background-color: #e6e6f2;
   color: #4a4aff;
 }
+
 .pendingButton {
   background-color: #ffe8ae;
   padding: 4px;
@@ -349,6 +382,7 @@ body {
   width: 6rem;
   text-align: center;
 }
+
 .successButton {
   background-color: #71ffd4;
   padding: 4px;
@@ -356,20 +390,22 @@ body {
   width: 6rem;
   text-align: center;
 }
+
 .failButton {
   background-color: #B7241B80;
-  color:#B7241B;
+  color: #B7241B;
   padding: 4px;
   border-radius: 999px;
   width: 3rem;
   text-align: center;
 }
+
 .appInput label {
   display: block;
   margin-bottom: 5px;
   margin-top: 1rem;
   margin-left: 1rem;
-  font-family: "OpenSansBold";
+  font-family: "InterLight";
   font-size: 14px;
 }
 
@@ -428,7 +464,7 @@ body {
 
 .forgot-font {
   font-family: "OpenSansMedium";
-  font-size: 14px;
+  font-size: 12px;
 }
 
 .sarepayBlue {
@@ -441,6 +477,7 @@ body {
   font-family: "RalewayBold";
   font-size: 25px;
 }
+
 .otp-e {
   font-family: "OpenSansLight";
   font-size: 13px;
@@ -478,6 +515,7 @@ body {
   font-family: "OpenSansBold";
   color: #004262;
 }
+
 .box-container {
   padding: 20px;
   border-radius: 5px;
@@ -520,19 +558,24 @@ body {
 .table {
   width: 100%;
 }
+
 .table th,
 .table td {
   padding: 15px;
 }
+
 .table td {
   border-bottom: 1px solid #9499a1;
 }
+
 .table th {
   background-color: #f5f8fa;
 }
+
 .table tr:nth-child(even) {
   /* background-color: #f2f2f2; */
 }
+
 .businessButton {
   background-color: #164988;
 }
@@ -567,8 +610,8 @@ body {
   pointer-events: none;
 }
 
-.floatingInput:focus + .floatingInputlabel,
-.floatingInput:not(:placeholder-shown) + .floatingInputlabel {
+.floatingInput:focus+.floatingInputlabel,
+.floatingInput:not(:placeholder-shown)+.floatingInputlabel {
   top: 0.5rem;
   transform: translateY(-50%);
   font-size: 0.75rem;
@@ -597,4 +640,17 @@ body {
 
 .upload-button label:hover {
   background-color: #0056b3;
+}
+
+.checkbox-pepSpan {
+  font-size: 10px;
+  margin-left: 0.2rem;
+  font-family: "OpenSansRegular";
+}
+
+.checkbox-privacySpan {
+  font-size: 14px;
+  margin-left: 0.2rem;
+  font-family: "OpenSansRegular";
+  color: #0000FF;
 }
