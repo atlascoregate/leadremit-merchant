@@ -3,12 +3,14 @@ import PropTypes from 'prop-types';
 
 interface CheckboxProps {
   label: string;
+  span?: string;
   checked?: boolean;
   className?: string;
+  spanClassName?: string;
   onChange?: (checked: boolean) => void;
 }
 
-const Checkbox: FC<CheckboxProps> = ({ label, checked = false, onChange,className }) => {
+const Checkbox: FC<CheckboxProps> = ({ label, span,  spanClassName,checked = false, onChange,className }) => {
   const [isChecked, setChecked] = useState<boolean>(checked);
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -27,16 +29,9 @@ const Checkbox: FC<CheckboxProps> = ({ label, checked = false, onChange,classNam
         onChange={handleChange}
         className='mr-2'
       />
-      {label}
+      {label}<span className={`checkbox-${spanClassName}`}>{span}</span> 
     </label>
   );
-};
-
-Checkbox.propTypes = {
-  label: PropTypes.string.isRequired,
-  className: PropTypes.string,
-  checked: PropTypes.bool,
-  onChange: PropTypes.func,
 };
 
 export default Checkbox;
