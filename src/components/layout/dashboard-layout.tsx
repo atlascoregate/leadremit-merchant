@@ -1,27 +1,32 @@
-import React, { useState, ReactNode } from 'react';
-import Sidebar from '../dashboard/sidebar';
-import SideBarMobile from '../dashboard/sidebar-mobile';
+import React, { useState, ReactNode, Fragment } from "react";
+import Sidebar from "../dashboard/sidebar";
+import DashboardNavbar from "../dashboard/navbar";
+import SideBarMobile from "../dashboard/sidebar-mobile";
 
 interface DashboardLayoutProps {
-    pageTitle?: string;
-    children: ReactNode;
+  pageTitle: string;
+  icon: string;
+  children: ReactNode;
 }
 
-const DashboardLayout: React.FC<DashboardLayoutProps> = ({ pageTitle, children }) => {
-    const [showSidebar, setShowSidebar] = useState(false);
-    return (
-        <>
-            <div className="min-h-screen">
-                <div className="flex">
-                    <SideBarMobile setter={setShowSidebar} />
-                    <Sidebar show={showSidebar} setter={setShowSidebar} />
-                    <div className="w-full h-screen overflow-x-scroll">
-                        {children}
-                    </div>
-                </div>
-            </div>
-        </>
-    );
+const DashboardLayout: React.FC<DashboardLayoutProps> = ({
+  pageTitle,
+  icon,
+  children,
+}) => {
+  const [showSidebar, setShowSidebar] = useState(false);
+  return (
+    <Fragment>
+      <div className="min-h-screen">
+        <DashboardNavbar pageTitle={pageTitle} icon={icon} />
+        <SideBarMobile setter={setShowSidebar} />
+        <Sidebar show={showSidebar} setter={setShowSidebar} />
+        <div className="xl:ml-[250px] h-screen overflow-y-scroll pt-24 pb-10 px-5 md:px-7">
+          {children}
+        </div>
+      </div>
+    </Fragment>
+  );
 };
 
 export default DashboardLayout;

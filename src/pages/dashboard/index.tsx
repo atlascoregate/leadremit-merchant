@@ -2,6 +2,7 @@ import React, { ChangeEvent, useState } from "react";
 import DashboardLayout from "../../components/layout/dashboard-layout";
 import DashboardNavbar from "../../components/dashboard/navbar";
 import BarChart from "../../components/charts/bar-chart";
+import LineChart from "@/components/LineChart";
 import Image from "next/image";
 import Select from "@/components/select";
 import Button from "@/components/button";
@@ -43,52 +44,68 @@ const data = {
   labels,
   datasets: [
     {
-      label: "Dataset 1",
+      label: "Disbursement",
       data: labels.map(() => 500),
-      backgroundColor: "#164988",
+      backgroundColor: "rgba(54, 162, 235, 0.2)",
+      borderColor: "#164988",
+      borderWidth: 1,
     },
     {
-      label: "Dataset 2",
-      data: labels.map(() => 1000),
-      backgroundColor: "red",
-    },
-  ],
-};
-const dataSettlement = {
-  labels,
-  datasets: [
-    {
-      label: "Dataset 1",
-      data: labels.map(() => 500),
+      label: "Collection",
+      data: [1000, 340, 709, 900, 450, 240, 302, 553, 613, 309, 234, 440],
       backgroundColor: "#164988",
     },
   ],
 };
 
-const Home: React.FC<HomeProps> = ({ title }) => {
+const dataSettlement = {
+  labels: labelsSettlement,
+  datasets: [
+    {
+      label: "Dataset 1",
+      data: [1000, 340, 709, 900],
+      backgroundColor: "#164988",
+      borderRadius: 20,
+    },
+  ],
+};
+
+const Home: React.FC<HomeProps> = () => {
   const [selectedOption, setSelectedOption] = useState<string>(
     options[0].value
   );
 
+  const [showBalance, setShowBalance] = useState<boolean>(false);
+
   const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
     setSelectedOption(event.target.value);
   };
+
+  const toggleWalletBalance = () => {
+    setShowBalance(!showBalance);
+  };
+
   return (
-    <DashboardLayout pageTitle={title}>
+    <DashboardLayout pageTitle="Dashboard" icon="/images/dashboard/home.svg">
       <div>
-        <DashboardNavbar />
-        <div className="p-2 md:px-20 md:py-6 mt-20 md:mt-2">
-          <h1 className="openSansBold text-4xl">Hi Tlag Entertainment</h1>
-          <p className="mt-4 openSansRegular text-md">
+        {/* <DashboardNavbar /> */}
+        <div className="">
+          <h1 className="openSansBold text-2xl">
+            Hi, Tlag Entertainment
+            <span>&#128075;&#127997;</span>
+          </h1>
+
+          <p className="mt-4 openSansRegular text-sm">
             Here’s how your business is performing
           </p>
 
-          <div className="mt-5">
-            <div className="bg-white rounded p-8">
-              <div className="flex mb-3">
-                <p className="mr-2 ralewayRegular text-xs"> My Balances</p>
+          <div className="mt-8">
+            <div className="flex justify-between md:w-[375px] mb-2">
+              <div className="flex items-center gap-3">
+                <span>My Balances</span>
                 <Image
                   src="/images/dashboard/reboot.svg"
+                  className="cursor-pointer"
                   alt="Image 1"
                   width={15}
                   height={15}
@@ -96,30 +113,34 @@ const Home: React.FC<HomeProps> = ({ title }) => {
                 />
               </div>
 
-              <div className="flex justify-between w-64 border border-solid border-gray-300 p-3 rounded">
-                <div>
-                  <div className="flex">
-                    <Image
-                      src="/images/dashboard/purse.svg"
-                      alt="Image 1"
-                      width={15}
-                      height={15}
-                      priority
-                    />
-                    <h6 className="ralewayBold ml-2 text-sm">
-                      Available Balance
-                    </h6>
-                  </div>
+              <Image
+                src={
+                  showBalance
+                    ? "/images/eye-close-dark.svg"
+                    : "/images/eye-on-dark.svg"
+                }
+                onClick={toggleWalletBalance}
+                className="cursor-pointer"
+                alt="Image 1"
+                width={24}
+                height={24}
+                priority
+              />
+            </div>
 
-                  <h1 className="poppinsBold mt-2 text-2xl">₦9,846.18</h1>
-                  <p className="ralewayRegular mt-2 text-xs">
-                    Ledger:
-                    <span className="poppinsBold text-xs">₦9,846.18</span>
-                  </p>
-                  <p className="mt-2 ralewayRegular text-xs">
-                    Locked: <span className="poppinsBold text-xs"> ₦ </span>
-                  </p>
+            <div className="bg-white md:w-[375px] p-5 rounded-xl shadow-sm cursor-pointer">
+              <div className="flex justify-between">
+                <div className="flex items-center gap-2">
+                  <Image
+                    src="/images/dashboard/purse.svg"
+                    alt="Image 1"
+                    width={15}
+                    height={15}
+                    priority
+                  />
+                  <span className="text-sm">Available Balance</span>
                 </div>
+
                 <div>
                   <Image
                     src="/images/dashboard/nigeria-flag.svg"
@@ -130,55 +151,35 @@ const Home: React.FC<HomeProps> = ({ title }) => {
                   />
                 </div>
               </div>
-            </div>
-            <div className="flex w-full justify-between mt-5">
-              <div className="flex  justify-between w-2/5">
-                <div className="flex mr-5">
-                  <div className="w-9 h-2 bg-blue-950	 mt-2 mr-2"></div>
-                  <p className="openSansBold">Disbursement</p>
-                </div>
-                <div className="flex">
-                  <div className="w-9 h-2 bg-red-700 mt-2 mr-2"></div>
-                  <p className="openSansBold">Collection</p>
-                </div>
-              </div>
-            <div className="hidden md:block">
-            <div className="flex justify-between w-2/5">
-                <Select
-                  options={options}
-                  value={selectedOption}
-                  onChange={handleChange}
-                />
+              <h1 className="font-semibold mt-2 text-2xl">
+              ₦&nbsp;{showBalance ? "9,846.18" : "********"}
+              </h1>
 
-                <Select
-                  options={secondOptions}
-                  value={selectedOption}
-                  onChange={handleChange}
-                />
+              <div className="flex items-center justify-between mt-5">
+                <p className="mt-3 text-xs">
+                  Ledger:&nbsp;
+                  <span className="font-semibold text-xs">
+                    ₦&nbsp;{showBalance ? "9,846.18" : "********"}
+                  </span>
+                </p>
+                <p className="mt-3 text-xs">
+                  Locked:&nbsp;
+                  <span className="font-semibold text-xs">
+                    ₦&nbsp;{showBalance ? "2,033.32" : "********"}
+                  </span>
+                </p>
               </div>
             </div>
+          </div>
+
+          <div className="mt-7 grid grid-cols-4 gap-5 w-full">
+            <div className="col-span-4 md:col-span-3">
+              {/* <BarChart data={data} /> */}
+              <LineChart labels={labels} />
             </div>
 
-            <div className="w-full block md:flex justify-between h-screen mt-5">
-            <div className="w-full md:w-2/5 mt-10 md:mt-0">
-                <BarChart labels={labels} data={data} />
-              </div>
-              <div className="w-full md:w-2/5 mt-10 md:mt-0">
-                <div className=" bg-white rounded p-5">
-                  <h6 className="mb-4 poppinsBold">Settlement Balance</h6>
-                  <h1 className="poppinsBold text-2xl">₦78,120</h1>
-                  <div className="mt-5">
-                    <BarChart labels={labelsSettlement} data={dataSettlement} />
-                  </div>
-                </div>
-                <div className="flex justify-center w-full">
-                  <Button
-                    className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
-                    text="See all settlement"
-                    ariaLabel="See all settlement Button"
-                  />
-                </div>
-              </div>
+            <div className="col-span-4 md:col-span-1">
+              <BarChart data={dataSettlement} />
             </div>
           </div>
         </div>
