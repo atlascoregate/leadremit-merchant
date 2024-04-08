@@ -14,6 +14,11 @@ const config: Config = {
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
     },
+    colors: {
+      primary: "#164988",
+      white: "#fff",
+      black: "#000"
+    },
   },
   plugins: [],
 };

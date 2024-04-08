@@ -50,9 +50,8 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
   ];
 
   return (
-    <Layout pageTitle={title}>
+    <Layout pageTitle="KYC Verification" icon="/images/dashboard/kyc-verification.svg">
       <div>
-        <DashboardNavbar />
         <div className="p-2 md:px-10 mt-20 md:mt-2">
           <div className="bg-white">
             <div className="flex justify-between p-5">

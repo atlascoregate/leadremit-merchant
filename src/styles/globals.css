@@ -302,7 +302,7 @@
 
 body {
   overflow: hidden;
-  background-color: #f5f8fa;
+  background-color: #f4f5fa;
 }
 
 .appInput {
@@ -362,11 +362,12 @@ body {
 }
 
 .infoGrey {
-  color: #8692A6;
+  color: #8692a6;
 }
 
 .bg-sarepay {
-  background-image: url("/images/background.png");
+  background-image: url("/images/background-pattern.svg");
+  background-color: #164988;
   height: 100vh;
 }
 
@@ -392,8 +393,8 @@ body {
 }
 
 .failButton {
-  background-color: #B7241B80;
-  color: #B7241B;
+  background-color: #b7241b80;
+  color: #b7241b;
   padding: 4px;
   border-radius: 999px;
   width: 3rem;
@@ -545,14 +546,14 @@ body {
 }
 
 .menuItemText {
-  color: #9499a1;
+  color: #fff;
   font-family: "OpenSansRegular";
 }
 
 .dashActive {
-  padding: 0.5rem;
-  background-color: #00f56a;
-  border-radius: 5px;
+  padding: 1rem;
+  background-color: #fff;
+  border-radius: 8px;
 }
 
 .table {
@@ -610,8 +611,8 @@ body {
   pointer-events: none;
 }
 
-.floatingInput:focus+.floatingInputlabel,
-.floatingInput:not(:placeholder-shown)+.floatingInputlabel {
+.floatingInput:focus + .floatingInputlabel,
+.floatingInput:not(:placeholder-shown) + .floatingInputlabel {
   top: 0.5rem;
   transform: translateY(-50%);
   font-size: 0.75rem;
@@ -652,5 +653,5 @@ body {
   font-size: 14px;
   margin-left: 0.2rem;
   font-family: "OpenSansRegular";
-  color: #0000FF;
+  color: #0000ff;
 }

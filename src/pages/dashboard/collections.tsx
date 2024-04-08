@@ -1,16 +1,10 @@
 import React from "react";
 import Layout from "../../components/layout/dashboard-layout";
-import DashboardNavbar from "../../components/dashboard/navbar";
 
-interface CollectionsProps {
-  title: string;
-}
-
-const Collections: React.FC<CollectionsProps> = ({ title }) => {
+const Collections = () => {
   return (
-    <Layout pageTitle={title}>
+    <Layout pageTitle="Collections" icon="/images/dashboard/collections.svg">
       <div>
-        <DashboardNavbar />
         <div>
           <p>Collections</p>
         </div>
