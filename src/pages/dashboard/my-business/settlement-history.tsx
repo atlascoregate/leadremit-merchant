@@ -5,11 +5,7 @@ import Table from "@/components/table";
 import Image from "next/image";
 import Link from "next/link";
 
-interface SettlementHistoryProps {
-  title: string;
-}
-
-const SettlementHistory: React.FC<SettlementHistoryProps> = ({ title }) => {
+const SettlementHistory = () => {
   const data = [
     {
       sn: <p className="openSansLight text-xs">1</p>,
@@ -152,9 +148,8 @@ const SettlementHistory: React.FC<SettlementHistoryProps> = ({ title }) => {
     console.log("nnn");
   };
   return (
-    <Layout pageTitle={title}>
+    <Layout pageTitle="Settlement History" icon="/images/dashboard/settlement-history.svg">
       <div>
-        <DashboardNavbar />
         <div className="p-10 ">
           <div className="bg-white">
             <div className="">

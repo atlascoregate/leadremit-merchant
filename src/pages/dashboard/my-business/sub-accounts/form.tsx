@@ -6,19 +6,14 @@ import FloatingLabelInput from "@/components/floating-input";
 import Button from "@/components/button";
 import Link from "next/link";
 
-interface SubAccountsFormProps {
-    title: string;
-}
-
-const SubAccountsForm: React.FC<SubAccountsFormProps> = ({ title }) => {
+const SubAccountsForm = () => {
     const [value, setValue] = useState("");
     const handleFileChange = (file: File) => {
         console.log("Selected file:", file);
     };
     return (
-        <Layout pageTitle={title}>
+        <Layout pageTitle="Form" icon="/images/dashboard/green-arrowback.svg">
             <div>
-                <DashboardNavbar />
                 <div className="p-2 md:px-20 md:py-8 mt-20 md:mt-2">
                     <Link href="/dashboard/my-business/kyc-verification">
                         <Image

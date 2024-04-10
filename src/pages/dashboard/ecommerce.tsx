@@ -1,18 +1,12 @@
 import React from "react";
 import Layout from "../../components/layout/dashboard-layout";
-import DashboardNavbar from "../../components/dashboard/navbar";
 
-interface EcommerceProps {
-  title: string;
-}
-
-const Ecommerce: React.FC<EcommerceProps> = ({ title }) => {
+const Ecommerce = () => {
   return (
-    <Layout pageTitle={title}>
+    <Layout pageTitle="E-commerce" icon="/images/dashboard/ecommerce.svg">
       <div>
-        <DashboardNavbar />
         <div>
-          <p>Ecommerce</p>
+          <p>E-commerce</p>
         </div>
       </div>
     </Layout>

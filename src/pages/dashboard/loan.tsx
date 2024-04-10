@@ -1,16 +1,11 @@
 import React from "react";
 import Layout from "../../components/layout/dashboard-layout";
-import DashboardNavbar from "../../components/dashboard/navbar";
 
-interface LoanProps {
-  title: string;
-}
 
-const Loan: React.FC<LoanProps> = ({ title }) => {
+const Loan = () => {
   return (
-    <Layout pageTitle={title}>
+    <Layout pageTitle="Loan" icon="/images/dashboard/logout.svg">
       <div>
-        <DashboardNavbar />
         <div>
           <p>Loan</p>
         </div>

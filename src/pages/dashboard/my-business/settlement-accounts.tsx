@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import Layout from "@/components/layout/dashboard-layout";
-import DashboardNavbar from "@/components/dashboard/navbar";
 import Table from "@/components/table";
 import Image from "next/image";
 import Button from "@/components/button";
@@ -91,9 +90,8 @@ const SettlementAccounts: React.FC<SettlementAccountsProps> = ({ title }) => {
   const closeModal = () => setIsModalOpen(false);
   const [value, setValue] = useState("");
   return (
-    <Layout pageTitle={title}>
+    <Layout pageTitle="Settlements Accounts" icon="/images/dashboard/settlement-accounts.svg">
       <div>
-        <DashboardNavbar />
         <div className="lg:p-10 mt-28 p-5">
           <div className="bg-white">
             <div className=" flex justify-between lg:p-8 p-2">
