@@ -2,9 +2,13 @@ import React, { useState, useRef, ChangeEvent, KeyboardEvent } from "react";
 import Sidebar from "@/components/onboarding/sidebar";
 import Button from "@/components/button";
 import Link from "next/link";
+import useAuthentication from "@/stores/useAuthentication";
+import router from "next/router";
 
 const OtpPage: React.FC = () => {
   const [otp, setOTP] = useState<string[]>(["", "", "", ""]);
+  const { verifyOtp, verifyOtpLoading } = useAuthentication();
+  const { resendOtp, resendOtpLoading } = useAuthentication();
   const inputRefs = useRef<HTMLInputElement[]>([]);
 
   const handleChange = (index: number, value: string) => {
@@ -23,6 +27,26 @@ const OtpPage: React.FC = () => {
     if (e.key === "Backspace" && index > 0 && otp[index] === "") {
       inputRefs.current[index - 1].focus();
     }
+  };
+
+  const handleSubmit = async (e: any) => {
+    e.preventDefault();
+    const payload = {
+     otp: otp.join("")
+    };
+    verifyOtp(payload, () =>
+      router.push("/dashboard")
+    );
+  };
+
+  const resendOtpSubmit = async (e: any) => {
+ 
+    e.preventDefault();
+   
+    resendOtp( () =>
+      router.push("/dashboard")
+    );
+
   };
   return (
     <div className="flex w-full">
@@ -65,13 +89,14 @@ const OtpPage: React.FC = () => {
                 className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
                 text="Continue"
                 ariaLabel="Continue Button"
+                onClick={handleSubmit}
               />
             </Link>
           </form>
           <div className="mt-5">
             <p className="text-center timer-font">00:120 Sec</p>
-            <p className="text-center timer-font mt-5">
-              Don’t receive code ?
+            <p className="text-center timer-font mt-5" onClick={resendOtpSubmit}>
+              Didn’t receive code ?
               <span className="timer-font-span"> RE-SEND</span>
             </p>
           </div>
