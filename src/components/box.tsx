@@ -1,6 +1,5 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 
 interface BoxProps {
   imageUrl1: string;
@@ -13,6 +12,7 @@ interface BoxProps {
   fourthItem?: string;
   fifthItem?: string;
   businessType?: string;
+  onClick?: any;
 }
 
 const BoxComponent: React.FC<BoxProps> = ({
@@ -25,10 +25,11 @@ const BoxComponent: React.FC<BoxProps> = ({
   fourthItem,
   fifthItem,
   imageUrl2,
-  businessType
+  businessType,
+  onClick
 }) => {
   return (
-    <Link href={`/onboarding/join-us/${businessType}`}>
+    <div onClick={onClick}>
       <div className="box-container flex justify-around mt-3">
         <div className="w-1/12 mt-2">
           <Image
@@ -63,7 +64,7 @@ const BoxComponent: React.FC<BoxProps> = ({
         </div>
 
       </div>
-    </Link>
+    </div>
   );
 };
 

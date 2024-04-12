@@ -1,6 +1,6 @@
 import Axios from "axios";
 import useNetworkLoaderStore from "@/stores/useNetworkLoaderStore";
-import { CustomHttpError } from "./Errors/CustomHttpError";
+import { CustomHttpError } from "./errors/CustomHttpError";
 import logout from "@/util/logout";
 
 

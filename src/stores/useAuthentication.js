@@ -1,10 +1,15 @@
-import {create} from "zustand";
+import { create } from "zustand";
 import {
   signIn,
   signUp,
+  verifyOtp,
+  resendOtp,
+  resetPassword,
+  verifyResetPassword,
+  forgotPassword
 } from "@/services/authentication";
 import { persist } from "zustand/middleware";
-import Notify from "@/util/Notify";
+import Notify from "@/util/notify";
 import api from "@/util/api";
 
 const initialState = {
@@ -12,6 +17,11 @@ const initialState = {
   user: null,
   signInLoading: false,
   signUpLoading: false,
+  verifyOtpLoading: false,
+  resendOtpLoading: false,
+  resetPasswordLoading: false,
+  verifyResetPasswordLoading: false,
+  resetPasswordLoading: false,
 };
 
 const useAuthentication = create(
@@ -66,6 +76,136 @@ const useAuthentication = create(
           }));
         }
       },
+      verifyOtp: async (payload, callback) => {
+        set((state) => ({
+          ...state,
+          verifyOtpLoading: true,
+        }));
+        try {
+          const { user, token } = await verifyOtp(payload);
+          set((state) => ({
+            ...state,
+            user,
+            accessToken: token,
+           
+          }));
+
+          Notify.success("Customer successfully signed up");
+          callback();
+        } catch (e) {
+      
+          Notify.error(e.message);
+        } finally {
+          set((state) => ({
+            ...state,
+            verifyOtpLoading: false,
+          }));
+        }
+      },
+      resendOtp: async (payload, callback) => {
+        set((state) => ({
+          ...state,
+          resendOtpLoading: true,
+        }));
+        try {
+          const { user, token } = await resendOtp();
+          set((state) => ({
+            ...state,
+            user,
+            accessToken: token,
+          }));
+
+          Notify.success("Customer successfully signed up");
+          callback();
+        } catch (e) {
+          Notify.error(e.message);
+        } finally {
+          set((state) => ({
+            ...state,
+            resendOtpLoading: false,
+          }));
+        }
+      },
+
+      forgotPassword: async (payload, callback) => {
+        set((state) => ({
+          ...state,
+          forgotPasswordLoading: true,
+        }));
+        try {
+          const { user, token } = await forgotPassword(payload);
+          set((state) => ({
+            ...state,
+            user,
+            accessToken: token,
+          }));
+
+          Notify.success("Customer successfully signed up");
+          callback();
+        } catch (e) {
+          Notify.error(e.message);
+        } finally {
+          set((state) => ({
+            ...state,
+            forgotPasswordLoading: false,
+          }));
+        }
+      },
+
+      resetPassword: async (payload, callback) => {
+        set((state) => ({
+          ...state,
+          resetPasswordLoading: true,
+        }));
+        try {
+          const { user, token } = await resetPassword(payload);
+          set((state) => ({
+            ...state,
+            user,
+            accessToken: token,
+          }));
+
+          Notify.success("Customer successfully signed up");
+          callback();
+        } catch (e) {
+          Notify.error(e.message);
+        } finally {
+          set((state) => ({
+            ...state,
+            resetPasswordLoading: false,
+          }));
+        }
+      },
+
+
+      verifyResetPassword: async (payload, callback) => {
+        set((state) => ({
+          ...state,
+          verifyResetPasswordLoading: true,
+        }));
+        try {
+          const { user, token } = await verifyResetPassword(payload);
+          set((state) => ({
+            ...state,
+            user,
+            accessToken: token,
+          }));
+
+          Notify.success("Customer successfully signed up");
+          callback();
+        } catch (e) {
+          Notify.error(e.message);
+        } finally {
+          set((state) => ({
+            ...state,
+            verifyResetPasswordLoading: false,
+          }));
+        }
+      },
+
+
+
+
     }),
     {
       name: "auth",

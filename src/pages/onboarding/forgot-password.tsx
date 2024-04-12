@@ -3,22 +3,34 @@ import Input from "@/components/input";
 import Sidebar from "@/components/onboarding/sidebar";
 import Button from "@/components/button";
 import Link from "next/link";
+import useAuthentication from "@/stores/useAuthentication";
+import { useRouter } from "next/router";
 
 const ForgotPassword: React.FC = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const router = useRouter();
+  const { forgotPassword, forgotPasswordLoading } = useAuthentication();
+  const [user, setUser] = useState({
+    email: "",
+  });
 
-  const handleEmailChange = (value: string) => {
-    setEmail(value);
+  const handleChange = async (e:any) => {
+    setUser({ ...user, [e.target.name]: e.target.value });
   };
 
-  const handlePasswordChange = (value: string) => {
-    setPassword(value);
+
+  const handleSubmit = async (e:any) => {
+    e.preventDefault();
+ 
+      const payload = {
+        email: user.email,
+       
+      };
+      forgotPassword(payload, () =>
+      router.push("/onboarding/otp")
+      );
+  
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-  };
 
   return (
     <div className="flex w-full">
@@ -40,8 +52,8 @@ const ForgotPassword: React.FC = () => {
               type="text"
               className="appInput"
               placeholder="Input your email in here"
-              value={email}
-              onChange={handleEmailChange}
+              value={user.email}
+              onChange={handleChange}
               label="Email"
             />
           </div>
@@ -50,6 +62,7 @@ const ForgotPassword: React.FC = () => {
               className="w-full text-center text-white mt-5 p-3 rounded sarepayBlue"
               text="Send password reset email"
               ariaLabel="Send password reset email"
+              onClick={handleSubmit}
             />
           </div>
         </form>
