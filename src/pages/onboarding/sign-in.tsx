@@ -6,6 +6,7 @@ import Image from "next/image";
 import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
 import { toast } from 'sonner';
+import Link from "next/link";
 
 
 const SignInPage: React.FC = () => {
@@ -63,9 +64,9 @@ const SignInPage: React.FC = () => {
             className="appInput"
             showPasswordToggle
           />
-          <h5 className="mt-5 flex justify-end forgot-font">
+      <Link href="/onboarding/forgot-password" className="mt-5 flex justify-end forgot-font" >
             Forgot Password?
-          </h5>
+          </Link>
           <div className="flex justify-center">
             <Button
               className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"

@@ -611,8 +611,8 @@ body {
   pointer-events: none;
 }
 
-.floatingInput:focus + .floatingInputlabel,
-.floatingInput:not(:placeholder-shown) + .floatingInputlabel {
+.floatingInput:focus+.floatingInputlabel,
+.floatingInput:not(:placeholder-shown)+.floatingInputlabel {
   top: 0.5rem;
   transform: translateY(-50%);
   font-size: 0.75rem;
