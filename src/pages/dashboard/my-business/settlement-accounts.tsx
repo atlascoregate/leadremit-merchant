@@ -91,7 +91,7 @@ const SettlementAccounts: React.FC<SettlementAccountsProps> = ({ title }) => {
   const [value, setValue] = useState("");
   return (
 
-    <div>
+    <Layout pageTitle="Settlement Accounts" icon="/images/dashboard/logout.svg">
 
       <div className="lg:p-10 mt-28 p-5">
         <div className="bg-white">
@@ -165,7 +165,7 @@ const SettlementAccounts: React.FC<SettlementAccountsProps> = ({ title }) => {
           <Table data={data} columns={columns} />
         </div>
       </div>
-    </div>
+    </Layout>
 
   );
 };

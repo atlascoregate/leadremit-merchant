@@ -1,20 +1,14 @@
 import React from "react";
 import Layout from "@/components/layout/dashboard-layout";
-import DashboardNavbar from "@/components/dashboard/navbar";
 import Checkbox from "@/components/checkbox";
 import Image from "next/image";
 import Button from "@/components/button";
 import TabComponent from "@/components/tab-component";
 
-interface DocumentationProps {
-    title: string;
-}
-
-const Documentation: React.FC<DocumentationProps> = ({ title }) => {
+const Documentation = () => {
     return (
-        <Layout pageTitle={title}>
+        <Layout pageTitle="Documentation" icon="/images/dashboard/green-arrowback.svg">
             <div>
-                <DashboardNavbar />
                 <div className="m-5 lg:m-10 bg-white p-10 rounded mt-28 lg:mt-10">
                     <div>
                         <h6 className="openSansBold text-lg"> Integrating Website Payment</h6>

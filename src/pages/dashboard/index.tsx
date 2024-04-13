@@ -88,7 +88,6 @@ const Home: React.FC<HomeProps> = () => {
   return (
     <DashboardLayout pageTitle="Dashboard" icon="/images/dashboard/home.svg">
       <div>
-        {/* <DashboardNavbar /> */}
         <div className="">
           <h1 className="openSansBold text-2xl">
             Hi, Tlag Entertainment

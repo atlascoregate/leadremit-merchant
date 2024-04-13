@@ -1,19 +1,13 @@
 import React from "react";
 import Layout from "../../../../components/layout/dashboard-layout";
-import DashboardNavbar from "../../../../components/dashboard/navbar";
 import Image from "next/image";
 import Button from "@/components/button";
 import Link from "next/link";
 
-interface SubAccountsProps {
-  title: string;
-}
-
-const SubAccounts: React.FC<SubAccountsProps> = ({ title }) => {
+const SubAccounts = () => {
   return (
-    <Layout pageTitle={title}>
+    <Layout pageTitle="Sub Accounts" icon="/images/dashboard/sub-accounts.svg">
       <div>
-        <DashboardNavbar />
         <div className="lg:m-24 bg-white rounded lg:py-24 mt-28 m-2 p-6">
 
           <div className="flex justify-center">

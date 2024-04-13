@@ -1,16 +1,10 @@
 import React from "react";
 import Layout from "../../components/layout/dashboard-layout";
-import DashboardNavbar from "../../components/dashboard/navbar";
 
-interface SettingsProps {
-  title: string;
-}
-
-const Settings: React.FC<SettingsProps> = ({ title }) => {
+const Settings = () => {
   return (
-    <Layout pageTitle={title}>
+    <Layout pageTitle="Settings" icon="/images/dashboard/settings.svg">
       <div>
-        <DashboardNavbar />
         <div>
           <p>Settings</p>
         </div>

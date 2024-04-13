@@ -1,14 +1,10 @@
 import React, { useState } from "react";
 import Layout from "../../../components/layout/dashboard-layout";
-import DashboardNavbar from "../../../components/dashboard/navbar";
 import Checkbox from "@/components/checkbox";
 import Image from "next/image";
 
-interface WebhookProps {
-  title: string;
-}
 
-const Webhook: React.FC<WebhookProps> = ({ title }) => {
+const Webhook = () => {
   const [isCheckedPEP, setIsCheckedPEP] = useState<boolean>(false);
   const [isCheckedConsent, setIsCheckedConsent] = useState<boolean>(false);
 
@@ -20,10 +16,9 @@ const Webhook: React.FC<WebhookProps> = ({ title }) => {
     setIsCheckedConsent(checked);
   };
   return (
-    <Layout pageTitle={title}>
+    <Layout pageTitle="Webhook" icon="/dashboard/my-business/webhook">
       <div>
-        <DashboardNavbar />
-        <div className="m-2 lg:m-10 bg-white p-10 rounded mt-28 mt-2">
+        <div className="m-2 lg:m-10 bg-white p-10 rounded mt-2">
           <Checkbox
             label="Enable Webhook"
             checked={isCheckedPEP}

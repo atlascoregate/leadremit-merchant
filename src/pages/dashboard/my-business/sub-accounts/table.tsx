@@ -6,11 +6,7 @@ import Image from "next/image";
 import Button from "@/components/button";
 import Link from "next/link";
 
-interface SubAccountsTableProps {
-    title: string;
-}
-
-const SubAccountsTable: React.FC<SubAccountsTableProps> = ({ title }) => {
+const SubAccountsTable = () => {
     const data = [
         {
             sn: <p className="openSansLight text-xs">1</p>,
@@ -399,9 +395,8 @@ const SubAccountsTable: React.FC<SubAccountsTableProps> = ({ title }) => {
         console.log("nnn");
     };
     return (
-        <Layout pageTitle={title}>
+        <Layout pageTitle="Table" icon="/images/dashboard/settings.svg">
             <div>
-                <DashboardNavbar />
                 <div className="lg:p-10 p-2 mt-28 lg:mt-5">
                     <div className="bg-white">
                         <div className=" flex justify-between lg:p-8 p-2">
