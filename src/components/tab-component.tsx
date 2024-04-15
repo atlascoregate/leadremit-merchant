@@ -30,7 +30,6 @@ const TabComponent: React.FC = () => {
   };
   request(options, function (error, response) {
     if (error) throw new Error(error);
-    console.log(response.body);
   });
 `;
 

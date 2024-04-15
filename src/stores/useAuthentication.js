@@ -28,21 +28,22 @@ const useAuthentication = create(
   persist(
     (set, get) => ({
       ...initialState,
-      signIn: async (payload, callback) => {
+      signIn: async (payload) => {
         set((state) => ({
           ...state,
           signInLoading: true,
         }));
         try {
-          const { user, token } = await signIn(payload);
+          const { verify_reference , status} = await signIn(payload);
           set((state) => ({
             ...state,
-            user,
-            accessToken: token,
+            verify_reference,
+            status,
           }));
-
+       
           Notify.success("Customer successfully logged in");
-          callback();
+        
+          return {verify_reference,status};
         } catch (e) {
           Notify.error(e.message);
         } finally {

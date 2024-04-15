@@ -4,16 +4,22 @@ import api from "@/util/api";
 const { baseUrl } = env;
 
 
-export function signIn(payload:any) {
-  return api.post(`${baseUrl}/auth/login`,payload);
+export async function signIn(payload: any) {
+  try {
+    const response = await api.post(`${baseUrl}/auth/login`, payload);
+    return response;
+  } catch (error) {
+    throw error; 
+  }
 }
+
 
 export function signUp(payload:any) {
   return api.post(`${baseUrl}/auth/register`,payload);
 }
 
 export function verifyOtp(payload:any) {
-  return api.post(`${baseUrl}/auth/otp/process/4N6PEML8QYZK5WX`,payload);
+  return api.post(`${baseUrl}/auth/otp/process/${payload.verify_reference}`,payload);
 }
 
 export function resendOtp() {

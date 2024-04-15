@@ -391,9 +391,6 @@ const SubAccountsTable = () => {
 
     ];
 
-    const handleInputChange = () => {
-        console.log("nnn");
-    };
     return (
         <Layout pageTitle="Table" icon="/images/dashboard/settings.svg">
             <div>

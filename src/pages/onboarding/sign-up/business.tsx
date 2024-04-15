@@ -85,7 +85,7 @@ const JoinUsPage: React.FC = () => {
             </div>
             <Link href="/">
               <h6 className="interLight text-sm">
-                Already have an account? <span className="span-font">Sign In</span>
+                Already have an account? <Link href="/onboarding/sign-in" className="span-font">Sign In</Link>
               </h6>
             </Link>
           </div>
@@ -211,8 +211,7 @@ const JoinUsPage: React.FC = () => {
             className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
             text="Sign In"
             ariaLabel="Sign In Button"
-
-            onClick={() => router.push("/dashboard")}
+            onClick={() => router.push("/onboarding/sign-in")}
           />
         </div>
       </Modal>
