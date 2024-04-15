@@ -11,29 +11,44 @@ import Link from "next/link";
 
 const SignInPage: React.FC = () => {
   const router = useRouter();
-  const { signIn, signInLoading } = useAuthentication();
+  const { signIn, signInLoading,status,verify_reference } = useAuthentication();
+  
   const [user, setUser] = useState({
     email: "",
     password: "",
   });
 
-  const handleChange = async (e:any) => {
+  const handleChange = async (e: any) => {
     setUser({ ...user, [e.target.name]: e.target.value });
   };
 
-
-  const handleSubmit = async (e:any) => {
+  const handleSubmit = async (e: any) => {
     e.preventDefault();
- 
-      const payload = {
-        email: user.email,
-        password: user.password,
-      };
-      signIn(payload, () =>
-      router.push("/dashboard")
-      );
-  
+
+    if (!user.email || !user.password) {
+
+      toast.error("Email and password are required.");
+      return;
+    }
+    const payload = {
+      email: user.email,
+      password: user.password,
+    };
+    try {
+      const response = await signIn(payload);
+      if (response && response.status) {
+        router.push("/onboarding/otp");
+      } else {
+        toast.error(response.message || "Unknown error occurred."); 
+      }
+    } catch (error) {
+      console.error("Network Error:", error);
+      toast.error("A network error occurred. Please try again later.");
+    }
+    
   };
+
+
 
   return (
     <div className="flex w-full">
@@ -41,7 +56,7 @@ const SignInPage: React.FC = () => {
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
         <div className="flex w-full justify-end">
           <h6 className="interLight text-sm">
-            Don’t have an account? <span className="span-font">Sign Up</span>
+            Don’t have an account?   <Link href="/onboarding/sign-up" className="span-font">Sign Up</Link>
           </h6>
         </div>
         <form className="mt-40">
@@ -64,7 +79,7 @@ const SignInPage: React.FC = () => {
             className="appInput"
             showPasswordToggle
           />
-      <Link href="/onboarding/forgot-password" className="mt-5 flex justify-end forgot-font" >
+          <Link href="/onboarding/forgot-password" className="mt-5 flex justify-end forgot-font" >
             Forgot Password?
           </Link>
           <div className="flex justify-center">

@@ -8,9 +8,7 @@ import Link from "next/link";
 
 const SubAccountsForm = () => {
     const [value, setValue] = useState("");
-    const handleFileChange = (file: File) => {
-        console.log("Selected file:", file);
-    };
+
     return (
         <Layout pageTitle="Form" icon="/images/dashboard/green-arrowback.svg">
             <div>

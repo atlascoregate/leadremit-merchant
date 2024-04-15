@@ -25,7 +25,8 @@ const Input: FC<InputProps> = ({
 }) => {
   const [showPassword, setShowPassword] = useState(false);
 
-  const togglePasswordVisibility = () => {
+  const togglePasswordVisibility = (e:any) => {
+    e.preventDefault()
     setShowPassword((prevState) => !prevState);
   };
 

@@ -6,10 +6,11 @@ import useAuthentication from "@/stores/useAuthentication";
 import router from "next/router";
 
 const OtpPage: React.FC = () => {
-  const [otp, setOTP] = useState<string[]>(["", "", "", ""]);
+  const [otp, setOTP] = useState<string[]>(["", "", "", "","","","",""]);
   const { verifyOtp, verifyOtpLoading } = useAuthentication();
   const { resendOtp, resendOtpLoading } = useAuthentication();
   const inputRefs = useRef<HTMLInputElement[]>([]);
+  const {verify_reference} = useAuthentication()
 
   const handleChange = (index: number, value: string) => {
     if (!isNaN(Number(value)) && value !== "") {
@@ -32,6 +33,7 @@ const OtpPage: React.FC = () => {
   const handleSubmit = async (e: any) => {
     e.preventDefault();
     const payload = {
+     verify_reference,
      otp: otp.join("")
     };
     verifyOtp(payload, () =>
@@ -54,7 +56,7 @@ const OtpPage: React.FC = () => {
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
         <div className="flex w-full justify-end">
           <h6 className="interLight text-sm">
-            Already have an account? <span className="span-font">Sign In</span>
+            Already have an account? <Link href="/onboarding/sign-in" className="span-font">Sign In</Link>
           </h6>
         </div>
         <div className="mt-40">

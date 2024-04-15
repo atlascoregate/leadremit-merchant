@@ -48,7 +48,6 @@ api.interceptors.response.use(
         })
       );
     }
-
     return response.data?.data ?? response.data;
   },
   function (err) {

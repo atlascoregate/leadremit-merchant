@@ -81,9 +81,6 @@ const SettlementAccounts: React.FC<SettlementAccountsProps> = ({ title }) => {
 
   ];
 
-  const handleInputChange = () => {
-    console.log("nnn");
-  };
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);

@@ -58,7 +58,7 @@ const RegisterPage: React.FC = () => {
       <Sidebar />
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
         <div className="flex w-full justify-between">
-          <div className="flex items-center" onClick={navigateBack}>
+          <div className="flex items-center cursor-pointer" onClick={navigateBack}>
             <Image
               src="/images/arrow-back.svg"
               alt="Arrow Back"

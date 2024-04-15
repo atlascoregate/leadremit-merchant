@@ -371,9 +371,6 @@ const SettlementHistory = () => {
         { key: "action", title: "ACTION" },
     ];
 
-    const handleInputChange = () => {
-        console.log("nnn");
-    };
     return (
         <Layout pageTitle="Settlement History Table" icon="/images/dashboard/ecommerce.svg">
             <div>
