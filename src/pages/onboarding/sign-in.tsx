@@ -7,12 +7,13 @@ import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
 import { toast } from 'sonner';
 import Link from "next/link";
+import Notify from "@/util/notify";
 
 
 const SignInPage: React.FC = () => {
   const router = useRouter();
-  const { signIn, signInLoading,status,verify_reference } = useAuthentication();
-  
+  const { signIn, signInLoading  } = useAuthentication();
+
   const [user, setUser] = useState({
     email: "",
     password: "",
@@ -24,9 +25,7 @@ const SignInPage: React.FC = () => {
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
-
     if (!user.email || !user.password) {
-
       toast.error("Email and password are required.");
       return;
     }
@@ -36,20 +35,18 @@ const SignInPage: React.FC = () => {
     };
     try {
       const response = await signIn(payload);
-      if (response && response.status) {
-        router.push("/onboarding/otp");
-      } else {
-        toast.error(response.message || "Unknown error occurred."); 
-      }
+      console.log(response.message)
+      Notify.success(response.message);
+      router.push({
+        pathname: "/onboarding/otp",
+        query: { source: "sign-in" }
+      });
     } catch (error) {
-      console.error("Network Error:", error);
-      toast.error("A network error occurred. Please try again later.");
+      console.log(error,"na here err");
+      
     }
-    
+
   };
-
-
-
   return (
     <div className="flex w-full">
       <Sidebar />
@@ -59,7 +56,7 @@ const SignInPage: React.FC = () => {
             Don’t have an account?   <Link href="/onboarding/sign-up" className="span-font">Sign Up</Link>
           </h6>
         </div>
-        <form className="mt-40">
+        <form className="mt-40" onSubmit={handleSubmit}>
           <Input
             type="text"
             placeholder="input your email in here"
@@ -87,8 +84,6 @@ const SignInPage: React.FC = () => {
               className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
               text="Sign In"
               ariaLabel="Sign In Button"
-              disabled={signInLoading}
-              onClick={handleSubmit}
             />
           </div>
         </form>

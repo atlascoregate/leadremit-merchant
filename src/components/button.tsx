@@ -5,7 +5,7 @@ interface ButtonProps {
   className?: string;
   ariaLabel: string;
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
-  disabled?: boolean; 
+  disabled?: any; 
 }
 
 const Button: FC<ButtonProps> = ({ text, className, ariaLabel, onClick, disabled }) => {

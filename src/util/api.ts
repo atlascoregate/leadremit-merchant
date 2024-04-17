@@ -48,7 +48,7 @@ api.interceptors.response.use(
         })
       );
     }
-    return response.data?.data ?? response.data;
+    return response.data ;
   },
   function (err) {
     hideLoadingBar();
@@ -80,11 +80,11 @@ api.interceptors.response.use(
           responseText: 'You do not have permission to perform this operation'
         }));
     }
-    if (err.response.data && err.response.data.data) {
+    if (err.response.data && err.response.data.message) {
       return Promise.reject(
-        new CustomHttpError(err.response.data.data, {
+        new CustomHttpError(err.response.data.message, {
           statusCode: err.response.status,
-          responseText: err.response.data.data,
+          responseText: err.response.data.message,
           payload: err.response.data.payload,
           responseCode: err.response.data.responseCode,
         })
