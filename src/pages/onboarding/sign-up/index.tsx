@@ -8,7 +8,7 @@ import Link from "next/link";
 import useAuthentication from "@/stores/useAuthentication";
 import ReCAPTCHA from "react-google-recaptcha";
 import Button from "@/components/button";
-import { toast } from "sonner";
+import Notify from "@/util/notify";
 
 
 const RegisterPage: React.FC = () => {
@@ -17,7 +17,6 @@ const RegisterPage: React.FC = () => {
   const { signUp, signUpLoading } = useAuthentication();
   const [isCheckedConsent, setIsCheckedConsent] = useState<boolean>(false);
   const recaptchaRef = React.useRef();
-
 
   const [user, setUser] = useState({
     lastname: "",
@@ -40,17 +39,14 @@ const RegisterPage: React.FC = () => {
   };
 
   const handleSubmit = async (e: any) => {
-
     e.preventDefault();
-    if (user.phone.length || user.bvn.length !== 8) {
-      
-      toast.error("Email and password are required.");
-      return;
+    if (user.phone.length !== 11 || user.bvn.length !== 11) {
+      Notify.error("BVN & Phone Number Length Should be 11");
+    } else {
+      const jsonString = JSON.stringify(user);
+      sessionStorage.setItem('userData', jsonString);
+      router.push("/onboarding/sign-up/business");
     }
-    const jsonString = JSON.stringify(user);
-    sessionStorage.setItem('userData', jsonString);
-    router.push("/onboarding/sign-up/business");
-   
   };
   const navigateBack = () => {
     router.back();
@@ -81,7 +77,7 @@ const RegisterPage: React.FC = () => {
             </h6>
           </Link>
         </div>
-        <form className="mt-10">
+        <form className="mt-10" onSubmit={handleSubmit}>
           <h1 className="h1-font">Register Individual Account!</h1>
           <p className="otp-e mt-1">
             For the purpose of industry regulation, your details are required.
@@ -177,11 +173,9 @@ const RegisterPage: React.FC = () => {
           /> */}
           <div className="flex justify-center">
             <Button
-              className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue cursor"
+              className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue cursor-pointer"
               text="Sign Up"
               ariaLabel="Sign Up Button"
-              disabled={user.phone.length || user.bvn.length !== 8}
-              onClick={handleSubmit}
             />
           </div>
         </form>

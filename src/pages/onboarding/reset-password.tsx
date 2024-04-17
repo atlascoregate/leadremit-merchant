@@ -6,16 +6,17 @@ import Image from "next/image";
 import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
 import { toast } from 'sonner';
+import Notify from "@/util/notify";
 
 
-const ResetPasswordPage: React.FC = () => {
+const NewPasswordPage: React.FC = () => {
   const router = useRouter();
-  const { resetPassword, resetPasswordLoading } = useAuthentication();
+  const { newPassword, newPasswordLoading } = useAuthentication();
 
   const [user, setUser] = useState({
     email: "",
     password: "",
-    password_confirmation:"",
+    password_confirmation: "",
   });
 
   const handleChange = async (e: any) => {
@@ -27,20 +28,23 @@ const ResetPasswordPage: React.FC = () => {
     if (!user.email || !user.password || !user.password_confirmation) {
       toast.error("Email and password are required.");
       return;
-    }
-    const payload = {
-      email: user.email,
-      password: user.password,
-    };
-    try {
-      const response = await resetPassword(payload);
+    } else {
+      const payload = {
+        email: user.email,
+        password: user.password,
+        password_confirmation: user.password_confirmation,
+      };
+      try {
+        const response = await newPassword(payload);
+        Notify.success(response.message)
         router.push({
-          pathname: "/onboarding/otp",
-          query: { source: "reset-password" }
+          pathname: "/onboarding/sign-in",
         });
-    } catch (error) {
-      console.error("Network Error:", error);
+      } catch (error) {
+        Notify.error((error as Error).message)
+      }
     }
+
   };
 
   return (
@@ -67,7 +71,7 @@ const ResetPasswordPage: React.FC = () => {
             className="appInput"
             showPasswordToggle
           />
-            <Input
+          <Input
             type="password"
             placeholder="input your password in here"
             value={user.password_confirmation}
@@ -77,13 +81,12 @@ const ResetPasswordPage: React.FC = () => {
             className="appInput"
             showPasswordToggle
           />
-       
+
           <div className="flex justify-center">
             <Button
-              className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
+              className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue cursor-pointer"
               text="Reset Password"
               ariaLabel="Reset Password Button"
-              disabled={resetPasswordLoading}
               onClick={handleSubmit}
             />
           </div>
@@ -103,5 +106,5 @@ const ResetPasswordPage: React.FC = () => {
   );
 };
 
-export default ResetPasswordPage;
+export default NewPasswordPage;
 

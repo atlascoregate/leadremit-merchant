@@ -5,7 +5,6 @@ import Button from "@/components/button";
 import Link from "next/link";
 import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
-import { toast } from "sonner";
 import Notify from "@/util/notify";
 
 const ForgotPassword: React.FC = () => {
@@ -23,7 +22,7 @@ const ForgotPassword: React.FC = () => {
   const handleSubmit = async (e: any) => {
     e.preventDefault();
     if (!user.email) {
-      toast.error("Email are required.");
+      Notify.error("Email are required.");
       return;
     }
     const payload = {

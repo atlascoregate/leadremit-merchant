@@ -64,22 +64,6 @@ api.interceptors.response.use(
         )
       );
     }
-    if (err.response.status === 401) {
-      logout();
-      return Promise.reject(
-        new CustomHttpError("User session has expired!", {
-          statusCode: err.response.status,
-          responseText: "User session has expired!",
-        })
-      );
-    }
-    if (err.response.status === 403) {
-      return Promise.reject(new CustomHttpError(
-        'You do not have permission to perform this operation', {
-          statusCode: err.response.status,
-          responseText: 'You do not have permission to perform this operation'
-        }));
-    }
     if (err.response.data && err.response.data.message) {
       return Promise.reject(
         new CustomHttpError(err.response.data.message, {
