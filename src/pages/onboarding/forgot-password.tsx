@@ -5,6 +5,8 @@ import Button from "@/components/button";
 import Link from "next/link";
 import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
+import { toast } from "sonner";
+import Notify from "@/util/notify";
 
 const ForgotPassword: React.FC = () => {
   const router = useRouter();
@@ -13,22 +15,31 @@ const ForgotPassword: React.FC = () => {
     email: "",
   });
 
-  const handleChange = async (e:any) => {
+  const handleChange = async (e: any) => {
     setUser({ ...user, [e.target.name]: e.target.value });
   };
 
 
-  const handleSubmit = async (e:any) => {
+  const handleSubmit = async (e: any) => {
     e.preventDefault();
- 
-      const payload = {
-        email: user.email,
-       
-      };
-      forgotPassword(payload, () =>
-      router.push("/onboarding/otp")
-      );
-  
+    if (!user.email) {
+      toast.error("Email are required.");
+      return;
+    }
+    const payload = {
+      email: user.email,
+    };
+    try {
+      const response = await forgotPassword(payload);
+      Notify.success("Please provide the OTP sent to your email address");
+        router.push({
+          pathname: "/onboarding/otp",
+          query: { source: "forgot-password" }
+        });
+     
+    } catch (error) {
+      console.error("Network Error:", error);
+    }
   };
 
 
@@ -48,7 +59,7 @@ const ForgotPassword: React.FC = () => {
           </p>
           <div className="mt-5">
             <Input
-            name="email"
+              name="email"
               type="text"
               className="appInput"
               placeholder="Input your email in here"

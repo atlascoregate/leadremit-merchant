@@ -3,14 +3,17 @@ import Sidebar from "@/components/onboarding/sidebar";
 import Button from "@/components/button";
 import Link from "next/link";
 import useAuthentication from "@/stores/useAuthentication";
-import router from "next/router";
+import { useRouter } from "next/router";
+import Notify from "@/util/notify";
+
 
 const OtpPage: React.FC = () => {
-  const [otp, setOTP] = useState<string[]>(["", "", "", "","","","",""]);
-  const { verifyOtp, verifyOtpLoading } = useAuthentication();
-  const { resendOtp, resendOtpLoading } = useAuthentication();
+  const router = useRouter();
+  const { source } = router.query;
+  const [otp, setOTP] = useState<string[]>(["", "", "", "", "", "", "", ""]);
+  const { verifyOtp, resendOtp,resetPasswordOtp} = useAuthentication();
   const inputRefs = useRef<HTMLInputElement[]>([]);
-  const {verify_reference} = useAuthentication()
+  const { verify_reference } = useAuthentication()
 
   const handleChange = (index: number, value: string) => {
     if (!isNaN(Number(value)) && value !== "") {
@@ -32,22 +35,45 @@ const OtpPage: React.FC = () => {
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
-    const payload = {
-     verify_reference,
-     otp: otp.join("")
-    };
-    verifyOtp(payload, () =>
-      router.push("/dashboard")
-    );
+
+    if (source === "sign-in") {
+      const payload = {
+        verify_reference,
+        otp: otp.join("")
+      };
+      try {
+        const response = await verifyOtp(payload);
+          router.push({
+            pathname: "/dashboard",
+          });
+      } catch (error) {
+        console.error("Network Error:", error);
+      }
+    } else if (source === "forgot-password") {
+      const payload = {
+        verify_reference,
+        otp: otp.join("")
+      };
+      try {
+        const response = await resetPasswordOtp(payload);
+        console.log("yes")
+          router.push({
+            pathname: "/dashboard",
+          });
+          Notify.success("Succesful" )
+      } catch (error) {
+        Notify.error((error as Error).message )
+      }
+    }
   };
 
   const resendOtpSubmit = async (e: any) => {
- 
     e.preventDefault();
-   
-    resendOtp( () =>
-      router.push("/dashboard")
-    );
+    try {
+      const response = await resendOtp(verify_reference);
+    } catch (error) {
+      console.error("Network Error:", error);
+    }
 
   };
   return (
@@ -97,7 +123,7 @@ const OtpPage: React.FC = () => {
           </form>
           <div className="mt-5">
             <p className="text-center timer-font">00:120 Sec</p>
-            <p className="text-center timer-font mt-5" onClick={resendOtpSubmit}>
+            <p className="text-center timer-font mt-5 cursor-pointer" onClick={resendOtpSubmit}>
               Didn’t receive code ?
               <span className="timer-font-span"> RE-SEND</span>
             </p>

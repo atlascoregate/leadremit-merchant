@@ -8,6 +8,7 @@ import Link from "next/link";
 import useAuthentication from "@/stores/useAuthentication";
 import ReCAPTCHA from "react-google-recaptcha";
 import Button from "@/components/button";
+import { toast } from "sonner";
 
 
 const RegisterPage: React.FC = () => {
@@ -41,6 +42,11 @@ const RegisterPage: React.FC = () => {
   const handleSubmit = async (e: any) => {
 
     e.preventDefault();
+    if (user.phone.length || user.bvn.length !== 8) {
+      
+      toast.error("Email and password are required.");
+      return;
+    }
     const jsonString = JSON.stringify(user);
     sessionStorage.setItem('userData', jsonString);
     router.push("/onboarding/sign-up/business");
@@ -171,10 +177,10 @@ const RegisterPage: React.FC = () => {
           /> */}
           <div className="flex justify-center">
             <Button
-              className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
+              className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue cursor"
               text="Sign Up"
               ariaLabel="Sign Up Button"
-
+              disabled={user.phone.length || user.bvn.length !== 8}
               onClick={handleSubmit}
             />
           </div>

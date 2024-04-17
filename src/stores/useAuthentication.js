@@ -5,8 +5,8 @@ import {
   verifyOtp,
   resendOtp,
   resetPassword,
-  verifyResetPassword,
-  forgotPassword
+  forgotPassword,
+  resetPasswordOtp,
 } from "@/services/authentication";
 import { persist } from "zustand/middleware";
 import Notify from "@/util/notify";
@@ -18,10 +18,10 @@ const initialState = {
   signInLoading: false,
   signUpLoading: false,
   verifyOtpLoading: false,
+  resetPasswordOtpLoading:false,
   resendOtpLoading: false,
   resetPasswordLoading: false,
-  verifyResetPasswordLoading: false,
-  resetPasswordLoading: false,
+  forgotPasswordLoading: false,
 };
 
 const useAuthentication = create(
@@ -33,25 +33,12 @@ const useAuthentication = create(
           ...state,
           signInLoading: true,
         }));
-        try {
-          const { verify_reference , status} = await signIn(payload);
+          const { data , message } = await signIn(payload);
           set((state) => ({
             ...state,
-            verify_reference,
-            status,
+           verify_reference: data.verify_reference,
           }));
-       
-          Notify.success("Customer successfully logged in");
-        
-          return {verify_reference,status};
-        } catch (e) {
-          Notify.error(e.message);
-        } finally {
-          set((state) => ({
-            ...state,
-            signInLoading: false,
-          }));
-        }
+          return { verify_reference: data.verify_reference , message }; 
       },
       signUp: async (payload, callback) => {
         set((state) => ({
@@ -77,136 +64,78 @@ const useAuthentication = create(
           }));
         }
       },
-      verifyOtp: async (payload, callback) => {
+      verifyOtp: async (payload) => {
         set((state) => ({
           ...state,
           verifyOtpLoading: true,
         }));
-        try {
           const { user, token } = await verifyOtp(payload);
+          console.log(user,token,"hhggj")
           set((state) => ({
             ...state,
             user,
             accessToken: token,
-           
-          }));
-
-          Notify.success("Customer successfully signed up");
-          callback();
-        } catch (e) {
-      
-          Notify.error(e.message);
-        } finally {
+          }));        
+      },
+      resetPasswordOtp: async (payload) => {
+        set((state) => ({
+          ...state,
+          resetPasswordOtpLoading: true,
+        }));
+          const { user, token } = await resetPasswordOtp(payload);
           set((state) => ({
             ...state,
-            verifyOtpLoading: false,
-          }));
-        }
+            user,
+            accessToken: token,
+          }));        
       },
-      resendOtp: async (payload, callback) => {
+      resendOtp: async (payload) => {
         set((state) => ({
           ...state,
           resendOtpLoading: true,
         }));
-        try {
-          const { user, token } = await resendOtp();
+          const { redirect } = await resendOtp(payload);
           set((state) => ({
             ...state,
-            user,
-            accessToken: token,
+            redirect,
           }));
-
-          Notify.success("Customer successfully signed up");
-          callback();
-        } catch (e) {
-          Notify.error(e.message);
-        } finally {
-          set((state) => ({
-            ...state,
-            resendOtpLoading: false,
-          }));
-        }
       },
 
-      forgotPassword: async (payload, callback) => {
+      forgotPassword: async (payload) => {
         set((state) => ({
           ...state,
           forgotPasswordLoading: true,
         }));
-        try {
-          const { user, token } = await forgotPassword(payload);
+          const { verify_reference } = await forgotPassword(payload);
           set((state) => ({
             ...state,
-            user,
-            accessToken: token,
+            verify_reference,
           }));
-
-          Notify.success("Customer successfully signed up");
-          callback();
-        } catch (e) {
-          Notify.error(e.message);
-        } finally {
-          set((state) => ({
-            ...state,
-            forgotPasswordLoading: false,
-          }));
-        }
+          return { verify_reference };
       },
 
-      resetPassword: async (payload, callback) => {
+      resetPassword: async (payload) => {
         set((state) => ({
           ...state,
           resetPasswordLoading: true,
         }));
         try {
-          const { user, token } = await resetPassword(payload);
+          const { status } = await resetPassword(payload);
           set((state) => ({
             ...state,
-            user,
-            accessToken: token,
+            status,
           }));
-
-          Notify.success("Customer successfully signed up");
-          callback();
+          Notify.success("Password reset successfully");
+          return { status };
         } catch (e) {
           Notify.error(e.message);
         } finally {
           set((state) => ({
             ...state,
-            resetPasswordLoading: false,
+            resetPassword: false,
           }));
         }
       },
-
-
-      verifyResetPassword: async (payload, callback) => {
-        set((state) => ({
-          ...state,
-          verifyResetPasswordLoading: true,
-        }));
-        try {
-          const { user, token } = await verifyResetPassword(payload);
-          set((state) => ({
-            ...state,
-            user,
-            accessToken: token,
-          }));
-
-          Notify.success("Customer successfully signed up");
-          callback();
-        } catch (e) {
-          Notify.error(e.message);
-        } finally {
-          set((state) => ({
-            ...state,
-            verifyResetPasswordLoading: false,
-          }));
-        }
-      },
-
-
-
-
     }),
     {
       name: "auth",
