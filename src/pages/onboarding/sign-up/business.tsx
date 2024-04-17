@@ -8,6 +8,7 @@ import Button from "@/components/button";
 import Modal from "@/components/modal";
 import UploadComponent from "@/components/upload-component";
 import { signUp } from "@/services/authentication";
+import Notify from "@/util/notify";
 
 const JoinUsPage: React.FC = () => {
   const router = useRouter();
@@ -35,14 +36,12 @@ const JoinUsPage: React.FC = () => {
   };
 
   const handleSubmit = async (e: any) => {
-
     e.preventDefault();
-
     const userString = sessionStorage.getItem('userData');
+    if (userString == null) {
 
-
-    if (userString !== null) {
-
+      Notify.error("Provide neccessary details in the form");
+    } else {
       const user = JSON.parse(userString);
       const payload = {
         lastname: user.lastname,
@@ -55,15 +54,19 @@ const JoinUsPage: React.FC = () => {
         password_confirmation: user.password_confirmation,
         agree_to_terms: true
       };
-      signUp(payload);
-      openSuccessModal()
-
-    } else {
-      console.log("No data found in session storage for the key 'myData'");
+      try {
+        const response = await signUp(payload);
+        openSuccessModal()
+      } catch (error) {
+        Notify.error((error as Error).message)
+      }
     }
 
 
+
   };
+
+
 
 
   return (

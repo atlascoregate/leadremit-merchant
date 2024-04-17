@@ -12,7 +12,7 @@ import Notify from "@/util/notify";
 
 const SignInPage: React.FC = () => {
   const router = useRouter();
-  const { signIn, signInLoading  } = useAuthentication();
+  const { signIn, signInLoading } = useAuthentication();
 
   const [user, setUser] = useState({
     email: "",
@@ -26,26 +26,24 @@ const SignInPage: React.FC = () => {
   const handleSubmit = async (e: any) => {
     e.preventDefault();
     if (!user.email || !user.password) {
-      toast.error("Email and password are required.");
-      return;
-    }
-    const payload = {
-      email: user.email,
-      password: user.password,
-    };
-    try {
-      const response = await signIn(payload);
-      console.log(response.message)
-      Notify.success(response.message);
-      router.push({
-        pathname: "/onboarding/otp",
-        query: { source: "sign-in" }
-      });
-    } catch (error) {
-      console.log(error,"na here err");
-      
-    }
+      Notify.error("Email and password are required.");
 
+    } else {
+      const payload = {
+        email: user.email,
+        password: user.password,
+      };
+      try {
+        const response = await signIn(payload);
+        Notify.success(response.message);
+        router.push({
+          pathname: "/onboarding/otp",
+          query: { source: "sign-in" }
+        });
+      } catch (error) {
+        Notify.error((error as Error).message)
+      }
+    }
   };
   return (
     <div className="flex w-full">
@@ -76,9 +74,11 @@ const SignInPage: React.FC = () => {
             className="appInput"
             showPasswordToggle
           />
-          <Link href="/onboarding/forgot-password" className="mt-5 flex justify-end forgot-font" >
+          <div className="flex justify-end ">
+          <Link href="/onboarding/forgot-password" className="mt-5 forgot-font" >
             Forgot Password?
           </Link>
+          </div>
           <div className="flex justify-center">
             <Button
               className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"

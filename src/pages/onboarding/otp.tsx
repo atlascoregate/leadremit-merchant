@@ -5,13 +5,14 @@ import Link from "next/link";
 import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
 import Notify from "@/util/notify";
+import { forgotPasswordOtp } from "@/services/authentication";
 
 
 const OtpPage: React.FC = () => {
   const router = useRouter();
   const { source } = router.query;
   const [otp, setOTP] = useState<string[]>(["", "", "", "", "", "", "", ""]);
-  const { verifyOtp, resendOtp,resetPasswordOtp} = useAuthentication();
+  const { verifyOtp, resendOtp , forgotPasswordOtp } = useAuthentication();
   const inputRefs = useRef<HTMLInputElement[]>([]);
   const { verify_reference } = useAuthentication()
 
@@ -35,34 +36,41 @@ const OtpPage: React.FC = () => {
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
-
     if (source === "sign-in") {
-      const payload = {
-        verify_reference,
-        otp: otp.join("")
-      };
-      try {
-        const response = await verifyOtp(payload);
+      if (otp.every(value => value === "")) {
+        Notify.error("The OTP field is required.")
+      } else {
+        const payload = {
+          verify_reference,
+          otp: otp.join("")
+        };
+        try {
+          const response = await verifyOtp(payload);
+          Notify.success(response.message)
           router.push({
             pathname: "/dashboard",
           });
-      } catch (error) {
-        console.error("Network Error:", error);
+        } catch (error) {
+          Notify.error((error as Error).message)
+        }
       }
-    } else if (source === "forgot-password") {
-      const payload = {
-        verify_reference,
-        otp: otp.join("")
-      };
-      try {
-        const response = await resetPasswordOtp(payload);
-        console.log("yes")
+    } else if (source === "forgot-password" ) {
+      if (otp.every(value => value === "")) {
+        Notify.error("The OTP field is required.")
+      } else {
+        const payload = {
+          verify_reference,
+          otp: otp.join("")
+        };
+        try {
+          const response = await forgotPasswordOtp(payload);
+          Notify.success(response.message)
           router.push({
-            pathname: "/dashboard",
+            pathname: "/onboarding/reset-password",
           });
-          Notify.success("Succesful" )
-      } catch (error) {
-        Notify.error((error as Error).message )
+        } catch (error) {
+          Notify.error((error as Error).message)
+        }
       }
     }
   };
@@ -71,8 +79,9 @@ const OtpPage: React.FC = () => {
     e.preventDefault();
     try {
       const response = await resendOtp(verify_reference);
+      Notify.success(response.message)
     } catch (error) {
-      console.error("Network Error:", error);
+      Notify.error((error as Error).message)
     }
 
   };
@@ -114,7 +123,7 @@ const OtpPage: React.FC = () => {
             </div>
             <Link href="/">
               <Button
-                className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
+                className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue cursor-pointer"
                 text="Continue"
                 ariaLabel="Continue Button"
                 onClick={handleSubmit}

@@ -12,10 +12,6 @@ export async function signIn(payload: any) {
   }
 }
 
-export function signUp(payload: any) {
-  return api.post(`${baseUrl}/auth/register`, payload);
-}
-
 export async function verifyOtp(payload: any) {
   try {
     const response = await api.post(`${baseUrl}/auth/otp/process/${payload.verify_reference}`, payload);
@@ -25,9 +21,27 @@ export async function verifyOtp(payload: any) {
   }
 }
 
-export async function resetPasswordOtp(payload: any) {
+export async function forgotPassword(payload: any) {
+  try {
+    const response = await api.post(`${baseUrl}/auth/forgot-password`, payload);
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function forgotPasswordOtp(payload: any) {
   try {
     const response = await api.post(`${baseUrl}/auth/password/otp/process/${payload.verify_reference}`, payload);
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function newPassword(payload: any) {
+  try {
+    const response = await api.post(`${baseUrl}/auth/reset-password`, payload);
     return response;
   } catch (error) {
     throw error;
@@ -43,13 +57,9 @@ export async function resendOtp(verify_reference: any) {
   }
 }
 
-export function forgotPassword(payload: any) {
-  return api.post(`${baseUrl}/auth/forgot-password`, payload);
-}
-
-export async function resetPassword(payload: any) {
+export async function signUp(payload: any) {
   try {
-    const response = await api.post(`${baseUrl}/auth/reset-password`, payload);
+    const response = await api.post(`${baseUrl}/auth/register`, payload);
     return response;
   } catch (error) {
     throw error;
