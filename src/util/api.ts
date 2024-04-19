@@ -1,8 +1,6 @@
 import Axios from "axios";
 import useNetworkLoaderStore from "@/stores/useNetworkLoaderStore";
 import { CustomHttpError } from "./errors/CustomHttpError";
-import logout from "@/util/logout";
-
 
 const api = Axios.create({
   withCredentials: false,

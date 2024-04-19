@@ -6,11 +6,63 @@ import FloatingLabelInput from "@/components/floating-input";
 import UploadComponent from "../../../../components/upload-component";
 import Button from "@/components/button";
 import Link from "next/link";
+import Notify from "@/util/notify";
+import { useRouter } from "next/router";
+import useKyc from "@/stores/useKyc";
 
 const KYCForm = () => {
-  const [value, setValue] = useState("");
+  const router = useRouter();
+  const { createKyc, createKycLoading } = useKyc();
+
+  const [kyc, setKyc] = useState({
+    business_type: "",
+    business_name: "",
+    id_number: "",
+    id_type: "",
+    dob: "",
+    id_file: "",
+    proof_of_address: "",
+    business_description: "",
+    bvn_nin: ""
+  });
+
+
   const handleFileChange = (file: File) => {
     console.log("Selected file:", file);
+  };
+
+  const handleChange = async (e: any) => {
+    setKyc({ ...kyc, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e: any) => {
+    e.preventDefault();
+    if (!kyc.business_type || !kyc.bvn_nin) {
+      Notify.error("Required");
+
+    } else {
+      const payload = {
+        business_type: kyc.business_type,
+        business_name: kyc.business_name,
+        id_number: kyc.id_number,
+        id_type: kyc.id_type,
+        dob: kyc.dob,
+        id_file: kyc.id_file,
+        proof_of_address: kyc.proof_of_address,
+        business_description: kyc.business_description,
+        bvn_nin: kyc.bvn_nin
+      };
+      console.log(payload,"payload")
+      try {
+        const response = await createKyc(payload);
+        Notify.success(response.message);
+        router.push({
+          pathname: "/dashboard/my-business/kyc-verification",
+        });
+      } catch (error) {
+        Notify.error((error as Error).message)
+      }
+    }
   };
   return (
     <Layout pageTitle="KYC Verification" icon="/images/dashboard/kyc-verification.svg">
@@ -25,48 +77,64 @@ const KYCForm = () => {
               priority
             />
           </Link>
-
+          <form onSubmit={handleSubmit}>
           <div className="bg-white p-2 md:m-20  md:p-10 mt-10 rounded">
             <FloatingLabelInput
-              name="Starter Business"
-              id="starterBusiness"
+              name="business_type"
+              id="business_type"
               type="text"
-              htmlFor="starterBusiness"
-              value={value}
-              onChange={({ target }) => setValue(target.value)}
+              htmlFor="business_type"
+              value={kyc.business_type}
+              onChange={handleChange}
             />
             <FloatingLabelInput
-              name="Business Name"
-              id="businessName"
+              name="business_name"
+              id="business_name"
               type="text"
-              htmlFor="businessName"
-              value={value}
-              onChange={({ target }) => setValue(target.value)}
+              htmlFor="business_name"
+              value={kyc.business_name}
+              onChange={handleChange}
             />
             <FloatingLabelInput
-              name="Document Type"
-              id="documentType"
+              name="id_number"
+              id="id_number"
               type="text"
-              htmlFor="documentType"
-              value={value}
-              onChange={({ target }) => setValue(target.value)}
+              htmlFor="id_number"
+              value={kyc.id_number}
+              onChange={handleChange}
             />
             <FloatingLabelInput
-              name="Document Number"
-              id="documentNumber"
+              name="id_type"
+              id="id_type"
               type="text"
-              htmlFor="documentNumber"
-              value={value}
-              onChange={({ target }) => setValue(target.value)}
+              htmlFor="id_type"
+              value={kyc.id_type}
+              onChange={handleChange}
+            />
+            <FloatingLabelInput
+              name="dob"
+              id="dob"
+              type="text"
+              htmlFor="dob"
+              value={kyc.dob}
+              onChange={handleChange}
             />
             <UploadComponent onFileChange={handleFileChange} />
             <FloatingLabelInput
-              name="Description"
-              id="description"
+              name="business_description"
+              id="business_description"
               type="text"
-              htmlFor="description"
-              value={value}
-              onChange={({ target }) => setValue(target.value)}
+              htmlFor="business_description"
+              value={kyc.business_description}
+              onChange={handleChange}
+            />
+            <FloatingLabelInput
+              name="bvn_nin"
+              id="bvn_nin"
+              type="text"
+              htmlFor="bvn_nin"
+              value={kyc.bvn_nin}
+              onChange={handleChange}
             />
             <div className="flex justify-center w-full">
               <Button
@@ -76,6 +144,7 @@ const KYCForm = () => {
               />
             </div>
           </div>
+          </form>
         </div>
       </div>
     </Layout>
