@@ -39,7 +39,6 @@ const JoinUsPage: React.FC = () => {
     e.preventDefault();
     const userString = sessionStorage.getItem('userData');
     if (userString == null) {
-
       Notify.error("Provide neccessary details in the form");
     } else {
       const user = JSON.parse(userString);
@@ -61,13 +60,7 @@ const JoinUsPage: React.FC = () => {
         Notify.error((error as Error).message)
       }
     }
-
-
-
   };
-
-
-
 
   return (
     <>
