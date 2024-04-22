@@ -17,7 +17,8 @@ const config: Config = {
     colors: {
       primary: "#164988",
       white: "#fff",
-      black: "#000"
+      black: "#000",
+      'grey-100': "#A0A0A0"
     },
   },
   plugins: [],

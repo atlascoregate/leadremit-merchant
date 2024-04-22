@@ -41,7 +41,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
         className={`flex items-center gap-4 mt-10 p-2 w-[95%] ${activeClassName}`}
       >
         <div>{icon}</div>
-        <div className={`text-sm font-semibold ${isActive ? "text-black" : "menuItemText"}`}>
+        <div className={`text-sm font-semibold ${isActive ? "text-primary" : "menuItemText"}`}>
           {name}
         </div>
       </Link>
@@ -155,7 +155,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
             route="/dashboard"
             icon={
               <Image
-                src="/images/dashboard/home.svg"
+                src="/images/dashboard/boxes.svg"
                 alt="Home"
                 className="menuImage"
                 width={20}

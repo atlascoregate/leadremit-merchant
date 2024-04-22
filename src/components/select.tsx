@@ -18,7 +18,7 @@ const Select: React.FC<SelectProps> = ({ options, value, onChange }) => {
     <select
       value={value}
       onChange={onChange}
-      className="px-4 py-2 border border-zinc-400	 rounded-md openSansLight text-xs"
+      className="px-4 py-2 border border-grey-100	rounded-[5px] openSansLight text-xs"
     >
       {options.map((option) => (
         <option key={option.value} value={option.value}>
