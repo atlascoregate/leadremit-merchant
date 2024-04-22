@@ -5,7 +5,6 @@ import Button from "@/components/button";
 import Image from "next/image";
 import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
-import { toast } from 'sonner';
 import Link from "next/link";
 import Notify from "@/util/notify";
 

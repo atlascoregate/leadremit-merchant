@@ -58,7 +58,7 @@ const RegisterPage: React.FC = () => {
   return (
     <div className="flex w-full">
       <Sidebar />
-      <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
+      <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10 h-screen overflow-scroll">
         <div className="flex w-full justify-between">
           <div className="flex items-center cursor-pointer" onClick={navigateBack}>
             <Image
