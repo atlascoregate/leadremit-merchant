@@ -30,7 +30,7 @@ const BoxComponent: React.FC<BoxProps> = ({
 }) => {
   return (
     <div onClick={onClick}>
-      <div className="box-container flex justify-around mt-3">
+      <div className="box-container flex justify-around mt-3 cursor-pointer">
         <div className="w-1/12 mt-2">
           <Image
             src={imageUrl1}

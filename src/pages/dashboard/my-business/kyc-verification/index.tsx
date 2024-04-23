@@ -1,16 +1,21 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Layout from "@/components/layout/dashboard-layout";
 import DashboardNavbar from "@/components/dashboard/navbar";
 import Table from "@/components/table";
 import Button from "@/components/button";
 import Image from "next/image";
 import Link from "next/link";
+import useKyc from "@/stores/useKyc";
+import useAuthentication from "@/stores/useAuthentication";
 
 interface BusinessProps {
   title: string;
 }
 
 const Business: React.FC<BusinessProps> = ({ title }) => {
+  useAuthentication();
+  const { getKyc, getKycLoading } = useKyc();
+
   const data = [
     {
       id: 1,
@@ -48,6 +53,11 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
     { key: "note", title: "NOTE" },
     { key: "document", title: "DOCUMENT" },
   ];
+
+
+  useEffect(() => {
+    getKyc()
+      },[])
 
   return (
     <Layout pageTitle="KYC Verification" icon="/images/dashboard/kyc-verification.svg">

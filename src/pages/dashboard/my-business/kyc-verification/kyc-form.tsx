@@ -52,7 +52,6 @@ const KYCForm = () => {
         business_description: kyc.business_description,
         bvn_nin: kyc.bvn_nin
       };
-      console.log(payload,"payload")
       try {
         const response = await createKyc(payload);
         Notify.success(response.message);

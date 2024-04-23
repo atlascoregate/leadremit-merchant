@@ -1,4 +1,4 @@
-import React, { ChangeEvent, useState } from "react";
+import React, { ChangeEvent, useEffect, useState } from "react";
 import DashboardLayout from "../../components/layout/dashboard-layout";
 import DashboardNavbar from "../../components/dashboard/navbar";
 import BarChart from "../../components/charts/bar-chart";
@@ -6,6 +6,8 @@ import LineChart from "@/components/LineChart";
 import Image from "next/image";
 import Select from "@/components/select";
 import Button from "@/components/button";
+import useAuthentication from "@/stores/useAuthentication";
+
 
 interface HomeProps {
   title: string;
@@ -71,6 +73,8 @@ const dataSettlement = {
 };
 
 const Home: React.FC<HomeProps> = () => {
+   useAuthentication();
+
   const [selectedOption, setSelectedOption] = useState<string>(
     options[0].value
   );
@@ -84,6 +88,8 @@ const Home: React.FC<HomeProps> = () => {
   const toggleWalletBalance = () => {
     setShowBalance(!showBalance);
   };
+
+ 
 
   return (
     <DashboardLayout pageTitle="Dashboard" icon="/images/dashboard/home.svg">

@@ -3,7 +3,7 @@ import {
   getKycMethods,
   getKyc,
   createKyc,
-} from "@/services/authentication";
+} from "@/services/kyc";
 import { persist } from "zustand/middleware";
 import api from "@/util/api";
 
@@ -33,12 +33,12 @@ const useKyc = create(
           ...state,
           getKycLoading: true,
         }));
-        const { data, message } = await getKyc();
+        const { data } = await getKyc();
         set((state) => ({
           ...state,
          
         }));
-        return {  };
+        return { data  };
       },
       getKycMethods: async (payload) => {
         set((state) => ({
@@ -63,8 +63,5 @@ const useKyc = create(
   )
 );
 
-useKyc.subscribe((state) => {
-  api.defaults.headers.common.Authorization = `Bearer ${state.accessToken}`;
-});
 
 export default useKyc;
