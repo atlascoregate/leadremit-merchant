@@ -12,9 +12,11 @@ import { persist } from "zustand/middleware";
 import Notify from "@/util/notify";
 import api from "@/util/api";
 
+const accessGet = globalThis.localStorage?.getItem('auth')
+const accessGetParse = accessGet ? JSON?.parse(accessGet) : null
 const initialState = {
-  accessToken: null,
-  user: null,
+  accessToken: accessGetParse?.state?.accessToken || null,
+  user: accessGetParse?.state?.user || null,
   signInLoading: false,
   signUpLoading: false,
   verifyOtpLoading: false,
@@ -23,8 +25,10 @@ const initialState = {
   newPasswordLoading: false,
   forgotPasswordLoading: false,
   forgotPasswordOtpLoading: false,
+  
 };
 
+api.defaults.headers.common.Authorization = `Bearer ${initialState.accessToken}`;
 const useAuthentication = create(
   persist(
     (set, get) => ({
@@ -132,6 +136,7 @@ const useAuthentication = create(
 
 useAuthentication.subscribe((state) => {
   api.defaults.headers.common.Authorization = `Bearer ${state.accessToken}`;
+  
 });
 
 export default useAuthentication;

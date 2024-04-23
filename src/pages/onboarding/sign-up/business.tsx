@@ -112,7 +112,7 @@ const JoinUsPage: React.FC = () => {
                 fourthItem="Business Registration Number"
                 imageUrl2="/images/next-icon.svg"
                 businessType="registered"
-                onClick={openModal}
+                onClick={openNINModal}
               />
 
               <BoxComponent
@@ -126,6 +126,7 @@ const JoinUsPage: React.FC = () => {
                 fifthItem="Constitution/Memorandum of Guidance. "
                 imageUrl2="/images/next-icon.svg"
                 businessType="non-profit"
+                onClick={openNINModal}
               />
             </div>
           </div>

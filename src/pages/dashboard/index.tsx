@@ -6,15 +6,13 @@ import Image from "next/image";
 import { getWalletBalances, populateCharts } from "@/services/transaction";
 import useAuthentication from "@/stores/useAuthentication";
 import {
-  capitalizeFirstLetter,
   numberWithCommas,
+  capitalizeFirstLetter
 } from "@/util/utils";
 import Card from "@/components/Card";
 import { dashboardAnalytics } from "@/util/mockData";
-
-interface HomeProps {
-  title: string;
-}
+import Select from "@/components/select";
+import Button from "@/components/button";
 
 interface stateProps {
   available_balance: string;
@@ -50,7 +48,7 @@ const dataSettlement = {
   ],
 };
 
-const Home: React.FC<HomeProps> = () => {
+const Home = () => {
   const { user } = useAuthentication();
 
   const [selectedOption, setSelectedOption] = useState<string>(
