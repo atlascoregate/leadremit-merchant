@@ -380,16 +380,16 @@ const SubAccountsTable = () => {
         },
     ];
 
-    const columns = [
-        { key: "sn", title: "S/N" },
-        { key: "merchantName", title: "ACCOUNT NAME" },
-        { key: "merchantKey", title: "ACCOUNT NUMBER" },
-        { key: "notifyEmail", title: "BANK" },
-        { key: "mode", title: "Mode" },
-        { key: "message", title: "Message" },
-        { key: "action", title: "ACTION" },
+    // const columns = [
+    //     { key: "sn", title: "S/N" },
+    //     { key: "merchantName", title: "ACCOUNT NAME" },
+    //     { key: "merchantKey", title: "ACCOUNT NUMBER" },
+    //     { key: "notifyEmail", title: "BANK" },
+    //     { key: "mode", title: "Mode" },
+    //     { key: "message", title: "Message" },
+    //     { key: "action", title: "ACTION" },
 
-    ];
+    // ];
 
     return (
         <Layout pageTitle="Table" icon="/images/dashboard/settings.svg">
@@ -424,7 +424,7 @@ const SubAccountsTable = () => {
                                     /></Link>
                             </div>
                         </div>
-                        <Table data={data} columns={columns} />
+                        {/* <Table data={data} columns={columns} /> */}
                     </div>
                 </div>
             </div>

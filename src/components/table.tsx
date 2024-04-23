@@ -1,33 +1,24 @@
-import React from "react";
+import { ReactNode } from "react";
 
-interface TableColumn {
-  key: string;
-  title: string;
-}
 
 interface TableProps {
-  data: any[];
-  columns: TableColumn[];
+  columns: any[];
+  children: ReactNode;
+  className?: string;
 }
 
-const Table: React.FC<TableProps> = ({ data, columns }) => {
+const Table: React.FC<TableProps> = ({ columns, children, className }) => {
   return (
-    <table className="table w-full">
+    <table className={`table w-full ${className}`}>
       <thead>
-        <tr className="openSansBold text-white sarepayGrey text-sm">
-          {columns.map((column) => (
-            <th key={column.key}>{column.title}</th>
+        <tr className="openSansBold text-white sarepayGrey text-sm uppercase">
+          {columns.map((column: any, index: number) => (
+            <th key={index}>{column}</th>
           ))}
         </tr>
       </thead>
       <tbody>
-        {data.map((row, index) => (
-          <tr key={index}>
-            {columns.map((column) => (
-              <td key={`${column.key}-${index}`}>{row[column.key]}</td>
-            ))}
-          </tr>
-        ))}
+        {children}
       </tbody>
     </table>
   );

@@ -133,16 +133,16 @@ const SettlementHistory = () => {
     },
   ];
 
-  const columns = [
-    { key: "sn", title: "S/N" },
-    { key: "totalAmount", title: "TOTAL AMOUNT" },
-    { key: "settlementDate", title: "SETTLEMENT DATE" },
-    { key: "settlementStatus", title: "SETTLEMENT STATUS" },
-    { key: "approvalStatus", title: "APPROVAL STATUS" },
-    { key: "dateCreated", title: "DATE CREATED" },
-    { key: "dateUpdated", title: "DATE UPDATED" },
-    { key: "action", title: "ACTION" },
-  ];
+  // const columns = [
+  //   { key: "sn", title: "S/N" },
+  //   { key: "totalAmount", title: "TOTAL AMOUNT" },
+  //   { key: "settlementDate", title: "SETTLEMENT DATE" },
+  //   { key: "settlementStatus", title: "SETTLEMENT STATUS" },
+  //   { key: "approvalStatus", title: "APPROVAL STATUS" },
+  //   { key: "dateCreated", title: "DATE CREATED" },
+  //   { key: "dateUpdated", title: "DATE UPDATED" },
+  //   { key: "action", title: "ACTION" },
+  // ];
 
   return (
     <Layout pageTitle="Settlement History" icon="/images/dashboard/settlement-history.svg">
@@ -175,7 +175,7 @@ const SettlementHistory = () => {
                 </div>
               </div>
             </div>
-            <Table data={data} columns={columns} />
+            {/* <Table data={data} columns={columns} /> */}
           </div>
         </div>
       </div>

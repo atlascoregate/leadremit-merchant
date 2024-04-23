@@ -358,18 +358,18 @@ const SettlementHistory = () => {
         },
     ];
 
-    const columns = [
-        { key: "sn", title: "S/N" },
-        { key: "totalAmount", title: "TOTAL AMOUNT" },
-        { key: "accountNumber", title: "ACCOUNT NUMBER" },
-        { key: "bankCode", title: "BANK CODE" },
-        { key: "settlementReference", title: "SETTLEMENT REFERENCE" },
-        { key: "subAccount", title: "SUB ACCOUNT" },
-        { key: "status", title: "STATUS" },
-        { key: "dateCreated", title: "DATE CREATED" },
-        { key: "dateUpdated", title: "DATE UPDATED" },
-        { key: "action", title: "ACTION" },
-    ];
+    // const columns = [
+    //     { key: "sn", title: "S/N" },
+    //     { key: "totalAmount", title: "TOTAL AMOUNT" },
+    //     { key: "accountNumber", title: "ACCOUNT NUMBER" },
+    //     { key: "bankCode", title: "BANK CODE" },
+    //     { key: "settlementReference", title: "SETTLEMENT REFERENCE" },
+    //     { key: "subAccount", title: "SUB ACCOUNT" },
+    //     { key: "status", title: "STATUS" },
+    //     { key: "dateCreated", title: "DATE CREATED" },
+    //     { key: "dateUpdated", title: "DATE UPDATED" },
+    //     { key: "action", title: "ACTION" },
+    // ];
 
     return (
         <Layout pageTitle="Settlement History Table" icon="/images/dashboard/ecommerce.svg">
@@ -409,7 +409,7 @@ const SettlementHistory = () => {
                                 </div>
                             </div>
                         </div>
-                        <Table data={data} columns={columns} />
+                        {/* <Table data={data} columns={columns} /> */}
                     </div>
                 </div>
             </div>

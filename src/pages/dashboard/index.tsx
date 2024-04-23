@@ -221,7 +221,7 @@ const Home: React.FC<HomeProps> = () => {
           </div>
         </div>
 
-        <div className="mt-7 grid grid-cols-4 gap-5 w-full">
+        <div className="mt-7 grid grid-cols-4 gap-3 w-full">
           <div className="col-span-4 md:col-span-3">
             <LineChart labels={labels} chartData={state.transactions} lineChartProps={lineChartProps} />
           </div>

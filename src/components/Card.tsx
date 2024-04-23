@@ -2,11 +2,12 @@ import { ReactNode } from "react";
 
 interface CardProps {
     children: ReactNode;
+    className?: string;
 }
 
-const Card = ({ children }: CardProps) => {
+const Card = ({ children, className }: CardProps) => {
   return (
-    <div className="bg-white p-5 rounded-xl shadow-sm cursor-pointer">
+    <div className={`bg-white p-5 rounded-xl shadow-sm cursor-pointer ${className}`}>
         {children}
     </div>
   )
