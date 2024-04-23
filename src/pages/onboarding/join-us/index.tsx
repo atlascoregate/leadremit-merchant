@@ -7,8 +7,6 @@ import Link from "next/link";
 import Button from "@/components/button";
 import Modal from "@/components/modal";
 import UploadComponent from "@/components/upload-component";
-import { signUp } from "@/services/authentication";
-import Notify from "@/util/notify";
 
 const JoinUsPage: React.FC = () => {
   const router = useRouter();
@@ -29,44 +27,11 @@ const JoinUsPage: React.FC = () => {
     router.back();
   };
 
-  const [inputText, setInputText] = useState('');
-
-  const handleChange = (event: any) => {
-    setInputText(event.target.value);
-  };
-
-  const handleSubmit = async (e: any) => {
-    e.preventDefault();
-    const userString = sessionStorage.getItem('userData');
-    if (userString == null) {
-      Notify.error("Provide neccessary details in the form");
-    } else {
-      const user = JSON.parse(userString);
-      const payload = {
-        lastname: user.lastname,
-        firstname: user.firstname,
-        email: user.email,
-        phone: user.phone,
-        bvn: user.bvn,
-        business_type: "starter",
-        password: user.password,
-        password_confirmation: user.password_confirmation,
-        agree_to_terms: true
-      };
-      try {
-        const response = await signUp(payload);
-        openSuccessModal()
-      } catch (error) {
-        Notify.error((error as Error).message)
-      }
-    }
-  };
-
   return (
     <>
       <div className="flex w-full">
         <Sidebar />
-        <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
+        <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10 h-screen overflow-scroll">
           <div className="flex w-full justify-between">
             <div className="flex items-center" onClick={navigateBack}>
               <Image
@@ -99,7 +64,7 @@ const JoinUsPage: React.FC = () => {
                 thirdItem="Social media handle or website"
                 imageUrl2="/images/next-icon.svg"
                 businessType="starter"
-                onClick={openNINModal}
+                onClick={() => router.push("/onboarding/join-us/starter")}
               />
 
               <BoxComponent
@@ -112,7 +77,7 @@ const JoinUsPage: React.FC = () => {
                 fourthItem="Business Registration Number"
                 imageUrl2="/images/next-icon.svg"
                 businessType="registered"
-                onClick={openNINModal}
+                onClick={() => router.push("/onboarding/join-us/registered")}
               />
 
               <BoxComponent
@@ -126,7 +91,7 @@ const JoinUsPage: React.FC = () => {
                 fifthItem="Constitution/Memorandum of Guidance. "
                 imageUrl2="/images/next-icon.svg"
                 businessType="non-profit"
-                onClick={openNINModal}
+                onClick={() => router.push("/onboarding/join-us/ngo")}
               />
             </div>
           </div>
@@ -189,8 +154,7 @@ const JoinUsPage: React.FC = () => {
                     className="openSansLight text-white businessButton text-xs p-2 rounded"
                     text="Continue"
                     ariaLabel="Continue"
-                    onClick={handleSubmit}
-                  />
+                    onClick={() => router.push("/onboarding/sign-in")}                  />
                 </div>
               </div>
             </div>

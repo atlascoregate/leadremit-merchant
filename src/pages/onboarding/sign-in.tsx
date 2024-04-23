@@ -50,7 +50,7 @@ const SignInPage: React.FC = () => {
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
         <div className="flex w-full justify-end">
           <h6 className="interLight text-sm">
-            Don’t have an account?   <Link href="/onboarding/sign-up" className="span-font">Sign Up</Link>
+            Don’t have an account?   <Link href="/onboarding/join-us" className="span-font">Sign Up</Link>
           </h6>
         </div>
         <form className="mt-40" onSubmit={handleSubmit}>
