@@ -23,12 +23,8 @@ export async function createKyc(payload: any) {
 
 export async function getKyc() {
   try {
-    const bearerToken =localStorage.getItem; 
-    const response = await api.get(`${baseUrl}/merchant/kyc/request`, {
-      headers: {
-        Authorization: `Bearer ${bearerToken}`
-      }
-    });
+  
+    const response = await api.get(`${baseUrl}/merchant/kyc/request`);
     return response;
   } catch (error) {
     throw error;
