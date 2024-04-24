@@ -13,7 +13,7 @@ import Notify from "@/util/notify";
 
 const RegisterPage: React.FC = () => {
   const router = useRouter();
-  const { id } = router.query;
+  const { business } = router.query;
   const { signUp, signUpLoading } = useAuthentication();
   const [isCheckedConsent, setIsCheckedConsent] = useState<boolean>(false);
   const recaptchaRef = React.useRef();
@@ -43,16 +43,31 @@ const RegisterPage: React.FC = () => {
     if (user.phone.length !== 11 || user.bvn.length !== 11) {
       Notify.error("BVN & Phone Number Length Should be 11");
     } else {
-      const jsonString = JSON.stringify(user);
-      sessionStorage.setItem('userData', jsonString);
-      router.push("/onboarding/sign-up/business");
+
+      const payload = {
+        lastname: user.lastname,
+        firstname: user.firstname,
+        email: user.email,
+        phone: user.phone,
+        bvn: user.bvn,
+        business_type: business,
+        password: user.password,
+        password_confirmation: user.password_confirmation,
+        agree_to_terms: true
+      };
+      try {
+        const response = await signUp(payload);
+        router.push("/onboarding/sign-in")
+      } catch (error) {
+        Notify.error((error as Error).message)
+      }
     }
   };
+
+
+
   const navigateBack = () => {
     router.back();
-  };
-  const navigateJoinUs = () => {
-    router.push("/onboarding/sign-up/business");
   };
 
   return (
@@ -73,7 +88,7 @@ const RegisterPage: React.FC = () => {
           </div>
           <Link href="/onboarding/sign-in">
             <h6 className="interLight text-sm">
-              Alread have an account? <span className="span-font">Sign In</span>
+              Already have an account? <span className="span-font">Sign In</span>
             </h6>
           </Link>
         </div>
@@ -108,7 +123,6 @@ const RegisterPage: React.FC = () => {
                 />
               </div>
             </div>
-
             <Input
               name="email"
               type="email"
@@ -121,7 +135,7 @@ const RegisterPage: React.FC = () => {
 
             <Input
               name="phone"
-              type="number"
+              type="text"
               placeholder=""
               value={user.phone}
               onChange={handleChange}
