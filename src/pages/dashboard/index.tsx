@@ -1,16 +1,25 @@
-import React, { ChangeEvent, useEffect, useState } from "react";
+import React, { ChangeEvent, useState, useEffect } from "react";
 import DashboardLayout from "../../components/layout/dashboard-layout";
-import DashboardNavbar from "../../components/dashboard/navbar";
 import BarChart from "../../components/charts/bar-chart";
 import LineChart from "@/components/LineChart";
 import Image from "next/image";
+import { getWalletBalances, populateCharts } from "@/services/transaction";
+import useAuthentication from "@/stores/useAuthentication";
+import {
+  numberWithCommas,
+  capitalizeFirstLetter
+} from "@/util/utils";
+import Card from "@/components/Card";
+import { dashboardAnalytics } from "@/util/mockData";
 import Select from "@/components/select";
 import Button from "@/components/button";
-import useAuthentication from "@/stores/useAuthentication";
 
-
-interface HomeProps {
-  title: string;
+interface stateProps {
+  available_balance: string;
+  ledger_balance: string;
+  locked_balance: string;
+  settlement_balance: string;
+  transactions: any[];
 }
 
 const options = [
@@ -25,40 +34,7 @@ const secondOptions = [
   { value: "15days", label: "Last 15 Days" },
 ];
 
-const labels = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-
 const labelsSettlement = ["Sunday", "Monday", "Tuesday"];
-
-const data = {
-  labels,
-  datasets: [
-    {
-      label: "Disbursement",
-      data: labels.map(() => 500),
-      backgroundColor: "rgba(54, 162, 235, 0.2)",
-      borderColor: "#164988",
-      borderWidth: 1,
-    },
-    {
-      label: "Collection",
-      data: [1000, 340, 709, 900, 450, 240, 302, 553, 613, 309, 234, 440],
-      backgroundColor: "#164988",
-    },
-  ],
-};
 
 const dataSettlement = {
   labels: labelsSettlement,
@@ -72,14 +48,21 @@ const dataSettlement = {
   ],
 };
 
-const Home: React.FC<HomeProps> = () => {
-   useAuthentication();
+const Home = () => {
+  const { user } = useAuthentication();
 
   const [selectedOption, setSelectedOption] = useState<string>(
     options[0].value
   );
 
   const [showBalance, setShowBalance] = useState<boolean>(false);
+  const [state, setState] = useState<stateProps>({
+    available_balance: "",
+    ledger_balance: "",
+    locked_balance: "",
+    settlement_balance: "",
+    transactions: [],
+  });
 
   const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
     setSelectedOption(event.target.value);
@@ -89,24 +72,56 @@ const Home: React.FC<HomeProps> = () => {
     setShowBalance(!showBalance);
   };
 
- 
+  useEffect(() => {
+    fetchDashboardData();
+  }, []);
+
+  const fetchDashboardData = async () => {
+    const response = await getWalletBalances();
+    const transactions = await populateCharts();
+
+    const {
+      available_balance,
+      ledger_balance,
+      locked_balance,
+      settlement_balance,
+    } = response.data;
+    setState((prevState) => ({
+      ...prevState,
+      available_balance,
+      ledger_balance,
+      locked_balance,
+      settlement_balance,
+      transactions,
+    }));
+  };
+
+  const lineChartProps = {
+    secondOptions,
+    options,
+    selectedOption,
+    handleChange
+  }
+  
+
+  const labels = state.transactions.map((label: any) => label.month);
 
   return (
-    <DashboardLayout pageTitle="Dashboard" icon="/images/dashboard/home.svg">
-      <div>
-        <div className="">
-          <h1 className="openSansBold text-2xl">
-            Hi, Tlag Entertainment
-            <span>&#128075;&#127997;</span>
-          </h1>
+    <DashboardLayout pageTitle="Dashboard" icon="/images/dashboard/boxes.svg">
+      <div className="">
+        <h1 className="openSansBold text-2xl">
+          Hi, {capitalizeFirstLetter(user?.name)}
+          <span>&#128075;&#127997;</span>
+        </h1>
 
-          <p className="mt-4 openSansRegular text-sm">
-            Here’s how your business is performing
-          </p>
+        <p className="mt-4 openSansRegular text-sm">
+          Here’s how your business is performing
+        </p>
 
-          <div className="mt-8">
-            <div className="flex justify-between md:w-[375px] mb-2">
-              <div className="flex items-center gap-3">
+        <div className="mt-8">
+          <div className="flex gap-32 2xl:gap-52 mb-2">
+            <div className="flex items-center">
+              <div className="flex gap-3">
                 <span>My Balances</span>
                 <Image
                   src="/images/dashboard/reboot.svg"
@@ -117,7 +132,9 @@ const Home: React.FC<HomeProps> = () => {
                   priority
                 />
               </div>
+            </div>
 
+            <div>
               <Image
                 src={
                   showBalance
@@ -132,8 +149,10 @@ const Home: React.FC<HomeProps> = () => {
                 priority
               />
             </div>
+          </div>
 
-            <div className="bg-white md:w-[375px] p-5 rounded-xl shadow-sm cursor-pointer">
+          <div className="grid grid-cols-4 gap-3">
+            <Card>
               <div className="flex justify-between">
                 <div className="flex items-center gap-2">
                   <Image
@@ -157,35 +176,59 @@ const Home: React.FC<HomeProps> = () => {
                 </div>
               </div>
               <h1 className="font-semibold mt-2 text-2xl">
-              ₦&nbsp;{showBalance ? "9,846.18" : "********"}
+                {showBalance ? state.available_balance : "********"}
               </h1>
 
-              <div className="flex items-center justify-between mt-5">
+              <div className="flex items-center justify-between flex-wrap mt-7">
                 <p className="mt-3 text-xs">
                   Ledger:&nbsp;
                   <span className="font-semibold text-xs">
-                    ₦&nbsp;{showBalance ? "9,846.18" : "********"}
+                    {showBalance ? state.ledger_balance : "********"}
                   </span>
                 </p>
                 <p className="mt-3 text-xs">
                   Locked:&nbsp;
                   <span className="font-semibold text-xs">
-                    ₦&nbsp;{showBalance ? "2,033.32" : "********"}
+                    {showBalance ? state.locked_balance : "********"}
                   </span>
                 </p>
               </div>
-            </div>
+            </Card>
+
+            {dashboardAnalytics.map((item: any, index: number) => (
+              <Card key={index}>
+                <div className="flex justify-end items-center gap-2">
+                  <Image
+                    src={item.icon}
+                    alt="Image 1"
+                    width={15}
+                    height={15}
+                    priority
+                  />
+                </div>
+
+                <div className="flex flex-col mt-10 text-sm leading-[25px]">
+                  <span>{item.name}</span>
+                  <span className="font-semibold text-2xl">
+                    ₦ {numberWithCommas(item.total)}
+                  </span>
+                  <span className="text-xs">{item.percentage}</span>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-7 grid grid-cols-4 gap-3 w-full">
+          <div className="col-span-4 md:col-span-3">
+            <LineChart labels={labels} chartData={state.transactions} lineChartProps={lineChartProps} />
           </div>
 
-          <div className="mt-7 grid grid-cols-4 gap-5 w-full">
-            <div className="col-span-4 md:col-span-3">
-              {/* <BarChart data={data} /> */}
-              <LineChart labels={labels} />
-            </div>
-
-            <div className="col-span-4 md:col-span-1">
-              <BarChart data={dataSettlement} />
-            </div>
+          <div className="col-span-4 md:col-span-1">
+            <BarChart
+              data={dataSettlement}
+              settlementBalance={state.settlement_balance}
+            />
           </div>
         </div>
       </div>

@@ -1,98 +1,82 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Layout from "@/components/layout/dashboard-layout";
-import DashboardNavbar from "@/components/dashboard/navbar";
 import Table from "@/components/table";
 import Image from "next/image";
 import Button from "@/components/button";
 import Modal from "@/components/modal";
 import FloatingLabelInput from "@/components/floating-input";
+import Card from "@/components/Card";
+import { getSettlementAccounts } from "@/services/transaction";
 
 interface SettlementAccountsProps {
   title: string;
 }
 
 const SettlementAccounts: React.FC<SettlementAccountsProps> = ({ title }) => {
+  const [accounts, setAccounts] = useState([]);
+
+  useEffect(() => {
+    fetchSettlementAccounts();
+  }, []);
+
+  const fetchSettlementAccounts = async () => {
+    const accounts = await getSettlementAccounts();
+    setAccounts(accounts);
+  };
+
   const data = [
     {
-      sn: <p className="openSansLight text-xs">1</p>,
-      accountName: <p className="openSansLight text-xs">Laguda temitayo Rahmon</p>,
-      accountNumber: (
-        <p className="openSansLight text-xs">0065511003 </p>
-      ),
-      bank: (
-        <p className="ml-2 openSansLight text-xs pendingButton">Sterling Bank </p>
-      ),
-
-      status: (
-        <p className="ml-2 openSansLight text-xs successButton">Successful</p>
-      ),
-
+      sn: "1",
+      accountNumber: "0065511003",
+      accountName: "Laguda Johnson",
+      bank: "Sterling bank",
+      status: "successful",
     },
     {
-      sn: <p className="openSansLight text-xs">1</p>,
-      accountName: <p className="openSansLight text-xs">Laguda temitayo Rahmon</p>,
-      accountNumber: (
-        <p className="openSansLight text-xs">0065511003 </p>
-      ),
-      bank: (
-        <p className="ml-2 openSansLight text-xs pendingButton">Sterling Bank </p>
-      ),
-
-      status: (
-        <p className="ml-2 openSansLight text-xs successButton">Successful</p>
-      ),
+      sn: "2",
+      accountNumber: "0065511003",
+      accountName: "Laguda Johnson",
+      bank: "Sterling bank",
+      status: "Elvis Johnson",
     },
     {
-      sn: <p className="openSansLight text-xs">1</p>,
-      accountName: <p className="openSansLight text-xs">Laguda temitayo Rahmon</p>,
-      accountNumber: (
-        <p className="openSansLight text-xs">0065511003 </p>
-      ),
-      bank: (
-        <p className="ml-2 openSansLight text-xs pendingButton">Sterling Bank </p>
-      ),
-
-      status: (
-        <p className="ml-2 openSansLight text-xs successButton">Successful</p>
-      ),
+      sn: "3",
+      accountNumber: "0065511003",
+      accountName: "Laguda Johnson",
+      bank: "Sterling bank",
+      status: "Elvis Johnson",
     },
     {
-      sn: <p className="openSansLight text-xs">1</p>,
-      accountName: <p className="openSansLight text-xs">Laguda temitayo Rahmon</p>,
-      accountNumber: (
-        <p className="openSansLight text-xs">0065511003 </p>
-      ),
-      bank: (
-        <p className="ml-2 openSansLight text-xs pendingButton">Sterling Bank </p>
-      ),
-
-      status: (
-        <p className="ml-2 openSansLight text-xs successButton">Successful</p>
-      ),
+      sn: "4",
+      accountNumber: "0065511003",
+      accountName: "Laguda Johnson",
+      bank: "Sterling bank",
+      status: "Elvis Johnson",
     },
   ];
 
   const columns = [
-    { key: "sn", title: "S/N" },
-    { key: "accountName", title: "ACCOUNT NAME" },
-    { key: "accountNumber", title: "ACCOUNT NUMBER" },
-    { key: "bank", title: "BANK" },
-    { key: "status", title: "STATUS" },
-
+    "date",
+    "account name",
+    "account number",
+    "bank",
+    "status",
+    ""
   ];
-
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
   const [value, setValue] = useState("");
   return (
-
     <Layout pageTitle="Settlement Accounts" icon="/images/dashboard/logout.svg">
-
-      <div className="lg:p-10 mt-28 p-5">
-        <div className="bg-white">
-          <div className=" flex justify-between lg:p-8 p-2">
+      <div className="">
+        <h2 className="text-xl font-semibold">Manage Settlement Account</h2>
+        <p className="text-sm pt-3 pb-5">
+          Manage Settlement Account within your company{" "}
+        </p>
+        {/* <div className="bg-white"> */}
+        {/* <div className=" flex justify-between lg:p-8 p-2">
             <div className="relative">
               <input
                 type="text"
@@ -158,12 +142,44 @@ const SettlementAccounts: React.FC<SettlementAccountsProps> = ({ title }) => {
                 />
               </div>
             </Modal>
+          </div> */}
+        <Card>
+          <div className="flex justify-between pb-5">
+
+            <div className="relative">
+            <input
+              type="text"
+              id="searchInput"
+              name="searchInput"
+              placeholder="Search users by name, email or date"
+              className="border-0 h-[40px] w-[392px] bg-[#F5F8FA] text-sm px-12 rounded-md"
+            />
+
+            <Image src="/images/search.svg" width={20} height={20} alt="Search Icon" className="absolute top-[10px] left-3" />
+            </div>
+
+            <Button
+              ariaLabel="settlement button"
+              text="Add Settlement"
+              className="!w-[191px]"
+              primary
+            />
           </div>
-          <Table data={data} columns={columns} />
-        </div>
+          <Table columns={columns} className="mt-7">
+            {accounts.map((item: any) => (
+              <tr key={item.id}>
+                <td className="text-sm">{item.created_at}</td>
+                <td className="text-sm">{item.account_name}</td>
+                <td className="text-sm">{item.account_number}</td>
+                <td className="text-sm">{item.bank_name}</td>
+                <td className="text-sm">{item.status}</td>
+              </tr>
+            ))}
+          </Table>
+        </Card>
+        {/* </div> */}
       </div>
     </Layout>
-
   );
 };
 

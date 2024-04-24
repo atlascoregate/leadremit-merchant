@@ -46,13 +46,13 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
     },
   ];
 
-  const columns = [
-    { key: "img", title: "" },
-    { key: "businessType", title: "BUSINESS TYPE" },
-    { key: "status", title: "STATUS" },
-    { key: "note", title: "NOTE" },
-    { key: "document", title: "DOCUMENT" },
-  ];
+  // const columns = [
+  //   { key: "img", title: "" },
+  //   { key: "businessType", title: "BUSINESS TYPE" },
+  //   { key: "status", title: "STATUS" },
+  //   { key: "note", title: "NOTE" },
+  //   { key: "document", title: "DOCUMENT" },
+  // ];
 
 
   useEffect(() => {
@@ -73,7 +73,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                   ariaLabel="Submit New Document"
                 /></Link>
             </div>
-            <Table data={data} columns={columns} />
+            {/* <Table data={data} columns={columns} /> */}
           </div>
         </div>
       </div>

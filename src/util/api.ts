@@ -1,8 +1,14 @@
 import Axios from "axios";
 import useNetworkLoaderStore from "@/stores/useNetworkLoaderStore";
 import { CustomHttpError } from "./errors/CustomHttpError";
+import logout from "@/util/logout";
+import env from "@/config/env";
+
+const { baseUrl } = env;
+
 
 const api = Axios.create({
+  baseURL: baseUrl,
   withCredentials: false,
   headers: {
     Accept: "application/json",

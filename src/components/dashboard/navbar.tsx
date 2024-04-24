@@ -1,4 +1,6 @@
 import Image from "next/image";
+import useAuthentication from "@/stores/useAuthentication";
+import { capitalizeFirstLetter } from "@/util/utils";
 
 interface ComponentProps {
   pageTitle: string;
@@ -6,6 +8,8 @@ interface ComponentProps {
 }
 
 const DashboardNavbar = ({ pageTitle, icon }: ComponentProps) => {
+  const { user } = useAuthentication();
+
   return (
     <header className="fixed md:right-0 xl:left-[250px] bg-white w-full xl:w-auto">
       <div className="h-auto flex px-6 py-3  items-center justify-between">
@@ -39,7 +43,7 @@ const DashboardNavbar = ({ pageTitle, icon }: ComponentProps) => {
             />
           </div>
 
-          <h6 className="text-base font-semibold">Tlag Entertainment </h6>
+          <p className="text-base font-semibold">{capitalizeFirstLetter(user?.business_name)}</p>
         </div>
       </div>
     </header>
