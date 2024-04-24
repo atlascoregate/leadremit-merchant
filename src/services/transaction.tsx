@@ -1,20 +1,10 @@
-import env from "@/config/env";
 import api from "@/util/api";
-
-const { baseUrl } = env;
+import { apiEndpoints } from "@/util/endpoints";
 
 export async function getWalletBalances() {
-  const auth = localStorage.getItem("auth")!;
-  const parsedAuth = JSON.parse(auth);
-  const config = {
-    headers: {
-      Authorization: `Bearer ${parsedAuth.state.accessToken}`,
-    },
-  };
   try {
     const response = await api.get(
-      `${baseUrl}/merchant/dashboard/balance`,
-      config
+      apiEndpoints.transaction.GET_BALANCE
     );
     return response;
   } catch (error) {
@@ -23,19 +13,44 @@ export async function getWalletBalances() {
 }
 
 export async function populateCharts() {
-  const auth = localStorage.getItem("auth")!;
-  const parsedAuth = JSON.parse(auth);
-  const config = {
-    headers: {
-      Authorization: `Bearer ${parsedAuth.state.accessToken}`,
-    },
-  };
   try {
     const response = await api.get(
-      `${baseUrl}/merchant/dashboard/transactions`,
-      config
+      apiEndpoints.transaction.GET_TRANSACTIONS
     );
     return response.data.transactions;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function getSettlementAccounts() {
+  try {
+    const response = await api.get(
+      apiEndpoints.transaction.GET_SETTLEMENT_ACCOUNTS
+    );
+    return response.data.accounts;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function addSettlementAccount() {
+  try {
+    const response = await api.post(
+      apiEndpoints.transaction.ADD_SETTLEMENT_ACCOUNT
+    );
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function getSettlementHistory() {
+  try {
+    const response = await api.get(
+      apiEndpoints.transaction.GET_SETTLEMENT_HISTORY
+    );
+    return response.data.settlements;
   } catch (error) {
     throw error;
   }
