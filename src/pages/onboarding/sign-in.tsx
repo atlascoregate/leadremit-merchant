@@ -1,5 +1,3 @@
-import { useState } from "react";
-import Input from "@/components/input";
 import Sidebar from "@/components/onboarding/sidebar";
 import Button from "@/components/button";
 import Image from "next/image";
@@ -7,43 +5,32 @@ import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import Notify from "@/util/notify";
+import { Form, Formik } from 'formik';
+import * as Yup from 'yup';
+import Input from "@/components/input";
 
 
 const SignInPage: React.FC = () => {
   const router = useRouter();
   const { signIn, signInLoading } = useAuthentication();
 
-  const [user, setUser] = useState({
-    email: "",
-    password: "",
-  });
-
-  const handleChange = async (e: any) => {
-    setUser({ ...user, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e: any) => {
-    e.preventDefault();
-    if (!user.email || !user.password) {
-      Notify.error("Email and password are required.");
-
-    } else {
-      const payload = {
-        email: user.email,
-        password: user.password,
-      };
-      try {
-        const response = await signIn(payload);
-        Notify.success(response.message);
-        router.push({
-          pathname: "/onboarding/otp",
-          query: { source: "sign-in" }
-        });
-      } catch (error) {
-        Notify.error((error as Error).message)
-      }
+  const handleSubmit = async (values: any) => {
+    const payload = {
+      email: values.email,
+      password: values.password,
+    };
+    try {
+      const response = await signIn(payload);
+      Notify.success(response.message);
+      router.push({
+        pathname: "/onboarding/otp",
+        query: { source: "sign-in" }
+      });
+    } catch (error) {
+      Notify.error((error as Error).message)
     }
   };
+
   return (
     <div className="flex w-full">
       <Sidebar />
@@ -53,39 +40,47 @@ const SignInPage: React.FC = () => {
             Don’t have an account?   <Link href="/onboarding/join-us" className="span-font">Sign Up</Link>
           </h6>
         </div>
-        <form className="mt-40" onSubmit={handleSubmit}>
-          <Input
-            type="text"
-            placeholder="input your email in here"
-            value={user.email}
-            onChange={handleChange}
-            name="email"
-            label="Email"
-            className="appInput"
-          />
-          <Input
-            type="password"
-            placeholder="input your password in here"
-            value={user.password}
-            onChange={handleChange}
-            name="password"
-            label="Password"
-            className="appInput"
-            showPasswordToggle
-          />
-          <div className="flex justify-end ">
-          <Link href="/onboarding/forgot-password" className="mt-5 forgot-font" >
-            Forgot Password?
-          </Link>
-          </div>
-          <div className="flex justify-center">
-            <Button
-              className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
-              text="Sign In"
-              ariaLabel="Sign In Button"
-            />
-          </div>
-        </form>
+        <Formik
+          initialValues={{
+            email: "",
+            password: "",
+          }}
+          validationSchema={Yup.object({
+            email: Yup.string().required(),
+            password: Yup.string().required(),
+          })}
+          onSubmit={handleSubmit}
+        >
+          {({ values, errors }) => (
+            <Form className="mt-40">
+              <Input
+                type="text"
+                placeholder="input your email in here"
+                name="email"
+                label="Email" 
+              />
+              <Input
+                type="password"
+                placeholder="input your password in here"
+                name="password"
+                label="Password"
+                showpasswordtoggle
+              />
+              <div className="flex justify-end ">
+                <Link href="/onboarding/forgot-password" className="mt-5 forgot-font" >
+                  Forgot Password?
+                </Link>
+              </div>
+              <div className="flex justify-center">
+                <Button
+                  className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
+                  text="Sign In"
+                  ariaLabel="Sign In Button"
+                />
+              </div>
+            </Form>
+          )}
+        </Formik>
         <div className="flex justify-center mt-5">
           <Image
             src={"/images/lock.svg"}

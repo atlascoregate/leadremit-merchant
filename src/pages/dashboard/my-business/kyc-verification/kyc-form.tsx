@@ -27,10 +27,13 @@ const KYCForm = () => {
   });
 
 
-  const handleFileChange = (file: File) => {
-    console.log("Selected file:", file);
-  };
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
+ 
+  const handleFileChange = (file: File) => {
+    setSelectedFile(file);
+   
+  };
   const handleChange = async (e: any) => {
     setKyc({ ...kyc, [e.target.name]: e.target.value });
   };
@@ -80,6 +83,7 @@ const KYCForm = () => {
           <div className="bg-white p-2 md:m-20  md:p-10 mt-10 rounded">
             <FloatingLabelInput
               name="business_type"
+              label="Business Type"
               id="business_type"
               type="text"
               htmlFor="business_type"
@@ -88,6 +92,7 @@ const KYCForm = () => {
             />
             <FloatingLabelInput
               name="business_name"
+              label="Business Name"
               id="business_name"
               type="text"
               htmlFor="business_name"
@@ -95,6 +100,7 @@ const KYCForm = () => {
               onChange={handleChange}
             />
             <FloatingLabelInput
+             label="ID Number"
               name="id_number"
               id="id_number"
               type="text"
@@ -103,6 +109,7 @@ const KYCForm = () => {
               onChange={handleChange}
             />
             <FloatingLabelInput
+             label="ID Type"
               name="id_type"
               id="id_type"
               type="text"
@@ -111,6 +118,7 @@ const KYCForm = () => {
               onChange={handleChange}
             />
             <FloatingLabelInput
+             label="DOB"
               name="dob"
               id="dob"
               type="text"
@@ -118,8 +126,13 @@ const KYCForm = () => {
               value={kyc.dob}
               onChange={handleChange}
             />
-            <UploadComponent onFileChange={handleFileChange} />
+           <UploadComponent
+  onFileChange={handleFileChange}
+  buttonText="Select File"
+  supportedFormats={["JPEG", "PNG", "GIF"]}
+/>
             <FloatingLabelInput
+             label="Business Description"
               name="business_description"
               id="business_description"
               type="text"
@@ -128,6 +141,7 @@ const KYCForm = () => {
               onChange={handleChange}
             />
             <FloatingLabelInput
+             label="BVN NIN"
               name="bvn_nin"
               id="bvn_nin"
               type="text"

@@ -1,46 +1,31 @@
-import React, { FC, useState } from "react";
-import PropTypes from "prop-types";
+import { useState } from "react";
+import humanize from "@/util/utils";
+import { ErrorMessage, useField } from "formik";
+import clsx from 'clsx';
 import Image from "next/image";
 
-interface InputProps {
-  type: string;
-  name: string;
-  className: string;
-  label: string;
-  placeholder: string;
-  value: string;
-  onChange: (value: string) => void;
-  showPasswordToggle?: boolean;
-}
-
-const Input: FC<InputProps> = ({
-  type,
-  placeholder,
-  value,
-  onChange,
-  label,
-  className,
-  name,
-  showPasswordToggle = false,
-}) => {
+const Input = (props:any) => {
+  const { type, name,label,placeholder, showpasswordtoggle = false} = props;
+  const [field, meta] = useField(props);
   const [showPassword, setShowPassword] = useState(false);
 
-  const togglePasswordVisibility = (e:any) => {
+  const togglePasswordVisibility = (e: any) => {
     e.preventDefault()
     setShowPassword((prevState) => !prevState);
   };
 
   return (
-    <div className={className}>
-      <label>{label}</label>
+    <div className="appInput w-full">
+      {label ? <label>{label}</label> : ''}
       <input
-        type={showPassword && type === "password" ? "text" : type}
-        placeholder={placeholder}
-        value={value}
-        name={name}
-        onChange={(e:any) => onChange(e)}
+        {...field}
+        {...props}
+        type={showPassword && props.type === "password" ? "text" : props.type}
+        className={clsx(props.className, {
+          'input-error': meta.touched && meta.error,
+        })}
       />
-      {showPasswordToggle && type === "password" && (
+      {props.showpasswordtoggle && props.type === "password" && (
         <button onClick={togglePasswordVisibility}>
           <Image
             src={showPassword ? "/images/eye-close.svg" : "/images/eye-on.png"}
@@ -52,8 +37,10 @@ const Input: FC<InputProps> = ({
           />
         </button>
       )}
+      <ErrorMessage name={name}>
+        {(message) => <div className="error-message">{humanize(message)}</div>}
+      </ErrorMessage>
     </div>
   );
 };
-
 export default Input;

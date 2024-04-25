@@ -2,6 +2,7 @@ import React, { useState, ReactNode, Fragment } from "react";
 import Sidebar from "../dashboard/sidebar";
 import DashboardNavbar from "../dashboard/navbar";
 import SideBarMobile from "../dashboard/sidebar-mobile";
+import NoSSR from "../noSSR";
 
 interface DashboardLayoutProps {
   pageTitle: string;
@@ -16,7 +17,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 }) => {
   const [showSidebar, setShowSidebar] = useState(false);
   return (
-    <Fragment>
+    <NoSSR>
       <div className="min-h-screen">
         <DashboardNavbar pageTitle={pageTitle} icon={icon} />
         <SideBarMobile setter={setShowSidebar} />
@@ -25,7 +26,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           {children}
         </div>
       </div>
-    </Fragment>
+    </NoSSR>
   );
 };
 

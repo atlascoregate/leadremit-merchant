@@ -6,41 +6,29 @@ import Link from "next/link";
 import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
 import Notify from "@/util/notify";
+import { Form, Formik } from "formik";
+import * as Yup from 'yup';
+
 
 const ForgotPassword: React.FC = () => {
   const router = useRouter();
-  const { forgotPassword, forgotPasswordLoading } = useAuthentication();
-  const [user, setUser] = useState({
-    email: "",
-  });
+  const { forgotPassword } = useAuthentication();
 
-  const handleChange = async (e: any) => {
-    setUser({ ...user, [e.target.name]: e.target.value });
-  };
-
-
-  const handleSubmit = async (e: any) => {
-    e.preventDefault();
-    if (!user.email) {
-      Notify.error("Email are required.");
-      return;
-    }
+  const handleSubmit = async (values: any) => {
     const payload = {
-      email: user.email,
+      email: values.email,
     };
     try {
       const response = await forgotPassword(payload);
       Notify.success("Please provide the OTP sent to your email address");
-        router.push({
-          pathname: "/onboarding/otp",
-          query: { source: "forgot-password" }
-        });
-     
+      router.push({
+        pathname: "/onboarding/otp",
+        query: { source: "forgot-password" }
+      });
     } catch (error) {
-      console.error("Network Error:", error);
+      Notify.error((error as Error).message);
     }
   };
-
 
   return (
     <div className="flex w-full">
@@ -51,31 +39,40 @@ const ForgotPassword: React.FC = () => {
             Already have an account? <Link href="/onboarding/sign-in" className="span-font">Sign In</Link>
           </h6>
         </div>
-        <form className="mt-40" onSubmit={handleSubmit}>
-          <h1 className="h1-font">Relax, we have you covered.</h1>
-          <p className="forgot-e mt-1">
-            Provide your email address to reset the password.
-          </p>
-          <div className="mt-5">
-            <Input
-              name="email"
-              type="text"
-              className="appInput"
-              placeholder="Input your email in here"
-              value={user.email}
-              onChange={handleChange}
-              label="Email"
-            />
-          </div>
-          <div className="flex justify-center mt-5">
-            <Button
-              className="w-full text-center text-white mt-5 p-3 rounded sarepayBlue"
-              text="Send password reset email"
-              ariaLabel="Send password reset email"
-              onClick={handleSubmit}
-            />
-          </div>
-        </form>
+        <Formik
+          initialValues={{
+            email: "",
+          }}
+          validationSchema={Yup.object({
+            email: Yup.string().required(),
+          })}
+          onSubmit={handleSubmit}
+        >
+          {({ values, errors }) => (
+            <Form className="mt-40">
+              <h1 className="h1-font">Relax, we have you covered.</h1>
+              <p className="forgot-e mt-1">
+                Provide your email address to reset the password.
+              </p>
+              <div className="mt-5">
+                <Input
+                  name="email"
+                  type="text"
+                  className="appInput"
+                  placeholder="Input your email in here"
+                  label="Email"
+                />
+              </div>
+              <div className="flex justify-center mt-5">
+                <Button
+                  className="w-full text-center text-white mt-5 p-3 rounded sarepayBlue"
+                  text="Send password reset email"
+                  ariaLabel="Send password reset email"
+                />
+              </div>
+            </Form>
+          )}
+        </Formik>
         <div className="mt-5">
           <p className="text-center rem-font mt-5">
             Remember account password?
