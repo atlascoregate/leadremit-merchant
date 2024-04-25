@@ -1,5 +1,5 @@
-import React, { useEffect } from "react";
-import Layout from "@/components/layout/dashboard-layout";
+import React, { useEffect, useState } from "react";
+import DashboardLayout from "@/components/layout/dashboard-layout";
 import DashboardNavbar from "@/components/dashboard/navbar";
 import Table from "@/components/table";
 import Button from "@/components/button";
@@ -14,53 +14,31 @@ interface BusinessProps {
 
 const Business: React.FC<BusinessProps> = ({ title }) => {
   useAuthentication();
-  const { getKyc, getKycLoading } = useKyc();
+  const { getKyc, getKycLoading, userKyc } = useKyc();
+  const [show, setShow] = useState(false)
 
-  const data = [
-    {
-      id: 1,
-      img: (
-        <Image
-          src="/images/dropdown.svg"
-          alt="Dropdown-Img"
-          width={15}
-          height={15}
-          priority
-        />
-      ),
-      businessType: <p className="openSansBold text-sm">Starter Business</p>,
-      status: (
-        <div className="activeButton flex rounded p-1 w-28">
-          <Image
-            src="/images/active-ellipsis.svg"
-            alt="Active Ellipsis"
-            width={10}
-            height={10}
-            priority
-          />
-          <p className="ml-2 openSansLight text-xs">Active</p>
-        </div>
-      ),
-      note: <p className="openSansLight text-xs">Lorem Ipsum</p>,
-      document: <p className="openSansLight text-xs">Driver License</p>,
-    },
+  const columns = [
+    "",
+    "BUSINESS TYPE",
+    "STATUS",
+    "NOTE",
+    "DOCUMENT",
   ];
 
-  // const columns = [
-  //   { key: "img", title: "" },
-  //   { key: "businessType", title: "BUSINESS TYPE" },
-  //   { key: "status", title: "STATUS" },
-  //   { key: "note", title: "NOTE" },
-  //   { key: "document", title: "DOCUMENT" },
-  // ];
-
+  const dropDownColumns = [
+    "",
+    "BUSINESS NAME",
+    "CAC NUMBER",
+    "DOCUMENT TYPE",
+    "DOCUMENT",
+  ];
 
   useEffect(() => {
     getKyc()
-      },[])
+  }, [])
 
   return (
-    <Layout pageTitle="KYC Verification" icon="/images/dashboard/kyc-verification.svg">
+    <DashboardLayout pageTitle="KYC Verification" icon="/images/dashboard/kyc-verification.svg">
       <div>
         <div className="p-2 md:px-10 mt-20 md:mt-2">
           <div className="bg-white">
@@ -73,11 +51,68 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                   ariaLabel="Submit New Document"
                 /></Link>
             </div>
-            {/* <Table data={data} columns={columns} /> */}
+            <Table columns={columns} className="mt-7">
+              <tr key="1">
+                <td className="text-sm">  <Image
+                  src="/images/dashboard/kyc-dropdown.svg"
+                  alt="Active Ellipsis"
+                  width={20}
+                  height={20}
+                  onClick={() => setShow(prevShow => !prevShow)}
+                  priority
+                /></td>
+                <td className="text-sm">{userKyc?.BVN}</td>
+                <td className="text-sm">{userKyc?.BVN}</td>
+                <td className="text-sm">{userKyc?.BVN}</td>
+                <td className="text-sm">{userKyc?.BVN}</td>
+              </tr>
+
+            </Table>
+            {
+              show ? <div>
+                <Table columns={dropDownColumns} className="mt-7">
+                <tr key="1">
+                  <td className="text-sm">  <Image
+                    src="/images/dashboard/kyc-dropdown.svg"
+                    alt="Active Ellipsis"
+                    width={20}
+                    height={20}
+                    onClick={() => setShow(prevShow => !prevShow)}
+                    priority
+                  /></td>
+                  <td className="text-sm">{userKyc?.BVN}</td>
+                  <td className="text-sm">{userKyc?.BVN}</td>
+                  <td className="text-sm">{userKyc?.BVN}</td>
+                  <td className="text-sm">{userKyc?.BVN}</td>
+                </tr>
+
+              </Table>
+
+              <div>
+
+                <h3>Upload Type</h3>
+
+               <div className="flex">
+                <p>Upload</p>
+                <p>Upload</p>
+
+                <p>Upload</p>
+
+
+                <p>Upload</p>
+
+                </div>
+                </div>
+                
+                
+                
+                
+                 </div> : null
+            }
           </div>
         </div>
       </div>
-    </Layout>
+    </DashboardLayout>
   );
 };
 

@@ -36,9 +36,9 @@ const useKyc = create(
         const { data } = await getKyc();
         set((state) => ({
           ...state,
-         
+          userKyc: data[0].data,
         }));
-        return { data  };
+        return { userKyc: data[0].data };
       },
       getKycMethods: async (payload) => {
         set((state) => ({
