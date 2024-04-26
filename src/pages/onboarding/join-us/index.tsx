@@ -50,7 +50,6 @@ const JoinUsPage: React.FC = () => {
               </h6>
             </Link>
           </div>
-
           <div className="mt-10">
             <h1 className="h1-font">Join Us!</h1>
             <p className="otp-e mt-1">Choose the best account type for you</p>
@@ -66,7 +65,6 @@ const JoinUsPage: React.FC = () => {
                 businessType="starter"
                 onClick={() => router.push("/onboarding/join-us/starter")}
               />
-
               <BoxComponent
                 imageUrl1="/images/registered.svg"
                 headerText="Registered business account"
