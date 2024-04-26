@@ -8,7 +8,6 @@ import Link from "next/link";
 
 const SubAccountsForm = () => {
     const [value, setValue] = useState("");
-
     return (
         <Layout pageTitle="Form" icon="/images/dashboard/green-arrowback.svg">
             <div>
@@ -22,12 +21,12 @@ const SubAccountsForm = () => {
                             priority
                         />
                     </Link>
-
                     <div className="bg-white p-2 md:m-20  md:p-10 mt-10 rounded">
                         <div className="flex w-full">
                             <div className="w-1/2">
                                 <FloatingLabelInput
                                     name="Merchant Name"
+                                    label="Merchant Name"
                                     id="merchantName"
                                     type="text"
                                     htmlFor="merchantName"
@@ -38,6 +37,7 @@ const SubAccountsForm = () => {
                             <div className="w-1/2">
                                 <FloatingLabelInput
                                     name="Sub Account Mode"
+                                    label="Sub Account Mode"
                                     id="subAccountMode"
                                     type="text"
                                     htmlFor="subAccountMode"
@@ -48,6 +48,7 @@ const SubAccountsForm = () => {
                         </div>
                         <FloatingLabelInput
                             name="Contact Email"
+                            label="Contact Email"
                             id="contactEmail"
                             type="text"
                             htmlFor="contactEmail"
@@ -60,6 +61,7 @@ const SubAccountsForm = () => {
                                 <div className="w-1/2">
                                     <FloatingLabelInput
                                         name="Account Number"
+                                        label="Account Number"
                                         id="accountNumber"
                                         type="text"
                                         htmlFor="accountNumber"
@@ -70,6 +72,7 @@ const SubAccountsForm = () => {
                                 <div className="w-1/2">
                                     <FloatingLabelInput
                                         name="Bank"
+                                        label="Bank"
                                         id="bank"
                                         type="text"
                                         htmlFor="bank"
@@ -83,6 +86,7 @@ const SubAccountsForm = () => {
                                 <div className="w-1/2">
                                     <FloatingLabelInput
                                         name="Sub Account Name"
+                                        label="Sub Account Name"
                                         id="subAccountName"
                                         type="text"
                                         htmlFor="subAccountName"
@@ -93,6 +97,7 @@ const SubAccountsForm = () => {
                                 <div className="w-1/2">
                                     <FloatingLabelInput
                                         name="Percentage"
+                                        label="Percentage"
                                         id="description"
                                         type="text"
                                         htmlFor="description"
@@ -104,6 +109,7 @@ const SubAccountsForm = () => {
 
                             <FloatingLabelInput
                                 name="Message"
+                                label="Message"
                                 id="message"
                                 type="text"
                                 htmlFor="message"
