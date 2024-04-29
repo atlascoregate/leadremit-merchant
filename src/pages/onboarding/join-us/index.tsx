@@ -11,14 +11,11 @@ import UploadComponent from "@/components/upload-component";
 const JoinUsPage: React.FC = () => {
   const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [isNINModalOpen, setIsNINModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
   const openNINModal = () => setIsNINModalOpen(true);
   const closeNINModal = () => setIsNINModalOpen(false);
-  const openSuccessModal = () => setIsSuccessModalOpen(true);
-  const closeSuccessModal = () => setIsSuccessModalOpen(false);
   const handleFileChange = (file: File) => {
     console.log("Selected file:", file);
   };
@@ -157,21 +154,6 @@ const JoinUsPage: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
-      </Modal>
-
-      <Modal isOpen={isSuccessModalOpen} onClose={closeSuccessModal}>
-        <div className=" text-center">
-          <h1 className=" openSansBold text-lg mb-3">Success</h1>
-          <p className="text-sm openSansThin text-[#004262]">A Verification Email as been sent your email <br />
-            (lagudatemitayo2019@gmail.com)
-          </p>
-          <Button
-            className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
-            text="Sign In"
-            ariaLabel="Sign In Button"
-            onClick={() => router.push("/onboarding/sign-in")}
-          />
         </div>
       </Modal>
     </>
