@@ -22,6 +22,7 @@ const SignInPage: React.FC = () => {
     try {
       const response = await signIn(payload);
       Notify.success(response.message);
+      localStorage.setItem('user-email', values.email);
       router.push({
         pathname: "/onboarding/otp",
         query: { source: "sign-in" }
@@ -47,7 +48,10 @@ const SignInPage: React.FC = () => {
           }}
           validationSchema={Yup.object({
             email: Yup.string().required(),
-            password: Yup.string().required(),
+            password: Yup.string()
+            .required('Password is required')
+            .matches(/[A-Z]/, 'Password must contain at least one capital letter')
+            .matches(/@/, 'Password must contain @ symbol'),
           })}
           onSubmit={handleSubmit}
         >

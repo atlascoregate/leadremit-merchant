@@ -15,6 +15,7 @@ const OtpPage: React.FC = () => {
   const { verifyOtp, resendOtp , forgotPasswordOtp } = useAuthentication();
   const inputRefs = useRef<HTMLInputElement[]>([]);
   const { verify_reference } = useAuthentication()
+  const userEmail = localStorage.getItem('user-email');
 
   const handleChange = (index: number, value: string) => {
     if (!isNaN(Number(value)) && value !== "") {
@@ -99,7 +100,7 @@ const OtpPage: React.FC = () => {
           <p className="otp-e mt-1">
             We will send you one time password this email address.
           </p>
-          <h6 className="otp-email mt-1">( lagudatemitayo2019@gmail.com )</h6>
+          <h6 className="otp-email mt-1">({userEmail} )</h6>
           <form>
             <div className="flex mt-10 otpInput">
               {otp.map((digit, index) => (
