@@ -13,6 +13,8 @@ const RegisterPage: React.FC = () => {
   const router = useRouter();
   const { business } = router.query;
   const { signUp } = useAuthentication();
+  const phoneRegExp = /^[0-9]{1,11}$/;
+
 
   const handleSubmit = async (values: any) => {
     const payload = {
@@ -22,6 +24,7 @@ const RegisterPage: React.FC = () => {
       phone: values.phone,
       bvn: values.bvn,
       business_type: business,
+      registration_number: values.registration_number,
       password: values.password,
       password_confirmation: values.password_confirmation,
       agree_to_terms: true
@@ -29,6 +32,7 @@ const RegisterPage: React.FC = () => {
     try {
       const response = await signUp(payload);
       router.push("/onboarding/sign-in")
+      Notify.success("Account Creation Succesful")
     } catch (error) {
       Notify.error((error as Error).message)
     }
@@ -68,6 +72,7 @@ const RegisterPage: React.FC = () => {
             phone: "",
             bvn: "",
             business_type: "",
+            registration_number:"",
             password: "",
             password_confirmation: "",
             agree_to_terms: ""
@@ -76,10 +81,22 @@ const RegisterPage: React.FC = () => {
             lastname: Yup.string().required(),
             firstname: Yup.string().required(),
             email: Yup.string().required(),
-            phone: Yup.string().required(),
-            bvn: Yup.string().required(),
-            password: Yup.string().required(),
-            password_confirmation: Yup.string().required(),
+            phone: Yup.string()
+            .matches(phoneRegExp, 'Phone number must be up to 11 digits')
+            .required('Phone number is required'),
+            bvn: Yup.string()
+            .matches(phoneRegExp, 'BVN must be up to 11 digits')
+            .required('BVN is required'),
+            password: Yup.string()
+            .required('Password is required')
+            .matches(/[A-Z]/, 'Password must contain at least one capital letter')
+            .matches(/@/, 'Password must contain @ symbol')
+            .matches(/\d/, 'Password must contain at least one number'),
+            password_confirmation: Yup.string()
+            .required('Password is required')
+            .matches(/[A-Z]/, 'Password must contain at least one capital letter')
+            .matches(/@/, 'Password must contain @ symbol')
+            .matches(/\d/, 'Password must contain at least one number'),
           })}
           onSubmit={handleSubmit}
         >
@@ -127,6 +144,14 @@ const RegisterPage: React.FC = () => {
                   placeholder=""
                   label="BVN"
                 />
+                {
+                  business === "registered" ?  <Input
+                  name="registration_number"
+                  type="text"
+                  placeholder=""
+                  label="Registration Number"
+                /> : null
+                }
                 <Input
                   name="password"
                   type="password"

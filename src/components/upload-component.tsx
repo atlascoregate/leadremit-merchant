@@ -20,7 +20,7 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
   const fileInputRef = useRef(null);
 
   const handleButtonClick = () => {
-    fileInputRef?.current?.click();
+    // fileInputRef?.current?.click();
   };
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {

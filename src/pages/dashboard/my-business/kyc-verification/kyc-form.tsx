@@ -79,8 +79,8 @@ const KYCForm = () => {
             <div className="bg-white p-2 md:m-20  md:p-10 rounded">
               <div className="flex justify-between">
                 <FloatingLabelInput
-                  name="Business Type"
                   label="Business Type"
+                  name="business_type"
                   id="business_type"
                   type="text"
                   htmlFor="business_type"
@@ -88,8 +88,8 @@ const KYCForm = () => {
                   onChange={handleChange}
                 />
                 <FloatingLabelInput
-                  name="Business Description"
                   label="Business Description"
+                  name="business_description"
                   id="business_description"
                   type="text"
                   htmlFor="business_description"
@@ -137,15 +137,15 @@ const KYCForm = () => {
                   onChange={handleChange}
                 />
               </div>
-                <FloatingLabelInput
-                  label="Document Type"
-                  name="document_type"
-                  id="document_type"
-                  type="text"
-                  htmlFor="document_type"
-                  value={kyc.document_type}
-                  onChange={handleChange}
-                />
+              <FloatingLabelInput
+                label="Document Type"
+                name="document_type"
+                id="document_type"
+                type="text"
+                htmlFor="document_type"
+                value={kyc.document_type}
+                onChange={handleChange}
+              />
               <UploadComponent
                 onFileChange={handleFileChange}
                 buttonText="Select File"

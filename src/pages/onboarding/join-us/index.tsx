@@ -122,7 +122,7 @@ const JoinUsPage: React.FC = () => {
               </div>
             </div>
             <div className="mt-5">
-              <UploadComponent onFileChange={handleFileChange} />
+              {/* <UploadComponent onFileChange={handleFileChange} /> */}
             </div>
           </div>
         </div>
