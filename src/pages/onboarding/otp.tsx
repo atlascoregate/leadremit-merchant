@@ -15,7 +15,7 @@ const OtpPage: React.FC = () => {
   const { verifyOtp, resendOtp , forgotPasswordOtp } = useAuthentication();
   const inputRefs = useRef<HTMLInputElement[]>([]);
   const { verify_reference } = useAuthentication()
-  const userEmail = localStorage.getItem('user-email');
+  const userEmail = typeof window !== 'undefined' ? localStorage.getItem('user-email') : '';
 
   const handleChange = (index: number, value: string) => {
     if (!isNaN(Number(value)) && value !== "") {
