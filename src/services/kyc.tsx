@@ -14,7 +14,9 @@ export async function getKycMethods() {
 
 export async function createKyc(payload: any) {
   try {
-    const response = await api.post(`${baseUrl}/merchant/kyc/requests/store`, payload);
+    const response = await api.post(`${baseUrl}/merchant/kyc/requests/store`, payload,
+      { headers: { "Content-Type": "multipart/form-data" } }
+    );
     return response;
   } catch (error) {
     throw error;
@@ -23,7 +25,7 @@ export async function createKyc(payload: any) {
 
 export async function getKyc() {
   try {
-  
+
     const response = await api.get(`${baseUrl}/merchant/kyc/request`);
     return response;
   } catch (error) {
