@@ -14,7 +14,7 @@ type FloatingLabelInputProps = {
 
 const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({ name, label, id, type, htmlFor, value, onChange }) => {
   return (
-    <div className="relative">
+    <div className="relative w-full mr-2">
       <input
         name={name}
         type={type}
