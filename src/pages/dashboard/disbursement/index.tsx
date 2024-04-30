@@ -1,5 +1,5 @@
 import React from "react";
-import Layout from "../../components/layout/dashboard-layout";
+import Layout from "../../../components/layout/dashboard-layout";
 
 const Disbursement = () => {
   return (
