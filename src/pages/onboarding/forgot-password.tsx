@@ -65,9 +65,10 @@ const ForgotPassword: React.FC = () => {
               </div>
               <div className="flex justify-center mt-5">
                 <Button
-                  className="w-full text-center text-white mt-5 p-3 rounded sarepayBlue"
+                  className="!w-4/5 mt-5"
                   text="Send password reset email"
                   ariaLabel="Send password reset email"
+                  primary
                 />
               </div>
             </Form>

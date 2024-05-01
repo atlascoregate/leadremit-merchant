@@ -120,9 +120,10 @@ const SubAccountsForm = () => {
                         <Link href="/dashboard/my-business/sub-accounts/table">
                             <div className="flex justify-center w-full">
                                 <Button
-                                    className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
+                                    className="!w-4/5 mt-5"
                                     text="Create Merchant"
                                     ariaLabel="Create Merchant Button"
+                                    primary
                                 />
                             </div>
                         </Link>

@@ -408,19 +408,21 @@ const SubAccountsTable = () => {
 
                             </div>
 
-                            <div className="flex">
+                            <div className="flex gap-3">
                                 <Link href="/dashboard/my-business/sub-accounts/form">
                                     <Button
-                                        className="openSansLight text-white businessButton text-xs p-2 rounded"
                                         text="Add New Sub Account"
                                         ariaLabel="Add New Sub Account"
+                                        primary
+                                        medium
                                     />
                                 </Link>
                                 <Link href="/dashboard/my-business/sub-accounts/documentation">
                                     <Button
-                                        className="openSansLight text-white businessButton text-xs p-2 rounded"
                                         text="Documentation"
                                         ariaLabel="Documentation"
+                                        primary
+                                        medium
                                     /></Link>
                             </div>
                         </div>

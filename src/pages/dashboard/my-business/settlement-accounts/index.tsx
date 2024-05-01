@@ -77,9 +77,9 @@ const SettlementAccounts = () => {
                 <Button
                   ariaLabel="settlement button"
                   text="Add Settlement"
-                  className="!w-[191px] !h-10"
                   onClick={openModal}
                   primary
+                  medium
                 />
               </div>
               <Table columns={columns} className="mt-7">

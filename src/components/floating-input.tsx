@@ -34,7 +34,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   const hasError = errorMessage && formik.touched[name];
 
   return (
-    <div className="relative w-full mr-2">
+    <div className="relative w-full mr-2 pb-5">
       <input
         name={name}
         type={type}
@@ -42,7 +42,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
         value={value}
         onChange={onChange}
         onBlur={onBlur}
-        className={`mb-5 tracking-body-large w-full h-[60px] px-2 text-base text-gray-900 bg-transparent rounded-lg border-[1px] border-[#CAC4D0] focus:outline-none focus:border-[#6750A4] peer`}
+        className={`tracking-body-large w-full h-[60px] px-2 text-base text-gray-900 bg-transparent rounded-lg border-[1px] border-[#CAC4D0] focus:outline-none focus:border-[#6750A4] peer`}
         readOnly={readOnly}
         maxLength={maxLength}
         required
@@ -60,7 +60,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
 
       <div>
         {hasError && (
-          <span className="text-danger inline-block text-sm font-semibold pt-1">
+          <span className="text-danger inline-block text-sm font-medium pt-1">
             {typeof errorMessage === "string" && errorMessage}
           </span>
         )}

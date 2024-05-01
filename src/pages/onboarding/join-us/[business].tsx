@@ -175,8 +175,9 @@ const RegisterPage: React.FC = () => {
                 </div>
                 <div className="flex justify-center">
                   <Button
-                    className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue cursor-pointer"
+                    className="!w-4/5 mt-10"
                     text="Sign Up"
+                    primary
                     ariaLabel="Sign Up Button"
                   />
                 </div>
@@ -201,9 +202,10 @@ const RegisterPage: React.FC = () => {
           <p className="text-sm openSansThin text-[#004262]">A Verification Email as been sent your email
           </p>
           <Button
-            className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
+            className="!w-4/5 mt-5"
             text="Sign In"
             ariaLabel="Sign In Button"
+            primary
             onClick={() => router.push("/onboarding/sign-in")}
           />
         </div>

@@ -46,9 +46,10 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
               <h6 className="sarepayGreen openSansBold">You are verified</h6>
               <Link href="/dashboard/my-business/kyc-verification/kyc-form">
                 <Button
-                  className="openSansLight text-white businessButton text-xs p-2 rounded"
                   text="Submit New Document"
                   ariaLabel="Submit New Document"
+                  primary
+                  medium
                 /></Link>
             </div>
             <Table columns={columns} className="mt-7">

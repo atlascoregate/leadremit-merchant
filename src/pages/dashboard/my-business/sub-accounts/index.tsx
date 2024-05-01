@@ -25,9 +25,11 @@ const SubAccounts = () => {
           <div className="flex justify-center pt-5">
             <Link href="/dashboard/my-business/sub-accounts/form">
               <Button
-                className="openSansLight text-white businessButton text-xs p-4 rounded"
                 text="Add New Sub Account "
                 ariaLabel="Add New Sub Account"
+                className="mt-3"
+                primary
+                medium
               />
             </Link>
           </div>

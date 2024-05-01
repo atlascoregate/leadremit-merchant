@@ -11,8 +11,6 @@ import {
 } from "@/util/utils";
 import Card from "@/components/Card";
 import { dashboardAnalytics } from "@/util/mockData";
-import Select from "@/components/select";
-import Button from "@/components/button";
 import NoSSR from "../../components/noSSR";
 
 interface stateProps {
