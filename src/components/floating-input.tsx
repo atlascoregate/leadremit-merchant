@@ -34,7 +34,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   const hasError = errorMessage && formik.touched[name];
 
   return (
-    <div className="relative">
+    <div className="relative w-full mr-2">
       <input
         name={name}
         type={type}

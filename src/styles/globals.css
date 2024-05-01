@@ -321,10 +321,6 @@ body {
   font-family: "OpenSansLight";
 }
 
-.openSansLight {
-  font-family: "OpenSansLight";
-}
-
 .ralewayRegular {
   font-family: "RalewayRegular";
 }
@@ -558,7 +554,7 @@ body {
 
 /* Floating Input Style */
 
-.floatingInputContainer {
+/* .floatingInputContainer {
   position: relative;
   margin-bottom: 1rem;
 }
@@ -574,9 +570,9 @@ body {
 
 .floatingInput:focus {
   border-bottom-color: #007bff;
-}
+} */
 
-.floatingInputlabel {
+/* .floatingInputlabel {
   position: absolute;
   left: 0.5rem;
   top: 50%;
@@ -584,28 +580,33 @@ body {
   color: #777;
   transition: all 0.3s ease;
   pointer-events: none;
-}
+} */
 
-.floatingInput:focus+.floatingInputlabel,
+/* .floatingInput:focus+.floatingInputlabel,
 .floatingInput:not(:placeholder-shown)+.floatingInputlabel {
   top: 0.5rem;
   transform: translateY(-50%);
   font-size: 0.75rem;
   color: #007bff;
-}
+} */
 
 /* Upload Component Style */
 
 .upload-container {
   border: 2px dotted #ccc;
-  padding: 20px;
+  padding: 15px;
+}
+.uploadP{
+  color:#25213B66;
+}
+.uploadButton {
+ border:1px solid #164988B2;
+ color:#164988B2;
+ padding: 0.5rem;
+ border-radius: 5px;
 }
 
-.upload-button {
-  margin-bottom: 10px;
-}
-
-.upload-button label {
+/* .upload-button label {
   background-color: #007bff;
   color: #fff;
   border: none;
@@ -629,7 +630,7 @@ body {
   margin-left: 0.2rem;
   font-family: "OpenSansRegular";
   color: #0000ff;
-}
+} */
 
 .border-bottom {
   border: 1px solid #F5F8FA;
@@ -655,4 +656,3 @@ body {
   0% {transform: rotate(0deg);}
   100% {transform: rotate(360deg);}
 }
-
