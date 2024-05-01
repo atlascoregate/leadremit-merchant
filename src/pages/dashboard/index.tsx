@@ -144,7 +144,7 @@ const Home = () => {
                 }
                 onClick={toggleWalletBalance}
                 className="cursor-pointer"
-                alt="Image 1"
+                alt="Eye icons"
                 width={24}
                 height={24}
                 priority

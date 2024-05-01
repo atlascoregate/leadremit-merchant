@@ -9,8 +9,8 @@ interface Option {
 
 interface SelectProps {
   options: Option[];
-  value: string;
-  onChange: (event: ChangeEvent<HTMLSelectElement>) => void;
+  value?: string;
+  onChange?: (event: ChangeEvent<HTMLSelectElement>) => void;
 }
 
 const Select: React.FC<SelectProps> = ({ options, value, onChange }) => {
