@@ -18,7 +18,11 @@ const config: Config = {
       primary: "#164988",
       white: "#fff",
       black: "#000",
-      'grey-100': "#A0A0A0"
+      'grey-100': "#A0A0A0",
+      'grey-200': "#D9D9D9",
+      'grey-300': "#8C8C8C",
+      'danger': '#EB5757',
+      'disabled': '#eeeeee',
     },
   },
   plugins: [],

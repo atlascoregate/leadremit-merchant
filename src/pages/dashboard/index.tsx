@@ -11,8 +11,6 @@ import {
 } from "@/util/utils";
 import Card from "@/components/Card";
 import { dashboardAnalytics } from "@/util/mockData";
-import Select from "@/components/select";
-import Button from "@/components/button";
 import NoSSR from "../../components/noSSR";
 
 interface stateProps {
@@ -144,7 +142,7 @@ const Home = () => {
                 }
                 onClick={toggleWalletBalance}
                 className="cursor-pointer"
-                alt="Image 1"
+                alt="Eye icons"
                 width={24}
                 height={24}
                 priority

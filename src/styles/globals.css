@@ -552,31 +552,6 @@ body {
   border-radius: 8px;
 }
 
-.table {
-  width: 100%;
-}
-
-.table th,
-.table td {
-  padding: 15px;
-}
-
-.table td {
-  border-bottom: 1px solid #9499a1;
-}
-
-.table th {
-  background-color: #f5f8fa;
-}
-
-.table tr:nth-child(even) {
-  /* background-color: #f2f2f2; */
-}
-
-.businessButton {
-  background-color: #164988;
-}
-
 /* Floating Input Style */
 
 /* .floatingInputContainer {
@@ -656,3 +631,28 @@ body {
   font-family: "OpenSansRegular";
   color: #0000ff;
 } */
+
+.border-bottom {
+  border: 1px solid #F5F8FA;
+}
+
+.overlay {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.loader {
+  display: inline-block;
+  border: 5px solid #EA157F;
+  border-top: 5px solid #EA157F;
+  border-bottom: 5px solid #EA157F;
+  border-right: 5px solid #fff;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -7px;
+  animation: spin 1.5s linear infinite;
+}
+@keyframes spin {
+  0% {transform: rotate(0deg);}
+  100% {transform: rotate(360deg);}
+}

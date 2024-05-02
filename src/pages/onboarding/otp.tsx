@@ -124,9 +124,10 @@ const OtpPage: React.FC = () => {
             </div>
             <Link href="/">
               <Button
-                className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue cursor-pointer"
+                className="!w-4/5 mt-5"
                 text="Continue"
                 ariaLabel="Continue Button"
+                primary
                 onClick={handleSubmit}
               />
             </Link>

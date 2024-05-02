@@ -40,7 +40,7 @@ const Documentation = () => {
                         </pre>
                     </div>
 
-                    <Button className="text-center text-white mt-5 p-2 rounded sarepayBlue" text="Copy Code" ariaLabel="Copy Code" />
+                    <Button className="mt-5" text="Copy Code" ariaLabel="Copy Code" small primary />
                 </div>
 
                 <div className="m-5 lg:m-10 bg-white p-10 rounded mt-28 lg:mt-12">
@@ -85,7 +85,7 @@ const Documentation = () => {
                         </pre>
                     </div>
 
-                    <Button className="text-center text-white mt-5 p-2 rounded sarepayBlue" text="Copy Code" ariaLabel="Copy Code" />
+                    <Button className="mt-5" text="Copy Code" ariaLabel="Copy Code" small primary />
                 </div>
 
 
@@ -110,7 +110,7 @@ const Documentation = () => {
    curl_setopt($ch, CURLOPT_URL, 
     
     `} </pre>
-                    <Button className="text-center text-white mt-5 p-2 rounded sarepayBlue" text="Copy Code" ariaLabel="Copy Code" />
+                    <Button className="mt-5" text="Copy Code" ariaLabel="Copy Code" small primary />
                     </div>
                     <div className="mt-10 poppinsRegular">
                         <h1 className="text-xl">Successful Json Callback</h1>

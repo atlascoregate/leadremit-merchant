@@ -68,7 +68,7 @@ const BarChart: React.FC<Props> = ({ data, settlementBalance }) => {
         <Bar options={options} data={data} />
       </div>
 
-      <Button text="See all settlements" ariaLabel="Settlements button" className="mx-auto !w-[227px] my-[25px]" primary />
+      <Button text="See all settlements" ariaLabel="Settlements button" className="mx-auto my-[25px]" medium primary />
     </div>
   );
 };

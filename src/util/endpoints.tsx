@@ -4,9 +4,10 @@ export const apiEndpoints = {
         GET_TRANSACTIONS: "/merchant/dashboard/transactions",
         GET_SETTLEMENT_ACCOUNTS: "/merchant/settlements/accounts",
         ADD_SETTLEMENT_ACCOUNT: "/merchant/settlements/accounts/store",
-        GET_SETTLEMENT_HISTORY: "/merchant/settlements/history"
+        GET_SETTLEMENT_HISTORY: "/merchant/settlements/history",
     },
-    banks: {
-        GET_BANKS: "/utilities/banks"
+    bank: {
+        GET_BANKS: "/utilities/banks",
+        NAME_CHECK: "/utilities/verify-account"
     }
 }

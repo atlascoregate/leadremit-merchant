@@ -77,9 +77,10 @@ const SignInPage: React.FC = () => {
               </div>
               <div className="flex justify-center">
                 <Button
-                  className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue"
+                  className="!w-4/5 mt-5"
                   text="Sign In"
                   ariaLabel="Sign In Button"
+                  primary
                 />
               </div>
             </Form>

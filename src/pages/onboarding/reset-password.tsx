@@ -75,9 +75,10 @@ const ResetPasswordPage: React.FC = () => {
               />
               <div className="flex justify-center">
                 <Button
-                  className="w-4/5 text-center text-white mt-5 p-3 rounded sarepayBlue cursor-pointer"
+                  className="!w-4/5 mt-5"
                   text="Reset Password"
                   ariaLabel="Reset Password Button"
+                  primary
                 />
               </div>
             </Form>

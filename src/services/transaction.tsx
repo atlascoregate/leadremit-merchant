@@ -1,6 +1,12 @@
 import api from "@/util/api";
 import { apiEndpoints } from "@/util/endpoints";
 
+interface AddSettlementPayload {
+  bank_code: string;
+  account_number: string;
+  account_name: string;
+}
+
 export async function getWalletBalances() {
   try {
     const response = await api.get(
@@ -34,10 +40,10 @@ export async function getSettlementAccounts() {
   }
 }
 
-export async function addSettlementAccount() {
+export async function addSettlementAccount(payload: AddSettlementPayload) {
   try {
     const response = await api.post(
-      apiEndpoints.transaction.ADD_SETTLEMENT_ACCOUNT
+      apiEndpoints.transaction.ADD_SETTLEMENT_ACCOUNT, payload
     );
     return response;
   } catch (error) {
@@ -51,6 +57,28 @@ export async function getSettlementHistory() {
       apiEndpoints.transaction.GET_SETTLEMENT_HISTORY
     );
     return response.data.settlements;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function getSettlementBreakdown(id: string | string[] | undefined) {
+  try {
+    const response = await api.get(
+      `${apiEndpoints.transaction.GET_SETTLEMENT_HISTORY}/${id}`
+    );
+    return response.data.settlementRefs;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function getSettlementTransactions(settlementId: string | string[] | undefined, breakdownId: string | string[] | undefined) {
+  try {
+    const response = await api.get(
+      `${apiEndpoints.transaction.GET_SETTLEMENT_HISTORY}/${settlementId}/${breakdownId}/transactions`
+    );
+    return response.data.transactions;
   } catch (error) {
     throw error;
   }

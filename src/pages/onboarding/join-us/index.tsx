@@ -111,10 +111,10 @@ const JoinUsPage: React.FC = () => {
               <input type="text" name="nin" id="nin" className="block w-full text-gray-900 placeholder:text-gray-400 rounded-md bg-[#F4F6F9] p-[0.3rem]" placeholder="" />
               <div className="absolute inset-y-0 right-0 flex items-center">
                 <Button
-                  className="openSansLight text-white businessButton text-xs p-2 rounded"
                   text="Continue"
                   ariaLabel="Continue"
                   onClick={openModal}
+                  primary
                 />
               </div>
             </div>
@@ -146,10 +146,10 @@ const JoinUsPage: React.FC = () => {
                 <input type="text" name="nin" id="nin" className="block w-full text-gray-900 placeholder:text-gray-400 rounded-md bg-[#F4F6F9] p-[0.3rem]" placeholder="" />
                 <div className="absolute inset-y-0 right-0 flex items-center">
                   <Button
-                    className="openSansLight text-white businessButton text-xs p-2 rounded"
                     text="Continue"
                     ariaLabel="Continue"
-                    onClick={() => router.push("/onboarding/sign-in")}                  />
+                    primary
+                    onClick={() => router.push("/onboarding/sign-in")} />
                 </div>
               </div>
             </div>

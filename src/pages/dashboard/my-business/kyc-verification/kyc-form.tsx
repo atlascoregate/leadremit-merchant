@@ -47,7 +47,6 @@ const KYCForm = () => {
     try {
       const response = await createKyc(formData);
       if (response.ok) {
-
         const data = await response.json();
         Notify.success(data.message);
         router.push({
@@ -63,18 +62,21 @@ const KYCForm = () => {
   };
 
   return (
-    <Layout pageTitle="KYC Verification" icon="/images/dashboard/kyc-verification.svg">
+    <Layout
+      pageTitle="KYC Verification"
+      icon="/images/dashboard/kyc-verification.svg"
+    >
       <div>
         <div className="p-2 md:px-20 md:py-8 mt-20 md:mt-2">
-          <Link href="/dashboard/my-business/kyc-verification">
-            <Image
-              src="/images/dashboard/blue-arrowback.svg"
-              alt="Back Arrow"
-              width={50}
-              height={50}
-              priority
-            />
-          </Link>
+          <Image
+            src="/images/arrow-back.svg"
+            alt="Back Arrow"
+            className="cursor-pointer"
+            onClick={() => router.back()}
+            width={36}
+            height={36}
+            priority
+          />
           <form onSubmit={handleSubmit}>
             <div className="bg-white p-2 md:m-20  md:p-10 rounded">
               <div className="flex justify-between">
@@ -199,9 +201,10 @@ const KYCForm = () => {
               />
               <div className="flex justify-center">
                 <Button
-                  className="w-2/5 text-center text-white mt-5 p-4 rounded sarepayBlue"
+                  className="!w-2/5 mt-5"
                   text="Save"
                   ariaLabel="Save Button"
+                  primary
                 />
               </div>
             </div>
