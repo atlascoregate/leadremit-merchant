@@ -28,8 +28,8 @@ const Button: FC<ButtonProps> = ({
   return (
     <button
       type={type ? type : "submit"}
-      className={`flex justify-center items-center text-sm rounded-md cursor-pointer disabled:cursor-no-drop disabled:bg-disabled disabled:text-[#999] h-[60px] ${
-        (!medium || !small) && "w-full"
+      className={`flex justify-center items-center text-sm rounded-md cursor-pointer disabled:cursor-no-drop disabled:bg-disabled disabled:text-[#999] ${
+        (!medium && !small) && "w-full h-[60px]"
       } ${medium && "w-[200px] h-10"} ${small && "w-[100px] h-10"} ${primary && "text-white bg-primary"} ${
         plain && "text-primary border border-primary"
       } ${className}`}
