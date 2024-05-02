@@ -11,8 +11,8 @@ const DashboardNavbar = ({ pageTitle, icon }: ComponentProps) => {
   const { user } = useAuthentication();
 
   return (
-    <header className="fixed md:right-0 xl:left-[250px] bg-white w-full xl:w-auto">
-      <div className="h-auto flex px-6 py-3  items-center justify-between">
+    <header className="fixed md:right-0 xl:left-[250px] z-10 bg-white w-full xl:w-auto">
+      <div className="h-auto flex px-6 py-3 items-center justify-between">
         <div className="flex items-center gap-3">
           <Image
             src={icon}
