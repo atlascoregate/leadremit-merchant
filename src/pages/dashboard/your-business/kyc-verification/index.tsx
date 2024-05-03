@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import DashboardLayout from "@/components/layout/dashboard-layout";
-import DashboardNavbar from "@/components/dashboard/navbar";
 import Table from "@/components/table";
 import Button from "@/components/button";
 import Image from "next/image";
@@ -38,13 +37,13 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
   }, [])
 
   return (
-    <DashboardLayout pageTitle="KYC Verification" icon="/images/dashboard/kyc-verification.svg">
+    <DashboardLayout pageTitle="KYC Verification" icon="/images/dashboard/your-business/kyc-verification.svg">
       <div>
         <div className="p-2 md:px-10 mt-20 md:mt-2">
           <div className="bg-white">
             <div className="flex justify-between p-5">
               <h6 className="sarepayGreen openSansBold">You are verified</h6>
-              <Link href="/dashboard/my-business/kyc-verification/kyc-form">
+              <Link href="/dashboard/your-business/kyc-verification/kyc-form">
                 <Button
                   text="Submit New Document"
                   ariaLabel="Submit New Document"
@@ -55,7 +54,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
             <Table columns={columns} className="mt-7">
               <tr key="1">
                 <td className="text-sm">  <Image
-                  src="/images/dashboard/kyc-dropdown.svg"
+                  src="/images/dashboard/your-business/kyc-dropdown.svg"
                   alt="Active Ellipsis"
                   width={20}
                   height={20}
@@ -74,7 +73,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                 <Table columns={dropDownColumns} className="mt-7">
                 <tr key="1">
                   <td className="text-sm">  <Image
-                    src="/images/dashboard/kyc-dropdown.svg"
+                    src="/images/dashboard/your-business/kyc-dropdown.svg"
                     alt="Active Ellipsis"
                     width={20}
                     height={20}

@@ -82,7 +82,6 @@ const OtpPage: React.FC = () => {
     } catch (error) {
       Notify.error((error as Error).message)
     }
-
   };
   return (
     <div className="flex w-full">

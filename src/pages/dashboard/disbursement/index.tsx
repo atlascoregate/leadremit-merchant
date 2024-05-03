@@ -1,5 +1,6 @@
 import React, { useState, useEffect, ChangeEvent } from "react";
 import Button from "@/components/button";
+import Layout from "@/components/layout/dashboard-layout";
 import FloatingLabelInput from "@/components/floating-input";
 import { getBanks, performNameCheck } from "@/services/bank";
 import { postDisbursementAmount } from "@/services/disbursement";
@@ -109,7 +110,7 @@ const Disbursement: React.FC<DisbursementProps> = ({
   };
 
   return (
-   
+    <Layout pageTitle="Disbursement" icon="/images/dashboard/disbursement/disbursement.svg">
       <div className="mt-5">
         <form onSubmit={formik.handleSubmit}>
           <label className="text-sm">Select bank</label>
@@ -164,7 +165,7 @@ const Disbursement: React.FC<DisbursementProps> = ({
           />
         </form>
       </div>
-
+      </Layout>
   );
 };
 

@@ -2,13 +2,15 @@ import { create } from "zustand";
 import {
     getDisbursementHistory,
     postDisbursement,
-    verifyDisbursementOtp
+    verifyDisbursementOtp,
+    viewDisbursement
 } from "@/services/disbursement";
 
 const initialState = {
     getDisbursementHistoryLoading: false,
     postDisbursementLoading: false,
     verifyDisbursementOtp: false,
+    viewDisbursementLoading: false,
 };
 
 const useDisbursement = create(
@@ -66,12 +68,21 @@ const useDisbursement = create(
 
             };
         },
-
-
-
+        viewDisbursement: async (payload) => {
+            set((state) => ({
+                ...state,
+                viewDisbursementLoading: true,
+            }));
+            const { data, message } = await viewDisbursement(payload);
+            set((state) => ({
+                ...state,
+                disbursements_details: data.disbursement,
+            }));
+            return {
+                disbursements_details: data.disbursement,
+            };
+        },
     }),
-
-
 );
 
 

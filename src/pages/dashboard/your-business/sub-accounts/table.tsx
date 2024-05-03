@@ -409,7 +409,7 @@ const SubAccountsTable = () => {
                             </div>
 
                             <div className="flex gap-3">
-                                <Link href="/dashboard/my-business/sub-accounts/form">
+                                <Link href="/dashboard/your-business/sub-accounts/form">
                                     <Button
                                         text="Add New Sub Account"
                                         ariaLabel="Add New Sub Account"
@@ -417,7 +417,7 @@ const SubAccountsTable = () => {
                                         medium
                                     />
                                 </Link>
-                                <Link href="/dashboard/my-business/sub-accounts/documentation">
+                                <Link href="/dashboard/your-business/sub-accounts/documentation">
                                     <Button
                                         text="Documentation"
                                         ariaLabel="Documentation"

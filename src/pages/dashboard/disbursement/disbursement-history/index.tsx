@@ -1,16 +1,17 @@
-import React, { useState, useEffect, Fragment } from "react";
+import React, { useEffect, Fragment } from "react";
 import Layout from "@/components/layout/dashboard-layout";
 import Table from "@/components/table";
 import Image from "next/image";
 import Button from "@/components/button";
 import Card from "@/components/Card";
 import EmptyState from "@/components/EmptyState";
-import TableRow from "@/components/TableRow";
 import useDisbursement from "@/stores/useDisbursement";
+import { useRouter } from "next/router";
 
 
 const DisbursementHistory = () => {
-  const { getDisbursementHistory,getDisbursementHistoryLoading ,disbursements } = useDisbursement();
+  const { getDisbursementHistory, getDisbursementHistoryLoading, disbursements } = useDisbursement();
+  const router = useRouter();
 
   const columns = [
     "s/n",
@@ -22,16 +23,6 @@ const DisbursementHistory = () => {
     "created at",
     "action"
   ];
-  
-
-  const disbursementTableData = disbursements?.map((item:any) => ({
-    disbursement_id:item.reference,
-    amount:item.amount,
-    balance_before:item.balance_before,
-    current_balance:item.current_balance,
-    status:item.status,
-    created_at:item.created_at,
-  }))
 
   useEffect(() => {
     getDisbursementHistory()
@@ -43,12 +34,12 @@ const DisbursementHistory = () => {
         <h2 className="text-xl font-semibold">Manage Disbursement History</h2>
         <p className="text-sm pt-3 pb-5">
           Manage Disbursement History within your company
-        
+
         </p>
         <Card>
-          {getDisbursementHistoryLoading ? (
+          {getDisbursementHistoryLoading.isLoading ? (
             <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
-          ) : disbursements?.length !== 0 ? (
+          ) : getDisbursementHistoryLoading.transactions?.length !== 0 ? (
             <Fragment>
               <div className="flex justify-between pb-5">
                 <div className="relative">
@@ -59,6 +50,7 @@ const DisbursementHistory = () => {
                     placeholder="Search by status"
                     className="border-0 h-[40px] w-[392px] bg-[#F5F8FA] text-sm px-12 rounded-md"
                   />
+
                   <Image
                     src="/images/search.svg"
                     width={20}
@@ -83,17 +75,43 @@ const DisbursementHistory = () => {
                   />
                 </div>
               </div>
-
               <Table columns={columns} className="mt-7">
-                { disbursementTableData?.map((item: any, index: number) => (
-                  <TableRow key={index} item={item} numbering={index} hasAction />
+                {disbursements?.map((item: any, index: number) => (
+                  <tr key={index}>
+                    <td className="text-sm px-5 py-6">{index + 1}</td>
+                    <td className="text-sm px-5 py-6">{item.reference}</td>
+                    <td className="text-sm px-5 py-6">{item.amount}</td>
+                    <td className="text-sm px-5 py-6">{item.balance_before}</td>
+                    <td className="text-sm px-5 py-6">{item.current_balance}</td>
+                    <td className="text-sm px-5 py-6">{item.status}</td>
+                    <td className="text-sm px-5 py-6">{item.created_at}</td>
+                    <td
+                      className="text-sm px-5 py-6"
+                      onClick={() => {
+                        router.push(
+                          `/dashboard/disbursement/disbursement-history/${item.id}`
+                        );
+
+                      }
+                      }
+                    >
+                      <Image
+                        src="/images/eye-on-dark.svg"
+                        className="cursor-pointer"
+                        alt="Eye Icon"
+                        width={24}
+                        height={24}
+                        priority
+                      />
+                    </td>
+                  </tr>
                 ))}
               </Table>
             </Fragment>
           ) : (
             <EmptyState
-              title="No Disbursement History found"
-              subTitle="We couldn't find any disbursement history."
+              title="No Settlement History Breakdown"
+              subTitle="We couldn't find any settlement breakdown to this account"
               image="/images/history.svg"
             />
           )}

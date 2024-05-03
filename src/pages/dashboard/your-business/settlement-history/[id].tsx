@@ -55,7 +55,7 @@ const SettlementBreakdown = () => {
         <Image src="/images/arrow-back.svg" className="cursor-pointer" width={36} height={36} onClick={() => router.back()} alt="back icon" />
         <h2 className="text-xl pt-5 font-semibold">Manage Settlement Breakdown</h2>
         <p className="text-sm pt-3 pb-5">
-          Manage settlement breakdown within your company{" "}
+          Manage settlement breakdown within your company
         </p>
         <Card>
           {state.isLoading ? (
@@ -112,7 +112,7 @@ const SettlementBreakdown = () => {
                       className="text-sm px-5 py-6"
                       onClick={() => {
                         router.push(
-                          `/dashboard/my-business/settlement-history/transaction/${item.id}`
+                          `/dashboard/your-business/settlement-history/transaction/${item.id}`
                         );
                         setSettlementId(item.id);
                       }
