@@ -12,7 +12,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
 
   return (
     <Fragment>
-      <div className="overlay fixed top-0 left-0 w-full h-full"></div>
+      <div className="overlay fixed top-0 left-0 z-10 w-full h-full"></div>
       <div className="fixed inset-0 z-50 overflow-auto flex">
         <div className="relative p-8 bg-white w-[549px] m-auto flex-col flex rounded-xl">
           <button

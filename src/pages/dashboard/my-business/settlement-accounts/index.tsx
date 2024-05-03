@@ -46,17 +46,18 @@ const SettlementAccounts = () => {
   return (
     <Layout pageTitle="Settlement Accounts" icon="/images/dashboard/logout.svg">
       <div className="">
-        <h2 className="text-xl font-semibold">Manage Settlement Account</h2>
-        <p className="text-sm pt-3 pb-5">
-          Manage settlement account within your company{" "}
-        </p>
-        <Card>
-          {state.isLoading ? (
-            <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
-          ) : state.accounts.length !== 0 ? (
-            <Fragment>
+        {state.isLoading ? (
+          <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+        ) : state.accounts.length !== 0 ? (
+          <Fragment>
+            <h2 className="text-xl font-semibold">Manage Settlement Account</h2>
+            <p className="text-sm pt-3 pb-5">
+              Manage settlement account within your company{" "}
+            </p>
+
+            <Card>
               <div className="flex justify-between pb-5">
-                <div className={!isModalOpen ? "relative" : ""}>
+                <div className="relative">
                   <input
                     type="text"
                     id="searchInput"
@@ -87,27 +88,27 @@ const SettlementAccounts = () => {
                   <TableRow key={index} item={item} numbering={index} />
                 ))}
               </Table>
-            </Fragment>
-          ) : (
-            <EmptyState
-              title="No Settlement Accounts found"
-              subTitle="We couldn't find any settlement account to this account"
-              image="/images/send-envelope.svg"
-            >
-              <Button
-                text="Add Settlement Account"
-                ariaLabel="Add settlement button"
-                className="!w-[191px] !h-[48px]"
-                onClick={openModal}
-                primary
-              />
-            </EmptyState>
-          )}
-          <AddSettlementAccount
-            isModalOpen={isModalOpen}
-            closeModal={closeModal}
-          />
-        </Card>
+            </Card>
+          </Fragment>
+        ) : (
+          <EmptyState
+            title="No Settlement Accounts found"
+            subTitle="We couldn't find any settlement account to this account"
+            image="/images/send-envelope.svg"
+          >
+            <Button
+              text="Add Settlement Account"
+              ariaLabel="Add settlement button"
+              className="!w-[191px] !h-[48px]"
+              onClick={openModal}
+              primary
+            />
+          </EmptyState>
+        )}
+        <AddSettlementAccount
+          isModalOpen={isModalOpen}
+          closeModal={closeModal}
+        />
       </div>
     </Layout>
   );

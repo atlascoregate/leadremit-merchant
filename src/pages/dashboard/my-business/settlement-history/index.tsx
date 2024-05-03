@@ -42,15 +42,15 @@ const SettlementHistory = () => {
   return (
     <Layout pageTitle="Settlement History" icon="/images/dashboard/logout.svg">
       <div className="">
-        <h2 className="text-xl font-semibold">Manage Settlement History</h2>
-        <p className="text-sm pt-3 pb-5">
-          Manage settlement history within your company{" "}
-        </p>
-        <Card>
-          {state.isLoading ? (
-            <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
-          ) : state.transactions.length !== 0 ? (
-            <Fragment>
+        {state.isLoading ? (
+          <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+        ) : state.transactions.length !== 0 ? (
+          <Fragment>
+            <h2 className="text-xl font-semibold">Manage Settlement History</h2>
+            <p className="text-sm pt-3 pb-5">
+              Manage settlement history within your company{" "}
+            </p>
+            <Card>
               <div className="flex justify-between pb-5">
                 <div className="relative">
                   <input
@@ -88,18 +88,23 @@ const SettlementHistory = () => {
 
               <Table columns={columns} className="mt-7">
                 {state.transactions.map((item: any, index: number) => (
-                  <TableRow key={index} item={item} numbering={index} hasAction />
+                  <TableRow
+                    key={index}
+                    item={item}
+                    numbering={index}
+                    hasAction
+                  />
                 ))}
               </Table>
-            </Fragment>
-          ) : (
-            <EmptyState
-              title="No Settlement Accounts found"
-              subTitle="We couldn't find any settlement account to this account"
-              image="/images/history.svg"
-            />
-          )}
-        </Card>
+            </Card>
+          </Fragment>
+        ) : (
+          <EmptyState
+            title="No Settlement Accounts found"
+            subTitle="We couldn't find any settlement account to this account"
+            image="/images/history.svg"
+          />
+        )}
       </div>
     </Layout>
   );
