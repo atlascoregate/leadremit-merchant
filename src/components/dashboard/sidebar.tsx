@@ -1,7 +1,6 @@
 import React, { useState, useEffect, Fragment } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-
 import Image from "next/image";
 
 interface DashboardSidebarProps {
@@ -68,13 +67,13 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
         />
         <MenuItem
           name="Your Business"
-          route="/dashboard/my-business/kyc-verification"
+          route="/dashboard/your-business/kyc-verification"
           icon={<Image src="/images/dashboard/business.svg" alt="Image 1" className="menuImage" width={20} height={20} priority />}
         />
         <MenuItem
           name="Disbursement"
           route="/dashboard/disbursement/disbursement-history"
-          icon={<Image src="/images/dashboard/disbursement.svg" alt="Image 1" className="menuImage" width={20} height={20} priority />}
+          icon={<Image src="/images/dashboard/disbursement/disbursement.svg" alt="Image 1" className="menuImage" width={20} height={20} priority />}
         />
         <MenuItem
           name="Collections"
@@ -105,11 +104,11 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
         </div>
       </>
     );
-  
-    if (router.pathname.includes("/dashboard/my-business")) {
+
+    if (router.pathname.includes("/dashboard/your-business")) {
       return (
         <>
-          
+
 
           <div className="flex mt-10" onClick={navigateBack}>
             <Image
@@ -126,10 +125,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
 
           <MenuItem
             name="Kyc Verification"
-            route="/dashboard/my-business/kyc-verification"
+            route="/dashboard/your-business/kyc-verification"
             icon={
               <Image
-                src="/images/dashboard/kyc-verification.svg"
+                src="/images/dashboard/your-business/kyc-verification.svg"
                 alt="Kyc Verification"
                 className="menuDash"
                 width={20}
@@ -141,10 +140,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
 
           <MenuItem
             name="Webhook"
-            route="/dashboard/my-business/webhook"
+            route="/dashboard/your-business/webhook"
             icon={
               <Image
-                src="/images/dashboard/webhook.svg"
+                src="/images/dashboard/your-business/webhook.svg"
                 alt="Webhook"
                 className="menuDash"
                 width={20}
@@ -155,10 +154,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
           />
           <MenuItem
             name="Sub Accounts"
-            route="/dashboard/my-business/sub-accounts"
+            route="/dashboard/your-business/sub-accounts"
             icon={
               <Image
-                src="/images/dashboard/sub-accounts.svg"
+                src="/images/dashboard/your-business/sub-accounts.svg"
                 alt="Sub Accounts"
                 className="menuDash"
                 width={20}
@@ -169,10 +168,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
           />
           <MenuItem
             name="Settlements Accounts"
-            route="/dashboard/my-business/settlement-accounts"
+            route="/dashboard/your-business/settlement-accounts"
             icon={
               <Image
-                src="/images/dashboard/settlement-accounts.svg"
+                src="/images/dashboard/your-business/settlement-accounts.svg"
                 alt="Settlements Accounts"
                 className="menuDash"
                 width={20}
@@ -183,10 +182,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
           />
           <MenuItem
             name="Settlements History"
-            route="/dashboard/my-business/settlement-history"
+            route="/dashboard/your-business/settlement-history"
             icon={
               <Image
-                src="/images/dashboard/settlement-history.svg"
+                src="/images/dashboard/your-business/settlement-history.svg"
                 alt="Settlements History"
                 className="menuDash"
                 width={20}
@@ -195,31 +194,45 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               />
             }
           />
-        
-
-
-
         </>
       );
     } else if (router.pathname.includes("/dashboard/disbursement")) {
       return (
         <>
-         
+
           <div className="flex mt-10" onClick={navigateBack}>
             <Image src="/images/arrow-back.svg" alt="arrow-back" width={5} height={5} priority />
             <p className="ml-3 openSansRegular sarepayAsh text-sm cursor-pointer">Main Menu</p>
           </div>
           <h1 className="mt-12 text-white openSansBold">Disbursement History</h1>
-          <MenuItem name="Disbursement History" route="/dashboard/disbursement/disbursement-history" icon={<Image src="/images/dashboard/disbursement-history.svg" alt="Disbursement History" className="menuDash" width={20} height={20} priority />} />
-          <MenuItem name="Disbursement" route="/dashboard/disbursement" icon={<Image src="/images/dashboard/disbursement-img.svg" alt="Disbursement" className="menuDash" width={20} height={20} priority />} />
+          <MenuItem name="Disbursement History" route="/dashboard/disbursement/disbursement-history" icon={<Image src="/images/dashboard/disbursement/disbursement-history.svg" alt="Disbursement History" className="menuDash" width={20} height={20} priority />} />
+          <MenuItem name="Disbursement" route="/dashboard/disbursement" icon={<Image src="/images/dashboard/disbursement/disbursement-img.svg" alt="Disbursement" className="menuDash" width={20} height={20} priority />} />
         </>
       );
-    } else {
-     
+    } else if (router.pathname.includes("/dashboard/collections")) {
+      return (
+        <>
+
+          <div className="flex mt-10" onClick={navigateBack}>
+            <Image src="/images/arrow-back.svg" alt="arrow-back" width={5} height={5} priority />
+            <p className="ml-3 openSansRegular sarepayAsh text-sm cursor-pointer">Main Menu</p>
+          </div>
+          <h1 className="mt-12 text-white openSansBold">Collections</h1>
+          <MenuItem name="Collection History" route="/dashboard/collections" icon={<Image src="/images/dashboard/collections/collection-history.svg" alt="Collection History" className="menuDash" width={20} height={20} priority />} />
+          <MenuItem name="Virtual Accounts" route="/dashboard/collections/virtual-accounts" icon={<Image src="/images/dashboard/collections/virtual-accounts.svg" alt="Virtual Accounts" className="menuDash" width={20} height={20} priority />} />
+          <MenuItem name="Payment Links" route="/dashboard/collections/payment-links" icon={<Image src="/images/dashboard/collections/payment-links.svg" alt="Payment Links" className="menuDash" width={20} height={20} priority />} />
+          <MenuItem name="Invoice" route="/dashboard/collections/invoice" icon={<Image src="/images/dashboard/collections/invoice.svg" alt="Invoice" className="menuDash" width={20} height={20} priority />} />
+          <MenuItem name="Payment Mandate" route="/dashboard/collections/payment-mandate" icon={<Image src="/images/dashboard/collections/payment-mandate.svg" alt="Payment Mandate" className="menuDash" width={20} height={20} priority />} />
+        </>
+      );
+    }
+
+    else {
+
       return commonMenu;
     }
   };
-  
+
 
   return (
     <Fragment>

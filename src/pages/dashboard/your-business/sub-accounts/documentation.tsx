@@ -1,6 +1,5 @@
 import React from "react";
 import Layout from "@/components/layout/dashboard-layout";
-import Checkbox from "@/components/checkbox";
 import Image from "next/image";
 import Button from "@/components/button";
 import TabComponent from "@/components/tab-component";

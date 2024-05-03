@@ -50,7 +50,7 @@ const KYCForm = () => {
         const data = await response.json();
         Notify.success(data.message);
         router.push({
-          pathname: "/dashboard/my-business/kyc-verification",
+          pathname: "/dashboard/your-business/kyc-verification",
         });
       } else {
         const errorData = await response.json();
@@ -64,7 +64,7 @@ const KYCForm = () => {
   return (
     <Layout
       pageTitle="KYC Verification"
-      icon="/images/dashboard/kyc-verification.svg"
+      icon="/images/dashboard/your-business/kyc-verification.svg"
     >
       <div>
         <div className="p-2 md:px-20 md:py-8 mt-20 md:mt-2">

@@ -23,7 +23,7 @@ const TableRow: React.FC<TableProps> = ({ numbering, item, hasAction }) => {
         <td
           className="text-sm px-5 py-6"
           onClick={() =>
-            router.push(`/dashboard/my-business/settlement-history/${item.id}`)
+            router.push(`/dashboard/your-business/settlement-history/${item.id}`)
           }
         >
           <Image

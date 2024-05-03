@@ -6,10 +6,9 @@ import Link from "next/link";
 
 const SubAccounts = () => {
   return (
-    <Layout pageTitle="Sub Accounts" icon="/images/dashboard/sub-accounts.svg">
+    <Layout pageTitle="Sub Accounts" icon="/images/dashboard/your-business/sub-accounts.svg">
       <div>
         <div className="lg:m-24 bg-white rounded lg:py-24 mt-28 m-2 p-6">
-
           <div className="flex justify-center">
             <Image
               src="/images/dashboard/coin.svg"
@@ -23,7 +22,7 @@ const SubAccounts = () => {
           <h6 className="text-center pt-5 openSansBold">No Sub Account Found</h6>
           <p className="text-center pt-2 openSansRegular text-sm">We couldnt find any sub account to this account</p>
           <div className="flex justify-center pt-5">
-            <Link href="/dashboard/my-business/sub-accounts/form">
+            <Link href="/dashboard/your-business/sub-accounts/form">
               <Button
                 text="Add New Sub Account "
                 ariaLabel="Add New Sub Account"

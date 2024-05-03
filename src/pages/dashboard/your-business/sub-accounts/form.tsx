@@ -12,7 +12,7 @@ const SubAccountsForm = () => {
         <Layout pageTitle="Form" icon="/images/dashboard/green-arrowback.svg">
             <div>
                 <div className="p-2 md:px-20 md:py-8 mt-20 md:mt-2">
-                    <Link href="/dashboard/my-business/kyc-verification">
+                    <Link href="/dashboard/your-business/kyc-verification">
                         <Image
                             src="/images/dashboard/green-arrowback.svg"
                             alt="Back Arrow"
@@ -117,7 +117,7 @@ const SubAccountsForm = () => {
                                 onChange={({ target }) => setValue(target.value)}
                             />
                         </div>
-                        <Link href="/dashboard/my-business/sub-accounts/table">
+                        <Link href="/dashboard/your-business/sub-accounts/table">
                             <div className="flex justify-center w-full">
                                 <Button
                                     className="!w-4/5 mt-5"
