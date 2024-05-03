@@ -25,7 +25,6 @@ export async function createKyc(payload: any) {
 
 export async function getKyc() {
   try {
-
     const response = await api.get(`${baseUrl}/merchant/kyc/request`);
     return response;
   } catch (error) {

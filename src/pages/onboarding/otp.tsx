@@ -5,8 +5,6 @@ import Link from "next/link";
 import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
 import Notify from "@/util/notify";
-import { forgotPasswordOtp } from "@/services/authentication";
-
 
 const OtpPage: React.FC = () => {
   const router = useRouter();

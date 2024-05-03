@@ -1,0 +1,31 @@
+import api from "@/util/api";
+import env from "@/config/env";
+
+const { baseUrl } = env;
+
+export async function getDisbursementHistory() {
+    try {
+      const response = await api.get(`${baseUrl}/merchant/disbursements`);
+      return response;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  export async function postDisbursementAmount(payload: any) {
+    try {
+      const response = await api.post('/merchant/disbursements/interbank', payload);
+      return response;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  export async function verifyDisbursementOtp(payload: any) {
+    try {
+      const response = await api.post(`/merchant/disbursements/interbank/complete`, payload);
+      return response;
+    } catch (error) {
+      throw error;
+    }
+  }

@@ -51,7 +51,7 @@ const SignInPage: React.FC = () => {
             password: Yup.string()
             .required('Password is required')
             .matches(/[A-Z]/, 'Password must contain at least one capital letter')
-            .matches(/@/, 'Password must contain @ symbol'),
+            // .matches(/@/, 'Password must contain @ symbol'),
           })}
           onSubmit={handleSubmit}
         >
