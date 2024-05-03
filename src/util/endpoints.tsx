@@ -6,6 +6,9 @@ export const apiEndpoints = {
         ADD_SETTLEMENT_ACCOUNT: "/merchant/settlements/accounts/store",
         GET_SETTLEMENT_HISTORY: "/merchant/settlements/history",
     },
+    disbursement:{
+        GET_DISBURSEMENT_HISTORY:"/merchant/disbursements"
+    },
     bank: {
         GET_BANKS: "/utilities/banks",
         NAME_CHECK: "/utilities/verify-account"

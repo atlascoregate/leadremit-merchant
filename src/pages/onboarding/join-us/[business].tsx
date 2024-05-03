@@ -20,7 +20,6 @@ const RegisterPage: React.FC = () => {
   const closeSuccessModal = () => setIsSuccessModalOpen(false);
   const userEmail = typeof window !== 'undefined' ? localStorage.getItem('user-email') : '';
 
-
   const handleSubmit = async (values: any) => {
     const payload = {
       lastname: values.lastname,
@@ -101,7 +100,7 @@ const RegisterPage: React.FC = () => {
               password_confirmation: Yup.string()
                 .required('Password is required')
                 .matches(/[A-Z]/, 'Password must contain at least one capital letter')
-                .matches(/@/, 'Password must contain @ symbol')
+                // .matches(/@/, 'Password must contain @ symbol')
                 .matches(/\d/, 'Password must contain at least one number'),
             })}
             onSubmit={handleSubmit}
