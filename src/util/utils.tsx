@@ -1,3 +1,5 @@
+import Notify from "./notify";
+
 export const capitalizeFirstLetter = (word: string) => {
     if (word?.length === 0) {
       return word;
@@ -22,3 +24,23 @@ export const numberWithCommas = (number: string | number | undefined) => {
 export default function humanize(str:string) {
   return str.replace(/[-_]/g, " ");
 }
+
+export const copyToClipboard = async (text: string) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    Notify.success("Copied!");
+  } catch (error) {
+    console.error("Unable to copy text to clipboard:", error);
+  }
+};
+
+export const colorText = (element: any, hasBackground: boolean = true) => {
+  let style = "";
+
+  if (element == 1) {
+    style = `text-success ${hasBackground && "bg-[#E9F7EF]"}`;
+  } else {
+    style = "text-danger";
+  }
+  return style;
+};

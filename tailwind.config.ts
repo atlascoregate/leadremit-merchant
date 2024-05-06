@@ -23,6 +23,7 @@ const config: Config = {
       'grey-300': "#8C8C8C",
       'danger': '#EB5757',
       'disabled': '#eeeeee',
+      'success': '#27AE60',
     },
   },
   plugins: [],

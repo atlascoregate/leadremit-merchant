@@ -1,7 +1,6 @@
 import { ChangeEvent, FocusEvent } from "react";
 import { FormikProps } from "formik";
 
-
 type FloatingLabelInputProps = {
   name: string;
   label: string;
@@ -14,6 +13,7 @@ type FloatingLabelInputProps = {
   readOnly?: boolean;
   formik?: FormikProps<any>;
   maxLength?: number | undefined;
+  tooltip?: string | undefined;
 };
 
 const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
@@ -27,9 +27,9 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   onBlur,
   readOnly,
   formik,
-  maxLength
+  maxLength,
+  tooltip,
 }) => {
-
   const errorMessage = formik && name && formik.errors[name];
   const hasError = errorMessage && formik.touched[name];
 
@@ -58,6 +58,11 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
         {label}
       </label>
 
+      {tooltip && (
+        <span className="text-xs text-[#797979] inline-block pt-2">
+          {tooltip}
+        </span>
+      )}
       <div>
         {hasError && (
           <span className="text-danger inline-block text-sm font-medium pt-1">
