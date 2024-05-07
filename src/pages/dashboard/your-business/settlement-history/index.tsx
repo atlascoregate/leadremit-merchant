@@ -7,16 +7,20 @@ import Card from "@/components/Card";
 import EmptyState from "@/components/EmptyState";
 import TableRow from "@/components/TableRow";
 import { getSettlementHistory } from "@/services/transaction";
+import Dropdown from "@/components/Dropdown";
+import Filter from "@/components/Filter";
 
 interface HistoryProps {
   transactions: any[];
   isLoading: boolean;
+  showFilter: boolean;
 }
 
 const SettlementHistory = () => {
   const [state, setState] = useState<HistoryProps>({
     transactions: [],
     isLoading: true,
+    showFilter: false,
   });
 
   useEffect(() => {
@@ -74,6 +78,9 @@ const SettlementHistory = () => {
                   <Button
                     ariaLabel="Filter button"
                     text="Filter"
+                    onClick={() =>
+                      setState({ ...state, showFilter: !state.showFilter })
+                    }
                     className="!w-24 !h-10"
                     plain
                   />
@@ -84,6 +91,12 @@ const SettlementHistory = () => {
                     plain
                   />
                 </div>
+              </div>
+
+              <div className="flex justify-end">
+                <Dropdown onOpen={state.showFilter}>
+                  <Filter />
+                </Dropdown>
               </div>
 
               <Table columns={columns} className="mt-7">

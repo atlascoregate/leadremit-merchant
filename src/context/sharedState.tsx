@@ -25,11 +25,11 @@ const SharedState: React.FC<{ children: ReactNode }> = ({ children }) => {
         ...prevState,
         selectedItem: item,
       })),
-      setSettlementId: (id: any) =>
-        setSharedState((prevState) => ({
-          ...prevState,
-          settlementId: id,
-        })),
+    setSettlementId: (id: any) =>
+      setSharedState((prevState) => ({
+        ...prevState,
+        settlementId: id,
+      })),
   };
 
   const [sharedState, setSharedState] = useState<SharedState>(initialState);
