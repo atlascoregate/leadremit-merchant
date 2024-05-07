@@ -72,7 +72,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
         />
         <MenuItem
           name="Disbursement"
-          route="/dashboard/disbursement/disbursement-history"
+          route="/dashboard/disbursement"
           icon={<Image src="/images/dashboard/disbursement/disbursement.svg" alt="Image 1" className="menuImage" width={20} height={20} priority />}
         />
         <MenuItem
@@ -205,8 +205,8 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
             <p className="ml-3 openSansRegular sarepayAsh text-sm cursor-pointer">Main Menu</p>
           </div>
           <h1 className="mt-12 text-white openSansBold">Disbursement History</h1>
-          <MenuItem name="Disbursement History" route="/dashboard/disbursement/disbursement-history" icon={<Image src="/images/dashboard/disbursement/disbursement-history.svg" alt="Disbursement History" className="menuDash" width={20} height={20} priority />} />
-          <MenuItem name="Disbursement" route="/dashboard/disbursement" icon={<Image src="/images/dashboard/disbursement/disbursement-img.svg" alt="Disbursement" className="menuDash" width={20} height={20} priority />} />
+          <MenuItem name="Disbursement History" route="/dashboard/disbursement" icon={<Image src="/images/dashboard/disbursement/disbursement-history.svg" alt="Disbursement History" className="menuDash" width={20} height={20} priority />} />
+          <MenuItem name="Disbursement" route="/dashboard/disbursement/disburse" icon={<Image src="/images/dashboard/disbursement/disbursement-img.svg" alt="Disbursement" className="menuDash" width={20} height={20} priority />} />
         </>
       );
     } else if (router.pathname.includes("/dashboard/collections")) {

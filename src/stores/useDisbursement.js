@@ -16,13 +16,13 @@ const initialState = {
 const useDisbursement = create(
     (set, get) => ({
         ...initialState,
-        getDisbursementHistory: async () => {
+        getDisbursementHistory: async (filter) => {
             set((state) => ({
                 ...state,
                 getDisbursementHistoryLoading: true
             }));
             try {
-                const { data, message } = await getDisbursementHistory();
+                const { data, message } = await getDisbursementHistory(filter);
                 set((state) => ({
                     ...state,
                     disbursements: data.disbursements,

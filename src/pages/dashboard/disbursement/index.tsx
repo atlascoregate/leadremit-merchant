@@ -1,172 +1,128 @@
-import React, { useState, useEffect, ChangeEvent } from "react";
-import Button from "@/components/button";
+import React, { useEffect, Fragment, useState } from "react";
 import Layout from "@/components/layout/dashboard-layout";
-import FloatingLabelInput from "@/components/floating-input";
-import { getBanks, performNameCheck } from "@/services/bank";
-import { postDisbursementAmount } from "@/services/disbursement";
-import Notify from "@/util/notify";
-import { useFormik } from "formik";
-import * as Yup from "yup";
+import Table from "@/components/table";
+import Image from "next/image";
+import Button from "@/components/button";
+import Card from "@/components/Card";
+import EmptyState from "@/components/EmptyState";
+import useDisbursement from "@/stores/useDisbursement";
 import { useRouter } from "next/router";
 
-interface DisbursementProps {
-  isModalOpen: boolean;
-  closeModal: () => void;
-}
 
-interface StateProps {
-  amount: string;
-  banks: [];
-  selectedOption: string;
-  accountName: string;
-}
-
-const Disbursement: React.FC<DisbursementProps> = ({
-  isModalOpen,
-  closeModal,
-}) => {
+const DisbursementHistory = () => {
+  const { getDisbursementHistory, getDisbursementHistoryLoading, disbursements } = useDisbursement();
+  const [search, setSearch] = useState("")
   const router = useRouter();
-  const formik = useFormik({
-    initialValues: {
-      accountNumber: "",
-      accountName: "",
-      amount: "",
-    },
-    validationSchema: Yup.object().shape({
-      accountNumber: Yup.string().required("Account number is required!").min(10, "Account number must be 10 digits"),
-      accountName: Yup.string().required("Account name is required!"),
-    }),
-
-    validateOnMount: true,
-
-    onSubmit: async () => {
-      postDisbursement();
-    },
-  });
-
-  const [state, setState] = useState<StateProps>({
-    banks: [],
-    selectedOption: "",
-    accountName: "",
-    amount:"",
-  });
-
-  const accountNumber = formik.values.accountNumber;
+  const handleChange = (e: any) => {
+    setSearch(e.target.value);
+  };
+  const columns = [
+    "s/n",
+    "disbursement id",
+    "amount",
+    "balance before",
+    "current balance",
+    "status",
+    "created at",
+    "action"
+  ];
 
   useEffect(() => {
-    fetchBanks();
-  }, []);
-
-  useEffect(() => {
-    if (accountNumber.length === 10) {
-      nameCheck();
-    }
-  }, [accountNumber]);
-
-  const fetchBanks = async () => {
-    const banks = await getBanks();
-    setState({ ...state, banks });
-  };
-
-  const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
-    const { value } = e.target;
-    setState({ ...state, selectedOption: value });
-  };
-
-  const postDisbursement = async () => {
-    const payload = {
-      amount: formik.values.amount,
-      bank_code: state.selectedOption,
-      account_number: formik.values.accountNumber,
-      account_name: formik.values.accountName,
-    };
-    try {
-      const response = await postDisbursementAmount(payload);
-      // @ts-ignore
-      Notify.success(response.message);
-      router.push({
-        pathname: "/dashboard/disbursement/interbank-otp",
-    });
-     
-    } catch (error) {
-      
-      console.log(error);
-      Notify.error("Error creating settlement account");
-    }
-  };
-
-  const nameCheck = async () => {
-    const payload = {
-      bank_code: state.selectedOption,
-      account_number: accountNumber,
-    };
-    try {
-      const accountName = await performNameCheck(payload);
-      formik.setFieldValue("accountName", accountName);
-    } catch (error: any) {
-      console.log(error);
-      Notify.error(error.message);
-    }
-  };
+    getDisbursementHistory({search})
+  }, [search])
 
   return (
-    <Layout pageTitle="Disbursement" icon="/images/dashboard/disbursement/disbursement.svg">
-      <div className="mt-5">
-        <form onSubmit={formik.handleSubmit}>
-          <label className="text-sm">Select bank</label>
-          <select
-            className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
-            onChange={handleChange}
-          >
-            <option disabled defaultValue="Select bank">
-              Select bank
-            </option>
-            {state.banks.map((bank: any, index) => (
-              <option key={index} value={bank.code}>
-                {bank.name}
-              </option>
-            ))}
-          </select>
-          <FloatingLabelInput
-            label="Account number"
-            id="accountNumber"
-            type="text"
-            htmlFor="accountNumber"
-            formik={formik}
-            maxLength={10}
-            {...formik.getFieldProps("accountNumber")}
-          />
+    <Layout pageTitle="Disbursement History" icon="/images/dashboard/logout.svg">
+      <div className="">
+        <h2 className="text-xl font-semibold">Manage Disbursement History</h2>
+        <p className="text-sm pt-3 pb-5">
+          Manage Disbursement History within your company
 
-          <FloatingLabelInput
-            label="Account name"
-            id="accountName"
-            type="text"
-            htmlFor="accountName"
-            formik={formik}
-            {...formik.getFieldProps("accountName")}
-            readOnly
-          />
-            <FloatingLabelInput
-              label="Amount"
-              id="amount"
-              type="text"
-              htmlFor="amount"
-              formik={formik}
-              maxLength={10}
-              {...formik.getFieldProps("amount")}
+        </p>
+        <Card>
+          {getDisbursementHistoryLoading.isLoading ? (
+            <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+          ) : getDisbursementHistoryLoading.transactions?.length !== 0 ? (
+            <Fragment>
+              <div className="flex justify-between pb-5">
+                <div className="relative">
+                  <input
+                    type="text"
+                    id="searchInput"
+                    name="searchInput"
+                    placeholder="Search by status"
+                    onChange={handleChange}
+                    className="border-0 h-[40px] w-[392px] bg-[#F5F8FA] text-sm px-12 rounded-md"
+                  />
+
+                  <Image
+                    src="/images/search.svg"
+                    width={20}
+                    height={20}
+                    alt="Search Icon"
+                    className="absolute top-[10px] left-3"
+                  />
+                </div>
+
+                <div className="flex gap-3">
+                  <Button
+                    ariaLabel="Filter button"
+                    text="Filter"
+                    className="!w-24 !h-10"
+                    plain
+                  />
+                  <Button
+                    ariaLabel="Export button"
+                    text="Export"
+                    className="!w-24 !h-10"
+                    plain
+                  />
+                </div>
+              </div>
+              <Table columns={columns} className="mt-7">
+                {disbursements?.map((item: any, index: number) => (
+                  <tr key={index}>
+                    <td className="text-sm px-5 py-6">{index + 1}</td>
+                    <td className="text-sm px-5 py-6">{item.reference}</td>
+                    <td className="text-sm px-5 py-6">{item.amount}</td>
+                    <td className="text-sm px-5 py-6">{item.balance_before}</td>
+                    <td className="text-sm px-5 py-6">{item.current_balance}</td>
+                    <td className="text-sm px-5 py-6">{item.status}</td>
+                    <td className="text-sm px-5 py-6">{item.created_at}</td>
+                    <td
+                      className="text-sm px-5 py-6"
+                      onClick={() => {
+                        router.push(
+                          `/dashboard/disbursement/${item.id}`
+                        );
+
+                      }
+                      }
+                    >
+                      <Image
+                        src="/images/eye-on-dark.svg"
+                        className="cursor-pointer"
+                        alt="Eye Icon"
+                        width={24}
+                        height={24}
+                        priority
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </Table>
+            </Fragment>
+          ) : (
+            <EmptyState
+              title="No Settlement History Breakdown"
+              subTitle="We couldn't find any settlement breakdown to this account"
+              image="/images/history.svg"
             />
-
-          <Button
-            className="openSansLight text-white mt-2 text-xs p-2 rounded"
-            text="Submit"
-            ariaLabel="Submit"
-            disabled={!formik.isValid}
-            primary
-          />
-        </form>
+          )}
+        </Card>
       </div>
-      </Layout>
+    </Layout>
   );
 };
 
-export default Disbursement;
+export default DisbursementHistory;
