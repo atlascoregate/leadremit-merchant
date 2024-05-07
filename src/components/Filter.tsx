@@ -15,7 +15,6 @@ const Filter = () => {
   const [selectionRange, setSelectionRange] = useState(initialRange);
 
   const handleDateChange = (ranges: any) => {
-    console.log(ranges)
     setSelectionRange(ranges.selection);
   };
 

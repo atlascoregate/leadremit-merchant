@@ -3,9 +3,9 @@ import env from "@/config/env";
 
 const { baseUrl } = env;
 
-export async function getDisbursementHistory() {
+export async function getDisbursementHistory(filter: any) {
   try {
-    const response = await api.get(`${baseUrl}/merchant/disbursements`);
+    const response = await api.get(`${baseUrl}/merchant/disbursements`, { params: filter });
     return response;
   } catch (error) {
     throw error;

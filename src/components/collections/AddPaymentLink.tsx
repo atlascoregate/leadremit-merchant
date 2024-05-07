@@ -49,7 +49,6 @@ const AddPaymentLink = () => {
         router.back();
       }, 900);
     } catch (error) {
-      console.log(error);
       Notify.error("Error creating payment link");
     }
   };
