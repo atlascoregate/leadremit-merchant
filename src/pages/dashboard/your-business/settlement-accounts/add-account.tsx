@@ -81,7 +81,6 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
       closeModal();
     } catch (error) {
       closeModal();
-      console.log(error);
       Notify.error("Error creating settlement account");
     }
   };
@@ -95,7 +94,6 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
       const accountName = await performNameCheck(payload);
       formik.setFieldValue("accountName", accountName);
     } catch (error: any) {
-      console.log(error);
       Notify.error(error.message);
     }
   };
