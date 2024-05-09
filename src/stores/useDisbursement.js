@@ -1,14 +1,14 @@
 import { create } from "zustand";
 import {
     getDisbursementHistory,
-    postDisbursement,
+    postDisbursementAmount,
     verifyDisbursementOtp,
     viewDisbursement
 } from "@/services/disbursement";
 
 const initialState = {
     getDisbursementHistoryLoading: false,
-    postDisbursementLoading: false,
+    postDisbursementAmountLoading: false,
     verifyDisbursementOtp: false,
     viewDisbursementLoading: false,
 };
@@ -35,13 +35,13 @@ const useDisbursement = create(
                 }));
             }
         },
-        postDisbursement: async () => {
+        postDisbursementAmount: async () => {
             set((state) => ({
                 ...state,
                 postDisbursementLoading: true
             }));
             try {
-                const { data, message } = await postDisbursement();
+                const { data, message } = await postDisbursementAmount();
                 set((state) => ({
                     ...state,
 
