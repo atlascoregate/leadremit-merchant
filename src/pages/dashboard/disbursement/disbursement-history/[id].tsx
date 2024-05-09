@@ -42,41 +42,41 @@ const DisbursementDetails = () => {
                     <div className="flex justify-evenly flex-wrap w-full">
                         <div>
                             <p>Transaction Date</p>
-                            <h6>{disbursements_details.value_date}</h6>
+                            <h6>{disbursements_details?.value_date}</h6>
                         </div>
                         <div>
                             <p>Transaction Date</p>
-                            <h6>{disbursements_details.recipient.recipient_account_number}</h6>
+                            <h6>{disbursements_details?.recipient.recipient_account_number}</h6>
                         </div>
                         <div>
                             <p>Transaction Date</p>
-                            <h6>{disbursements_details.recipient.recipient_bank_code}</h6>
+                            <h6>{disbursements_details?.recipient.recipient_bank_code}</h6>
                         </div>
                         <div>
                             <p>Transaction Date</p>
-                            <h6>{disbursements_details.recipient.recipient_name}</h6>
+                            <h6>{disbursements_details?.recipient.recipient_name}</h6>
                         </div>
                         <div>
                             <p>Transaction Date</p>
-                            <h6>{disbursements_details.amount}</h6>
-                        </div>
-
-                        <div>
-                            <p>Transaction Date</p>
-                            <h6>{disbursements_details.balance_before}</h6>
-                        </div>
-                        <div>
-                            <p>Transaction Date</p>
-                            <h6>{disbursements_details.current_balance}</h6>
-                        </div>
-                        <div>
-                            <p>Transaction Date</p>
-                            <h6>{disbursements_details.status}</h6>
+                            <h6>{disbursements_details?.amount}</h6>
                         </div>
 
                         <div>
                             <p>Transaction Date</p>
-                            <h6>{disbursements_details.reference}</h6>
+                            <h6>{disbursements_details?.balance_before}</h6>
+                        </div>
+                        <div>
+                            <p>Transaction Date</p>
+                            <h6>{disbursements_details?.current_balance}</h6>
+                        </div>
+                        <div>
+                            <p>Transaction Date</p>
+                            <h6>{disbursements_details?.status}</h6>
+                        </div>
+
+                        <div>
+                            <p>Transaction Date</p>
+                            <h6>{disbursements_details?.reference}</h6>
                         </div>
                         <div>
                             <p>Transaction Date</p>

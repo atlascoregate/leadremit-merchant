@@ -3,11 +3,11 @@ import Button from "@/components/button";
 import Layout from "@/components/layout/dashboard-layout";
 import FloatingLabelInput from "@/components/floating-input";
 import { getBanks, performNameCheck } from "@/services/bank";
-import { postDisbursementAmount } from "@/services/disbursement";
 import Notify from "@/util/notify";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useRouter } from "next/router";
+import useDisbursement from "@/stores/useDisbursement";
 
 interface DisbursementProps {
   isModalOpen: boolean;
@@ -26,6 +26,7 @@ const Disbursement: React.FC<DisbursementProps> = ({
   closeModal,
 }) => {
   const router = useRouter();
+  const { postDisbursementAmount } = useDisbursement();
   const formik = useFormik({
     initialValues: {
       accountNumber: "",
