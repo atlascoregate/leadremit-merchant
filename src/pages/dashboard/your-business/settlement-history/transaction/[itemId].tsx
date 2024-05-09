@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment, useContext } from "react";
+import React, { useState, useEffect, Fragment } from "react";
 import Layout from "@/components/layout/dashboard-layout";
 import Table from "@/components/table";
 import Image from "next/image";
@@ -8,7 +8,7 @@ import { getSettlementTransactions } from "@/services/transaction";
 import { useRouter } from "next/router";
 import EmptyState from "@/components/EmptyState";
 import SettlementCollections from "@/components/SettlementCollections";
-import { SharedStateContext } from "@/context/sharedState";
+import useSettlementHistory from "@/stores/useSettlementHistory";
 
 interface SettlementTransactionProps {
   transactions: any[];
@@ -19,9 +19,7 @@ interface SettlementTransactionProps {
 
 const SettlementTransaction = () => {
   const router = useRouter();
-  const { itemId } = router.query;
-
-  const { settlementId } = useContext(SharedStateContext)!.sharedState;
+  const { selectedItem } = useSettlementHistory();
 
   const [state, setState] = useState<SettlementTransactionProps>({
     transactions: [],
@@ -35,7 +33,10 @@ const SettlementTransaction = () => {
   }, []);
 
   const fetchSettlementTransactions = async () => {
-    const transactions = await getSettlementTransactions(settlementId, itemId);
+    const transactions = await getSettlementTransactions(
+      selectedItem.settlement_id,
+      selectedItem.id
+    );
     setState({ ...state, transactions, isLoading: false });
   };
 
@@ -127,20 +128,34 @@ const SettlementTransaction = () => {
                 </div>
                 <Table columns={columns} className="mt-7">
                   {state.transactions.map((item: any, index: number) => (
-                    <tr key={index} className="border-b last:border-none border-grey-200">
+                    <tr
+                      key={index}
+                      className="border-b last:border-none border-grey-200"
+                    >
                       <td className="text-sm px-5 py-6">{index + 1}</td>
                       <td className="text-sm px-5 py-6">{item.trx_id}</td>
-                      <td className="text-sm px-5 py-6">{item.settlement_reference}</td>
-                      <td className="text-sm px-5 py-6">{item.balance_before}</td>
+                      <td className="text-sm px-5 py-6">
+                        {item.settlement_reference}
+                      </td>
+                      <td className="text-sm px-5 py-6">
+                        {item.balance_before}
+                      </td>
                       <td className="text-sm px-5 py-6">{item.amount}</td>
                       <td className="text-sm px-5 py-6">{item.net_amount}</td>
                       <td className="text-sm px-5 py-6">{item.charge}</td>
-                      <td className="text-sm px-5 py-6">{item.current_balance}</td>
-                      <td className="text-sm px-5 py-6">{item.payment_method}</td>
+                      <td className="text-sm px-5 py-6">
+                        {item.current_balance}
+                      </td>
+                      <td className="text-sm px-5 py-6">
+                        {item.payment_method}
+                      </td>
                       <td className="text-sm px-5 py-6">{item.session_id}</td>
                       <td className="text-sm px-5 py-6">{item.status}</td>
                       <td className="text-sm px-5 py-6">{item.created_at}</td>
-                      <td className="text-sm px-5 py-6" onClick={() => handleClick(item)}>
+                      <td
+                        className="text-sm px-5 py-6"
+                        onClick={() => handleClick(item)}
+                      >
                         <Image
                           src="/images/eye-on-dark.svg"
                           className="cursor-pointer"

@@ -12,7 +12,7 @@ const EmptyState = ({ title, subTitle, image, children }: EmptyStateProps) => {
     <div className="flex flex-col justify-center items-center py-20 bg-white m-28">
       <Image src={image} width={119} height={119} alt="Empty state image" />
       <p className="font-semibold pt-5">{title}</p>
-      <p className="py-5">{subTitle}</p>
+      <p className="py-5 text-sm">{subTitle}</p>
       {children}
     </div>
   );

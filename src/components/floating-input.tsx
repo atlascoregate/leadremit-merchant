@@ -42,7 +42,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
         value={value}
         onChange={onChange}
         onBlur={onBlur}
-        className={`tracking-body-large w-full h-[60px] px-2 text-base text-gray-900 bg-transparent rounded-lg border-[1px] border-[#CAC4D0] focus:outline-none focus:border-[#6750A4] peer`}
+        className={`tracking-body-large w-full h-[60px] px-2 text-sm text-gray-900 bg-transparent rounded-lg border-[1px] border-[#CAC4D0] focus:outline-none focus:border-[#6750A4] peer`}
         readOnly={readOnly}
         maxLength={maxLength}
         required

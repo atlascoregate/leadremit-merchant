@@ -236,7 +236,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
 
   return (
     <Fragment>
-      <aside className="hidden xl:flex flex-col fixed h-screen overflow-y-scroll overflow-x-hidden bg-sarepay pl-3 pt-2 w-[250px] ease-in-out duration-500 top-0 z-40">
+      <aside className="hidden xl:flex flex-col fixed h-screen overflow-y-scroll overflow-x-hidden bg-sarepay pl-3 pt-2 w-[250px] ease-in-out duration-500 top-0 z-9">
         <div>
           <div className="flex">
             <Link href="/dashboard" passHref>

@@ -10,9 +10,10 @@ export const apiEndpoints = {
         GET_DISBURSEMENT_HISTORY:"/merchant/disbursements"
     },
     collections: {
+        GET_COLLECTION_HISTORY: "/merchant/collections-history",
         GET_PAYMENT_LINKS: "/merchant/payment-links",
         CREATE_PAYMENT_LINK: "/merchant/payment-links/store",
-        UPDATE_PAYMENT_LINK: "/merchant/payment-links/update"
+        UPDATE_PAYMENT_LINK: "/merchant/payment-links/update",
     },
     bank: {
         GET_BANKS: "/utilities/banks",

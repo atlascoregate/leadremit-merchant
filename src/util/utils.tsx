@@ -34,13 +34,13 @@ export const copyToClipboard = async (text: string) => {
   }
 };
 
-export const colorText = (element: any, hasBackground: boolean = true) => {
+export const colorText = (element: any, hasBackground: boolean) => {
   let style = "";
 
-  if (element == 1) {
-    style = `text-success ${hasBackground && "bg-[#E9F7EF]"}`;
+  if (element === 1) {
+    style = `text-success ${hasBackground ? "bg-[#E9F7EF]" : ""}`;
   } else {
-    style = "text-danger";
+    style = `text-danger ${hasBackground ? "!bg-[#ffdfdf]" : ""}`;
   }
   return style;
 };
