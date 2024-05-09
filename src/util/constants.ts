@@ -21,17 +21,17 @@ export const dashboardAnalytics = [
 
 export const paymentLinksAnalytics = [
     {
-        title: "Total payment links",
+        title: "total payment links",
         count: "10",
         icon: "/images/dashboard/collections/total-payment-links.svg"
     },
     {
-        title: "Active payment links",
+        title: "active payment links",
         count: "10",
         icon: "/images/dashboard/collections/active-payment-links.svg"
     },
     {
-        title: "Paused payment links",
+        title: "paused payment links",
         count: "10",
         icon: "/images/dashboard/collections/paused-payment-links.svg"
     }

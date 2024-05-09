@@ -46,7 +46,7 @@ const Dropdown = ({
     <AnimatePresence>
       {onOpen && (
         <motion.div
-          className={`rounded-xl mb-4 absolute z-50 bg-[#fff] py-5 shadow-xl ${className}`}
+          className={`rounded-xl mb-4 absolute z-9 bg-[#fff] py-5 shadow-xl ${className}`}
           variants={dropDownAnimation}
           initial="hidden"
           animate="visible"

@@ -1,5 +1,6 @@
 import { useRouter } from "next/router";
 import Image from "next/image";
+import useSettlementHistory from "@/stores/useSettlementHistory";
 
 interface TableProps {
   numbering: number;
@@ -10,21 +11,44 @@ interface TableProps {
 const TableRow: React.FC<TableProps> = ({ numbering, item, hasAction }) => {
   const router = useRouter();
 
+  const { handleClick } = useSettlementHistory();
+
   return (
     <tr className="border-b last:border-none border-grey-200">
-     <td className="text-sm px-5 py-6">{numbering + 1}</td>
-       {Object.entries(item).map(([key, value]: any) => (
-        <td key={key} className="text-sm px-5 py-6">
-         {value}
-        </td>
-      ))}
+      <td className="text-sm px-5 py-6">{numbering + 1}</td>
+      {Object.entries(item).map(([key, value]: any) => {
+        if (key === "status") {
+          const statusClassName =
+            value === "Successful" || value === "Active"
+              ? "text-success bg-[#E9F7EF]"
+              : "text-danger bg-[#e0440326]";
+          return (
+            <td key={key} className="text-xs px-5 py-6">
+              <div
+                className={`text-center rounded-xl py-1 px-3 ${statusClassName}`}
+              >
+                {value}
+              </div>
+            </td>
+          );
+        } else {
+          return (
+            <td key={key} className="text-sm px-5 py-6">
+              {value}
+            </td>
+          );
+        }
+      })}
 
       {hasAction && (
         <td
           className="text-sm px-5 py-6"
-          onClick={() =>
-            router.push(`/dashboard/your-business/settlement-history/${item.id}`)
-          }
+          onClick={() => {
+            handleClick(item);
+            router.push(
+              `/dashboard/your-business/settlement-history/${item.id}`
+            );
+          }}
         >
           <Image
             src="/images/eye-on-dark.svg"
@@ -35,7 +59,7 @@ const TableRow: React.FC<TableProps> = ({ numbering, item, hasAction }) => {
             priority
           />
         </td>
-      )} 
+      )}
     </tr>
   );
 };

@@ -1,16 +1,27 @@
 import Card from "@/components/Card";
 import FloatingLabelInput from "@/components/floating-input";
 import Button from "@/components/button";
-import UploadComponent from "@/components/upload-component";
-import Layout from "@/components/layout/dashboard-layout";
-import Image from "next/image";
 import { useRouter } from "next/router";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { addPaymentLink } from "@/services/collections";
 import Notify from "@/util/notify";
-const AddPaymentLink = () => {
+import { useEffect } from "react";
+import useClickEvent from "@/stores/useClickEvent";
+
+interface AddPaymentLinkProps {
+  createLink?: boolean;
+  fetchPaymentLinks?: () => void;
+  closeModal?: () => void;
+}
+
+const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
+  createLink,
+  fetchPaymentLinks,
+  closeModal,
+}) => {
   const router = useRouter();
+  const { selectedItem } = useClickEvent();
 
   const formik = useFormik({
     initialValues: {
@@ -29,48 +40,60 @@ const AddPaymentLink = () => {
     validateOnMount: true,
 
     onSubmit: async () => {
-      createPaymentLink();
+      createAndUpdatePaymentLink();
     },
   });
 
-  const createPaymentLink = async () => {
+  useEffect(() => {
+    if (!createLink) {
+      formik.setValues({
+        title: selectedItem.title,
+        amount: selectedItem.amount,
+        description: selectedItem.meta.description,
+        redirectUrl: selectedItem.meta.redirect_url,
+      });
+    }
+  }, []);
+
+  const createAndUpdatePaymentLink = async () => {
+    let updateStatus;
+    let id;
+
     const payload = {
       title: formik.values.title,
       amount: formik.values.amount,
       description: formik.values.description,
       redirect_url: formik.values.redirectUrl,
     };
+    if (createLink) {
+      updateStatus = false;
+      id = "";
+    } else {
+      updateStatus = true;
+      id = selectedItem.id;
+    }
     try {
-      const response = await addPaymentLink(payload);
+      const response = await addPaymentLink(payload, updateStatus, id);
       // @ts-ignore
       Notify.success(response.message);
+      closeModal && closeModal();
 
       setTimeout(() => {
-        router.back();
+        createLink ? router.back() : fetchPaymentLinks && fetchPaymentLinks();
       }, 900);
     } catch (error) {
-      console.log(error);
-      Notify.error("Error creating payment link");
+      closeModal && closeModal();
+      Notify.error(
+        `Error ${createLink ? "creating" : "updating"} payment link`
+      );
     }
   };
 
   return (
-    <Layout
-      pageTitle="Create Payment Link"
-      icon="/images/dashboard/collections/payment-links.svg"
-    >
-      <Image
-        src="/images/arrow-back.svg"
-        className="cursor-pointer"
-        width={36}
-        height={36}
-        onClick={() => router.back()}
-        alt="back icon"
-      />
-      <div className="flex justify-center">
-        <Card className="mt-5 !p-20 w-[648px]">
-            <form onSubmit={formik.handleSubmit}>
-            <FloatingLabelInput
+    <div className="flex justify-center">
+      <Card className={`mt-5 w-[648px] ${createLink && "!p-20"}`}>
+        <form onSubmit={formik.handleSubmit}>
+          <FloatingLabelInput
             label="Payment link name"
             id="paymentLinkName"
             type="text"
@@ -111,17 +134,16 @@ const AddPaymentLink = () => {
 
           <div className="flex justify-center mt-5">
             <Button
-              text="Create payment link"
+              text={createLink ? "Create payment link" : "Update Payment Link"}
               className="w-[400px]"
               ariaLabel="Create payment link"
               disabled={!formik.isValid}
               primary
             />
           </div>
-            </form>
-        </Card>
-      </div>
-    </Layout>
+        </form>
+      </Card>
+    </div>
   );
 };
 

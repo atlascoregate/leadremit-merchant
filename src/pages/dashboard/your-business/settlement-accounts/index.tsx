@@ -31,13 +31,20 @@ const SettlementAccounts = () => {
 
   const columns = [
     "s/n",
-    "account id",
     "account name",
     "account number",
     "bank",
     "status",
     "date",
   ];
+
+  const formattedData = state.accounts.map((item: any) => ({
+    account_name: item.account_name,
+    account_number: item.account_number,
+    bank: item.bank_name,
+    status: item.status,
+    date: item.created_at,
+  }))
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
@@ -84,7 +91,7 @@ const SettlementAccounts = () => {
                 />
               </div>
               <Table columns={columns} className="mt-7">
-                {state.accounts.map((item: any, index: number) => (
+                {formattedData.map((item: any, index: number) => (
                   <TableRow key={index} item={item} numbering={index} />
                 ))}
               </Table>
