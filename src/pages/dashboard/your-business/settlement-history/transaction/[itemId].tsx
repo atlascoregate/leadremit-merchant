@@ -7,7 +7,7 @@ import Card from "@/components/Card";
 import { getSettlementTransactions } from "@/services/transaction";
 import { useRouter } from "next/router";
 import EmptyState from "@/components/EmptyState";
-import SettlementCollections from "@/components/SettlementCollections";
+import TransactionDetails from "@/components/transactionDetails";
 import useSettlementHistory from "@/stores/useSettlementHistory";
 
 interface SettlementTransactionProps {
@@ -66,7 +66,7 @@ const SettlementTransaction = () => {
       icon="/images/dashboard/logout.svg"
     >
       {state.showCollections ? (
-        <SettlementCollections
+        <TransactionDetails
           selectedItem={state.selectedItem}
           setState={setState}
           state={state}
