@@ -8,6 +8,7 @@ import { getCollectionHistory } from "@/services/collections";
 import EmptyState from "@/components/EmptyState";
 import Button from "@/components/button";
 import Dropdown from "@/components/Dropdown";
+import TransactionDetails from "@/components/transactionDetails";
 import Filter from "@/components/Filter";
 import useClickEvent from "@/stores/useClickEvent";
 
@@ -15,16 +16,17 @@ interface AccountProps {
   collectionHistory: any[];
   isLoading: boolean;
   showFilter: boolean;
+  showCollections: boolean;
 }
 
 const CollectionHistory = () => {
-  
-  const { handleClick } = useClickEvent();
+  const { selectedItem, handleClick } = useClickEvent();
 
   const [state, setState] = useState<AccountProps>({
     collectionHistory: [],
     isLoading: true,
     showFilter: false,
+    showCollections: false,
   });
 
   useEffect(() => {
@@ -36,16 +38,19 @@ const CollectionHistory = () => {
     setState({ ...state, collectionHistory, isLoading: false });
   };
 
+  const handleActionClick = (item: any) => {
+    handleClick(item);
+    setState({ ...state, showCollections: true });
+  };
+
   const columns = [
     "s/n",
     "ref",
-    "balance before",
     "amount",
     "charge",
+    "balance before",
     "balance after",
     "date",
-    "method",
-    "session id",
     "status",
     "",
   ];
@@ -55,100 +60,131 @@ const CollectionHistory = () => {
       pageTitle="Collections History"
       icon="/images/dashboard/collections/collections-history.svg"
     >
-      <div className="">
-        {state.isLoading ? (
-          <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
-        ) : state.collectionHistory.length !== 0 ? (
-          <Fragment>
-            <h2 className="text-xl font-semibold">Manage Collections</h2>
-            <p className="text-sm pt-3 pb-5">
-              Manage collections within your company{" "}
-            </p>
+      {state.showCollections ? (
+        <TransactionDetails
+          selectedItem={selectedItem}
+          setState={setState}
+          state={state}
+          forCollections
+        />
+      ) : (
+        <div>
+          {state.isLoading ? (
+            <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+          ) : state.collectionHistory.length !== 0 ? (
+            <Fragment>
+              <Card className="w-[477px]">
+                <span className="font-bold text-sm uppercase">
+                  Bank: Access Bank
+                </span>
 
-            <Card>
-              <div className="flex justify-between pb-5">
-                <div className="relative">
-                  <input
-                    type="text"
-                    id="searchInput"
-                    name="searchInput"
-                    placeholder="Search by status"
-                    className="border-0 h-[40px] w-[392px] bg-[#F5F8FA] text-sm px-12 rounded-md"
-                  />
+                <div className="flex justify-between mt-16">
+                  <ul>
+                    <li className="uppercase text-xs font-bold leading-8">
+                      account name:
+                    </li>
+                    <li className="font-normal">Arinze Ihemedu</li>
+                  </ul>
 
-                  <Image
-                    src="/images/search.svg"
-                    width={20}
-                    height={20}
-                    alt="Search Icon"
-                    className="absolute top-[10px] left-3"
-                  />
+                  <ul>
+                    <li className="uppercase text-xs font-bold leading-8">
+                      account number:
+                    </li>
+                    <li className="font-normal">1228669894</li>
+                  </ul>
+                </div>
+              </Card>
+
+              <Card className="mt-10">
+                <div className="flex justify-between pb-5">
+                  <div className="relative">
+                    <input
+                      type="text"
+                      id="searchInput"
+                      name="searchInput"
+                      placeholder="Search by status"
+                      className="border-0 h-[40px] w-[392px] bg-[#F5F8FA] text-sm px-12 rounded-md"
+                    />
+
+                    <Image
+                      src="/images/search.svg"
+                      width={20}
+                      height={20}
+                      alt="Search Icon"
+                      className="absolute top-[10px] left-3"
+                    />
+                  </div>
+
+                  <div className="flex gap-3">
+                    <Button
+                      ariaLabel="Filter button"
+                      text="Filter"
+                      onClick={() =>
+                        setState({ ...state, showFilter: !state.showFilter })
+                      }
+                      className="!w-24 !h-10"
+                      plain
+                    />
+                    <Button
+                      ariaLabel="Export button"
+                      text="Export"
+                      className="!w-24 !h-10"
+                      plain
+                    />
+                  </div>
                 </div>
 
-                <div className="flex gap-3">
-                  <Button
-                    ariaLabel="Filter button"
-                    text="Filter"
-                    onClick={() =>
-                      setState({ ...state, showFilter: !state.showFilter })
-                    }
-                    className="!w-24 !h-10"
-                    plain
-                  />
-                  <Button
-                    ariaLabel="Export button"
-                    text="Export"
-                    className="!w-24 !h-10"
-                    plain
-                  />
+                <div className="flex justify-end">
+                  <Dropdown onOpen={state.showFilter}>
+                    <Filter />
+                  </Dropdown>
                 </div>
-              </div>
 
-              <div className="flex justify-end">
-                <Dropdown onOpen={state.showFilter}>
-                  <Filter />
-                </Dropdown>
-              </div>
+                <Table columns={columns} className="mt-7">
+                  {state.collectionHistory.map((item: any, index: number) => (
+                    <tr
+                      key={index}
+                      className="border-b last:border-none border-grey-200"
+                    >
+                      <td className="text-sm px-5 py-6">{index + 1}</td>
+                      <td className="text-sm px-5 py-6">
+                        {item.reference || "Nil"}
+                      </td>
+                      <td className="text-sm px-5 py-6">
+                        {item.processing_fee}
+                      </td>
+                      <td className="text-sm px-5 py-6">{item.amount}</td>
+                      <td className="text-sm px-5 py-6">
+                        {item.balance_before}
+                      </td>
 
-              <Table columns={columns} className="mt-7">
-                {state.collectionHistory.map((item: any, index: number) => (
-                  <tr
-                    key={index}
-                    className="border-b last:border-none border-grey-200"
-                  >
-                    <td className="text-sm px-5 py-6">{index + 1}</td>
-                    <td className="text-sm px-5 py-6">{item.reference || "Nil"}</td>
-                    <td className="text-sm px-5 py-6">{item.balance_before}</td>
-                    <td className="text-sm px-5 py-6">{item.amount}</td>
-                    <td className="text-sm px-5 py-6">{item.processing_fee}</td>
-                    <td className="text-sm px-5 py-6">{item.net_amount}</td>
-                    <td className="text-sm px-5 py-6">{item.created_at}</td>
-                    <td className="text-sm px-5 py-6">{item.method || "Nil"}</td>
-                    <td className="text-sm px-5 py-6">{item.session_id || "Nil"}</td>
-                    <td className="text-sm px-5 py-6">{item.status}</td>
+                      <td className="text-sm px-5 py-6">{item.current_balance}</td>
+                      <td className="text-sm px-5 py-6">{item.created_at}</td>
+                      <td className="text-sm px-5 py-6">{item.status}</td>
 
-                    <td>
-                      <IconWrapper
-                        src="/images/eye-on-dark.svg"
-                        className="cursor-pointer"
-                        alt="Eye Icon"
-                        width={24}
-                        height={24}
-                      />
-                    </td>
-                  </tr>
-                ))}
-              </Table>
-            </Card>
-          </Fragment>
-        ) : (
-          <EmptyState
-            title="No Settlement Accounts found"
-            subTitle="We couldn't find any settlement account to this account"
-            image="/images/send-envelope.svg"
-          />
-        )}
-      </div>
+                      <td onClick={() => handleActionClick(item)}>
+                        <IconWrapper
+                          src="/images/eye-on-dark.svg"
+                          className="cursor-pointer"
+                          alt="Eye Icon"
+                          width={24}
+                          height={24}
+                        />
+                      </td>
+                    </tr>
+                  ))}
+                </Table>
+              </Card>
+            </Fragment>
+          ) : (
+            <EmptyState
+              title="No Collections found"
+              subTitle="We couldn't find any collections for this account"
+              image="/images/send-envelope.svg"
+            />
+          )}
+        </div>
+      )}
     </Layout>
   );
 };
