@@ -7,15 +7,25 @@ import Card from "@/components/Card";
 import EmptyState from "@/components/EmptyState";
 import useDisbursement from "@/stores/useDisbursement";
 import { useRouter } from "next/router";
-
+import Dropdown from "@/components/Dropdown";
+import Filter from "@/components/Filter";
 
 const DisbursementHistory = () => {
   const { getDisbursementHistory, getDisbursementHistoryLoading, disbursements } = useDisbursement();
-  const [search, setSearch] = useState("")
+  const [filter, setFilter] = useState({
+    search:"",
+    startDate:"",
+    endDate:""
+  })
   const router = useRouter();
+  const [showFilter, setShowFilter] = useState(false);
   const handleChange = (e: any) => {
-    setSearch(e.target.value);
+    setFilter({...filter,search:e.target.value});
   };
+  const handleDateRange = (startDate:any,endDate:any) => {
+    setFilter({...filter,startDate,endDate});
+  };
+  
   const columns = [
     "s/n",
     "disbursement id",
@@ -28,16 +38,15 @@ const DisbursementHistory = () => {
   ];
 
   useEffect(() => {
-    getDisbursementHistory({search})
-  }, [search])
+    getDisbursementHistory({search:filter.search,end_date:filter.endDate,start_date:filter.startDate})
+  }, [filter.search,filter.startDate,filter.endDate])
 
   return (
     <Layout pageTitle="Disbursement History" icon="/images/dashboard/logout.svg">
       <div className="">
         <h2 className="text-xl font-semibold">Manage Disbursement History</h2>
         <p className="text-sm pt-3 pb-5">
-          Manage Disbursement History within your company
-
+          Manage Disbursement History within your companys
         </p>
         <Card>
           {getDisbursementHistoryLoading.isLoading ? (
@@ -65,9 +74,12 @@ const DisbursementHistory = () => {
                 </div>
 
                 <div className="flex gap-3">
-                  <Button
+                <Button
                     ariaLabel="Filter button"
                     text="Filter"
+                    onClick={() =>
+                      setShowFilter(!showFilter)
+                    }
                     className="!w-24 !h-10"
                     plain
                   />
@@ -78,6 +90,11 @@ const DisbursementHistory = () => {
                     plain
                   />
                 </div>
+              </div>
+              <div className="flex justify-end">
+                <Dropdown onOpen={showFilter}>
+                  <Filter handleDateRange={handleDateRange}/>
+                </Dropdown>
               </div>
               <Table columns={columns} className="mt-7">
                 {disbursements?.map((item: any, index: number) => (
