@@ -83,14 +83,13 @@ const Disbursement: React.FC<DisbursementProps> = ({
     };
     try {
       const response = await postDisbursementAmount(payload);
-      // @ts-ignore
       Notify.success(response.message);
       router.push({
-        pathname: "/dashboard/disbursement/interbank-otp",
+        pathname: "/dashboard/disbursement/disburse/interbank-otp",
       });
 
     } catch (error) {
-      Notify.error("Error creating settlement account");
+      Notify.error((error as Error).message);
     }
   };
 

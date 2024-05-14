@@ -24,6 +24,7 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
   };
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+    event.preventDefault();
     const file = event.target.files && event.target.files[0];
     if (file) {
       onFileChange(file, name);
