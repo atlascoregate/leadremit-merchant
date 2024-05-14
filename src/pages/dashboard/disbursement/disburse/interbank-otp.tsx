@@ -1,44 +1,32 @@
-import React, { useState, useRef, ChangeEvent, KeyboardEvent } from "react";
-import Sidebar from "@/components/onboarding/sidebar";
-import Button from "@/components/button";
-import Link from "next/link";
-import useDisbursement from "@/stores/useDisbursement";
+import React, { useEffect, useState, useRef } from "react";
+import Layout from "@/components/layout/dashboard-layout";
 import { useRouter } from "next/router";
+import Image from "next/image";
+import FloatingLabelInput from "@/components/floating-input";
+import useDisbursement from "@/stores/useDisbursement";
 import Notify from "@/util/notify";
+import Button from "@/components/button";
 
-const InterbankOtp: React.FC = () => {
+
+const InterBankOtp = () => {
+
     const router = useRouter();
-    const [otp, setOTP] = useState<string[]>(["", "", "", "", "", ""]);
+    const [otp, setOTP] = useState("");
     const { verifyDisbursementOtp } = useDisbursement();
     const inputRefs = useRef<HTMLInputElement[]>([]);
 
-
-    const handleChange = (index: number, value: string) => {
-        if (!isNaN(Number(value)) && value !== "") {
-            const newOTP = [...otp];
-            newOTP[index] = value;
-            setOTP(newOTP);
-
-            if (index < 3 && value !== "") {
-                inputRefs.current[index + 1].focus();
-            }
-        }
+    const handleChange = async (e: any) => {
+        e.preventDefault();
+        setOTP(e.target.value);
     };
-
-    const handleKeyDown = (index: number, e: KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === "Backspace" && index > 0 && otp[index] === "") {
-            inputRefs.current[index - 1].focus();
-        }
-    };
-
     const handleSubmit = async (e: any) => {
         e.preventDefault();
-        if (otp.every(value => value === "")) {
+        if (otp === "") {
             Notify.error("The OTP field is required.")
         } else {
             const payload = {
 
-                otp: otp.join("")
+                otp: otp
             };
             try {
                 const response = await verifyDisbursementOtp(payload);
@@ -51,56 +39,79 @@ const InterbankOtp: React.FC = () => {
             }
         }
     };
-
-
     return (
-        <div className="flex w-full">
-            <Sidebar />
-            <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
-                <div className="flex w-full justify-end">
-                    <h6 className="interLight text-sm">
-                        Already have an account? <Link href="/onboarding/sign-in" className="span-font">Sign In</Link>
-                    </h6>
+        <Layout pageTitle="Disbursement Details" icon="/images/dashboard/logout.svg">
+            <div>
+                <div>
+                    <Image
+                        src="/images/arrow-back.svg"
+                        className="cursor-pointer pb-10"
+                        width={36}
+                        height={36}
+                        onClick={() => router.back()}
+                        alt="back icon"
+                    />
                 </div>
-                <div className="mt-40">
-                    <h1 className="h1-font">OTP Verification</h1>
 
-                    <form>
-                        <div className="flex mt-10 otpInput">
-                            {otp.map((digit, index) => (
-                                <input
-                                    key={index}
-                                    ref={(el) =>
-                                        (inputRefs.current[index] = el as HTMLInputElement)
-                                    }
-                                    type="text"
-                                    maxLength={1}
-                                    className="border w-10 mr-2"
-                                    value={digit}
-                                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                                        handleChange(index, e.target.value)
-                                    }
-                                    onKeyDown={(e: KeyboardEvent<HTMLInputElement>) =>
-                                        handleKeyDown(index, e)
-                                    }
-                                />
-                            ))}
-                        </div>
-                        <Link href="/">
-                            <Button
-                                className="!w-4/5 mt-5"
-                                text="Continue"
-                                ariaLabel="Continue Button"
-                                primary
-                                onClick={handleSubmit}
-                            />
-                        </Link>
-                    </form>
+                <div className="lg:mx-20 lg:my-10 bg-white rounded p-10">
+                    <div>
+                        <h6 className="openSansBold text-2xl">Confirm Interbank Details</h6>
+                        <p>Send money with ease </p>
+                    </div>
+                    <div className="flex w-full">
+                    <div>
+                        <p>An OTP has been sent to your mail. Please check and confirm</p>
+                        <FloatingLabelInput
+                            label="OTP"
+                            name="otp"
+                            id="otp"
+                            type="text"
+                            htmlFor="otp"
+                            value={otp}
+                            onChange={handleChange}
+                        />
 
+                        <Button
+                            className="!w-4/5 mt-5"
+                            text="Continue"
+                            ariaLabel="Continue Button"
+                            primary
+                            onClick={handleSubmit}
+                        />
+</div>
+
+
+
+
+<div >
+                    
+                    <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-3 gap-4">
+
+                        <div className="p-4"> <p className="text-[#8C8C8C] text-sm">Beneficiary Bank</p>
+                            <h6 className="openSansBold">bbb</h6></div>
+
+                        <div className="p-4"><p className="text-[#8C8C8C] text-sm">Account Number</p>
+                        <h6 className="openSansBold">bbbb</h6></div>
+
+                        <div className="p-4"> <p className="text-[#8C8C8C] text-sm">Beneficiary Name</p>
+                        <h6 className="openSansBold">bbb</h6></div>
+
+                        <div className="p-4">  <p className="text-[#8C8C8C] text-sm">Amount to be sent </p>
+                        <h6 className="openSansBold">bb</h6></div>
+
+                        <div className="p-4">  <p className="text-[#8C8C8C] text-sm">Beneficiary receives</p>
+                        <h6 className="openSansBold">bbb</h6></div>
+
+                        <div className="p-4"> <p className="text-[#8C8C8C] text-sm">Fee</p>
+                        <h6 className="openSansBold">bbb</h6></div>
+                    </div>
                 </div>
-            </div>
-        </div>
+</div>
+
+                    </div>
+                </div>
+        </Layout>
     );
 };
 
-export default InterbankOtp;
+export default InterBankOtp;
