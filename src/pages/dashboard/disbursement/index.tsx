@@ -11,7 +11,7 @@ import Dropdown from "@/components/Dropdown";
 import Filter from "@/components/Filter";
 
 const DisbursementHistory = () => {
-  const { getDisbursementHistory, getDisbursementHistoryLoading, disbursements } = useDisbursement();
+  const { getDisbursementHistory, getDisbursementHistoryLoading, setDisbursementHistoryLoading,disbursements } = useDisbursement();
   const [filter, setFilter] = useState({
     search:"",
     startDate:"",
@@ -25,7 +25,7 @@ const DisbursementHistory = () => {
   const handleDateRange = (startDate:any,endDate:any) => {
     setFilter({...filter,startDate,endDate});
   };
-  
+
   const columns = [
     "s/n",
     "disbursement id",
@@ -38,6 +38,7 @@ const DisbursementHistory = () => {
   ];
 
   useEffect(() => {
+    setDisbursementHistoryLoading(true)
     getDisbursementHistory({search:filter.search,end_date:filter.endDate,start_date:filter.startDate})
   }, [filter.search,filter.startDate,filter.endDate])
 

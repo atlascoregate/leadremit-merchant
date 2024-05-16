@@ -31,6 +31,16 @@ export async function getKyc() {
     throw error;
   }
 }
+export async function uploadKycFile(payload: any) {
+  try {
+    const response = await api.post(`${baseUrl}/utilities/upload`, payload,
+    { headers: { "Content-Type": "multipart/form-data" } }
+  );
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
 
 
 

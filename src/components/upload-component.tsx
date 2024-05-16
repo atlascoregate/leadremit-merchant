@@ -1,9 +1,11 @@
 import React, { ChangeEvent, useRef } from "react";
 import Image from "next/image";
+import {uploadKycFile} from "@/services/kyc"
+import Notify from "@/util/notify";
 
 
 interface UploadComponentProps {
-  onFileChange: (file: File, name: string) => void;
+  onFileUpload: (file: string,name: string) => void;
   buttonText?: string;
   supportedFormats?: string[];
   name: string;
@@ -11,9 +13,9 @@ interface UploadComponentProps {
 }
 
 const UploadComponent: React.FC<UploadComponentProps> = ({
-  onFileChange,
+  onFileUpload,
   buttonText = "Browse",
-  supportedFormats = ["IMAGE/JPEG", "IMAGE/PNG", "APPLICATION/PDF",],
+  supportedFormats = ["IMAGE/JPEG", "IMAGE/JPG","IMAGE/PNG", "APPLICATION/PDF",],
   name,
   text,
 }) => {
@@ -23,13 +25,24 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
     // fileInputRef?.current?.click();
   };
 
-  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    event.preventDefault();
+  const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files && event.target.files[0];
     if (file) {
-      onFileChange(file, name);
+      const formData = new FormData();
+        formData.append("file", file)
+        formData.append("folder", "kyc_documents")
+      try {
+        const response = await uploadKycFile(formData)
+        onFileUpload(response.data.file,name)
+      } catch (error) {
+        Notify.error((error as Error).message);
+      }
+
+
     }
+   
   };
+ 
   return (
     <div className="upload-container mb-5">
       <div className="flex w-full justify-center">
@@ -49,11 +62,10 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
           </div>
         </div>
         <div>
-          <button onClick={handleButtonClick} className="uploadButton text-xs">SELECT FILE</button>
+          <button onClick={handleButtonClick} className="uploadButton text-xs" type="button">SELECT FILE</button>
           <input
             type="file"
             ref={fileInputRef}
-            style={{ display: 'none' }}
             name={name}
             onChange={handleFileChange}
             accept={supportedFormats.map(format => `${format.toLowerCase()}`).join(', ')}
