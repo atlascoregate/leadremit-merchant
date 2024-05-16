@@ -101,15 +101,13 @@ const Home = () => {
     selectedOption,
     handleChange
   }
-  
-
   const labels = state.transactions.map((label: any) => label.month);
 
   return (
     <DashboardLayout pageTitle="Dashboard" icon="/images/dashboard/boxes.svg">
       <div className="">
         <h1 className="openSansBold text-2xl">
-          Hi, {capitalizeFirstLetter(user?.name)}
+          Hi, {capitalizeFirstLetter(user?.firstname)}
           <span>&#128075;&#127997;</span>
         </h1>
 

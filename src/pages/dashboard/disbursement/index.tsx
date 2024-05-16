@@ -91,10 +91,10 @@ const DisbursementHistory = () => {
                   />
                 </div>
               </div>
-              <div className="flex justify-end">
-                <Dropdown onOpen={showFilter}>
+              <div className="flex justify-end relative -mt-4">
+                {/* <Dropdown onOpen={showFilter}>
                   <Filter handleDateRange={handleDateRange}/>
-                </Dropdown>
+                </Dropdown> */}
               </div>
               <Table columns={columns} className="mt-7">
                 {disbursements?.map((item: any, index: number) => (

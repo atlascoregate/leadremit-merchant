@@ -11,31 +11,52 @@ import Dropdown from "@/components/Dropdown";
 import TransactionDetails from "@/components/transactionDetails";
 import Filter from "@/components/Filter";
 import useClickEvent from "@/stores/useClickEvent";
+import useFilter from "@/stores/useFilter";
 
 interface AccountProps {
   collectionHistory: any[];
   isLoading: boolean;
-  showFilter: boolean;
   showCollections: boolean;
 }
 
 const CollectionHistory = () => {
   const { selectedItem, handleClick } = useClickEvent();
 
+  const {
+    filterCollectionHistory,
+    initiateFilter,
+    showFilter,
+    toggleFilter,
+    handleLoaderVisibility,
+  } = useFilter();
+
+  const { getCollectiontHistoryLoading } = useFilter((state) => state);
+
   const [state, setState] = useState<AccountProps>({
     collectionHistory: [],
     isLoading: true,
-    showFilter: false,
     showCollections: false,
   });
 
   useEffect(() => {
-    fetchCollectionHistory();
+    if (initiateFilter) {
+      fetchFilteredCollections();
+    } else {
+      fetchCollectionHistory();
+    }
   }, []);
 
   const fetchCollectionHistory = async () => {
+    handleLoaderVisibility(true);
+
     const collectionHistory = await getCollectionHistory();
     setState({ ...state, collectionHistory, isLoading: false });
+    handleLoaderVisibility(false);
+  };
+
+  const fetchFilteredCollections = async () => {
+    const { collections } = await filterCollectionHistory();
+    setState({ ...state, collectionHistory: collections, isLoading: false });
   };
 
   const handleActionClick = (item: any) => {
@@ -69,7 +90,7 @@ const CollectionHistory = () => {
         />
       ) : (
         <div>
-          {state.isLoading ? (
+          {state.isLoading || getCollectiontHistoryLoading ? (
             <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
           ) : state.collectionHistory.length !== 0 ? (
             <Fragment>
@@ -119,9 +140,7 @@ const CollectionHistory = () => {
                     <Button
                       ariaLabel="Filter button"
                       text="Filter"
-                      onClick={() =>
-                        setState({ ...state, showFilter: !state.showFilter })
-                      }
+                      onClick={() => toggleFilter()}
                       className="!w-24 !h-10"
                       plain
                     />
@@ -134,9 +153,12 @@ const CollectionHistory = () => {
                   </div>
                 </div>
 
-                <div className="flex justify-end">
-                  <Dropdown onOpen={state.showFilter}>
-                    <Filter />
+                <div className="relative flex justify-end -mt-4">
+                  <Dropdown onOpen={showFilter}>
+                    <Filter
+                      filterCallback={fetchFilteredCollections}
+                      resetCallback={fetchCollectionHistory}
+                    />
                   </Dropdown>
                 </div>
 
@@ -158,7 +180,9 @@ const CollectionHistory = () => {
                         {item.balance_before}
                       </td>
 
-                      <td className="text-sm px-5 py-6">{item.current_balance}</td>
+                      <td className="text-sm px-5 py-6">
+                        {item.current_balance}
+                      </td>
                       <td className="text-sm px-5 py-6">{item.created_at}</td>
                       <td className="text-sm px-5 py-6">{item.status}</td>
 

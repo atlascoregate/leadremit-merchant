@@ -57,9 +57,9 @@ const SettlementAccounts = () => {
           <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
         ) : state.accounts.length !== 0 ? (
           <Fragment>
-            <h2 className="text-xl font-semibold">Manage Settlement Account</h2>
+            <h2 className="text-xl font-semibold">Manage Settlements Account</h2>
             <p className="text-sm pt-3 pb-5">
-              Manage settlement account within your company{" "}
+              Manage settlement accounts within your company{" "}
             </p>
 
             <Card>

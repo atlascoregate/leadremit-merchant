@@ -8,29 +8,16 @@ interface PaymentLinkPayload {
   redirect_url: string;
 }
 
-export async function getCollectionHistory() {
+export async function getCollectionHistory(params?: string) {
   try {
     const response = await api.get(
-      apiEndpoints.collections.GET_COLLECTION_HISTORY
+      `${apiEndpoints.collections.GET_COLLECTION_HISTORY}${params ? `?${params}` : ""}`
     );
     return response.data.collections;
   } catch (error) {
     throw error;
   }
 }
-
-// export async function getCollectionTransactionDetails(id: string) {
-//   try {
-//     const response = await api.get(
-//       apiEndpoints.collections.GET_COLLECTION_HISTORY
-//     );
-
-//     const res = id ? response.data.payment_link_transactions : response.data;
-//     return res;
-//   } catch (error) {
-//     throw error;
-//   }
-// }
 
 export async function getPaymentLinks(getTransactions: boolean, id?: number) {
   const endpoint = getTransactions
@@ -69,6 +56,41 @@ export async function disablePaymentLink(id: string) {
   try {
     const response = await api.get(
       `${apiEndpoints.collections.UPDATE_PAYMENT_LINK}/${id}/status`
+    );
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function getVirtualAccounts() {
+  try {
+    const response = await api.get(
+      apiEndpoints.collections.GET_VIRTUAL_ACCOUNTS
+    );
+    return response.data.virtual_accounts;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function getVirtualAccountTransactions(
+  id: string | string[] | undefined
+) {
+  try {
+    const response = await api.get(
+      `${apiEndpoints.collections.GET_VIRTUAL_ACCOUNTS}/${id}`
+    );
+    return response.data.transactions;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function createVirtualAccount(payload: any) {
+  try {
+    const response = await api.post(
+      apiEndpoints.collections.REQUEST_VIRTUAL_ACCOUNT, payload
     );
     return response;
   } catch (error) {
