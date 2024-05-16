@@ -9,9 +9,7 @@ interface AddSettlementPayload {
 
 export async function getWalletBalances() {
   try {
-    const response = await api.get(
-      apiEndpoints.transaction.GET_BALANCE
-    );
+    const response = await api.get(apiEndpoints.transaction.GET_BALANCE);
     return response;
   } catch (error) {
     throw error;
@@ -20,9 +18,7 @@ export async function getWalletBalances() {
 
 export async function populateCharts() {
   try {
-    const response = await api.get(
-      apiEndpoints.transaction.GET_TRANSACTIONS
-    );
+    const response = await api.get(apiEndpoints.transaction.GET_TRANSACTIONS);
     return response.data.transactions;
   } catch (error) {
     throw error;
@@ -43,7 +39,8 @@ export async function getSettlementAccounts() {
 export async function addSettlementAccount(payload: AddSettlementPayload) {
   try {
     const response = await api.post(
-      apiEndpoints.transaction.ADD_SETTLEMENT_ACCOUNT, payload
+      apiEndpoints.transaction.ADD_SETTLEMENT_ACCOUNT,
+      payload
     );
     return response;
   } catch (error) {
@@ -62,7 +59,9 @@ export async function getSettlementHistory() {
   }
 }
 
-export async function getSettlementBreakdown(id: string | string[] | undefined) {
+export async function getSettlementBreakdown(
+  id: string | string[] | undefined
+) {
   try {
     const response = await api.get(
       `${apiEndpoints.transaction.GET_SETTLEMENT_HISTORY}/${id}`
@@ -73,12 +72,24 @@ export async function getSettlementBreakdown(id: string | string[] | undefined) 
   }
 }
 
-export async function getSettlementTransactions(settlementId: string | string[] | undefined, breakdownId: string | string[] | undefined) {
+export async function getSettlementTransactions(
+  settlementId: string | string[] | undefined,
+  breakdownId: string | string[] | undefined
+) {
   try {
     const response = await api.get(
       `${apiEndpoints.transaction.GET_SETTLEMENT_HISTORY}/${settlementId}/${breakdownId}/transactions`
     );
     return response.data.transactions;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function getSubaccounts() {
+  try {
+    const response = await api.get(apiEndpoints.transaction.GET_SUB_ACCOUNTS);
+    return response.data.subaccounts;
   } catch (error) {
     throw error;
   }

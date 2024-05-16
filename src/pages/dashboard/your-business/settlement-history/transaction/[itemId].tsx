@@ -81,17 +81,18 @@ const SettlementTransaction = () => {
             onClick={() => router.back()}
             alt="back icon"
           />
-          <h2 className="text-xl pt-5 font-semibold">
-            Manage Settlement Transaction
-          </h2>
-          <p className="text-sm pt-3 pb-5">
-            Manage settlement transaction within your company{" "}
-          </p>
-          <Card>
-            {state.isLoading ? (
-              <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
-            ) : state.transactions.length !== 0 ? (
-              <Fragment>
+
+          {state.isLoading ? (
+            <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+          ) : state.transactions.length !== 0 ? (
+            <Fragment>
+              <h2 className="text-xl pt-5 font-semibold">
+                Manage Settlement Transaction
+              </h2>
+              <p className="text-sm pt-3 pb-5">
+                Manage settlement transaction within your company{" "}
+              </p>
+              <Card>
                 <div className="flex justify-between pb-5">
                   <div className="relative">
                     <input
@@ -126,57 +127,53 @@ const SettlementTransaction = () => {
                     />
                   </div>
                 </div>
-                <Table columns={columns} className="mt-7">
-                  {state.transactions.map((item: any, index: number) => (
-                    <tr
-                      key={index}
-                      className="border-b last:border-none border-grey-200"
+              </Card>
+              <Table columns={columns} className="mt-7">
+                {state.transactions.map((item: any, index: number) => (
+                  <tr
+                    key={index}
+                    className="border-b last:border-none border-grey-200"
+                  >
+                    <td className="text-sm px-5 py-6">{index + 1}</td>
+                    <td className="text-sm px-5 py-6">{item.trx_id}</td>
+                    <td className="text-sm px-5 py-6">
+                      {item.settlement_reference}
+                    </td>
+                    <td className="text-sm px-5 py-6">{item.balance_before}</td>
+                    <td className="text-sm px-5 py-6">{item.amount}</td>
+                    <td className="text-sm px-5 py-6">{item.net_amount}</td>
+                    <td className="text-sm px-5 py-6">{item.charge}</td>
+                    <td className="text-sm px-5 py-6">
+                      {item.current_balance}
+                    </td>
+                    <td className="text-sm px-5 py-6">{item.payment_method}</td>
+                    <td className="text-sm px-5 py-6">{item.session_id}</td>
+                    <td className="text-sm px-5 py-6">{item.status}</td>
+                    <td className="text-sm px-5 py-6">{item.created_at}</td>
+                    <td
+                      className="text-sm px-5 py-6"
+                      onClick={() => handleClick(item)}
                     >
-                      <td className="text-sm px-5 py-6">{index + 1}</td>
-                      <td className="text-sm px-5 py-6">{item.trx_id}</td>
-                      <td className="text-sm px-5 py-6">
-                        {item.settlement_reference}
-                      </td>
-                      <td className="text-sm px-5 py-6">
-                        {item.balance_before}
-                      </td>
-                      <td className="text-sm px-5 py-6">{item.amount}</td>
-                      <td className="text-sm px-5 py-6">{item.net_amount}</td>
-                      <td className="text-sm px-5 py-6">{item.charge}</td>
-                      <td className="text-sm px-5 py-6">
-                        {item.current_balance}
-                      </td>
-                      <td className="text-sm px-5 py-6">
-                        {item.payment_method}
-                      </td>
-                      <td className="text-sm px-5 py-6">{item.session_id}</td>
-                      <td className="text-sm px-5 py-6">{item.status}</td>
-                      <td className="text-sm px-5 py-6">{item.created_at}</td>
-                      <td
-                        className="text-sm px-5 py-6"
-                        onClick={() => handleClick(item)}
-                      >
-                        <Image
-                          src="/images/eye-on-dark.svg"
-                          className="cursor-pointer"
-                          alt="Eye Icon"
-                          width={24}
-                          height={24}
-                          priority
-                        />
-                      </td>
-                    </tr>
-                  ))}
-                </Table>
-              </Fragment>
-            ) : (
-              <EmptyState
-                title="No Settlement History Breakdown"
-                subTitle="We couldn't find any settlement breakdown to this account"
-                image="/images/history.svg"
-              />
-            )}
-          </Card>
+                      <Image
+                        src="/images/eye-on-dark.svg"
+                        className="cursor-pointer"
+                        alt="Eye Icon"
+                        width={24}
+                        height={24}
+                        priority
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </Table>
+            </Fragment>
+          ) : (
+            <EmptyState
+              title="No Settlement History Breakdown"
+              subTitle="We couldn't find any settlement breakdown to this account"
+              image="/images/history.svg"
+            />
+          )}
         </div>
       )}
     </Layout>

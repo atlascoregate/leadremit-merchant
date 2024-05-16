@@ -16,6 +16,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "src/util/errors/CustomHttpError.js"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "src/util/errors/CustomHttpError.js", "src/stores/useFilter.js"],
   "exclude": ["node_modules"]
 }
