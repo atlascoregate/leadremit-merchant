@@ -35,6 +35,13 @@ const useDisbursement = create(
                 }));
             }
         },
+        setDisbursementHistoryLoading: async (value) => {
+            set((state) => ({
+                ...state,
+                getDisbursementHistoryLoading: value
+            }));
+           
+        },
         postDisbursementAmount: async (payload) => {
             set((state) => ({
                 ...state,

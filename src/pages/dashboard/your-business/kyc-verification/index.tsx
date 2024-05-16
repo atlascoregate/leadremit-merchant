@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import useKyc from "@/stores/useKyc";
 import useAuthentication from "@/stores/useAuthentication";
+import { useRouter } from "next/router";
 
 interface BusinessProps {
   title: string;
@@ -15,21 +16,13 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
   useAuthentication();
   const { getKyc, getKycLoading, userKyc } = useKyc();
   const [show, setShow] = useState(false)
+  const router = useRouter();
+
 
   const columns = [
-    "",
-    "BUSINESS TYPE",
-    "STATUS",
-    "NOTE",
-    "DOCUMENT",
-  ];
-
-  const dropDownColumns = [
-    "",
-    "BUSINESS NAME",
-    "CAC NUMBER",
-    "DOCUMENT TYPE",
-    "DOCUMENT",
+    "s/n",
+    "label",
+    "value",
   ];
 
   useEffect(() => {
@@ -52,63 +45,15 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                 /></Link>
             </div>
             <Table columns={columns} className="mt-7">
-              <tr key="1">
-                <td className="text-sm">  <Image
-                  src="/images/dashboard/your-business/kyc-dropdown.svg"
-                  alt="Active Ellipsis"
-                  width={20}
-                  height={20}
-                  onClick={() => setShow(prevShow => !prevShow)}
-                  priority
-                /></td>
-                <td className="text-sm">{userKyc?.BVN}</td>
-                <td className="text-sm">{userKyc?.BVN}</td>
-                <td className="text-sm">{userKyc?.BVN}</td>
-                <td className="text-sm">{userKyc?.BVN}</td>
-              </tr>
-
-            </Table>
-            {
-              show ? <div>
-                <Table columns={dropDownColumns} className="mt-7">
-                <tr key="1">
-                  <td className="text-sm">  <Image
-                    src="/images/dashboard/your-business/kyc-dropdown.svg"
-                    alt="Active Ellipsis"
-                    width={20}
-                    height={20}
-                    onClick={() => setShow(prevShow => !prevShow)}
-                    priority
-                  /></td>
-                  <td className="text-sm">{userKyc?.BVN}</td>
-                  <td className="text-sm">{userKyc?.BVN}</td>
-                  <td className="text-sm">{userKyc?.BVN}</td>
-                  <td className="text-sm">{userKyc?.BVN}</td>
-                </tr>
-
+                {userKyc?.map((item: any, index: number) => (
+                  <tr key={index}>
+                    <td className="text-sm px-5 py-6">{index + 1}</td>
+                    <td className="text-sm px-5 py-6">{item.label}</td>
+                    <td className="text-sm px-5 py-6">{item.value}</td>
+                  </tr>
+                ))}
               </Table>
-
-              <div>
-
-                <h3>Upload Type</h3>
-
-               <div className="flex">
-                <p>Upload</p>
-                <p>Upload</p>
-
-                <p>Upload</p>
-
-
-                <p>Upload</p>
-
-                </div>
-                </div>
-                
-                
-                
-                
-                 </div> : null
-            }
+          
           </div>
         </div>
       </div>

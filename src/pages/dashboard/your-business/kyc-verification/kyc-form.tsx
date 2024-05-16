@@ -9,288 +9,127 @@ import { useRouter } from "next/router";
 import useKyc from "@/stores/useKyc";
 
 const KYCForm = () => {
-  const router = useRouter();
-  const { createKyc, createKycLoading } = useKyc();
+    const router = useRouter();
+    const { createKyc, createKycLoading } = useKyc();
 
-  const [kyc, setKyc] = useState({
-    business_type: "",
-    id_number:"",
-    id_type:"",
-    dob: "",
-    id_file: "",
-    proof_of_address: "",
-    note: "",
-    bvn: "",
-    nin: "",
-  });
-
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const handleFileChange = (e: any,file: File, name: string) => {
-    e.preventDefault();
-    // setKyc({ ...kyc, [name]: file });
-  };
-  const handleChange = async (e: any) => {
-    e.preventDefault();
-    setKyc({ ...kyc, [e.target.name]: e.target.value });
-  };
-  const handleSubmit = async (e: any) => {
-    e.preventDefault();
-
-    const formData = new FormData();
-    Object.entries(kyc).forEach(([key, value]) => {
-      formData.append(key, value);
+    const [kyc, setKyc] = useState({
+        business_type: "",
+        id_number: "",
+        id_type: "",
+        dob: "",
+        id_file: "",
+        proof_of_address: "",
+        note: "",
+        bvn: "",
+        nin: "",
+        business_description: "",
+        director_nin: "",
+        director_bvn: "",
+        document_beneficiary_type: "",
+        director_tin: "",
+        document_type: "",
     });
-    try {
-      const response = await createKyc(formData);
-      if (response.ok) {
-        const data = await response.json();
-        Notify.success(data.message);
-        router.push({
-          pathname: "/dashboard/your-business/kyc-verification",
+
+    const [selectedFile, setSelectedFile] = useState<File | null>(null);
+    const onFileUpload = (file: string, name: string) => {
+        setKyc({ ...kyc, [name]: file });
+    };
+    const handleChange = async (e: any) => {
+        e.preventDefault();
+        setKyc({ ...kyc, [e.target.name]: e.target.value });
+    };
+    const handleSubmit = async (e: any) => {
+        e.preventDefault();
+
+        const formData = new FormData();
+        Object.entries(kyc).forEach(([key, value]) => {
+            formData.append(key, value);
         });
-      } else {
-        const errorData = await response.json();
-        Notify.error(errorData.message);
-      }
-    } catch (error) {
-      Notify.error((error as Error).message);
-    }
-  };
+        try {
+            const response = await createKyc(formData);
+            if (response.ok) {
+                const data = await response.json();
+                Notify.success(data.message);
+                router.push({
+                    pathname: "/dashboard/your-business/kyc-verification",
+                });
+            } else {
+                const errorData = await response.json();
+                Notify.error(errorData.message);
+            }
+        } catch (error) {
+          Notify.error((error as Error).message);
+        }
+    };
 
-  return (
-    <Layout
-      pageTitle="KYC Verification"
-      icon="/images/dashboard/your-business/kyc-verification.svg"
-    >
-      <div>
-        <div className="p-2 md:px-20 md:py-8 mt-20 md:mt-2">
-          <Image
-            src="/images/arrow-back.svg"
-            alt="Back Arrow"
-            className="cursor-pointer"
-            onClick={() => router.back()}
-            width={36}
-            height={36}
-            priority
-          />
-          <form onSubmit={handleSubmit}>
-            <div className="bg-white p-2 md:m-20  md:p-10 rounded">
+    return (
+        <Layout pageTitle="KYC Verification" icon="/images/dashboard/your-business/kyc-verification.svg">
+            <div>
+                <div className="p-2 md:px-20 md:py-8 mt-20 md:mt-2">
+                    <Image src="/images/arrow-back.svg" alt="Back Arrow" className="cursor-pointer" onClick={() => router.back()} width={36} height={36} priority />
+                    <form onSubmit={handleSubmit}>
+                        <div className="bg-white p-2 md:m-20  md:p-10 rounded">
+                            <FloatingLabelInput label="Business Type" name="business_type" id="business_type" type="text" htmlFor="business_type" value={kyc.business_type} onChange={handleChange} />
 
-              <FloatingLabelInput
-                label="Business Type"
-                name="business_type"
-                id="business_type"
-                type="text"
-                htmlFor="business_type"
-                value={kyc.business_type}
-                onChange={handleChange}
-              />
+                            {kyc.business_type === "starter" ? (
+                                <div>
+                                    <FloatingLabelInput label="ID Number" name="id_number" id="id_number" type="text" htmlFor="id_number" value={kyc.id_number} onChange={handleChange} />
 
+                                    <FloatingLabelInput label="ID Type" name="id_type" id="id_type" type="text" htmlFor="id_type" value={kyc.id_type} onChange={handleChange} />
+                                    <FloatingLabelInput label="DOB" name="dob" id="dob" type="date" htmlFor="dob" value={kyc.dob} onChange={handleChange} />
 
+                                    <FloatingLabelInput label="ID File" name="id_file" id="id_file" type="text" htmlFor="id_file" value={kyc.id_file} onChange={handleChange} />
+                                    <FloatingLabelInput label="BVN" name="bvn" id="bvn" type="text" htmlFor="bvn" value={kyc.bvn} onChange={handleChange} />
+                                    <FloatingLabelInput label="NIN" name="nin" id="nin" type="text" htmlFor="nin" value={kyc.nin} onChange={handleChange} />
+                                    <UploadComponent onFileUpload={onFileUpload} buttonText="Select File" supportedFormats={["JPEG", "PNG", "GIF"]} name={"proof_of_address"} text="Proof of Address (e.g Utility Bill)" />
 
-              {kyc.business_type === "starter" ? <div>
+                                    <FloatingLabelInput label="Note" name="note" id="note" type="text-box" htmlFor="note" value={kyc.note} onChange={handleChange} />
+                                </div>
+                            ) : null}
+                            {kyc.business_type === "registered" ? (
+                                <div>
+                                    <FloatingLabelInput
+                                        label="Business Description"
+                                        name="business_description"
+                                        id="business_description"
+                                        type="text"
+                                        htmlFor="business_description"
+                                        value={kyc.business_description}
+                                        onChange={handleChange}
+                                    />
+                                    <FloatingLabelInput label="Director BVN" name="director_bvn" id="director_bvn" type="text" htmlFor="director_bvn" value={kyc.director_bvn} onChange={handleChange} />
+                                    <FloatingLabelInput label="Director NIN" name="director_nin" id="director_nin" type="director_nin" htmlFor="director_nin" value={kyc.director_nin} onChange={handleChange} />
 
-              <FloatingLabelInput
-                  label="ID Number"
-                  name="id_number"
-                  id="id_number"
-                  type="text"
-                  htmlFor="id_number"
-                  value={kyc.id_number}
-                  onChange={handleChange}
-                />
+                                    <FloatingLabelInput
+                                        label="Document Beneficiary Type"
+                                        name="document_beneficiary_type"
+                                        id="document_beneficiary_type"
+                                        type="text"
+                                        htmlFor="document_beneficiary_type"
+                                        value={kyc.document_beneficiary_type}
+                                        onChange={handleChange}
+                                    />
+                                    <FloatingLabelInput label="Director TIN" name="director_tin" id="director_tin" type="text" htmlFor="director_tin" value={kyc.director_tin} onChange={handleChange} />
+                                    <FloatingLabelInput label="Document Type" name="document_type" id="document_type" type="text" htmlFor="document_type" value={kyc.document_type} onChange={handleChange} />
+                                    <UploadComponent onFileUpload={onFileUpload} buttonText="Select File" supportedFormats={["JPEG", "PNG", "GIF"]} name={"document_file"} text="Upload Document File" />
+                                    <UploadComponent onFileUpload={onFileUpload} buttonText="Select File" supportedFormats={["JPEG", "PNG", "GIF"]} name={"cac_documents"} text="CAC Documents" />
+                                    <UploadComponent onFileUpload={onFileUpload} buttonText="Select File" supportedFormats={["JPEG", "PNG", "GIF"]} name={"cac_2_documents"} text="CAC 2 Documents" />
+                                    <UploadComponent onFileUpload={onFileUpload} buttonText="Select File" supportedFormats={["JPEG", "PNG", "GIF"]} name={"cac_7_documents"} text="CAC 7 Documents" />
+                                    <UploadComponent onFileUpload={onFileUpload} buttonText="Select File" supportedFormats={["JPEG", "PNG", "GIF"]} name={"proof_of_address"} text="Proof of Address (e.g Utility Bill)" />
+                                    <UploadComponent onFileUpload={onFileUpload} buttonText="Select File" supportedFormats={["JPEG", "PNG", "GIF"]} name={"document_beneficiary_file"} text="Document Beneficiary File" />
+                                    <FloatingLabelInput label="Note" name="note" id="note" type="text-box" htmlFor="note" value={kyc.note} onChange={handleChange} />
+                                </div>
+                            ) : null}
 
-              <FloatingLabelInput
-                  label="ID Type"
-                  name="id_type"
-                  id="id_type"
-                  type="text"
-                  htmlFor="id_type"
-                  value={kyc.id_type}
-                  onChange={handleChange}
-                />
-                 <FloatingLabelInput
-                  label="DOB"
-                  name="dob"
-                  id="dob"
-                  type="date"
-                  htmlFor="dob"
-                  value={kyc.dob}
-                  onChange={handleChange}
-                />
-
-              <FloatingLabelInput
-                  label="ID File"
-                  name="id_file"
-                  id="id_file"
-                  type="text"
-                  htmlFor="id_file"
-                  value={kyc.id_file}
-                  onChange={handleChange}
-                />
-                   <FloatingLabelInput
-                  label="BVN"
-                  name="bvn"
-                  id="bvn"
-                  type="text"
-                  htmlFor="bvn"
-                  value={kyc.bvn}
-                  onChange={handleChange}
-                />
-                         <FloatingLabelInput
-                  label="NIN"
-                  name="nin"
-                  id="nin"
-                  type="text"
-                  htmlFor="nin"
-                  value={kyc.nin}
-                  onChange={handleChange}
-                />
-                <UploadComponent
-                  onFileChange={handleFileChange}
-                  buttonText="Select File"
-                  supportedFormats={["JPEG", "PNG", "GIF"]}
-                  name={"proof_of_address"}
-                  text="Proof of Address (e.g Utility Bill)"
-                />
-            
-                <FloatingLabelInput
-                  label="Note"
-                  name="note"
-                  id="note"
-                  type="text-box"
-                  htmlFor="note"
-                  value={kyc.note}
-                  onChange={handleChange}
-                />
-              </div> : <div>
-
-
-                <FloatingLabelInput
-                  label="Business Description"
-                  name="business_description"
-                  id="business_description"
-                  type="text"
-                  htmlFor="business_description"
-                  value={kyc.business_description}
-                  onChange={handleChange}
-                />
-                <FloatingLabelInput
-                  label="Director BVN"
-                  name="director_bvn"
-                  id="director_bvn"
-                  type="text"
-                  htmlFor="director_bvn"
-                  value={kyc.director_bvn}
-                  onChange={handleChange}
-                />
-                <FloatingLabelInput
-                  label="Director NIN"
-                  name="director_nin"
-                  id="director_nin"
-                  type="director_nin"
-                  htmlFor="director_nin"
-                  value={kyc.director_nin}
-                  onChange={handleChange}
-                />
-
-                <FloatingLabelInput
-                  label="Document Beneficiary Type"
-                  name="document_beneficiary_type"
-                  id="document_beneficiary_type"
-                  type="text"
-                  htmlFor="document_beneficiary_type"
-                  value={kyc.document_beneficiary_type}
-                  onChange={handleChange}
-                />
-                <FloatingLabelInput
-                  label="Director TIN"
-                  name="director_tin"
-                  id="director_tin"
-                  type="text"
-                  htmlFor="director_tin"
-                  value={kyc.director_tin}
-                  onChange={handleChange}
-                />
-                <FloatingLabelInput
-                  label="Document Type"
-                  name="document_type"
-                  id="document_type"
-                  type="text"
-                  htmlFor="document_type"
-                  value={kyc.document_type}
-                  onChange={handleChange}
-                />
-                <UploadComponent
-                  onFileChange={handleFileChange}
-                  buttonText="Select File"
-                  supportedFormats={["JPEG", "PNG", "GIF"]}
-                  name={"document_file"}
-                  text="Upload Document File"
-                />
-                <UploadComponent
-                  onFileChange={handleFileChange}
-                  buttonText="Select File"
-                  supportedFormats={["JPEG", "PNG", "GIF"]}
-                  name={"cac_documents"}
-                  text="CAC Documents"
-                />
-                <UploadComponent
-                  onFileChange={handleFileChange}
-                  buttonText="Select File"
-                  supportedFormats={["JPEG", "PNG", "GIF"]}
-                  name={"cac_2_documents"}
-                  text="CAC 2 Documents"
-                />
-                <UploadComponent
-                  onFileChange={handleFileChange}
-                  buttonText="Select File"
-                  supportedFormats={["JPEG", "PNG", "GIF"]}
-                  name={"cac_7_documents"}
-                  text="CAC 7 Documents"
-                />
-                <UploadComponent
-                  onFileChange={handleFileChange}
-                  buttonText="Select File"
-                  supportedFormats={["JPEG", "PNG", "GIF"]}
-                  name={"proof_of_address"}
-                  text="Proof of Address (e.g Utility Bill)"
-                />
-                <UploadComponent
-                  onFileChange={handleFileChange}
-                  buttonText="Select File"
-                  supportedFormats={["JPEG", "PNG", "GIF"]}
-                  name={"document_beneficiary_file"}
-                  text="Document Beneficiary File"
-                />
-                <FloatingLabelInput
-                  label="Note"
-                  name="note"
-                  id="note"
-                  type="text-box"
-                  htmlFor="note"
-                  value={kyc.note}
-                  onChange={handleChange}
-                />
-
-
-              </div>}
-
-
-              <div className="flex justify-center">
-                <Button
-                  className="!w-2/5 mt-5"
-                  text="Save"
-                  ariaLabel="Save Button"
-                  primary
-                />
-              </div>
+                            <div className="flex justify-center">
+                                <Button className="!w-2/5 mt-5" text="Save" ariaLabel="Save Button" primary />
+                            </div>
+                        </div>
+                    </form>
+                </div>
             </div>
-          </form>
-        </div>
-      </div>
-    </Layout>
-  );
+        </Layout>
+    );
 };
 
 export default KYCForm;
