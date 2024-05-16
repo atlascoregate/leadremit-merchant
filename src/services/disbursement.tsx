@@ -38,3 +38,11 @@ export async function viewDisbursement(id: any) {
     throw error;
   }
 }
+export async function uploadKycFile(payload: any) {
+  try {
+    const response = await api.post(`/utilities/upload`, payload);
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}

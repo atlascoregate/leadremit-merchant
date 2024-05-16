@@ -35,13 +35,20 @@ const useDisbursement = create(
                 }));
             }
         },
-        postDisbursementAmount: async () => {
+        setDisbursementHistoryLoading: async (value) => {
+            set((state) => ({
+                ...state,
+                getDisbursementHistoryLoading: value
+            }));
+           
+        },
+        postDisbursementAmount: async (payload) => {
             set((state) => ({
                 ...state,
                 postDisbursementLoading: true
             }));
             try {
-                const { data, message } = await postDisbursementAmount();
+                const { data, message } = await postDisbursementAmount(payload);
                 set((state) => ({
                     ...state,
 
