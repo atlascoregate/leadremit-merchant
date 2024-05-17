@@ -205,9 +205,9 @@ const PaymentLinks = () => {
               </Link>
             </div>
 
-            <Dropdown onOpen={state.showFilter} onClose={closeDropdown}>
+            {/* <Dropdown onOpen={state.showFilter} onClose={closeDropdown}>
               <Filter />
-            </Dropdown>
+            </Dropdown> */}
 
             <Table columns={columns} className="mt-7">
               {state.paymentLinks.map((item: any, index: number) => (
