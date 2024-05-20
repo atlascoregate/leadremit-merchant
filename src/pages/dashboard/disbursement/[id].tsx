@@ -1,9 +1,9 @@
 import React, { useEffect } from "react";
 import Layout from "@/components/layout/dashboard-layout";
-import Notify from "@/util/notify";
 import useDisbursement from "@/stores/useDisbursement";
 import { useRouter } from "next/router";
 import Image from "next/image";
+import { notifySuccess, notifyError } from "@/util/utils";
 
 
 const DisbursementDetails = () => {
@@ -14,9 +14,9 @@ const DisbursementDetails = () => {
     const getDisbursementDetails = async () => {
         try {
             const response = await viewDisbursement(id);
-            Notify.success(response.message)
+            notifySuccess(response.message)
         } catch (error) {
-            Notify.error((error as Error).message)
+            notifyError((error as Error).message)
         }
     };
 

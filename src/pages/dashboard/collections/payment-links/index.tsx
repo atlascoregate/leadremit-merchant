@@ -16,7 +16,7 @@ import EmptyState from "@/components/EmptyState";
 import Link from "next/link";
 import useClickEvent from "@/stores/useClickEvent";
 import { SharedStateContext } from "@/context/sharedState";
-import Notify from "@/util/notify";
+import { notifyError, notifySuccess } from "@/util/utils";
 
 interface paymentLinksProps {
   paymentLinks: any[];
@@ -88,11 +88,11 @@ const PaymentLinks = () => {
       const response = await disablePaymentLink(sharedState?.selectedItem?.id);
       closeDisableModal();
       // @ts-ignore
-      Notify.success(response.message);
+      notifySuccess(response.message);
       fetchPaymentLinks();
-    } catch (error) {
+    } catch (error: any) {
       closeDisableModal();
-      Notify.error("Unable to disable this payment link");
+      notifyError(error.message);
     }
   };
 

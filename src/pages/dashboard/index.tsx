@@ -5,10 +5,7 @@ import LineChart from "@/components/LineChart";
 import Image from "next/image";
 import { getWalletBalances, populateCharts } from "@/services/transaction";
 import useAuthentication from "@/stores/useAuthentication";
-import {
-  numberWithCommas,
-  capitalizeFirstLetter
-} from "@/util/utils";
+import { numberWithCommas, capitalizeFirstLetter } from "@/util/utils";
 import Card from "@/components/Card";
 import { dashboardAnalytics } from "@/util/constants";
 import NoSSR from "../../components/noSSR";
@@ -99,24 +96,26 @@ const Home = () => {
     secondOptions,
     options,
     selectedOption,
-    handleChange
-  }
+    handleChange,
+  };
   const labels = state.transactions.map((label: any) => label.month);
 
   return (
     <DashboardLayout pageTitle="Dashboard" icon="/images/dashboard/boxes.svg">
       <div className="">
-        <h1 className="openSansBold text-2xl">
-          Hi, {capitalizeFirstLetter(user?.firstname)}
-          <span>&#128075;&#127997;</span>
-        </h1>
+        <div className="flex items-center">
+          <h1 className="openSansBold text-2xl">
+            Hi, {capitalizeFirstLetter(user?.firstname)}&nbsp;
+            <span>&#128075;&#127997;</span>
+          </h1>
 
-        <p className="mt-4 openSansRegular text-sm">
-          Here’s how your business is performing
-        </p>
+          <span className="text-base openSansRegular pl-5">
+            Here&apos;s how your business is performing
+          </span>
+        </div>
 
         <div className="mt-8">
-          <div className="flex gap-32 2xl:gap-52 mb-2">
+          <div className="flex gap-5 mb-2">
             <div className="flex items-center">
               <div className="flex gap-3">
                 <span>My Balances</span>
@@ -148,19 +147,10 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-4 gap-3">
-            <Card>
+          <div className="grid grid-cols-3 gap-4">
+            <Card className="bg-[url('/images/dashboard/card-background.svg')] bg-cover bg-no-repeat text-white">
               <div className="flex justify-between">
-                <div className="flex items-center gap-2">
-                  <Image
-                    src="/images/dashboard/purse.svg"
-                    alt="Image 1"
-                    width={15}
-                    height={15}
-                    priority
-                  />
-                  <span className="text-sm">Available Balance</span>
-                </div>
+                <span className="text-sm">Available Balance</span>
 
                 <div>
                   <Image
@@ -197,16 +187,16 @@ const Home = () => {
                 <div className="flex justify-end items-center gap-2">
                   <Image
                     src={item.icon}
-                    alt="Image 1"
-                    width={15}
-                    height={15}
+                    alt="Card icons"
+                    width={32}
+                    height={32}
                     priority
                   />
                 </div>
 
                 <div className="flex flex-col mt-10 text-sm leading-[25px]">
                   <span>{item.name}</span>
-                  <span className="font-semibold text-2xl">
+                  <span className="font-semibold text-grey-400 text-2xl">
                     ₦ {numberWithCommas(item.total)}
                   </span>
                   <span className="text-xs">{item.percentage}</span>
@@ -216,9 +206,13 @@ const Home = () => {
           </div>
         </div>
 
-        <div className="mt-7 grid grid-cols-4 gap-3 w-full">
-          <div className="col-span-4 md:col-span-3">
-            <LineChart labels={labels} chartData={state.transactions} lineChartProps={lineChartProps} />
+        <div className="mt-6 grid grid-cols-3 gap-4 w-full">
+          <div className="col-span-4 md:col-span-2">
+            <LineChart
+              labels={labels}
+              chartData={state.transactions}
+              lineChartProps={lineChartProps}
+            />
           </div>
 
           <div className="col-span-4 md:col-span-1">

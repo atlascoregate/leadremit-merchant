@@ -3,11 +3,11 @@ import Button from "@/components/button";
 import Layout from "@/components/layout/dashboard-layout";
 import FloatingLabelInput from "@/components/floating-input";
 import { getBanks, performNameCheck } from "@/services/bank";
-import Notify from "@/util/notify";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useRouter } from "next/router";
 import useDisbursement from "@/stores/useDisbursement";
+import { notifyError, notifySuccess } from "@/util/utils";
 
 interface DisbursementProps {
   isModalOpen: boolean;
@@ -83,13 +83,13 @@ const Disbursement: React.FC<DisbursementProps> = ({
     };
     try {
       const response = await postDisbursementAmount(payload);
-      Notify.success(response.message);
+      notifySuccess(response.message);
       router.push({
         pathname: "/dashboard/disbursement/disburse/interbank-otp",
       });
 
     } catch (error) {
-      Notify.error((error as Error).message);
+      notifyError((error as Error).message);
     }
   };
 
@@ -102,7 +102,7 @@ const Disbursement: React.FC<DisbursementProps> = ({
       const accountName = await performNameCheck(payload);
       formik.setFieldValue("accountName", accountName);
     } catch (error: any) {
-      Notify.error(error.message);
+      notifyError(error.message);
     }
   };
 

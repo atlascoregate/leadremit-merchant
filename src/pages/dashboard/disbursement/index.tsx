@@ -99,7 +99,7 @@ const DisbursementHistory = () => {
               </div>
               <Table columns={columns} className="mt-7">
                 {disbursements?.map((item: any, index: number) => (
-                  <tr key={index}>
+                  <tr key={index} className="border-b last:border-none border-grey-200">
                     <td className="text-sm px-5 py-6">{index + 1}</td>
                     <td className="text-sm px-5 py-6">{item.reference}</td>
                     <td className="text-sm px-5 py-6">{item.amount}</td>
