@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
 import DashboardLayout from "@/components/layout/dashboard-layout";
-import Table from "@/components/table";
 import Button from "@/components/button";
-import Image from "next/image";
 import Link from "next/link";
 import useKyc from "@/stores/useKyc";
 import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
+import EmptyState from "@/components/EmptyState";
+import Image from "next/image";
 
 interface BusinessProps {
   title: string;
@@ -14,26 +14,40 @@ interface BusinessProps {
 
 const Business: React.FC<BusinessProps> = ({ title }) => {
   useAuthentication();
-  const { getKyc, getKycLoading, userKyc } = useKyc();
-  const [show, setShow] = useState(false)
+  const { getKyc, userKyc, getKycLoading, setKycLoading } = useKyc();
+  const [show, setShow] = useState(false);
   const router = useRouter();
 
-
   const columns = [
-    "s/n",
-    "label",
-    "value",
+    "",
+    "Business Type",
+    "Directors Bvn",
+    "Directors Nin",
   ];
 
+  const Card = ({ children }: any) => {
+    return (
+      <div className="bg-white rounded-md shadow-md">
+        {children}
+      </div>
+    );
+  };
+
+  const toggleShow = () => {
+    setShow(!show);
+  }
+
   useEffect(() => {
-    getKyc()
-  }, [])
+    getKyc();
+  }, []);
 
   return (
-    <DashboardLayout pageTitle="KYC Verification" icon="/images/dashboard/your-business/kyc-verification.svg">
-      <div>
-        <div className="p-2 md:px-10 mt-20 md:mt-2">
-          <div className="bg-white">
+    <DashboardLayout pageTitle="KYC Verification" icon="/images/dashboard/your-business/business-bag.svg">
+      <div className="">
+        {getKycLoading.isLoading ? (
+          <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+        ) : userKyc?.length !== 0 ? (
+          <Card>
             <div className="flex justify-between p-5">
               <h6 className="sarepayGreen openSansBold">You are verified</h6>
               <Link href="/dashboard/your-business/kyc-verification/kyc-form">
@@ -42,20 +56,58 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                   ariaLabel="Submit New Document"
                   primary
                   medium
-                /></Link>
+                />
+              </Link>
             </div>
-            <Table columns={columns} className="mt-7">
-                {userKyc?.map((item: any, index: number) => (
-                  <tr key={index}>
-                    <td className="text-sm px-5 py-6">{index + 1}</td>
-                    <td className="text-sm px-5 py-6">{item.label}</td>
-                    <td className="text-sm px-5 py-6">{item.value}</td>
-                  </tr>
-                ))}
-              </Table>
-          
-          </div>
-        </div>
+            <div className="grid grid-cols-4 bg-[#F5F8FA] p-2">
+              {columns.map((item: any) => (
+                <p key={item} className="text-[#6E6893] font-bold">{item}</p>
+              ))}
+            </div>
+            <div className="grid grid-cols-4 p-2">
+              <Image
+                src="/images/dashboard/your-business/kyc-dropdown.svg"
+                onClick={toggleShow}
+                width={20}
+                height={20}
+                alt="KYC Dropdown"
+              />
+              {userKyc?.slice(0, 3).map((item: any) => (
+                <p key={item.value}>{item.value}</p>
+              ))}
+            </div>
+            {show ?
+              <>
+                <div className="grid grid-cols-4 gap-4 p-4 bg-[#D9D5EC]">
+                  <h3 className="text-[#6E6893] font-semibold text-sm">DATE</h3>
+                  <h3 className="text-[#6E6893] font-semibold text-sm">USER STATUS</h3>
+                  <h3 className="text-[#6E6893] font-semibold text-sm">NOTE</h3>
+                  <h3 className="text-[#6E6893] font-semibold text-sm">DOCUMENT</h3>
+                </div>
+                <div className="grid grid-cols-4 gap-4 p-4">
+                  <p className="text-[#6E6893] text-sm">12/APR/2020</p>
+                  <p className="text-[#6E6893] text-sm">Last login: 14/APR/2020</p>
+                  <p className="text-[#6E6893] text-sm">Lorem Ipsum is simply dummy text</p>
+                  <p className="text-[#6E6893] text-sm">Driver License</p>
+                </div>
+              </>
+              : null
+            }
+          </Card>
+        ) : (
+          <EmptyState
+            title="No KYC Account Found"
+            subTitle="We couldn't find any KYC account for this account"
+            image="/images/send-envelope.svg"
+          >
+            <Button
+              text="Add KYC Account"
+              ariaLabel="Add KYC Account"
+              className="!w-[191px] !h-[48px]"
+              onClick={() => router.push(`/dashboard/your-business/kyc-verification/kyv-form`)}
+            />
+          </EmptyState>
+        )}
       </div>
     </DashboardLayout>
   );
