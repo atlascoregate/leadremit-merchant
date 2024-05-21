@@ -28,6 +28,7 @@ const KYCForm = () => {
         document_beneficiary_type: "",
         director_tin: "",
         document_type: "",
+        cac_7_documents: ""
     });
 
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -43,9 +44,12 @@ const KYCForm = () => {
 
         const formData = new FormData();
         Object.entries(kyc).forEach(([key, value]) => {
-            formData.append(key, value);
+            if (value !== undefined && value !== null) {
+                formData.append(key, value)
+            }
         });
         try {
+
             const response = await createKyc(formData);
             if (response.ok) {
                 const data = await response.json();
@@ -58,7 +62,7 @@ const KYCForm = () => {
                 Notify.error(errorData.message);
             }
         } catch (error) {
-          Notify.error((error as Error).message);
+            Notify.error((error as Error).message);
         }
     };
 
@@ -115,7 +119,7 @@ const KYCForm = () => {
                                     <UploadComponent onFileUpload={onFileUpload} buttonText="Select File" supportedFormats={["JPEG", "PNG", "GIF"]} name={"cac_documents"} text="CAC Documents" />
                                     <UploadComponent onFileUpload={onFileUpload} buttonText="Select File" supportedFormats={["JPEG", "PNG", "GIF"]} name={"cac_2_documents"} text="CAC 2 Documents" />
                                     <UploadComponent onFileUpload={onFileUpload} buttonText="Select File" supportedFormats={["JPEG", "PNG", "GIF"]} name={"cac_7_documents"} text="CAC 7 Documents" />
-                                    <UploadComponent onFileUpload={onFileUpload} buttonText="Select File" supportedFormats={["JPEG", "PNG", "GIF"]} name={"proof_of_address"} text="Proof of Address (e.g Utility Bill)" />
+                                    <UploadComponent onFileUpload={onFileUpload} buttonText="Select File" supportedFormats={["JPEG", "PNG", "GIF"]} name={"proof_of_address"} text="Proof Of Address" />
                                     <UploadComponent onFileUpload={onFileUpload} buttonText="Select File" supportedFormats={["JPEG", "PNG", "GIF"]} name={"document_beneficiary_file"} text="Document Beneficiary File" />
                                     <FloatingLabelInput label="Note" name="note" id="note" type="text-box" htmlFor="note" value={kyc.note} onChange={handleChange} />
                                 </div>

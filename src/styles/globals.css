@@ -348,7 +348,9 @@ body {
 .sarepayGreen {
   color: #17da7c;
 }
-
+.secondaryColor{
+  color:#36A2EB;
+}
 .sarepayPrimary {
   color: #164988;
 }
