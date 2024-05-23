@@ -5,9 +5,9 @@ import { useRouter } from "next/router";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { addPaymentLink } from "@/services/collections";
-import Notify from "@/util/notify";
 import { useEffect } from "react";
 import useClickEvent from "@/stores/useClickEvent";
+import { notifyError, notifySuccess } from "@/util/utils";
 
 interface AddPaymentLinkProps {
   createLink?: boolean;
@@ -75,23 +75,21 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
     try {
       const response = await addPaymentLink(payload, updateStatus, id);
       // @ts-ignore
-      Notify.success(response.message);
+      notifySuccess(response.message);
       closeModal && closeModal();
 
       setTimeout(() => {
         createLink ? router.back() : fetchPaymentLinks && fetchPaymentLinks();
       }, 900);
-    } catch (error) {
+    } catch (error: any) {
       closeModal && closeModal();
-      Notify.error(
-        `Error ${createLink ? "creating" : "updating"} payment link`
-      );
+      notifyError(error.message)
     }
   };
 
   return (
     <div className="flex justify-center">
-      <Card className={`mt-5 w-[648px] ${createLink && "!p-20"}`}>
+      <Card className={`mt-5 w-[648px] !p-8 border-[#e2dfdf] !p-20" ${!createLink && "!p-20"}`}>
         <form onSubmit={formik.handleSubmit}>
           <FloatingLabelInput
             label="Payment link name"

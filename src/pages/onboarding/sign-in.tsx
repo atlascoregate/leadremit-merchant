@@ -4,102 +4,119 @@ import Image from "next/image";
 import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
 import Link from "next/link";
-import Notify from "@/util/notify";
-import { Form, Formik } from 'formik';
-import * as Yup from 'yup';
-import Input from "@/components/input";
-
+import * as Yup from "yup";
+import { notifyError, notifySuccess } from "@/util/utils";
+import { useFormik } from "formik";
+import { useState } from "react";
+import FloatingLabelInput from "@/components/floating-input";
+import NoSSR from "@/components/noSSR";
+import Loader from "@/components/loader";
 
 const SignInPage: React.FC = () => {
   const router = useRouter();
-  const { signIn, signInLoading } = useAuthentication();
+  const { signIn } = useAuthentication();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const formik = useFormik({
+    initialValues: {
+      email: "",
+      password: "",
+    },
+    validationSchema: Yup.object().shape({
+      email: Yup.string()
+        .email("Enter a valid email")
+        .required("Email address is required!"),
+      password: Yup.string().required("Password is required!"),
+    }),
+
+    validateOnMount: true,
+
+    onSubmit: async (values) => {
+      handleSubmit(values);
+    },
+  });
 
   const handleSubmit = async (values: any) => {
+    setIsLoading(true);
     const payload = {
       email: values.email,
       password: values.password,
     };
     try {
       const response = await signIn(payload);
-      Notify.success(response.message);
-      localStorage.setItem('user-email', values.email);
+      notifySuccess(response.message);
+      setIsLoading(false);
+      localStorage.setItem("user-email", values.email);
       router.push({
         pathname: "/onboarding/otp",
-        query: { source: "sign-in" }
+        query: { source: "sign-in" },
       });
     } catch (error) {
-      Notify.error((error as Error).message)
+      notifyError((error as Error).message);
+    } finally {
+      setIsLoading(false);
     }
   };
 
   return (
     <div className="flex w-full">
       <Sidebar />
-      <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
-        <div className="flex w-full justify-end">
-          <h6 className="interLight text-sm">
-            Don’t have an account?   <Link href="/onboarding/join-us" className="span-font">Sign Up</Link>
-          </h6>
-        </div>
-        <Formik
-          initialValues={{
-            email: "",
-            password: "",
-          }}
-          validationSchema={Yup.object({
-            email: Yup.string().required(),
-            password: Yup.string()
-            .required('Password is required')
-            .matches(/[A-Z]/, 'Password must contain at least one capital letter')
-            // .matches(/@/, 'Password must contain @ symbol'),
-          })}
-          onSubmit={handleSubmit}
-        >
-          {({ values, errors }) => (
-            <Form className="mt-40">
-              <Input
+      <NoSSR>
+        <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-32 lg:py-10">
+          <div className="flex w-full justify-end">
+            <h6 className="interLight text-sm">
+              Don&apos;t have an account?{" "}
+              <Link href="/onboarding/join-us" className="span-font">
+                Sign Up
+              </Link>
+            </h6>
+          </div>
+          <div className="my-40">
+            <form onSubmit={formik.handleSubmit} className="my-auto">
+              <FloatingLabelInput
+                label="Email Address"
+                id="email"
                 type="text"
-                placeholder="input your email in here"
-                name="email"
-                label="Email" 
+                htmlFor="email"
+                formik={formik}
+                {...formik.getFieldProps("email")}
               />
-              <Input
-                type="password"
-                placeholder="input your password in here"
-                name="password"
+              <FloatingLabelInput
                 label="Password"
-                showpasswordtoggle
+                id="password"
+                type="password"
+                htmlFor="password"
+                formik={formik}
+                {...formik.getFieldProps("password")}
               />
-              <div className="flex justify-end ">
-                <Link href="/onboarding/forgot-password" className="mt-5 forgot-font" >
-                  Forgot Password?
-                </Link>
-              </div>
+
               <div className="flex justify-center">
                 <Button
                   className="!w-4/5 mt-5"
-                  text="Sign In"
+                  text={isLoading ? <Loader /> : "Sign In"}
                   ariaLabel="Sign In Button"
+                  disabled={isLoading}
                   primary
                 />
               </div>
-            </Form>
-          )}
-        </Formik>
-        <div className="flex justify-center mt-5">
-          <Image
-            src={"/images/lock.svg"}
-            alt={"locked"}
-            width={10}
-            height={24}
-            priority
-          />
-          <span className="ml-3 interLight infoGrey text-xs">Your Info is safely secured</span>
+            </form>
+            <div className="flex justify-center mt-5">
+              <Image
+                src={"/images/lock.svg"}
+                alt={"locked"}
+                width={10}
+                height={24}
+                priority
+              />
+              <span className="ml-3 interLight infoGrey text-xs">
+                Your Info is safely secured
+              </span>
+            </div>
+          </div>
         </div>
-      </div>
+      </NoSSR>
     </div>
   );
 };
 
 export default SignInPage;
-

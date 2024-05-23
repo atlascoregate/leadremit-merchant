@@ -23,20 +23,21 @@ interface ChartProps {
 }
 
 const LineChart = ({ labels, chartData, lineChartProps }: ChartProps) => {
-  const { secondOptions, options, selectedOption, handleChange } = lineChartProps || {};
+  const { secondOptions, options, selectedOption, handleChange } =
+    lineChartProps || {};
   return (
     <div className="bg-white pt-5 px-5 pb-10 rounded-xl h-[480px]">
       <div className="flex justify-between">
-        <span className="block text-base font-semibold">
+        <span className="block text-base font-semibold text-grey-300">
           Disbursements and Collections
         </span>
 
         <div className="flex gap-5">
-          <Select
+          {/* <Select
             options={options}
             value={selectedOption}
             onChange={handleChange}
-          />
+          /> */}
 
           <Select
             options={secondOptions}

@@ -4,10 +4,9 @@ import Modal from "@/components/modal";
 import FloatingLabelInput from "@/components/floating-input";
 import { createVirtualAccount } from "@/services/collections";
 import { getSubaccounts } from "@/services/transaction";
-import Notify from "@/util/notify";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { toast } from "sonner";
+import { notifyError, notifySuccess } from "@/util/utils";
 
 interface AddAccountProps {
   isModalOpen: boolean;
@@ -174,18 +173,12 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
     try {
       const response = await createVirtualAccount(payload);
       // @ts-ignore
-      Notify.success(response.message);
+      notifySuccess(response.message);
       closeModal();
       setState({ ...state, accountType: "" });
       await fetchVirtualAccounts();
     } catch (error: any) {
-      // toast.error(error.message, {
-      //   style: {
-      //     color: "#fff",
-      //     background: "#EB5757",
-      //   },
-      // });
-      Notify.error(error.message);
+      notifyError(error.message);
     }
   };
 

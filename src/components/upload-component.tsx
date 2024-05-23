@@ -1,7 +1,7 @@
 import React, { ChangeEvent, useRef } from "react";
 import Image from "next/image";
 import {uploadKycFile} from "@/services/kyc"
-import Notify from "@/util/notify";
+import { notifyError } from "@/util/utils";
 
 
 interface UploadComponentProps {
@@ -35,7 +35,7 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
         const response = await uploadKycFile(formData)
         onFileUpload(response.data.file,name)
       } catch (error) {
-        Notify.error((error as Error).message);
+        notifyError((error as Error).message);
       }
 
 

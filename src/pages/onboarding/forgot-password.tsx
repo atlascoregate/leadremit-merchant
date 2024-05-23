@@ -5,7 +5,7 @@ import Button from "@/components/button";
 import Link from "next/link";
 import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
-import Notify from "@/util/notify";
+import { notifyError, notifySuccess } from "@/util/utils";
 import { Form, Formik } from "formik";
 import * as Yup from 'yup';
 
@@ -20,13 +20,13 @@ const ForgotPassword: React.FC = () => {
     };
     try {
       const response = await forgotPassword(payload);
-      Notify.success("Please provide the OTP sent to your email address");
+      notifySuccess("Please provide the OTP sent to your email address");
       router.push({
         pathname: "/onboarding/otp",
         query: { source: "forgot-password" }
       });
     } catch (error) {
-      Notify.error((error as Error).message);
+      notifyError((error as Error).message);
     }
   };
 

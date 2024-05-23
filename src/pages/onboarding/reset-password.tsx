@@ -4,7 +4,7 @@ import Button from "@/components/button";
 import Image from "next/image";
 import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
-import Notify from "@/util/notify";
+import { notifyError, notifySuccess } from "@/util/utils";
 import { Form, Formik } from "formik";
 import * as Yup from 'yup';
 
@@ -22,12 +22,12 @@ const ResetPasswordPage: React.FC = () => {
     };
     try {
       const response = await newPassword(payload);
-      Notify.success(response.message)
+      notifySuccess(response.message)
       router.push({
         pathname: "/onboarding/sign-in",
       });
     } catch (error) {
-      Notify.error((error as Error).message)
+      notifyError((error as Error).message)
     }
   };
 

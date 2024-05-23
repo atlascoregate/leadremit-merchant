@@ -67,7 +67,7 @@ const DisbursementHistory = () => {
                     name="searchInput"
                     placeholder="Search by status"
                     onChange={handleChange}
-                    className="border-0 h-[40px] w-[392px] bg-[#F5F8FA] text-sm px-12 rounded-md"
+                    className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                   />
 
                   <Image
@@ -105,7 +105,7 @@ const DisbursementHistory = () => {
               </div>
               <Table columns={columns} className="mt-7">
                 {disbursements?.map((item: any, index: number) => (
-                  <tr key={index}>
+                  <tr key={index} className="border-b last:border-none border-grey-200">
                     <td className="text-sm px-5 py-6">{index + 1}</td>
                     <td className="text-sm px-5 py-6">{item.reference}</td>
                     <td className="text-sm px-5 py-6">{item.amount}</td>

@@ -9,7 +9,6 @@ import {
   forgotPasswordOtp,
 } from "@/services/authentication";
 import { persist } from "zustand/middleware";
-import Notify from "@/util/notify";
 import api from "@/util/api";
 
 const accessGet = globalThis.localStorage?.getItem('auth')
@@ -54,6 +53,7 @@ const useAuthentication = create(
         set((state) => ({
           ...state,
           verify_reference: data.verify_reference,
+          signInLoading: false,
         }));
         return { verify_reference: data.verify_reference, message };
       },

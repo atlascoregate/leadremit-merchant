@@ -5,11 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import useAuthentication from "@/stores/useAuthentication";
 import Button from "@/components/button";
-import Notify from "@/util/notify";
+import { notifyError } from "@/util/utils";
 import { Form, Formik } from "formik";
-import * as Yup from 'yup';
+import * as Yup from "yup";
 import { useState } from "react";
 import Modal from "@/components/modal";
+import FloatingLabelInput from "@/components/floating-input";
+import { useFormik } from "formik";
 
 const RegisterPage: React.FC = () => {
   const router = useRouter();
@@ -18,12 +20,59 @@ const RegisterPage: React.FC = () => {
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const openSuccessModal = () => setIsSuccessModalOpen(true);
   const closeSuccessModal = () => setIsSuccessModalOpen(false);
-  const userEmail = typeof window !== 'undefined' ? localStorage.getItem('user-email') : '';
+  const userEmail =
+    typeof window !== "undefined" ? localStorage.getItem("user-email") : "";
+
+  const formik = useFormik({
+    initialValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      phone: "",
+      bvn: "",
+      registration_number: "",
+      password: "",
+      password_confirmation: "",
+      agree_to_terms: "",
+    },
+    validationSchema: Yup.object().shape({
+      firstName: Yup.string().required("First name is required!"),
+      lastName: Yup.string().required("Last name is required!"),
+      email: Yup.string()
+        .email("Enter a valid email")
+        .required("Email address is required!"),
+
+      registration_number: Yup.string().required(
+        "Registration number is required!"
+      ),
+      phone: Yup.string()
+        .min(11, "Phone Number must contain exactly 11 digits")
+        .required("Phone number is required!"),
+      bvn: Yup.string()
+        .min(11, "BVN must contain exactly 11 digits")
+        .required("BVN is required!"),
+      password: Yup.string()
+        .required("Password is required!")
+        .matches(
+          /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/,
+          "Password must have at least: 1 upper case, 1 digit, 1 special character and minimum eight characters"
+        ),
+      confirmPassword: Yup.string()
+        .required("Re-enter your password!")
+        .oneOf([Yup.ref("newPassword"), ""], "Passwords don't match."),
+    }),
+
+    validateOnMount: true,
+
+    onSubmit: async (values) => {
+      handleSubmit(values);
+    },
+  });
 
   const handleSubmit = async (values: any) => {
     const payload = {
-      lastname: values.lastname,
-      firstname: values.firstname,
+      lastname: values.lastName,
+      firstname: values.firstName,
       email: values.email,
       phone: values.phone,
       bvn: values.bvn,
@@ -31,13 +80,13 @@ const RegisterPage: React.FC = () => {
       registration_number: values.registration_number,
       password: values.password,
       password_confirmation: values.password_confirmation,
-      agree_to_terms: true
+      agree_to_terms: true,
     };
     try {
       const response = await signUp(payload);
-      setIsSuccessModalOpen(true)
+      setIsSuccessModalOpen(true);
     } catch (error) {
-      Notify.error((error as Error).message)
+      notifyError((error as Error).message);
     }
   };
 
@@ -51,24 +100,24 @@ const RegisterPage: React.FC = () => {
         <Sidebar />
         <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10 h-screen overflow-scroll">
           <div className="flex w-full justify-between">
-            <div className="flex items-center cursor-pointer" onClick={navigateBack}>
+            <div className="flex cursor-pointer" onClick={navigateBack}>
               <Image
                 src="/images/arrow-back.svg"
-                alt="Arrow Back"
-                className="eye-icon"
-                width={6}
-                height={6}
-                priority
+                className="cursor-pointer pb-10"
+                width={20}
+                height={20}
+                alt="back icon"
               />
               <span className="ml-2 infoGrey openSansLight">Back</span>
             </div>
             <Link href="/onboarding/sign-in">
               <h6 className="interLight text-sm">
-                Already have an account? <span className="span-font">Sign In</span>
+                Already have an account?{" "}
+                <span className="span-font">Sign In</span>
               </h6>
             </Link>
           </div>
-          <Formik
+          {/* <Formik
             initialValues={{
               lastname: "",
               firstname: "",
@@ -79,7 +128,7 @@ const RegisterPage: React.FC = () => {
               registration_number: "",
               password: "",
               password_confirmation: "",
-              agree_to_terms: ""
+              agree_to_terms: "",
             }}
             validationSchema={Yup.object({
               lastname: Yup.string().required(),
@@ -87,102 +136,203 @@ const RegisterPage: React.FC = () => {
               email: Yup.string().required(),
               registration_number: Yup.string().required(),
               phone: Yup.string()
-                .matches(/^\d{11}$/, 'Phone Number must contain exactly 11 digits')
-                .required('This field is required'),
+                .matches(
+                  /^\d{11}$/,
+                  "Phone Number must contain exactly 11 digits"
+                )
+                .required("This field is required"),
               bvn: Yup.string()
-                .matches(/^\d{11}$/, 'BVN must contain exactly 11 digits')
-                .required('This field is required'),
+                .matches(/^\d{11}$/, "BVN must contain exactly 11 digits")
+                .required("This field is required"),
               password: Yup.string()
-                .required('Password is required')
-                .matches(/[A-Z]/, 'Password must contain at least one capital letter')
-                .matches(/[^A-Za-z0-9]/, 'Password must contain a symbol')
-                .matches(/\d/, 'Password must contain at least one number'),
+                .required("Password is required")
+                .matches(
+                  /[A-Z]/,
+                  "Password must contain at least one capital letter"
+                )
+                .matches(/[^A-Za-z0-9]/, "Password must contain a symbol")
+                .matches(/\d/, "Password must contain at least one number"),
               password_confirmation: Yup.string()
-                .required('Password is required')
-                .matches(/[A-Z]/, 'Password must contain at least one capital letter')
+                .required("Password is required")
+                .matches(
+                  /[A-Z]/,
+                  "Password must contain at least one capital letter"
+                )
                 // .matches(/@/, 'Password must contain @ symbol')
-                .matches(/\d/, 'Password must contain at least one number'),
+                .matches(/\d/, "Password must contain at least one number"),
             })}
             onSubmit={handleSubmit}
           >
-            {({ values, errors }) => (
-              <Form className="mt-20">
-                <h1 className="h1-font">Register Individual Account!</h1>
-                <p className="otp-e mt-1">
-                  For the purpose of industry regulation, your details are required.
-                </p>
-                <div className="flex flex-wrap mt-5">
-                  <div className="w-full flex justify-between">
-                    <div className="w-[48%]">
-                      <Input
-                        name="lastname"
-                        type="text"
-                        placeholder=""
-                        label="Last Name"
-                        className="appInput"
-                      />
-                    </div>
-                    <div className="w-[48%]">
-                      <Input
-                        name="firstname"
-                        type="text"
-                        placeholder=""
-                        label="First Name"
-                      />
-                    </div>
-                  </div>
-                  <Input
-                    name="email"
-                    type="email"
-                    placeholder=""
-                    label="Email"
-                  />
-                  <Input
-                    name="phone"
+            {({ values, errors }) => ( */}
+          <form className="mt-20" onSubmit={formik.handleSubmit}>
+            <h1 className="h1-font">Register Individual Account!</h1>
+            <p className="otp-e mt-1">
+              For the purpose of industry regulation, your details are required.
+            </p>
+            {/* <div className="flex flex-wrap mt-5">
+              <div className="w-full flex justify-between">
+                <div className="w-[48%]">
+                  <FloatingLabelInput
+                    label="First name"
+                    id="firstName"
                     type="text"
-                    placeholder=""
-                    label="Phone Number"
-                  />
-                  <Input
-                    name="bvn"
-                    type="text"
-                    placeholder=""
-                    label="BVN"
-                  />
-                  {
-                    business === "registered" ? <Input
-                      name="registration_number"
-                      type="text"
-                      placeholder=""
-                      label="Registration Number"
-                    /> : null
-                  }
-                  <Input
-                    name="password"
-                    type="password"
-                    placeholder="input your password here"
-                    label="Password"
-                    showpasswordtoggle
-                  />
-                  <Input
-                    name="password_confirmation"
-                    type="password"
-                    placeholder="input your password here"
-                    label="Password"
-                    showpasswordtoggle
+                    htmlFor="firstName"
+                    formik={formik}
+                    {...formik.getFieldProps("firstName")}
                   />
                 </div>
-                <div className="flex justify-center">
-                  <Button
-                    className="!w-4/5 mt-10"
-                    text="Sign Up"
-                    primary
-                    ariaLabel="Sign Up Button"
+                <div className="w-[48%]">
+                  <FloatingLabelInput
+                    label="Last name"
+                    id="lastName"
+                    type="text"
+                    htmlFor="lastName"
+                    formik={formik}
+                    {...formik.getFieldProps("lastName")}
                   />
                 </div>
-              </Form>
-            )}
-          </Formik>
+              </div>
+              <FloatingLabelInput
+                label="Email address"
+                id="email"
+                type="text"
+                htmlFor="email"
+                formik={formik}
+                {...formik.getFieldProps("email")}
+              />
+              <FloatingLabelInput
+                label="Phone number"
+                id="phone"
+                type="text"
+                htmlFor="phone"
+                formik={formik}
+                {...formik.getFieldProps("phone")}
+              />
+              <FloatingLabelInput
+                label="Bank verification number"
+                id="bvn"
+                type="text"
+                htmlFor="bvn"
+                formik={formik}
+                {...formik.getFieldProps("bvn")}
+              />
+              {business === "registered" ? (
+                <FloatingLabelInput
+                  label="Registration number"
+                  id="regNo"
+                  type="text"
+                  htmlFor="regNo"
+                  formik={formik}
+                  {...formik.getFieldProps("regNo")}
+                />
+              ) : null}
+              <FloatingLabelInput
+                label="Password"
+                id="password"
+                type="password"
+                htmlFor="password"
+                formik={formik}
+                {...formik.getFieldProps("password")}
+              />
+              <FloatingLabelInput
+                label="Confirm password"
+                id="confirmPassword"
+                type="password"
+                htmlFor="confirmPassword"
+                formik={formik}
+                {...formik.getFieldProps("confirmPassword")}
+              />
+            </div> */}
+
+            <div className="mt-5">
+              <div className="grid grid-cols-2 gap-5">
+                <FloatingLabelInput
+                  label="First name"
+                  id="firstName"
+                  type="text"
+                  htmlFor="firstName"
+                  formik={formik}
+                  {...formik.getFieldProps("firstName")}
+                />
+
+                <FloatingLabelInput
+                  label="Last name"
+                  id="lastName"
+                  type="text"
+                  htmlFor="lastName"
+                  formik={formik}
+                  {...formik.getFieldProps("lastName")}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-5">
+                <FloatingLabelInput
+                  label="Email address"
+                  id="email"
+                  type="text"
+                  htmlFor="email"
+                  formik={formik}
+                  {...formik.getFieldProps("email")}
+                />
+                <FloatingLabelInput
+                  label="Phone number"
+                  id="phone"
+                  type="text"
+                  htmlFor="phone"
+                  formik={formik}
+                  {...formik.getFieldProps("phone")}
+                />
+              </div>
+
+              <FloatingLabelInput
+                label="Bank verification number"
+                id="bvn"
+                type="text"
+                htmlFor="bvn"
+                formik={formik}
+                {...formik.getFieldProps("bvn")}
+              />
+              {business === "registered" && (
+                <FloatingLabelInput
+                  label="Registration number"
+                  id="regNo"
+                  type="text"
+                  htmlFor="regNo"
+                  formik={formik}
+                  {...formik.getFieldProps("regNo")}
+                />
+              )}
+
+              <FloatingLabelInput
+                label="Password"
+                id="password"
+                type="password"
+                htmlFor="password"
+                formik={formik}
+                {...formik.getFieldProps("password")}
+              />
+              <FloatingLabelInput
+                label="Confirm password"
+                id="confirmPassword"
+                type="password"
+                htmlFor="confirmPassword"
+                formik={formik}
+                {...formik.getFieldProps("confirmPassword")}
+              />
+            </div>
+
+            <div className="flex justify-center">
+              <Button
+                className="!w-4/5 mt-10"
+                text="Sign Up"
+                primary
+                ariaLabel="Sign Up Button"
+              />
+            </div>
+          </form>
+          {/* // )} */}
+          {/* </Formik> */}
+
           <div className="flex justify-center mt-5">
             <Image
               src={"/images/lock.svg"}
@@ -191,14 +341,17 @@ const RegisterPage: React.FC = () => {
               height={24}
               priority
             />
-            <span className="ml-3 interLight infoGrey text-xs">Your Info is safely secured</span>
+            <span className="ml-3 interLight infoGrey text-xs">
+              Your Info is safely secured
+            </span>
           </div>
         </div>
       </div>
       <Modal isOpen={isSuccessModalOpen} onClose={closeSuccessModal}>
         <div className=" text-center">
           <h1 className=" openSansBold text-lg mb-3">Success</h1>
-          <p className="text-sm openSansThin text-[#004262]">A Verification Email as been sent your email
+          <p className="text-sm openSansThin text-[#004262]">
+            A Verification Email as been sent your email
           </p>
           <Button
             className="!w-4/5 mt-5"

@@ -4,9 +4,10 @@ import Modal from "@/components/modal";
 import FloatingLabelInput from "@/components/floating-input";
 import { getBanks, performNameCheck } from "@/services/bank";
 import { addSettlementAccount } from "@/services/transaction";
-import Notify from "@/util/notify";
+// import Notify from "@/util/notify";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import { notifyError, notifySuccess } from "@/util/utils";
 
 interface AddAccountProps {
   isModalOpen: boolean;
@@ -77,11 +78,11 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
     try {
       const response = await addSettlementAccount(payload);
       // @ts-ignore
-      Notify.success(response.message);
+      notifySuccess(response.message);
       closeModal();
-    } catch (error) {
+    } catch (error: any) {
       closeModal();
-      Notify.error("Error creating settlement account");
+      notifyError(error.message);
     }
   };
 
@@ -94,7 +95,7 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
       const accountName = await performNameCheck(payload);
       formik.setFieldValue("accountName", accountName);
     } catch (error: any) {
-      Notify.error(error.message);
+      notifyError(error.message);
     }
   };
 
