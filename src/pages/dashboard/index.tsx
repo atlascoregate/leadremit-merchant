@@ -15,6 +15,8 @@ interface stateProps {
   ledger_balance: string;
   locked_balance: string;
   settlement_balance: string;
+  total_disbursements: string;
+  total_collections: string;
   transactions: any[];
 }
 
@@ -36,10 +38,10 @@ const dataSettlement = {
   labels: labelsSettlement,
   datasets: [
     {
-      label: "Dataset 1",
+      label: "Settlements",
       data: [1000, 340, 709, 900],
       backgroundColor: "#164988",
-      borderRadius: 20,
+      borderRadius: 5,
     },
   ],
 };
@@ -57,6 +59,8 @@ const Home = () => {
     ledger_balance: "",
     locked_balance: "",
     settlement_balance: "",
+    total_disbursements: "",
+    total_collections: "",
     transactions: [],
   });
 
@@ -81,6 +85,8 @@ const Home = () => {
       ledger_balance,
       locked_balance,
       settlement_balance,
+      total_disbursements,
+      total_collections,
     } = response.data;
     setState((prevState) => ({
       ...prevState,
@@ -89,6 +95,8 @@ const Home = () => {
       locked_balance,
       settlement_balance,
       transactions,
+      total_disbursements,
+      total_collections,
     }));
   };
 
@@ -103,55 +111,51 @@ const Home = () => {
   return (
     <DashboardLayout pageTitle="Dashboard" icon="/images/dashboard/boxes.svg">
       <div className="">
-        <div className="flex items-center">
-          <h1 className="openSansBold text-2xl">
-            Hi, {capitalizeFirstLetter(user?.firstname)}&nbsp;
-            <span>&#128075;&#127997;</span>
-          </h1>
-
-          <span className="text-base openSansRegular pl-5">
-            Here&apos;s how your business is performing
+        <div className="flex items-center gap-2 font-normal poppinsRegular text-xl">
+          <span>Welcome back,</span>
+          <span className="text-primary text-2xl font-semibold">
+            {capitalizeFirstLetter(user?.firstname)}
           </span>
+          <span>&#128075;&#127997;</span>
         </div>
-
+        {/* </div> */}
+        {/* <p className="text-base openSansRegular pl-5">
+          Here&apos;s how your business is performing
+        </p> */}
         <div className="mt-8">
-          <div className="flex gap-5 mb-2">
-            <div className="flex items-center">
-              <div className="flex gap-3">
-                <span>My Balances</span>
+          <div className="grid grid-cols-4 items-center gap-44 mb-2">
+            <div className="flex items-center gap-3">
+              <span className="poppinsRegular col-span-1">My Balances</span>
+              <div>
                 <Image
-                  src="/images/dashboard/reboot.svg"
+                  src={
+                    showBalance
+                      ? "/images/eye-close-dark.svg"
+                      : "/images/eye-on-dark.svg"
+                  }
+                  onClick={toggleWalletBalance}
                   className="cursor-pointer"
-                  alt="Image 1"
-                  width={15}
-                  height={15}
+                  alt="Eye icons"
+                  width={28}
+                  height={28}
                   priority
                 />
               </div>
             </div>
-
-            <div>
-              <Image
-                src={
-                  showBalance
-                    ? "/images/eye-close-dark.svg"
-                    : "/images/eye-on-dark.svg"
-                }
-                onClick={toggleWalletBalance}
-                className="cursor-pointer"
-                alt="Eye icons"
-                width={24}
-                height={24}
-                priority
-              />
-            </div>
+            <Image
+              src="/images/dashboard/refresh.svg"
+              className="cursor-pointer"
+              alt="Image 1"
+              width={32}
+              height={32}
+              priority
+            />
           </div>
 
           <div className="grid grid-cols-3 gap-4">
             <Card className="bg-[url('/images/dashboard/card-background.svg')] bg-cover bg-no-repeat text-white">
-              <div className="flex justify-between">
+              <div className="flex items justify-between">
                 <span className="text-sm">Available Balance</span>
-
                 <div>
                   <Image
                     src="/images/dashboard/nigeria-flag.svg"
@@ -162,9 +166,12 @@ const Home = () => {
                   />
                 </div>
               </div>
-              <h1 className="font-semibold mt-2 text-2xl">
-                {showBalance ? state.available_balance : "********"}
-              </h1>
+
+              <div className="flex">
+                <h1 className="font-medium mt-2 text-2xl">
+                  {showBalance ? state.available_balance : "********"}
+                </h1>
+              </div>
 
               <div className="flex items-center justify-between flex-wrap mt-7">
                 <p className="mt-3 text-xs">
@@ -196,8 +203,12 @@ const Home = () => {
 
                 <div className="flex flex-col mt-10 text-sm leading-[25px]">
                   <span>{item.name}</span>
-                  <span className="font-semibold text-grey-400 text-2xl">
-                    ₦ {numberWithCommas(item.total)}
+                  <span className="font-semibold text-grey-400 text-xl">
+                    {showBalance
+                      ? item.name.includes("Disbursements")
+                        ? state.total_disbursements
+                        : state.total_collections
+                      : "******"}
                   </span>
                   <span className="text-xs">{item.percentage}</span>
                 </div>

@@ -22,10 +22,12 @@ const DashboardNavbar = ({ pageTitle, icon }: ComponentProps) => {
             height={20}
             priority
           />
-          <div className="text-lg text-primary font-semibold">{pageTitle}</div>
+          <div className="text-lg text-primary poppinsRegular font-semibold">
+            {pageTitle}
+          </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 cursor-pointer">
           <div
             style={{
               width: 45,
@@ -36,14 +38,28 @@ const DashboardNavbar = ({ pageTitle, icon }: ComponentProps) => {
             }}
           >
             <Image
-              src="/images/dashboard/avatar.svg"
+              // src="/images/dashboard/avatar.svg"
+              src="/images/dashboard/avatar.avif"
               alt="Profile Picture"
-              layout="fill"
+              width={80}
+              height={80}
+              className="rounded-full"
               priority
             />
           </div>
 
-          <p className="text-base font-semibold">{capitalizeFirstLetter(user?.business_name)}</p>
+          <p className="text-base font-normal poppinsRegular">
+            {capitalizeFirstLetter(user?.business_name) ?? "Default Business"}
+          </p>
+
+          <Image
+            src="/images/dashboard/caret-down.svg"
+            alt="Page Icon"
+            className="menuDash"
+            width={20}
+            height={20}
+            priority
+          />
         </div>
       </div>
     </header>

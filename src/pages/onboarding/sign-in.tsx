@@ -7,15 +7,15 @@ import Link from "next/link";
 import * as Yup from "yup";
 import { notifyError, notifySuccess } from "@/util/utils";
 import { useFormik } from "formik";
+import { useState } from "react";
 import FloatingLabelInput from "@/components/floating-input";
 import NoSSR from "@/components/noSSR";
 import Loader from "@/components/loader";
 
 const SignInPage: React.FC = () => {
   const router = useRouter();
-  const { signIn, signInLoading } = useAuthentication();
-
-  console.log(signInLoading);
+  const { signIn } = useAuthentication();
+  const [isLoading, setIsLoading] = useState(false);
 
   const formik = useFormik({
     initialValues: {
@@ -37,6 +37,7 @@ const SignInPage: React.FC = () => {
   });
 
   const handleSubmit = async (values: any) => {
+    setIsLoading(true);
     const payload = {
       email: values.email,
       password: values.password,
@@ -44,6 +45,7 @@ const SignInPage: React.FC = () => {
     try {
       const response = await signIn(payload);
       notifySuccess(response.message);
+      setIsLoading(false);
       localStorage.setItem("user-email", values.email);
       router.push({
         pathname: "/onboarding/otp",
@@ -51,6 +53,8 @@ const SignInPage: React.FC = () => {
       });
     } catch (error) {
       notifyError((error as Error).message);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -58,7 +62,7 @@ const SignInPage: React.FC = () => {
     <div className="flex w-full">
       <Sidebar />
       <NoSSR>
-        <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
+        <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-32 lg:py-10">
           <div className="flex w-full justify-end">
             <h6 className="interLight text-sm">
               Don&apos;t have an account?{" "}
@@ -89,8 +93,9 @@ const SignInPage: React.FC = () => {
               <div className="flex justify-center">
                 <Button
                   className="!w-4/5 mt-5"
-                  text={signInLoading ? <Loader /> : "Sign In"}
+                  text={isLoading ? <Loader /> : "Sign In"}
                   ariaLabel="Sign In Button"
+                  disabled={isLoading}
                   primary
                 />
               </div>

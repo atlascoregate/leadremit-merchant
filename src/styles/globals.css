@@ -302,7 +302,8 @@
 
 body {
   overflow: hidden;
-  background-color: #F5F8FA;
+  /* background-color: #F5F8FA; */
+  background-color: #fafbfc;
 }
 
 .appInput {

@@ -103,7 +103,7 @@ const PaymentLinkTransactions = () => {
                     id="searchInput"
                     name="searchInput"
                     placeholder="Search users by name, email or date"
-                    className="border-0 h-[40px] w-[392px] bg-[#F5F8FA] text-sm px-12 rounded-md"
+                    className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                   />
 
                   <Image

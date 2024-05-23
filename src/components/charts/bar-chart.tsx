@@ -59,8 +59,8 @@ export const options = {
 const BarChart: React.FC<Props> = ({ data, settlementBalance }) => {
   return (
     <div className="bg-white p-5 rounded-xl h-[480px]">
-      <span className="block text-grey-100 text-base font-semibold">
-        Total Payout
+      <span className="block text-grey-300 text-base font-semibold">
+        Settlement Balance
       </span>
       <h1 className="font-semibold mt-2 text-2xl text-grey-400">
         {settlementBalance}

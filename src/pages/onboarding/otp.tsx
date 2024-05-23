@@ -33,8 +33,7 @@ const OtpPage = () => {
     };
     try {
       if (source === "sign-in") {
-        const response = await verifyOtp(payload);
-        notifySuccess(response.message);
+        await verifyOtp(payload);
         router.push({
           pathname: "/dashboard",
         });

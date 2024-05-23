@@ -89,7 +89,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
 
   return (
     <div className="flex justify-center">
-      <Card className={`mt-5 w-[648px] !p-8 border-[#e2dfdf] ${createLink && "!p-20"}`}>
+      <Card className={`mt-5 w-[648px] !p-8 border-[#e2dfdf] !p-20" ${!createLink && "!p-20"}`}>
         <form onSubmit={formik.handleSubmit}>
           <FloatingLabelInput
             label="Payment link name"
