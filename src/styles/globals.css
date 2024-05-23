@@ -587,6 +587,7 @@ body {
 .upload-container {
   border: 2px dotted #ccc;
   padding: 15px;
+  border-radius: 5px;
 }
 .uploadP{
   color:#25213B66;
@@ -624,6 +625,15 @@ body {
   color: #0000ff;
 } */
 
+.class-0{
+  font-weight:700;
+}
+.class-1{
+  font-weight:300;
+}
+.class-2{
+  font-weight:300;
+}
 .border-bottom {
   border: 1px solid #F5F8FA;
 }
