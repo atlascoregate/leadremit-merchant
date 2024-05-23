@@ -1,437 +1,152 @@
-import React from "react";
+import React, { useEffect, Fragment, useState } from "react";
 import Layout from "@/components/layout/dashboard-layout";
-import DashboardNavbar from "@/components/dashboard/navbar";
 import Table from "@/components/table";
 import Image from "next/image";
 import Button from "@/components/button";
-import Link from "next/link";
+import Card from "@/components/Card";
+import EmptyState from "@/components/EmptyState";
+import useDisbursement from "@/stores/useDisbursement";
+import { useRouter } from "next/router";
+import Dropdown from "@/components/Dropdown";
+import Filter from "@/components/Filter";
 
-const SubAccountsTable = () => {
-    const data = [
-        {
-            sn: <p className="openSansLight text-xs">1</p>,
-            merchantName: <p className="openSansLight text-xs">Tflag</p>,
-            merchantKey: (
-                <div className="openSansLight text-xs flex">
-                    <Image
-                        src="/images/dashboard/copy.svg"
-                        alt="Copy-Image"
-                        width={15}
-                        height={15}
+const SubAccountTable = () => {
+  const { getDisbursementHistory, getDisbursementHistoryLoading, setDisbursementHistoryLoading,disbursements } = useDisbursement();
+  const [filter, setFilter] = useState({
+    search:"",
+    startDate:"",
+    endDate:"",
+    export:"",
+  })
+  const router = useRouter();
+  const [showFilter, setShowFilter] = useState(false);
+  const handleChange = (e: any) => {
+    setFilter({...filter,search:e.target.value});
+  };
+  const handleDateRange = (startDate:any,endDate:any) => {
+    setFilter({...filter,startDate,endDate});
+  };
+  // const handleExport = (export:any) => {
+  //   setFilter({...filter,export});
+  // };
+ 
+
+  const columns = [
+    "s/n",
+    "disbursement id",
+    "amount",
+    "balance before",
+    "current balance",
+    "status",
+    "created at",
+    "action"
+  ];
+
+  useEffect(() => {
+    setDisbursementHistoryLoading(true)
+    getDisbursementHistory({search:filter.search,end_date:filter.endDate,start_date:filter.startDate,export:filter.export})
+  }, [filter.search,filter.startDate,filter.endDate,filter.export])
+
+  return (
+    <Layout pageTitle="Disbursement History" icon="/images/dashboard/logout.svg">
+      <div className="">
+        <h2 className="text-xl font-semibold">Manage Sub Account</h2>
+        <p className="text-sm pt-3 pb-5">
+          Manage Sub Account within your company
+        </p>
+        <Card>
+          {getDisbursementHistoryLoading.isLoading ? (
+            <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+          ) : getDisbursementHistoryLoading.transactions?.length !== 0 ? (
+            <Fragment>
+              <div className="flex justify-between pb-5">
+                <div className="relative">
+                  <input
+                    type="text"
+                    id="searchInput"
+                    name="searchInput"
+                    placeholder="Search by status"
+                    onChange={handleChange}
+                    className="border-0 h-[40px] w-[392px] bg-[#F5F8FA] text-sm px-12 rounded-md"
+                  />
+
+                  <Image
+                    src="/images/search.svg"
+                    width={20}
+                    height={20}
+                    alt="Search Icon"
+                    className="absolute top-[10px] left-3"
+                  />
+                </div>
+
+                <div className="flex gap-3">
+                <Button
+                    ariaLabel="Filter button"
+                    text="Filter"
+                    onClick={() =>
+                      setShowFilter(!showFilter)
+                    }
+                    className="!w-24 !h-10"
+                    plain
+                  />
+                  <Button
+                    ariaLabel="Export button"
+                    text="Export"
+                    className="!w-24 !h-10"
+                    // onClick={handleExport}
+                    plain
+                  />
+                </div>
+              </div>
+              <div className="flex justify-end relative -mt-4">
+                {/* <Dropdown onOpen={showFilter}>
+                  <Filter handleDateRange={handleDateRange}/>
+                </Dropdown> */}
+              </div>
+              <Table columns={columns} className="mt-7">
+                {disbursements?.map((item: any, index: number) => (
+                  <tr key={index}>
+                    <td className="text-sm px-5 py-6">{index + 1}</td>
+                    <td className="text-sm px-5 py-6">{item.reference}</td>
+                    <td className="text-sm px-5 py-6">{item.amount}</td>
+                    <td className="text-sm px-5 py-6">{item.balance_before}</td>
+                    <td className="text-sm px-5 py-6">{item.current_balance}</td>
+                    <td className="text-sm px-5 py-6">{item.status}</td>
+                    <td className="text-sm px-5 py-6">{item.created_at}</td>
+                    <td
+                      className="text-sm px-5 py-6"
+                      onClick={() => {
+                        router.push(
+                          `/dashboard/disbursement/${item.id}`
+                        );
+
+                      }
+                      }
+                    >
+                      <Image
+                        src="/images/eye-on-dark.svg"
+                        className="cursor-pointer"
+                        alt="Eye Icon"
+                        width={24}
+                        height={24}
                         priority
-                    />
-                    <p>vfggsbshehgwvvdvdgehehjejehrghrbhrhrjrhfgrhrh</p>
-
-                </div>
-            ),
-            notifyEmail: (
-                <p className="ml-2 openSansLight text-xs  ">lagudatemitayo2019@gmail.com </p>
-            ),
-
-            mode: (
-                <p className="ml-2 openSansLight text-xs failButton"> Test</p>
-            ),
-            message: (
-                <p className="ml-2 openSansLight text-xs  ">Driver License </p>
-            ),
-            action: (
-                <Image
-                    src="/images/dashboard/triple-dot.svg"
-                    alt="Dropdown-Img"
-                    width={3}
-                    height={3}
-                    priority
-                />
-            ),
-
-        },
-        {
-            sn: <p className="openSansLight text-xs">2</p>,
-            merchantName: <p className="openSansLight text-xs">Tflag</p>,
-            merchantKey: (
-                <div className="openSansLight text-xs flex">
-                    <Image
-                        src="/images/dashboard/copy.svg"
-                        alt="Copy-Image"
-                        width={15}
-                        height={15}
-                        priority
-                    />
-                    <p>vfggsbshehgwvvdvdgehehjejehrghrbhrhrjrhfgrhrh</p>
-
-                </div>
-            ),
-            notifyEmail: (
-                <p className="ml-2 openSansLight text-xs  ">lagudatemitayo2019@gmail.com </p>
-            ),
-
-            mode: (
-                <p className="ml-2 openSansLight text-xs failButton"> Test</p>
-            ),
-            message: (
-                <p className="ml-2 openSansLight text-xs  ">Driver License </p>
-            ),
-            action: (
-                <Image
-                    src="/images/dashboard/triple-dot.svg"
-                    alt="Dropdown-Img"
-                    width={3}
-                    height={3}
-                    priority
-                />
-            ),
-
-        },
-        {
-            sn: <p className="openSansLight text-xs">3</p>,
-            merchantName: <p className="openSansLight text-xs">Tflag</p>,
-            merchantKey: (
-                <div className="openSansLight text-xs flex">
-                    <Image
-                        src="/images/dashboard/copy.svg"
-                        alt="Copy-Image"
-                        width={15}
-                        height={15}
-                        priority
-                    />
-                    <p>vfggsbshehgwvvdvdgehehjejehrghrbhrhrjrhfgrhrh</p>
-
-                </div>
-            ),
-            notifyEmail: (
-                <p className="ml-2 openSansLight text-xs  ">lagudatemitayo2019@gmail.com </p>
-            ),
-
-            mode: (
-                <p className="ml-2 openSansLight text-xs failButton"> Test</p>
-            ),
-            message: (
-                <p className="ml-2 openSansLight text-xs  ">Driver License </p>
-            ),
-            action: (
-                <Image
-                    src="/images/dashboard/triple-dot.svg"
-                    alt="Dropdown-Img"
-                    width={3}
-                    height={3}
-                    priority
-                />
-            ),
-
-        },
-        {
-            sn: <p className="openSansLight text-xs">4</p>,
-            merchantName: <p className="openSansLight text-xs">Tflag</p>,
-            merchantKey: (
-                <div className="openSansLight text-xs flex">
-                    <Image
-                        src="/images/dashboard/copy.svg"
-                        alt="Copy-Image"
-                        width={15}
-                        height={15}
-                        priority
-                    />
-                    <p>vfggsbshehgwvvdvdgehehjejehrghrbhrhrjrhfgrhrh</p>
-
-                </div>
-            ),
-            notifyEmail: (
-                <p className="ml-2 openSansLight text-xs  ">lagudatemitayo2019@gmail.com </p>
-            ),
-
-            mode: (
-                <p className="ml-2 openSansLight text-xs failButton"> Test</p>
-            ),
-            message: (
-                <p className="ml-2 openSansLight text-xs  ">Driver License </p>
-            ),
-            action: (
-                <Image
-                    src="/images/dashboard/triple-dot.svg"
-                    alt="Dropdown-Img"
-                    width={3}
-                    height={3}
-                    priority
-                />
-            ),
-
-        },
-        {
-            sn: <p className="openSansLight text-xs">5</p>,
-            merchantName: <p className="openSansLight text-xs">Tflag</p>,
-            merchantKey: (
-                <div className="openSansLight text-xs flex">
-                    <Image
-                        src="/images/dashboard/copy.svg"
-                        alt="Copy-Image"
-                        width={15}
-                        height={15}
-                        priority
-                    />
-                    <p>vfggsbshehgwvvdvdgehehjejehrghrbhrhrjrhfgrhrh</p>
-
-                </div>
-            ),
-            notifyEmail: (
-                <p className="ml-2 openSansLight text-xs  ">lagudatemitayo2019@gmail.com </p>
-            ),
-
-            mode: (
-                <p className="ml-2 openSansLight text-xs failButton"> Test</p>
-            ),
-            message: (
-                <p className="ml-2 openSansLight text-xs  ">Driver License</p>
-            ),
-            action: (
-                <Image
-                    src="/images/dashboard/triple-dot.svg"
-                    alt="Dropdown-Img"
-                    width={3}
-                    height={3}
-                    priority
-                />
-            ),
-
-        },
-        {
-            sn: <p className="openSansLight text-xs">6</p>,
-            merchantName: <p className="openSansLight text-xs">Tflag</p>,
-            merchantKey: (
-                <div className="openSansLight text-xs flex">
-                    <Image
-                        src="/images/dashboard/copy.svg"
-                        alt="Copy-Image"
-                        width={15}
-                        height={15}
-                        priority
-                    />
-                    <p>vfggsbshehgwvvdvdgehehjejehrghrbhrhrjrhfgrhrh</p>
-
-                </div>
-            ),
-            notifyEmail: (
-                <p className="ml-2 openSansLight text-xs  ">lagudatemitayo2019@gmail.com </p>
-            ),
-
-            mode: (
-                <p className="ml-2 openSansLight text-xs failButton"> Test</p>
-            ),
-            message: (
-                <p className="ml-2 openSansLight text-xs  ">Driver License </p>
-            ),
-            action: (
-                <Image
-                    src="/images/dashboard/triple-dot.svg"
-                    alt="Dropdown-Img"
-                    width={3}
-                    height={3}
-                    priority
-                />
-            ),
-
-        },
-        {
-            sn: <p className="openSansLight text-xs">7</p>,
-            merchantName: <p className="openSansLight text-xs">Tflag</p>,
-            merchantKey: (
-                <div className="openSansLight text-xs flex">
-                    <Image
-                        src="/images/dashboard/copy.svg"
-                        alt="Copy-Image"
-                        width={15}
-                        height={15}
-                        priority
-                    />
-                    <p>vfggsbshehgwvvdvdgehehjejehrghrbhrhrjrhfgrhrh</p>
-
-                </div>
-            ),
-            notifyEmail: (
-                <p className="ml-2 openSansLight text-xs  ">lagudatemitayo2019@gmail.com </p>
-            ),
-
-            mode: (
-                <p className="ml-2 openSansLight text-xs failButton"> Test</p>
-            ),
-            message: (
-                <p className="ml-2 openSansLight text-xs  ">Driver License</p>
-            ),
-            action: (
-                <Image
-                    src="/images/dashboard/triple-dot.svg"
-                    alt="Dropdown-Img"
-                    width={3}
-                    height={3}
-                    priority
-                />
-            ),
-
-        },
-        {
-            sn: <p className="openSansLight text-xs">8</p>,
-            merchantName: <p className="openSansLight text-xs">Tflag</p>,
-            merchantKey: (
-                <div className="openSansLight text-xs flex">
-                    <Image
-                        src="/images/dashboard/copy.svg"
-                        alt="Copy-Image"
-                        width={15}
-                        height={15}
-                        priority
-                    />
-                    <p>vfggsbshehgwvvdvdgehehjejehrghrbhrhrjrhfgrhrh</p>
-
-                </div>
-            ),
-            notifyEmail: (
-                <p className="ml-2 openSansLight text-xs  ">lagudatemitayo2019@gmail.com </p>
-            ),
-
-            mode: (
-                <p className="ml-2 openSansLight text-xs failButton"> Test</p>
-            ),
-            message: (
-                <p className="ml-2 openSansLight text-xs  ">Driver License</p>
-            ),
-            action: (
-                <Image
-                    src="/images/dashboard/triple-dot.svg"
-                    alt="Dropdown-Img"
-                    width={3}
-                    height={3}
-                    priority
-                />
-            ),
-
-        },
-        {
-            sn: <p className="openSansLight text-xs">9</p>,
-            merchantName: <p className="openSansLight text-xs">Tflag</p>,
-            merchantKey: (
-                <div className="openSansLight text-xs flex">
-                    <Image
-                        src="/images/dashboard/copy.svg"
-                        alt="Copy-Image"
-                        width={15}
-                        height={15}
-                        priority
-                    />
-                    <p>vfggsbshehgwvvdvdgehehjejehrghrbhrhrjrhfgrhrh</p>
-
-                </div>
-            ),
-            notifyEmail: (
-                <p className="ml-2 openSansLight text-xs  ">lagudatemitayo2019@gmail.com </p>
-            ),
-
-            mode: (
-                <p className="ml-2 openSansLight text-xs failButton"> Test</p>
-            ),
-            message: (
-                <p className="ml-2 openSansLight text-xs  ">Driver License </p>
-            ),
-            action: (
-                <Image
-                    src="/images/dashboard/triple-dot.svg"
-                    alt="Dropdown-Img"
-                    width={3}
-                    height={3}
-                    priority
-                />
-            ),
-
-        },
-        {
-            sn: <p className="openSansLight text-xs">10</p>,
-            merchantName: <p className="openSansLight text-xs">Tflag</p>,
-            merchantKey: (
-                <div className="openSansLight text-xs flex">
-                    <Image
-                        src="/images/dashboard/copy.svg"
-                        alt="Copy-Image"
-                        width={15}
-                        height={15}
-                        priority
-                    />
-                    <p>vfggsbshehgwvvdvdgehehjejehrghrbhrhrjrhfgrhrh</p>
-
-                </div>
-            ),
-            notifyEmail: (
-                <p className="ml-2 openSansLight text-xs  ">lagudatemitayo2019@gmail.com </p>
-            ),
-
-            mode: (
-                <p className="ml-2 openSansLight text-xs failButton"> Test</p>
-            ),
-            message: (
-                <p className="ml-2 openSansLight text-xs  ">Driver License </p>
-            ),
-            action: (
-                <Image
-                    src="/images/dashboard/triple-dot.svg"
-                    alt="Dropdown-Img"
-                    width={3}
-                    height={3}
-                    priority
-                />
-            ),
-
-        },
-    ];
-
-    // const columns = [
-    //     { key: "sn", title: "S/N" },
-    //     { key: "merchantName", title: "ACCOUNT NAME" },
-    //     { key: "merchantKey", title: "ACCOUNT NUMBER" },
-    //     { key: "notifyEmail", title: "BANK" },
-    //     { key: "mode", title: "Mode" },
-    //     { key: "message", title: "Message" },
-    //     { key: "action", title: "ACTION" },
-
-    // ];
-
-    return (
-        <Layout pageTitle="Table" icon="/images/dashboard/settings.svg">
-            <div>
-                <div className="lg:p-10 p-2 mt-28 lg:mt-5">
-                    <div className="bg-white">
-                        <div className=" flex justify-between lg:p-8 p-2">
-                            <div className="w-1/2">
-                                <input
-                                    type="text"
-                                    id="searchInput"
-                                    name="searchInput"
-                                    placeholder="Enter your search query..."
-                                    className="w-full py-2 pl-10 pr-4 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 block sm:text-sm"
-                                />
-
-                            </div>
-
-                            <div className="flex gap-3">
-                                <Link href="/dashboard/your-business/sub-accounts/form">
-                                    <Button
-                                        text="Add New Sub Account"
-                                        ariaLabel="Add New Sub Account"
-                                        primary
-                                        medium
-                                    />
-                                </Link>
-                                <Link href="/dashboard/your-business/sub-accounts/documentation">
-                                    <Button
-                                        text="Documentation"
-                                        ariaLabel="Documentation"
-                                        primary
-                                        medium
-                                    /></Link>
-                            </div>
-                        </div>
-                        {/* <Table data={data} columns={columns} /> */}
-                    </div>
-                </div>
-            </div>
-        </Layout>
-    );
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </Table>
+            </Fragment>
+          ) : (
+            <EmptyState
+              title="No Settlement History Breakdown"
+              subTitle="We couldn't find any settlement breakdown to this account"
+              image="/images/history.svg"
+            />
+          )}
+        </Card>
+      </div>
+    </Layout>
+  );
 };
 
-export default SubAccountsTable;
+export default SubAccountTable;

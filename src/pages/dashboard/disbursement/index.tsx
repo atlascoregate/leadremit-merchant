@@ -15,7 +15,8 @@ const DisbursementHistory = () => {
   const [filter, setFilter] = useState({
     search:"",
     startDate:"",
-    endDate:""
+    endDate:"",
+    export:"",
   })
   const router = useRouter();
   const [showFilter, setShowFilter] = useState(false);
@@ -25,6 +26,10 @@ const DisbursementHistory = () => {
   const handleDateRange = (startDate:any,endDate:any) => {
     setFilter({...filter,startDate,endDate});
   };
+  // const handleExport = (export:any) => {
+  //   setFilter({...filter,export});
+  // };
+ 
 
   const columns = [
     "s/n",
@@ -39,8 +44,8 @@ const DisbursementHistory = () => {
 
   useEffect(() => {
     setDisbursementHistoryLoading(true)
-    getDisbursementHistory({search:filter.search,end_date:filter.endDate,start_date:filter.startDate})
-  }, [filter.search,filter.startDate,filter.endDate])
+    getDisbursementHistory({search:filter.search,end_date:filter.endDate,start_date:filter.startDate,export:filter.export})
+  }, [filter.search,filter.startDate,filter.endDate,filter.export])
 
   return (
     <Layout pageTitle="Disbursement History" icon="/images/dashboard/logout.svg">
@@ -88,6 +93,7 @@ const DisbursementHistory = () => {
                     ariaLabel="Export button"
                     text="Export"
                     className="!w-24 !h-10"
+                    // onClick={handleExport}
                     plain
                   />
                 </div>

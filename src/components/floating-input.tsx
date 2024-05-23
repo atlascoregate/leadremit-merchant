@@ -8,6 +8,7 @@ type FloatingLabelInputProps = {
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
   onBlur?: (e: FocusEvent<HTMLInputElement, Element>) => void;
   id: string;
+  className?: string;
   type: string;
   htmlFor: string;
   value?: string;
@@ -30,6 +31,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   formik,
   maxLength,
   tooltip,
+  className,
 }) => {
   const errorMessage = formik && name && formik.errors[name];
   const hasError = errorMessage && formik.touched[name];

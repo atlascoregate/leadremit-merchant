@@ -39,6 +39,12 @@ const useKyc = create(
         }));
         return { userKyc: data[0][0].fields };
       },
+      setKycLoading: async (value) => {
+        set((state) => ({
+            ...state,
+            getKycLoading: value
+        })); 
+    },
       getKycMethods: async (payload) => {
         set((state) => ({
           ...state,
