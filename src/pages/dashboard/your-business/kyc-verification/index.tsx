@@ -72,9 +72,9 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                 height={20}
                 alt="KYC Dropdown"
               />
-              {userKyc?.slice(0, 3).map((item: any) => (
+              {/* {userKyc?.slice(0, 3).map((item: any) => (
                 <p key={item.value}>{item.value}</p>
-              ))}
+              ))} */}
             </div>
             {show ?
               <>
