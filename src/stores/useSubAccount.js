@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import {
     getSubAccountHistory,
+    postSubAccountAmount,
 } from "@/services/sub-account";
 
 const initialState = {
@@ -42,7 +43,7 @@ const useSubAccount = create(
                 postSubAccountLoading: true
             }));
             try {
-                const { data, message } = await postSubAccountLoading(payload);
+                const { data, message } = await postSubAccountAmount(payload);
                 set((state) => ({
                     ...state,
 

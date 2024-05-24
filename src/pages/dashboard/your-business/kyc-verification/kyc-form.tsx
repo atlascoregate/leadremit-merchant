@@ -83,7 +83,7 @@ const KYCForm = () => {
                                         <FloatingLabelInput label="NIN" name="nin" id="nin" type="text" htmlFor="nin" value={kyc.nin} onChange={handleChange} className="flex-1 min-w-[200px]" />
                                     </div>
                                     <div className="flex flex-wrap space-x-4">
-                                        <UploadComponent onFileUpload={onFileUpload} buttonText="Select File" supportedFormats={["JPEG", "PNG", "GIF"]} name={"proof_of_address"} text="Proof of Address (e.g Utility Bill)" className="flex-1 min-w-[200px]" />
+                                        <UploadComponent onFileUpload={onFileUpload} buttonText="Select File" supportedFormats={["JPEG", "PNG", "GIF"]} name={"proof_of_address"} text="Proof of Address (e.g Utility Bill)"/>
                                     </div>
                                     <div className="flex flex-wrap space-x-4">
                                         <FloatingLabelInput label="Note" name="note" id="note" type="text-box" htmlFor="note" value={kyc.note} onChange={handleChange} className="flex-1 min-w-[200px]" />
