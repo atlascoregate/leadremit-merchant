@@ -12,7 +12,7 @@ export async function getSubAccountHistory(filter: any) {
   }
 }
 
-export async function postSubAccount(payload: any) {
+export async function postSubAccountAmount(payload: any) {
     try {
       const response = await api.post('/merchant/subaccounts/store', payload);
       return response;

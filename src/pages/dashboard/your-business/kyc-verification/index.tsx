@@ -34,7 +34,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
 
   return (
     <DashboardLayout pageTitle="KYC Verification" icon="/images/dashboard/your-business/business-bag.svg">
-      <div>
+     <div>
         {getKycLoading.isLoading ? (
           <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
         ) : userKyc?.fields.length !== 0 ? (
@@ -60,9 +60,9 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                 height={20}
                 alt="KYC Dropdown"
               />
-              {/* {userKyc?.slice(0, 3).map((item: any) => (
+               {userKyc?.fields.slice(0, 3).map((item: any) => (
                 <p key={item.value}>{item.value}</p>
-              ))} */}
+              ))} 
             </div>
             {show && (
               <>
@@ -91,7 +91,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
               text="Add KYC Account"
               ariaLabel="Add KYC Account"
               className="!w-[191px] !h-[48px]"
-              onClick={() => router.push(`/dashboard/your-business/kyc-verification/kyv-form`)}
+              onClick={() => router.push(`/dashboard/your-business/kyc-verification/kyc-form`)}
             />
           </EmptyState>
         )}
