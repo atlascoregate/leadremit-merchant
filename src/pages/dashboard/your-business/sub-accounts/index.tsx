@@ -18,7 +18,6 @@ const SubAccounts = () => {
               priority
             />
           </div>
-
           <h6 className="text-center pt-5 openSansBold">No Sub Account Found</h6>
           <p className="text-center pt-2 openSansRegular text-sm">We couldnt find any sub account to this account</p>
           <div className="flex justify-center pt-5">
