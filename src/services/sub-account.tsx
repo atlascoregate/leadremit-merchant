@@ -13,10 +13,10 @@ export async function getSubAccountHistory(filter: any) {
 }
 
 export async function postSubAccountAmount(payload: any) {
-    try {
-      const response = await api.post('/merchant/subaccounts/store', payload);
-      return response;
-    } catch (error) {
-      throw error;
-    }
+  try {
+    const response = await api.post('/merchant/subaccounts/store', payload);
+    return response;
+  } catch (error) {
+    throw error;
   }
+}

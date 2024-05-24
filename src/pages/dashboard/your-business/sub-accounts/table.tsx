@@ -106,11 +106,11 @@ const SubAccountTable = () => {
                 {subaccounts?.map((item: any, index: number) => (
                   <tr key={index}>
                     <td className="text-sm px-5 py-6">{index + 1}</td>
-                    <td className="text-sm px-5 py-6">{item.reference}</td>
-                    <td className="text-sm px-5 py-6">{item.amount}</td>
-                    <td className="text-sm px-5 py-6">{item.balance_before}</td>
-                    <td className="text-sm px-5 py-6">{item.current_balance}</td>
-                    <td className="text-sm px-5 py-6">{item.status}</td>
+                    <td className="text-sm px-5 py-6">{item.merchant_name}</td>
+                    <td className="text-sm px-5 py-6">{item.merchant_key}</td>
+                    <td className="text-sm px-5 py-6">{item.email}</td>
+                    <td className="text-sm px-5 py-6">{item.mode}</td>
+                    <td className="text-sm px-5 py-6">{item.message}</td>
                     <td className="text-sm px-5 py-6">{item.created_at}</td>
                     <td
                       className="text-sm px-5 py-6"
