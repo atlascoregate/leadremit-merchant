@@ -94,7 +94,7 @@ const CollectionHistory = () => {
             <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
           ) : state.collectionHistory.length !== 0 ? (
             <Fragment>
-              <Card className="w-[477px]">
+              <Card className="w-[477px] !rounded-xl">
                 <span className="font-bold text-sm uppercase">
                   Bank: Access Bank
                 </span>

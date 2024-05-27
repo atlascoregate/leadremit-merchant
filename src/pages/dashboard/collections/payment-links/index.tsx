@@ -136,7 +136,7 @@ const PaymentLinks = () => {
               }
 
               return (
-                <Card key={index}>
+                <Card key={index} className="!rounded-lg">
                   <div className="flex justify-between items-center gap-2">
                     <span className="font-semibold text-2xl">
                       {numberWithCommas(count || 0)}
@@ -218,7 +218,9 @@ const PaymentLinks = () => {
                     className="border-b last:border-none border-grey-200"
                   >
                     <td className="text-sm px-5 py-6">{item.title}</td>
-                    <td className="text-sm px-5 py-6">₦ {numberWithCommas(item.amount)}</td>
+                    <td className="text-sm px-5 py-6">
+                      {numberWithCommas(item.amount)}
+                    </td>
                     <td className="text-xs px-5 py-6">
                       <div
                         className={`text-center rounded-xl py-1 px-3 ${
