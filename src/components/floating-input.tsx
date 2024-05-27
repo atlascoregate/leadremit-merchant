@@ -81,11 +81,11 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
         {label}
       </label>
 
-      {/* {tooltip && (
+      {tooltip && (
         <span className="text-xs text-[#797979] inline-block pt-2">
           {tooltip}
         </span>
-      )} */}
+      )}
       <div>
         {hasError && (
           <span className="text-danger inline-block text-sm font-medium pt-1">

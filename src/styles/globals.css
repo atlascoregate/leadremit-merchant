@@ -302,8 +302,7 @@
 
 body {
   overflow: hidden;
-  /* background-color: #F5F8FA; */
-  background-color: #fafbfc;
+  background-color: #fbfbfb;
 }
 
 .appInput {
@@ -332,6 +331,10 @@ body {
 
 .poppinsRegular {
   font-family: "PoppinsRegular";
+}
+
+.poppinsLight {
+  font-family: "PoppinsLight";
 }
 
 .poppinsBold {
@@ -541,7 +544,7 @@ body {
 
 .menuItemText {
   color: #a4b0c3;
-  font-family: "OpenSansRegular";
+  font-family: "poppinsRegular";
 }
 
 /* Floating Input Style */

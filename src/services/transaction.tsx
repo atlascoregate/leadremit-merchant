@@ -25,6 +25,17 @@ export async function populateCharts() {
   }
 }
 
+export const handleDashboardData = async () => {
+  const [balances, transactions] = await Promise.all([
+    getWalletBalances(),
+    populateCharts()
+  ]);
+  return {
+    balances,
+    transactions
+  }
+}
+
 export async function getSettlementAccounts() {
   try {
     const response = await api.get(

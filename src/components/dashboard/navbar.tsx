@@ -8,7 +8,7 @@ interface ComponentProps {
 }
 
 const DashboardNavbar = ({ pageTitle, icon }: ComponentProps) => {
-  const { user } = useAuthentication();
+  const { business_name, firstname } = useAuthentication().user || {};
 
   return (
     <header className="fixed md:right-0 xl:left-[250px] z-10 bg-white w-full xl:w-auto">
@@ -27,39 +27,36 @@ const DashboardNavbar = ({ pageTitle, icon }: ComponentProps) => {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 cursor-pointer">
-          <div
-            style={{
-              width: 45,
-              height: 45,
-              overflow: "hidden",
-              borderRadius: "25%",
-              position: "relative",
-            }}
-          >
-            <Image
-              // src="/images/dashboard/avatar.svg"
-              src="/images/dashboard/avatar.avif"
-              alt="Profile Picture"
-              width={80}
-              height={80}
-              className="rounded-full"
-              priority
-            />
-          </div>
-
-          <p className="text-base font-normal poppinsRegular">
-            {capitalizeFirstLetter(user?.business_name) ?? "Default Business"}
-          </p>
+        <div className="flex items-center gap-5 cursor-pointer">
+          <Image
+            src="/images/dashboard/notification.svg"
+            alt="Notification"
+            width={32}
+            height={32}
+          />
+          <span className="h-6 border-l border-solid border-[#97beed]"></span>
 
           <Image
-            src="/images/dashboard/caret-down.svg"
-            alt="Page Icon"
-            className="menuDash"
-            width={20}
-            height={20}
+            src="/images/dashboard/avatar.avif"
+            alt="Profile Picture"
+            width={35}
+            height={35}
+            className="rounded-full"
             priority
           />
+
+          <div className="flex flex-col">
+            <span className="text-base font-normal poppinsRegular">
+              {capitalizeFirstLetter(business_name)}
+            </span>
+
+            <span className="poppinsRegular text-sm">
+              Welcome back,{" "}
+              <span className="text-primary font-semibold">
+                {capitalizeFirstLetter(firstname)}
+              </span>
+            </span>
+          </div>
         </div>
       </div>
     </header>

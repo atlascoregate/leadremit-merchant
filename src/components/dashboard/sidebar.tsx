@@ -31,7 +31,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
   const MenuItem: React.FC<MenuItemProps> = ({ icon, name, route }) => {
     const isActive = router.pathname === route;
     const activeClassName = isActive
-      ? "p-3 rounded-md bg-white"
+      ? "p-3 rounded-lg bg-white"
       : "hover:bg-white hover:bg-opacity-10 hover:p-3 hover:rounded-md";
     return (
       <div className="flex items-center justify-between pr-0.5">
@@ -44,8 +44,8 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
         >
           <div>{icon}</div>
           <div
-            className={`text-sm font-semibold ${
-              isActive ? "text-primary" : "menuItemText"
+            className={`text-sm font-semibold poppinsRegular ${
+              isActive ? "text-primary poppinsRegular" : "menuItemText"
             }`}
           >
             {name}
@@ -198,7 +198,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               height={3.5}
               priority
             />
-            <p className="ml-3 openSansRegular text-[#a4b0c3] text-sm cursor-pointer">
+            <p className="ml-3 poppinsRegular text-[#a4b0c3] text-sm cursor-pointer">
               Main Menu
             </p>
           </div>
@@ -289,7 +289,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               height={3.5}
               priority
             />
-            <p className="ml-3 openSansRegular text-[#a4b0c3] text-sm cursor-pointer">
+            <p className="ml-3 poppinsRegular text-[#a4b0c3] text-sm cursor-pointer">
               Main Menu
             </p>
           </div>
@@ -337,7 +337,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               height={3.5}
               priority
             />
-            <p className="ml-3 openSansRegular text-[#a4b0c3] text-sm cursor-pointer">
+            <p className="ml-3 poppinsRegular text-[#a4b0c3] text-sm cursor-pointer">
               Main Menu
             </p>
           </div>

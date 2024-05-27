@@ -59,9 +59,9 @@ export const notifyError = (errorMessage: string) => {
 export const notifySuccess = (successMessage: string) => {
   return toast.success(successMessage, {
     style: {
-      color: "#fff",
-      background: "#27AE60",
-      border: "#27AE60",
+      backgroundColor: "#E9F7EF",
+      color: "#27AE60",
+      border: "#E9F7EF",
     },
   });
 };

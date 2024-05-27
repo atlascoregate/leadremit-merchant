@@ -5,9 +5,10 @@ import { useRouter } from "next/router";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { addPaymentLink } from "@/services/collections";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import useClickEvent from "@/stores/useClickEvent";
 import { notifyError, notifySuccess } from "@/util/utils";
+import Loader from "../loader";
 
 interface AddPaymentLinkProps {
   createLink?: boolean;
@@ -22,6 +23,8 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
 }) => {
   const router = useRouter();
   const { selectedItem } = useClickEvent();
+
+  const [isLoading, setIsLoading] = useState(false);
 
   const formik = useFormik({
     initialValues: {
@@ -56,6 +59,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
   }, []);
 
   const createAndUpdatePaymentLink = async () => {
+    setIsLoading(true);
     let updateStatus;
     let id;
 
@@ -83,13 +87,21 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
       }, 900);
     } catch (error: any) {
       closeModal && closeModal();
-      notifyError(error.message)
+      notifyError(error.message);
+    } finally {
+      setIsLoading(false);
     }
   };
 
+  const buttonText = createLink ? "Create payment link" : "Update Payment Link";
+
   return (
     <div className="flex justify-center">
-      <Card className={`mt-5 w-[648px] !p-8 border-[#e2dfdf] !p-20" ${!createLink && "!p-20"}`}>
+      <Card
+        className={`mt-5 w-[648px] border-[#e2dfdf] ${
+          !createLink ? "p-8" : "py-20 px-24"
+        }`}
+      >
         <form onSubmit={formik.handleSubmit}>
           <FloatingLabelInput
             label="Payment link name"
@@ -132,10 +144,10 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
 
           <div className="flex justify-center mt-5">
             <Button
-              text={createLink ? "Create payment link" : "Update Payment Link"}
+              text={isLoading ? <Loader /> : buttonText}
               className="w-[400px]"
               ariaLabel="Create payment link"
-              disabled={!formik.isValid}
+              disabled={!formik.isValid || isLoading}
               primary
             />
           </div>
