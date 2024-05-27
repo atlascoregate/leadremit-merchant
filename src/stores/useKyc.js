@@ -35,9 +35,9 @@ const useKyc = create(
         const { data } = await getKyc();
         set((state) => ({
           ...state,
-          userKyc: data[0][0].fields,
+          userKyc: data[0][0],
         }));
-        return { userKyc: data[0][0].fields };
+        return { userKyc: data[0][0]};
       },
       setKycLoading: async (value) => {
         set((state) => ({

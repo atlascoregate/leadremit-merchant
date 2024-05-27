@@ -5,13 +5,13 @@ import Image from "next/image";
 import Button from "@/components/button";
 import Card from "@/components/Card";
 import EmptyState from "@/components/EmptyState";
-import useDisbursement from "@/stores/useDisbursement";
+import useSubAccount from "@/stores/useSubAccount";
 import { useRouter } from "next/router";
 import Dropdown from "@/components/Dropdown";
 import Filter from "@/components/Filter";
 
 const SubAccountTable = () => {
-  const { getDisbursementHistory, getDisbursementHistoryLoading, setDisbursementHistoryLoading,disbursements } = useDisbursement();
+  const { getSubAccountHistory , setSubAccountHistoryLoading,subaccounts} = useSubAccount();
   const [filter, setFilter] = useState({
     search:"",
     startDate:"",
@@ -33,18 +33,17 @@ const SubAccountTable = () => {
 
   const columns = [
     "s/n",
-    "disbursement id",
-    "amount",
-    "balance before",
-    "current balance",
-    "status",
-    "created at",
+    "merchant name",
+    "merchant key",
+    "notify email",
+    "mode",
+    "message",
     "action"
   ];
 
   useEffect(() => {
-    setDisbursementHistoryLoading(true)
-    getDisbursementHistory({search:filter.search,end_date:filter.endDate,start_date:filter.startDate,export:filter.export})
+    setSubAccountHistoryLoading(true)
+    getSubAccountHistory({search:filter.search,end_date:filter.endDate,start_date:filter.startDate,export:filter.export})
   }, [filter.search,filter.startDate,filter.endDate,filter.export])
 
   return (
@@ -55,9 +54,9 @@ const SubAccountTable = () => {
           Manage Sub Account within your company
         </p>
         <Card>
-          {getDisbursementHistoryLoading.isLoading ? (
+          {setSubAccountHistoryLoading.isLoading ? (
             <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
-          ) : getDisbursementHistoryLoading.transactions?.length !== 0 ? (
+          ) : setSubAccountHistoryLoading.transactions?.length !== 0 ? (
             <Fragment>
               <div className="flex justify-between pb-5">
                 <div className="relative">
@@ -104,14 +103,14 @@ const SubAccountTable = () => {
                 </Dropdown> */}
               </div>
               <Table columns={columns} className="mt-7">
-                {disbursements?.map((item: any, index: number) => (
+                {subaccounts?.map((item: any, index: number) => (
                   <tr key={index}>
                     <td className="text-sm px-5 py-6">{index + 1}</td>
-                    <td className="text-sm px-5 py-6">{item.reference}</td>
-                    <td className="text-sm px-5 py-6">{item.amount}</td>
-                    <td className="text-sm px-5 py-6">{item.balance_before}</td>
-                    <td className="text-sm px-5 py-6">{item.current_balance}</td>
-                    <td className="text-sm px-5 py-6">{item.status}</td>
+                    <td className="text-sm px-5 py-6">{item.merchant_name}</td>
+                    <td className="text-sm px-5 py-6">{item.merchant_key}</td>
+                    <td className="text-sm px-5 py-6">{item.email}</td>
+                    <td className="text-sm px-5 py-6">{item.mode}</td>
+                    <td className="text-sm px-5 py-6">{item.message}</td>
                     <td className="text-sm px-5 py-6">{item.created_at}</td>
                     <td
                       className="text-sm px-5 py-6"
@@ -138,8 +137,8 @@ const SubAccountTable = () => {
             </Fragment>
           ) : (
             <EmptyState
-              title="No Settlement History Breakdown"
-              subTitle="We couldn't find any settlement breakdown to this account"
+              title="No Sub Account Breakdown"
+              subTitle="We couldn't find any sub account to this account"
               image="/images/history.svg"
             />
           )}
