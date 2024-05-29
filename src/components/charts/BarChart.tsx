@@ -34,6 +34,7 @@ interface Props {
   };
   settlementBalance: string;
   isLoading: boolean;
+  showBalance: boolean;
 }
 
 export const options = {
@@ -65,7 +66,12 @@ export const options = {
   },
 };
 
-const BarChart: React.FC<Props> = ({ data, settlementBalance, isLoading }) => {
+const BarChart: React.FC<Props> = ({
+  data,
+  settlementBalance,
+  isLoading,
+  showBalance,
+}) => {
   return (
     <div className="bg-white p-5 rounded-xl h-[480px]">
       {isLoading ? (
@@ -85,7 +91,7 @@ const BarChart: React.FC<Props> = ({ data, settlementBalance, isLoading }) => {
             Settlement Balance
           </span>
           <h1 className="font-semibold mt-2 text-xl text-grey-400">
-            {settlementBalance}
+            {showBalance ? settlementBalance : "******"}
           </h1>
 
           <div className="h-[300px]">

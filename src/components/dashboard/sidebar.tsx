@@ -428,14 +428,14 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               <Image
                 src="/images/sarepay-logo.svg"
                 alt="sarePayLogo"
-                className="mt-5"
+                className="mt-3"
                 width={120}
                 height={120}
                 priority
               />
             </Link>
           </div>
-          <div className="flex flex-col mt-20">{renderSidebarMenu()}</div>
+          <div className="flex flex-col mt-6">{renderSidebarMenu()}</div>
         </div>
         {show ? <ModalOverlay /> : <></>}
       </aside>

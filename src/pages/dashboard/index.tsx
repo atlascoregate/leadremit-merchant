@@ -1,7 +1,7 @@
 import React, { ChangeEvent, useState, useEffect, Fragment } from "react";
 import DashboardLayout from "../../components/layout/dashboard-layout";
-import BarChart from "../../components/charts/bar-chart";
-import LineChart from "@/components/LineChart";
+import BarChart from "@/components/charts/BarChart";
+import LineChart from "@/components/charts/LineChart";
 import Image from "next/image";
 import Card from "@/components/Card";
 import { dashboardAnalytics } from "@/util/constants";
@@ -118,7 +118,7 @@ const Home = () => {
         <div>
           <div className="grid grid-cols-4 items-center gap-44 mb-2">
             <div className="flex items-center gap-3">
-              <span className="poppinsRegular col-span-1">My Balances</span>
+              <span className="poppinsRegular col-span-2">My Balances</span>
               <div>
                 <Image
                   src={
@@ -139,8 +139,8 @@ const Home = () => {
               src="/images/dashboard/refresh.svg"
               className="cursor-pointer"
               alt="Image 1"
-              width={32}
-              height={32}
+              width={28}
+              height={28}
               priority
             />
           </div>
@@ -272,6 +272,7 @@ const Home = () => {
               data={dataSettlement}
               settlementBalance={state.settlement_balance}
               isLoading={state.isLoading}
+              showBalance={showBalance}
             />
           </div>
         </div>

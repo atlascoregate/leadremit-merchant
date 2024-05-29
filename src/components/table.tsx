@@ -14,7 +14,7 @@ const Table: React.FC<TableProps> = ({
 
   return (
     <div className="overflow-x-scroll">
-      <table className={`table w-full ${className}`}>
+      <table className={`table w-full whitespace-nowrap ${className}`}>
         <thead>
           <tr className="openSansBold text-white sarepayGrey text-sm uppercase">
             {columns.map((column: any, index: number) => (

@@ -9,6 +9,7 @@ import Filter from "@/components/Filter";
 import EmptyState from "@/components/EmptyState";
 import TableRow from "@/components/TableRow";
 import useSettlementHistory from "@/stores/useSettlementHistory";
+import TableSkeleton from "@/components/TableSkeleton";
 
 const SettlementHistory = () => {
   const { getSettlementHistoryLoading, getSettlementHistory, settlements } =
@@ -35,7 +36,7 @@ const SettlementHistory = () => {
     <Layout pageTitle="Settlement History" icon="/images/dashboard/logout.svg">
       <div className="">
         {getSettlementHistoryLoading ? (
-          <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+          <TableSkeleton />
         ) : settlements?.length !== 0 ? (
           <Fragment>
             <h2 className="text-xl font-semibold">Manage Settlement History</h2>
