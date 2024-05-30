@@ -8,6 +8,7 @@ import { getVirtualAccountTransactions } from "@/services/collections";
 import { useRouter } from "next/router";
 import EmptyState from "@/components/EmptyState";
 import useClickEvent from "@/stores/useClickEvent";
+import TableSkeleton from "@/components/TableSkeleton";
 
 interface VirtualAccountTransactionProps {
   transactions: any[];
@@ -40,19 +41,18 @@ const VirtualAccountTransaction = () => {
       icon="/images/dashboard/logout.svg"
     >
       <div className="pt-5">
-        <Image
-          src="/images/arrow-back.svg"
-          className="cursor-pointer"
-          width={36}
-          height={36}
-          onClick={() => router.back()}
-          alt="back icon"
-        />
-
         {state.isLoading ? (
-          <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+          <TableSkeleton />
         ) : state.transactions.length !== 0 ? (
           <Fragment>
+            <Image
+              src="/images/arrow-back.svg"
+              className="cursor-pointer"
+              width={36}
+              height={36}
+              onClick={() => router.back()}
+              alt="back icon"
+            />
             <h2 className="text-xl pt-5 font-semibold">
               Manage Virtual Accounts Transactions
             </h2>

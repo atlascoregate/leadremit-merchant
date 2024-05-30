@@ -30,7 +30,9 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
       accountName: "",
     },
     validationSchema: Yup.object().shape({
-      accountNumber: Yup.string().required("Account number is required!").min(10, "Account number must be 10 digits"),
+      accountNumber: Yup.string()
+        .required("Account number is required!")
+        .min(10, "Account number must be 10 digits"),
       accountName: Yup.string().required("Account name is required!"),
     }),
 
@@ -104,19 +106,18 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
       <div className="mt-5">
         <form onSubmit={formik.handleSubmit}>
           <label className="text-sm">Select bank</label>
-        <select
-          className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
-          onChange={handleChange}
-        >
-          <option disabled defaultValue="Select bank">
-            Select bank
-          </option>
-          {state.banks.map((bank: any, index) => (
-            <option key={index} value={bank.code}>
-              {bank.name}
-            </option>
-          ))}
-        </select>
+          <select
+            className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+            onChange={handleChange}
+          >
+            <option value="Select Type">--Select bank--</option>
+
+            {state.banks.map((bank: any, index) => (
+              <option key={index} value={bank.code}>
+                {bank.name}
+              </option>
+            ))}
+          </select>
           <FloatingLabelInput
             label="Account number"
             id="accountNumber"
@@ -137,13 +138,13 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
             readOnly
           />
 
-        <Button
-          className="openSansLight text-white mt-2 text-xs p-2 rounded"
-          text="Submit"
-          ariaLabel="Submit"
-          disabled={!formik.isValid}
-          primary
-        />
+          <Button
+            className="openSansLight text-white mt-2 text-xs p-2 rounded"
+            text="Submit"
+            ariaLabel="Submit"
+            disabled={!formik.isValid}
+            primary
+          />
         </form>
       </div>
     </Modal>

@@ -1,7 +1,7 @@
 import React, { ChangeEvent, Fragment } from "react";
 import { Chart as ChartJS, defaults } from "chart.js/auto";
 import { Line } from "react-chartjs-2";
-import Select from "./select";
+import Select from "../select";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 

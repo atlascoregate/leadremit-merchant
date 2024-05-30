@@ -12,6 +12,9 @@ import TransactionDetails from "@/components/transactionDetails";
 import Filter from "@/components/Filter";
 import useClickEvent from "@/stores/useClickEvent";
 import useFilter from "@/stores/useFilter";
+import TableSkeleton from "@/components/TableSkeleton";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 interface AccountProps {
   collectionHistory: any[];
@@ -91,7 +94,28 @@ const CollectionHistory = () => {
       ) : (
         <div>
           {state.isLoading || getCollectiontHistoryLoading ? (
-            <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+            <Fragment>
+              <Card className="w-[477px] mb-7">
+                <div className="flex justify-start items-center">
+                  <span className="block w-[130px] rounded-lg pb-1">
+                    <Skeleton className="h-2.5" />
+                  </span>
+                </div>
+
+                <div className="flex justify-between mt-16">
+                  <span className="block pb-1 w-[120px] rounded-lg">
+                    <Skeleton className="h-2.5" />
+                    <Skeleton className="h-2.5" />
+                  </span>
+                  <span className="block pb-1 w-[120px] rounded-lg">
+                    <Skeleton className="h-2.5" />
+                    <Skeleton className="h-2.5" />
+                  </span>
+                </div>
+              </Card>
+
+              <TableSkeleton noHeaders />
+            </Fragment>
           ) : state.collectionHistory.length !== 0 ? (
             <Fragment>
               <Card className="w-[477px] !rounded-xl">

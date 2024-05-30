@@ -10,6 +10,7 @@ import EmptyState from "@/components/EmptyState";
 import IconWrapper from "@/components/IconWrapper";
 import useClickEvent from "@/stores/useClickEvent";
 import { useRouter } from "next/router";
+import TableSkeleton from "@/components/TableSkeleton";
 
 interface AccountProps {
   virtualAccounts: any[];
@@ -54,7 +55,7 @@ const VirtualAccounts = () => {
     >
       <div className="">
         {state.isLoading ? (
-          <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+          <TableSkeleton singleButton />
         ) : state.virtualAccounts.length !== 0 ? (
           <Fragment>
             <h2 className="text-xl font-semibold">Manage Virtual Accounts</h2>

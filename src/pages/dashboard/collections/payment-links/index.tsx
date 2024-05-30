@@ -17,6 +17,9 @@ import Link from "next/link";
 import useClickEvent from "@/stores/useClickEvent";
 import { SharedStateContext } from "@/context/sharedState";
 import { notifyError, notifySuccess } from "@/util/utils";
+import TableSkeleton from "@/components/TableSkeleton";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 interface paymentLinksProps {
   paymentLinks: any[];
@@ -106,7 +109,28 @@ const PaymentLinks = () => {
       icon="/images/dashboard/collections/payment-links.svg"
     >
       {state.isLoading ? (
-        <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+        <Fragment>
+          <div className="grid grid-cols-3 gap-5 mb-7">
+            {Array.from({ length: 3 }).map((_, index) => (
+              <Card key={index} className="!rounded-lg">
+                <div className="flex justify-between items-center">
+                  <span className="block pb-1 w-[60px] rounded-lg">
+                    <Skeleton className="h-2.5" />
+                  </span>
+                  <Skeleton circle width={48} height={48} />
+                </div>
+
+                <div className="mt-6">
+                  <span className="block w-[130px] rounded-lg pb-1">
+                    <Skeleton className="h-2.5" />
+                  </span>
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          <TableSkeleton noHeaders />
+        </Fragment>
       ) : state.paymentLinks.length === 0 ? (
         <EmptyState
           title="No Payment Links found"
@@ -130,7 +154,7 @@ const PaymentLinks = () => {
               if (item.title.includes("total")) {
                 count = state.totalLinks;
               } else if (item.title.includes("active")) {
-                state.activeLinks;
+                count = state.activeLinks;
               } else {
                 count = state.pausedLinks;
               }
@@ -223,7 +247,7 @@ const PaymentLinks = () => {
                     </td>
                     <td className="text-xs px-5 py-6">
                       <div
-                        className={`text-center rounded-xl py-1 px-3 ${
+                        className={`text-center rounded-lg py-1 px-3 ${
                           item.status == 1
                             ? "text-success bg-[#E9F7EF]"
                             : "text-danger bg-[#e0440326]"

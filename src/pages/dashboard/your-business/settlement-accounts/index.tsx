@@ -8,6 +8,7 @@ import { getSettlementAccounts } from "@/services/transaction";
 import AddSettlementAccount from "./add-account";
 import EmptyState from "@/components/EmptyState";
 import TableRow from "@/components/TableRow";
+import TableSkeleton from "@/components/TableSkeleton";
 
 interface AccountProps {
   accounts: any[];
@@ -54,7 +55,7 @@ const SettlementAccounts = () => {
     <Layout pageTitle="Settlement Accounts" icon="/images/dashboard/logout.svg">
       <div className="">
         {state.isLoading ? (
-          <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+          <TableSkeleton singleButton />
         ) : state.accounts.length !== 0 ? (
           <Fragment>
             <h2 className="text-xl font-semibold">Manage Settlements Account</h2>

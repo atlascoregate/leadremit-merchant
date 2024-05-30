@@ -1,11 +1,13 @@
 import api from "@/util/api";
 import { apiEndpoints } from "@/util/endpoints";
 
-interface PaymentLinkPayload {
+export interface PaymentLinkPayload {
   title: string;
   amount: string;
   description: string;
   redirect_url: string;
+  account_type: string;
+  subaccount_id?: string;
 }
 
 export async function getCollectionHistory(params?: string) {
