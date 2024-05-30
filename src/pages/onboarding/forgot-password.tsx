@@ -1,32 +1,57 @@
 import React, { useState } from "react";
-import Input from "@/components/input";
+import FloatingLabelInput from "@/components/floating-input";
 import Sidebar from "@/components/onboarding/sidebar";
 import Button from "@/components/button";
 import Link from "next/link";
 import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
 import { notifyError, notifySuccess } from "@/util/utils";
-import { Form, Formik } from "formik";
+import { useFormik } from "formik";
 import * as Yup from 'yup';
-
+import Loader from "@/components/loader";
 
 const ForgotPassword: React.FC = () => {
   const router = useRouter();
   const { forgotPassword } = useAuthentication();
+  const [isLoading, setIsLoading] = useState(false);
+
+
+  const formik = useFormik({
+    initialValues: {
+      email: "",
+    },
+    validationSchema: Yup.object().shape({
+      email: Yup.string()
+        .email("Enter a valid email")
+        .required("Email address is required!"),
+    }),
+
+    validateOnMount: true,
+
+    onSubmit: async (values) => {
+      handleSubmit(values);
+    },
+  });
 
   const handleSubmit = async (values: any) => {
+    setIsLoading(true);
     const payload = {
       email: values.email,
+
     };
     try {
       const response = await forgotPassword(payload);
-      notifySuccess("Please provide the OTP sent to your email address");
+      notifySuccess(response.message);
+      setIsLoading(false);
+      localStorage.setItem("user-email", values.email);
       router.push({
         pathname: "/onboarding/otp",
         query: { source: "forgot-password" }
       });
     } catch (error) {
       notifyError((error as Error).message);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -39,46 +64,36 @@ const ForgotPassword: React.FC = () => {
             Already have an account? <Link href="/onboarding/sign-in" className="span-font">Sign In</Link>
           </h6>
         </div>
-        <Formik
-          initialValues={{
-            email: "",
-          }}
-          validationSchema={Yup.object({
-            email: Yup.string().required(),
-          })}
-          onSubmit={handleSubmit}
-        >
-          {({ values, errors }) => (
-            <Form className="mt-40">
-              <h1 className="h1-font">Relax, we have you covered.</h1>
-              <p className="forgot-e mt-1">
-                Provide your email address to reset the password.
-              </p>
-              <div className="mt-5">
-                <Input
-                  name="email"
-                  type="text"
-                  className="appInput"
-                  placeholder="Input your email in here"
-                  label="Email"
-                />
-              </div>
-              <div className="flex justify-center mt-5">
-                <Button
-                  className="!w-4/5 mt-5"
-                  text="Send password reset email"
-                  ariaLabel="Send password reset email"
-                  primary
-                />
-              </div>
-            </Form>
-          )}
-        </Formik>
-        <div className="mt-5">
-          <p className="text-center rem-font mt-5">
-            Remember account password?
-            <Link href="/"><span className="rem-font-span"> Login</span></Link>
+        <div className="my-40">
+          <h1 className="h1-font">Relax, we have you covered.</h1>
+          <p className="forgot-e mt-1 mb-5">
+            Provide your email address to reset the password.
           </p>
+          <form onSubmit={formik.handleSubmit} className="my-auto">
+            <FloatingLabelInput
+              label="Email"
+              id="email"
+              type="text"
+              htmlFor="email"
+              formik={formik}
+              {...formik.getFieldProps("email")}
+            />
+            <div className="flex justify-center">
+              <Button
+                className="!w-4/5 mt-5"
+                text={isLoading ? <Loader /> : "Send password reset email"}
+                ariaLabel="Reset Password Button"
+                disabled={isLoading}
+                primary
+              />
+            </div>
+            <div className="mt-10">
+              <p className="text-center rem-font">
+                Remember account password?
+                <Link href="/"><span className="rem-font-span"> Login</span></Link>
+              </p>
+            </div>
+          </form>
         </div>
       </div>
     </div>

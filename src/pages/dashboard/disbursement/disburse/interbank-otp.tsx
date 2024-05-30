@@ -6,6 +6,7 @@ import FloatingLabelInput from "@/components/floating-input";
 import useDisbursement from "@/stores/useDisbursement";
 import { notifyError, notifySuccess } from "@/util/utils";
 import Button from "@/components/button";
+ 
 
 const InterBankOtp = () => {
   const router = useRouter();
@@ -52,7 +53,6 @@ const InterBankOtp = () => {
             alt="back icon"
           />
         </div>
-
         <div className="lg:mx-20 lg:my-10 bg-white rounded p-10">
           <div>
             <h6 className="openSansBold text-2xl">Confirm Interbank Details</h6>
