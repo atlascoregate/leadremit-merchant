@@ -7,6 +7,7 @@ import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
 import EmptyState from "@/components/EmptyState";
 import Image from "next/image";
+ 
 
 interface BusinessProps {
   title: string;

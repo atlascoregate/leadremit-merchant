@@ -90,6 +90,8 @@ const SignInPage: React.FC = () => {
                 {...formik.getFieldProps("password")}
               />
 
+              <p className="forgot-font text-end cursor-pointer" onClick={() => router.push("/onboarding/forgot-password")}>Forgot Password?</p>
+
               <div className="flex justify-center">
                 <Button
                   className="!w-4/5 mt-5"

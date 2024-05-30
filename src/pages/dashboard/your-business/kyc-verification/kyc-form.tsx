@@ -7,6 +7,8 @@ import Button from "@/components/button";
 import { notifyError, notifySuccess } from "@/util/utils";
 import { useRouter } from "next/router";
 import useKyc from "@/stores/useKyc";
+ 
+
 const KYCForm = () => {
     const router = useRouter();
     const { createKyc, createKycLoading } = useKyc();

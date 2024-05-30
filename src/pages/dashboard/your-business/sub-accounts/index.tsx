@@ -1,12 +1,12 @@
 import React from "react";
-import Layout from "../../../../components/layout/dashboard-layout";
 import Image from "next/image";
 import Button from "@/components/button";
 import Link from "next/link";
+import DashboardLayout from "../../../../components/layout/dashboard-layout";
 
 const SubAccounts = () => {
   return (
-    <Layout pageTitle="Sub Accounts" icon="/images/dashboard/your-business/sub-accounts.svg">
+    <DashboardLayout pageTitle="Sub Accounts" icon="/images/dashboard/your-business/sub-accounts.svg">
       <div>
         <div className="lg:m-24 bg-white rounded lg:py-24 mt-28 m-2 p-6">
           <div className="flex justify-center">
@@ -34,7 +34,7 @@ const SubAccounts = () => {
 
         </div>
       </div>
-    </Layout>
+    </DashboardLayout>
   );
 };
 

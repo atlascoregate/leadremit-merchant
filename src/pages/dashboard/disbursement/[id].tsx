@@ -5,7 +5,6 @@ import { useRouter } from "next/router";
 import Image from "next/image";
 import { notifySuccess, notifyError } from "@/util/utils";
 
-
 const DisbursementDetails = () => {
     const { viewDisbursement, disbursements_details } = useDisbursement();
     const router = useRouter();

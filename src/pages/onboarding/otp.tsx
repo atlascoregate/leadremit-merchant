@@ -7,14 +7,15 @@ import { notifySuccess, notifyError } from "@/util/utils";
 import { MultiStepAnimation } from "@/animations";
 import { motion } from "framer-motion";
 import NoSSR from "@/components/noSSR";
+import Button from "@/components/button";
+import { useState } from "react";
 
 const OtpPage = () => {
   const router = useRouter();
+  const [otp, setOtp] = useState("");
   const { source } = router.query;
-  const { verifyOtp, resendOtp, forgotPasswordOtp, verify_reference } =
-    useAuthentication();
-  const userEmail =
-    typeof window !== "undefined" ? localStorage.getItem("user-email") : "";
+  const { verifyOtp, resendOtp, forgotPasswordOtp, verify_reference } = useAuthentication();
+  const userEmail = typeof window !== "undefined" ? localStorage?.getItem("user-email") : "";
 
   const resendOtpSubmit = async (e: any) => {
     e.preventDefault();
@@ -26,14 +27,15 @@ const OtpPage = () => {
     }
   };
 
-  const onComplete = async (value: string) => {
+  const clickComplete = async () => {
     const payload = {
       verify_reference,
-      otp: value,
+      otp: otp,
     };
     try {
       if (source === "sign-in") {
         await verifyOtp(payload);
+
         router.push({
           pathname: "/dashboard",
         });
@@ -69,16 +71,15 @@ const OtpPage = () => {
             animate="visible"
           >
             <h1 className="h1-font">OTP Verification</h1>
-            <p className="otp-e mt-1 pb-5">
-              We will send you one time password this email address&nbsp;
-              <span className="otp-email mt-1">({userEmail})</span>
-            </p>
+            <p className="otp-e mt-1 mb-2">
+              We will send you one time password this email address</p>
+              <h6 className="otp-email mb-2">({userEmail})</h6>
             <PinInput
               length={8}
               initialValue=""
-              onComplete={onComplete}
               type="numeric"
               inputMode="number"
+              onComplete={(value) => {setOtp(value)}}
               style={{
                 display: "flex",
                 gap: "12px",
@@ -92,6 +93,14 @@ const OtpPage = () => {
               autoSelect={true}
               regexCriteria={/^[0-9]*$/}
             />
+            <Button
+              text="Continue"
+              ariaLabel="Continue"
+              className="w-full mt-5"
+              onClick={() => clickComplete()}
+              small
+              primary
+            />
             <div className="mt-5">
               <p className="text-center timer-font">00:120 Sec</p>
               <p
@@ -99,7 +108,7 @@ const OtpPage = () => {
                 onClick={resendOtpSubmit}
               >
                 Didn&apos;t receive an OTP? &nbsp;
-                <span className="timer-font-span underline">RE-SEND</span>
+                <span className="timer-font-span">RE-SEND</span>
               </p>
             </div>
           </motion.div>
