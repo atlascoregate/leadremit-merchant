@@ -9,11 +9,9 @@ import { useRouter } from "next/router";
 import { notifyError, notifySuccess } from "@/util/utils";
 import useSubAccount from "@/stores/useSubAccount";
 
-
-
 interface StateProps {
-    merchantName: string,
-    subAccountMode: string,
+    merchant_name: string,
+    mode: boolean,
     contactEmail: string,
     amount: string;
     banks: [];
@@ -24,39 +22,34 @@ interface StateProps {
     accountNumber: string;
 }
 
-const SubAccountForm: React.FC = ({
-
-}) => {
+const SubAccountForm: React.FC = ({ }) => {
     const router = useRouter();
-    const { postSubAccount } = useSubAccount();
+    const { postSubAccountAmount } = useSubAccount();
 
     const formik = useFormik({
         initialValues: {
             accountNumber: "",
             accountName: "",
             amount: "",
-            merchantName: "",
-            subAccountMode: "",
+            merchant_name: "",
+            mode: false,
             contactEmail: "",
             percentage: "",
             note: "",
-
-
-
         },
         validationSchema: Yup.object().shape({
             accountNumber: Yup.string().required("Account number is required!").min(10, "Account number must be 10 digits"),
             accountName: Yup.string().required("Account name is required!"),
-            amount: Yup.string().required("Account number is required!"),
-            merchantName: Yup.string().required("Account name is required!"),
-            subAccountMode: Yup.string().required("Account number is required!"),
-            contactEmail: Yup.string().required("Account name is required!"),
-            percentage: Yup.string().required("Account number is required!"),
-            note: Yup.string().required("Account name is required!"),
+            amount: Yup.string().required("Amount is required!"),
+            merchant_name: Yup.string().required("Merchant name is required!"),
+            mode: Yup.boolean().required("Mode is required!"),
+            contactEmail: Yup.string().email("Invalid email format").required("Contact email is required!"),
+            percentage: Yup.string().required("Percentage is required!"),
+            note: Yup.string().required("Note is required!"),
         }),
         validateOnMount: true,
         onSubmit: async () => {
-            postSubAccount();
+            postDisbursement();
         },
     });
 
@@ -66,8 +59,8 @@ const SubAccountForm: React.FC = ({
         accountNumber: "",
         accountName: "",
         amount: "",
-        merchantName: "",
-        subAccountMode: "",
+        merchant_name: "",
+        mode: false,
         contactEmail: "",
         percentage: "",
         note: "",
@@ -101,12 +94,15 @@ const SubAccountForm: React.FC = ({
             bank_code: state.selectedOption,
             account_number: formik.values.accountNumber,
             account_name: formik.values.accountName,
+            merchant_name: formik.values.merchant_name,
+            mode: formik.values.mode,
+            percentage: formik.values.percentage,
         };
         try {
-            const response = await postSubAccount(payload);
+            const response = await postSubAccountAmount(payload);
             notifySuccess(response.message);
             router.push({
-                pathname: "/dashboard",
+                pathname: "/dashboard/your-business/sub-accounts/table",
             });
         } catch (error) {
             notifyError((error as Error).message);
@@ -130,73 +126,38 @@ const SubAccountForm: React.FC = ({
         <Layout pageTitle="Disbursement" icon="/images/dashboard/disbursement/disbursement.svg">
             <div className="lg:mx-36 lg:my-12 lg:p-10 bg-white">
                 <form onSubmit={formik.handleSubmit}>
-                    <FloatingLabelInput
-                        label="Merchant Name"
-                        id="merchantName"
-                        type="text"
-                        htmlFor="merchantName"
-                        formik={formik}
-                        maxLength={10}
-                        {...formik.getFieldProps("merchantName")}
-                    />
-                    <FloatingLabelInput
-                        label="Sub Account Mode"
-                        id="subAccountMode"
-                        type="text"
-                        htmlFor="subAccountMode"
-                        formik={formik}
-                        
-                        {...formik.getFieldProps("subAccountMode")}
-                    />
+                    <div className="grid grid-cols-2 gap-5">
+                        <FloatingLabelInput
+                            label="Merchant Name"
+                            id="merchant_name"
+                            type="text"
+                            htmlFor="merchant_name"
+                            formik={formik}
+                            maxLength={10}
+                            {...formik.getFieldProps("merchant_name")}
+                        />
+                        <FloatingLabelInput
+                            label="Sub Account Mode"
+                            id="mode"
+                            type="text"
+                            htmlFor="mode"
+                            formik={formik}
+                            maxLength={10}
+                            {...formik.getFieldProps("mode")}
+                            onChange={(e) => {
+                                const value = e.target.value.toLowerCase() === 'true';
+                                formik.setFieldValue('mode', value);
+                            }}
+                        />
+                    </div>
+
                     <FloatingLabelInput
                         label="Contact Email"
                         id="contactEmail"
                         type="text"
                         htmlFor="contactEmail"
                         formik={formik}
-                       
                         {...formik.getFieldProps("contactEmail")}
-                    />
-                    <label className="text-sm">Select bank</label>
-                    <select
-                        className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
-                        onChange={handleChange}
-                    >
-                        <option disabled defaultValue="Select bank">
-                            Select bank
-                        </option>
-                        {state.banks.map((bank: any, index) => (
-                            <option key={index} value={bank.code}>
-                                {bank.name}
-                            </option>
-                        ))}
-                    </select>
-                    <FloatingLabelInput
-                        label="Amount"
-                        id="amount"
-                        type="text"
-                        htmlFor="amount"
-                        formik={formik}
-                        maxLength={10}
-                        {...formik.getFieldProps("amount")}
-                    />
-                    <FloatingLabelInput
-                        label="Account number"
-                        id="accountNumber"
-                        type="text"
-                        htmlFor="accountNumber"
-                        formik={formik}
-                        maxLength={10}
-                        {...formik.getFieldProps("accountNumber")}
-                    />
-                    <FloatingLabelInput
-                        label="Account name"
-                        id="accountName"
-                        type="text"
-                        htmlFor="accountName"
-                        formik={formik}
-                        {...formik.getFieldProps("accountName")}
-                        readOnly
                     />
                     <FloatingLabelInput
                         label="Percentage"
@@ -207,6 +168,57 @@ const SubAccountForm: React.FC = ({
                         maxLength={10}
                         {...formik.getFieldProps("percentage")}
                     />
+                    <p>If provided, this email address will get transaction notification</p>
+                    <div className="grid grid-cols-2 gap-5 mt-5">
+                        <div>
+                            <label className="text-sm">Select bank</label>
+                            <select
+                                className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+                                onChange={handleChange}
+                            >
+                                <option disabled defaultValue="Select bank">
+                                    Select bank
+                                </option>
+                                {state.banks.map((bank: any, index) => (
+                                    <option key={index} value={bank.code}>
+                                        {bank.name}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                        <div className="mt-6">
+                            <FloatingLabelInput
+                                label="Amount"
+                                id="amount"
+                                type="text"
+                                htmlFor="amount"
+                                formik={formik}
+                                maxLength={10}
+                                {...formik.getFieldProps("amount")}
+                            />
+                        </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-5">
+
+                        <FloatingLabelInput
+                            label="Account number"
+                            id="accountNumber"
+                            type="text"
+                            htmlFor="accountNumber"
+                            formik={formik}
+                            maxLength={10}
+                            {...formik.getFieldProps("accountNumber")}
+                        />
+                        <FloatingLabelInput
+                            label="Account name"
+                            id="accountName"
+                            type="text"
+                            htmlFor="accountName"
+                            formik={formik}
+                            {...formik.getFieldProps("accountName")}
+                            readOnly
+                        />
+                    </div>
                     <FloatingLabelInput
                         label="Note"
                         id="note"
@@ -220,7 +232,6 @@ const SubAccountForm: React.FC = ({
                         className="openSansLight text-white mt-2 text-xs p-2 rounded"
                         text="Submit"
                         ariaLabel="Submit"
-                        // disabled={!formik.isValid}
                         primary
                     />
                 </form>

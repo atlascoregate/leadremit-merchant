@@ -46,7 +46,7 @@ const dataSettlement = {
   ],
 };
 
-const Home = () => {
+const Dashboard = () => {
   const [selectedOption, setSelectedOption] = useState<string>(
     options[0].value
   );
@@ -281,4 +281,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export default Dashboard;

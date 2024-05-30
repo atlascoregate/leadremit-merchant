@@ -10,6 +10,7 @@ import {
 } from "@/services/authentication";
 import { persist } from "zustand/middleware";
 import api from "@/util/api";
+import Cookies from "js-cookie"
 
 const accessGet = globalThis.localStorage?.getItem('auth')
 const accessGetParse = accessGet ? JSON?.parse(accessGet) : null
@@ -24,7 +25,6 @@ const initialState = {
   newPasswordLoading: false,
   forgotPasswordLoading: false,
   forgotPasswordOtpLoading: false,
-  
 };
 
 api.defaults.headers.common.Authorization = `Bearer ${initialState.accessToken}`;
@@ -63,6 +63,7 @@ const useAuthentication = create(
           verifyOtpLoading: true,
         }));
         const { data, message } = await verifyOtp(payload);
+        Cookies.set('accessToken', data.token)
         set((state) => ({
           ...state,
           user: data.user,
@@ -70,7 +71,9 @@ const useAuthentication = create(
         }));
         return {
           user: data.user,
-          accessToken: data.token, message
+          accessToken: data.token, 
+
+          message
         };
       },
       forgotPassword: async (payload) => {
