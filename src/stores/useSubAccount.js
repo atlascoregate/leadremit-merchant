@@ -2,11 +2,14 @@ import { create } from "zustand";
 import {
     getSubAccountHistory,
     postSubAccountAmount,
+    updateSubAccountAmount,
 } from "@/services/sub-account";
 
 const initialState = {
     getSubAccountHistoryLoading: false,
     postSubAccountAmountLoading: false,
+    updateSubAccountAmountLoading:false,
+    deactivateSubAccountLoading:false,
 };
 
 const useSubAccount = create(
@@ -34,7 +37,7 @@ const useSubAccount = create(
         setSubAccountHistoryLoading: async (value) => {
             set((state) => ({
                 ...state,
-                getSubAccountHistory: value
+                getSubAccountHistoryLoading: value
             })); 
         },
         postSubAccountAmount: async (payload) => {
@@ -53,6 +56,25 @@ const useSubAccount = create(
                 set((state) => ({
                     ...state,
                     postSubAccountAmountLoading: false
+                }));
+            }
+        },
+        updateSubAccountAmount: async (payload) => {
+            set((state) => ({
+                ...state,
+                updateSubAccountAmountLoading: true
+            }));
+            try {
+                const { data, message } = await updateSubAccountAmount(payload);
+                set((state) => ({
+                    ...state,
+
+                }));
+                return {};
+            } finally {
+                set((state) => ({
+                    ...state,
+                    updateSubAccountAmountLoading: false
                 }));
             }
         },

@@ -7,9 +7,6 @@ export const apiEndpoints = {
     GET_SETTLEMENT_HISTORY: "/merchant/settlements/history",
     GET_SUB_ACCOUNTS: "/merchant/subaccounts",
   },
-  disbursement: {
-    GET_DISBURSEMENT_HISTORY: "/merchant/disbursements",
-  },
   collections: {
     GET_COLLECTION_HISTORY: "/merchant/collections-history",
     GET_PAYMENT_LINKS: "/merchant/payment-links",
@@ -21,5 +18,15 @@ export const apiEndpoints = {
   bank: {
     GET_BANKS: "/utilities/banks",
     NAME_CHECK: "/utilities/verify-account",
+  },
+  subaccount: {
+    GET_SUBACCOUNT_HISTORY: "/merchant/subaccounts",
+    POST_SUBACCOUNT_AMOUNT: "/merchant/subaccounts/store",
+    UPDATE_SUBACCOUNT_AMOUNT:"/merchant/subaccounts/",
+    UPDATE_SUBACCOUNT_MODE:"/merchant/subaccounts/",
+    DEACTIVATE_SUBACCOUNT:"/merchant/subaccounts/",
+  },
+  disbursements: {
+    GET_DISBURSEMENT_HISTORY: "/merchant/disbursements",
   },
 };
