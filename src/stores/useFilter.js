@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { getCollectionHistory } from "@/services/collections";
+import { getDisbursementHistory } from "@/services/disbursement";
 import moment from "moment";
 
 const initialDateDate = {
@@ -11,6 +12,7 @@ const initialDateDate = {
 const initialState = {
     selectionRange: initialDateDate,
     getCollectiontHistoryLoading: false,
+    getDisbursementHistoryLoading: false,
     initiateFilter: false,
     showFilter: false
 };
@@ -61,10 +63,54 @@ const useFilter = create(
                 }));
             }
         },
+        filterDisbursementHistory: async () => {
+            set((state) => ({
+                ...state,
+                getDisbursementHistoryLoading: true
+            }));
+            try {
+                const { selectionRange } = get();
+                const params = `start_date=${formatDate(selectionRange.startDate)}&end_date=${formatDate(selectionRange.endDate)}`
+                const disbursements = await getDisbursementHistory(params);
+                set((state) => ({
+                    ...state,
+                    disbursements,
+                }));
+                return { disbursements };
+            } finally {
+                set((state) => ({
+                    ...state,
+                    getDisbursementHistoryLoading: false,
+                    initiateFilter: false
+                }));
+            }
+        },
+        searchDisbursementHistory: async () => {
+            set((state) => ({
+                ...state,
+                getDisbursementHistoryLoading: true
+            }));
+            try {
+                const params = `query=${encodeURIComponent(searchInput)}`;
+                const disbursements = await getDisbursementHistory(params);
+                set((state) => ({
+                    ...state,
+                    disbursements,
+                }));
+                return { disbursements };
+            } finally {
+                set((state) => ({
+                    ...state,
+                    getDisbursementHistoryLoading: false,
+                    initiateSearch: false
+                }));
+            }
+        },
         handleLoaderVisibility: (visibility) => {
             set((state) => ({
                 ...state,
                 getCollectiontHistoryLoading: visibility,
+                getDisbursementHistoryLoading: visibility,
             }));
         },
         handleReset: () => {
