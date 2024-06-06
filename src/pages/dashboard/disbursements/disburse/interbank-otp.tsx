@@ -6,13 +6,14 @@ import FloatingLabelInput from "@/components/floating-input";
 import useDisbursement from "@/stores/useDisbursement";
 import { notifyError, notifySuccess } from "@/util/utils";
 import Button from "@/components/button";
+import Loader from "@/components/loader";
  
 
 const InterBankOtp = () => {
   const router = useRouter();
   const [otp, setOTP] = useState("");
-  const { verifyDisbursementOtp } = useDisbursement();
-  const inputRefs = useRef<HTMLInputElement[]>([]);
+  const { verifyDisbursementOtp,disburse,disburse_payload } = useDisbursement();
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = async (e: any) => {
     e.preventDefault();
@@ -20,6 +21,7 @@ const InterBankOtp = () => {
   };
   const handleSubmit = async (e: any) => {
     e.preventDefault();
+    setIsLoading(true);
     if (otp === "") {
       notifyError("The OTP field is required.");
     } else {
@@ -29,8 +31,9 @@ const InterBankOtp = () => {
       try {
         const response = await verifyDisbursementOtp(payload);
         notifySuccess(response.message);
+        setIsLoading(false);
         router.push({
-          pathname: "/dashboard",
+          pathname: "/dashboard/disbursements",
         });
       } catch (error) {
         notifyError((error as Error).message);
@@ -56,11 +59,11 @@ const InterBankOtp = () => {
         <div className="lg:mx-20 lg:my-10 bg-white rounded p-10">
           <div>
             <h6 className="openSansBold text-2xl">Confirm Interbank Details</h6>
-            <p>Send money with ease </p>
+            <p className="mt-5">Send money with ease </p>
           </div>
           <div className="flex w-full">
             <div>
-              <p>An OTP has been sent to your mail. Please check and confirm</p>
+              <p className="mb-5">An OTP has been sent to your mail. Please check and confirm</p>
               <FloatingLabelInput
                 label="OTP"
                 name="otp"
@@ -72,9 +75,9 @@ const InterBankOtp = () => {
               />
 
               <Button
-                className="!w-4/5 mt-5"
-                text="Continue"
+                text={isLoading ? <Loader /> : "Continue"}
                 ariaLabel="Continue Button"
+                disabled={isLoading}
                 primary
                 onClick={handleSubmit}
               />
@@ -83,38 +86,27 @@ const InterBankOtp = () => {
             <div>
               <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-3 gap-4">
                 <div className="p-4">
-                  {" "}
-                  <p className="text-[#8C8C8C] text-sm">Beneficiary Bank</p>
+                   <p className="text-[#8C8C8C] text-sm">Beneficiary Bank</p>
                   <h6 className="openSansBold">bbb</h6>
                 </div>
 
                 <div className="p-4">
                   <p className="text-[#8C8C8C] text-sm">Account Number</p>
-                  <h6 className="openSansBold">bbbb</h6>
+                  <h6 className="openSansBold">{disburse_payload?.account_number}</h6>
                 </div>
 
                 <div className="p-4">
-                  {" "}
-                  <p className="text-[#8C8C8C] text-sm">Beneficiary Name</p>
-                  <h6 className="openSansBold">bbb</h6>
+                   <p className="text-[#8C8C8C] text-sm">Beneficiary Name</p>
+                  <h6 className="openSansBold">{disburse_payload?.account_name}</h6>
                 </div>
 
                 <div className="p-4">
-                  {" "}
-                  <p className="text-[#8C8C8C] text-sm">Amount to be sent </p>
-                  <h6 className="openSansBold">bb</h6>
+                   <p className="text-[#8C8C8C] text-sm">Amount to be sent </p>
+                  <h6 className="openSansBold">{disburse_payload?.amount}</h6>
                 </div>
-
                 <div className="p-4">
-                  {" "}
-                  <p className="text-[#8C8C8C] text-sm">Beneficiary receives</p>
-                  <h6 className="openSansBold">bbb</h6>
-                </div>
-
-                <div className="p-4">
-                  {" "}
-                  <p className="text-[#8C8C8C] text-sm">Fee</p>
-                  <h6 className="openSansBold">bbb</h6>
+                   <p className="text-[#8C8C8C] text-sm">Fee</p>
+                  <h6 className="openSansBold">{disburse?.total_charge}</h6>
                 </div>
               </div>
             </div>

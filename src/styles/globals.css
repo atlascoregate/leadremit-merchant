@@ -645,3 +645,6 @@ body {
 .overlay {
   background: rgba(0, 0, 0, 0.5);
 }
+.inactive{
+  color: #9499a1;
+}

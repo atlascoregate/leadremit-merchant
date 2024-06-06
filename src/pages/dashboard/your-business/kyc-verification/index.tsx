@@ -7,7 +7,7 @@ import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
 import EmptyState from "@/components/EmptyState";
 import Image from "next/image";
- 
+
 
 interface BusinessProps {
   title: string;
@@ -35,7 +35,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
 
   return (
     <DashboardLayout pageTitle="KYC Verification" icon="/images/dashboard/your-business/business-bag.svg">
-     <div>
+      <div>
         {getKycLoading.isLoading ? (
           <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
         ) : userKyc?.fields.length !== 0 ? (
@@ -47,8 +47,8 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
               </Link>
             </div>
             <div className="grid grid-cols-4 bg-[#F5F8FA] p-2">
-              {columns.map((item) => (
-                <p key={item} className="text-[#6E6893] font-bold uppercase">
+              {columns.map((item, index) => (
+                <p key={index.toString() + item} className="text-[#6E6893] font-bold uppercase">
                   {item}
                 </p>
               ))}
@@ -61,9 +61,9 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                 height={20}
                 alt="KYC Dropdown"
               />
-               {userKyc?.fields.slice(0, 3).map((item: any) => (
-                <p key={item.value}>{item.value}</p>
-              ))} 
+              {userKyc?.fields.slice(0, 3).map((item: any, index: number) => (
+                <p key={index.toString() + item.value}>{item.value}</p>
+              ))}
             </div>
             {show && (
               <>
@@ -74,9 +74,9 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                   <h3 className="text-[#6E6893] font-semibold text-sm">DOCUMENT</h3>
                 </div>
                 <div className="grid grid-cols-4 gap-4 p-4">
-                  <p className="text-[#6E6893] text-sm">{userKyc.created_at}</p>
-                  <p className="text-[#6E6893] text-sm">{userKyc.status}</p>
-                  <p className="text-[#6E6893] text-sm">{userKyc.fields[13].value}</p>
+                  <p className="text-[#6E6893] text-sm">{userKyc?.created_at}</p>
+                  <p className="text-[#6E6893] text-sm">{userKyc?.status}</p>
+                  <p className="text-[#6E6893] text-sm">{userKyc?.fields[13]?.value}</p>
                   <p className="text-[#6E6893] text-sm">Driver License</p>
                 </div>
               </>

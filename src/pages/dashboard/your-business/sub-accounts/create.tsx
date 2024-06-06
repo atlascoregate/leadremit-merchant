@@ -8,6 +8,7 @@ import * as Yup from "yup";
 import { useRouter } from "next/router";
 import { notifyError, notifySuccess } from "@/util/utils";
 import useSubAccount from "@/stores/useSubAccount";
+import Loader from "@/components/loader";
 
 interface StateProps {
     merchant_name: string,
@@ -25,6 +26,7 @@ interface StateProps {
 const SubAccountForm: React.FC = ({ }) => {
     const router = useRouter();
     const { postSubAccountAmount } = useSubAccount();
+    const [isLoading, setIsLoading] = useState(false);
 
     const formik = useFormik({
         initialValues: {
@@ -89,6 +91,7 @@ const SubAccountForm: React.FC = ({ }) => {
     };
 
     const postDisbursement = async () => {
+        setIsLoading(true);
         const payload = {
             amount: formik.values.amount,
             bank_code: state.selectedOption,
@@ -101,11 +104,13 @@ const SubAccountForm: React.FC = ({ }) => {
         try {
             const response = await postSubAccountAmount(payload);
             notifySuccess(response.message);
+            setIsLoading(false);
             router.push({
-                pathname: "/dashboard/your-business/sub-accounts/table",
+                pathname: "/dashboard/your-business/sub-accounts",
             });
         } catch (error) {
             notifyError((error as Error).message);
+            setIsLoading(false);
         }
     };
 
@@ -136,6 +141,7 @@ const SubAccountForm: React.FC = ({ }) => {
                             maxLength={10}
                             {...formik.getFieldProps("merchant_name")}
                         />
+
                         <FloatingLabelInput
                             label="Sub Account Mode"
                             id="mode"
@@ -228,10 +234,14 @@ const SubAccountForm: React.FC = ({ }) => {
                         maxLength={10}
                         {...formik.getFieldProps("note")}
                     />
+
+
+
                     <Button
                         className="openSansLight text-white mt-2 text-xs p-2 rounded"
-                        text="Submit"
-                        ariaLabel="Submit"
+                        text={isLoading ? <Loader /> : "Submit"}
+                        ariaLabel="Sign In Button"
+                        disabled={isLoading}
                         primary
                     />
                 </form>

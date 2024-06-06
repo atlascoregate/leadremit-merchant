@@ -201,8 +201,8 @@ const DisbursementHistory = () => {
             </Fragment>
           ) : (
             <EmptyState
-              title="No Collections found"
-              subTitle="We couldn't find any collections for this account"
+              title="No Disbursements found"
+              subTitle="We couldn't find any disbursements for this account"
               image="/images/send-envelope.svg"
             />
           )}

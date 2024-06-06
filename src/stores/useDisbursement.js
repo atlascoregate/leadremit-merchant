@@ -17,21 +17,18 @@ const useDisbursement = create(
         postDisbursementAmount: async (payload) => {
             set((state) => ({
                 ...state,
-                postDisbursementLoading: true
             }));
-            try {
-                const { data, message } = await postDisbursementAmount(payload);
-                set((state) => ({
-                    ...state,
-
-                }));
-                return {};
-            } finally {
-                set((state) => ({
-                    ...state,
-                    postDisbursementLoading: false
-                }));
-            }
+            const { data, message } = await  postDisbursementAmount(payload);
+            set((state) => ({
+                ...state,
+                disburse:data,
+                disburse_payload:payload
+            }));
+            return {
+                message,
+                disburse:data,
+                disburse_payload:payload,
+            };
         },
         verifyDisbursementOtp: async (payload) => {
             set((state) => ({
@@ -41,10 +38,10 @@ const useDisbursement = create(
             const { data, message } = await verifyDisbursementOtp(payload);
             set((state) => ({
                 ...state,
-
+                message,
             }));
             return {
-
+                message
             };
         },
         viewDisbursement: async (payload) => {
