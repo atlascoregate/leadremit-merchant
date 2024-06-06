@@ -8,26 +8,38 @@ import { MultiStepAnimation } from "@/animations";
 import { motion } from "framer-motion";
 import NoSSR from "@/components/noSSR";
 import Button from "@/components/button";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import Loader from "@/components/loader";
+import Timer, { TimerRef } from '@/components/timer-component';
+
 
 const OtpPage = () => {
   const router = useRouter();
   const [otp, setOtp] = useState("");
+  const timerRef = useRef<TimerRef>(null);
+  const [resendOtpLoading, setResendOtpLoading] = useState(false);
+  const [verifyOtpLoading, setVerifyOtpLoading] = useState(false);
   const { source } = router.query;
   const { verifyOtp, resendOtp, forgotPasswordOtp, verify_reference } = useAuthentication();
   const userEmail = typeof window !== "undefined" ? localStorage?.getItem("user-email") : "";
 
   const resendOtpSubmit = async (e: any) => {
-    e.preventDefault();
+    setResendOtpLoading(true)
     try {
       const response = await resendOtp(verify_reference);
       notifySuccess(response.message);
+      setResendOtpLoading(false)
+      if (timerRef.current) {
+        timerRef.current.resetTimer();
+      }
     } catch (error) {
       notifyError((error as Error).message);
+      setResendOtpLoading(false)
     }
   };
 
-  const clickComplete = async () => {
+  const handleSubmit = async (values: any) => {
+    setVerifyOtpLoading(true);
     const payload = {
       verify_reference,
       otp: otp,
@@ -35,19 +47,21 @@ const OtpPage = () => {
     try {
       if (source === "sign-in") {
         await verifyOtp(payload);
-
         router.push({
           pathname: "/dashboard",
         });
       } else {
         const response = await forgotPasswordOtp(payload);
         notifySuccess(response.message);
+        setVerifyOtpLoading(false);
         router.push({
           pathname: "/onboarding/reset-password",
         });
       }
     } catch (error) {
       notifyError((error as Error).message);
+    } finally {
+      setVerifyOtpLoading(false);
     }
   };
 
@@ -73,13 +87,13 @@ const OtpPage = () => {
             <h1 className="h1-font">OTP Verification</h1>
             <p className="otp-e mt-1 mb-2">
               We will send you one time password this email address</p>
-              <h6 className="otp-email mb-2">({userEmail})</h6>
+            <h6 className="otp-email mb-8">({userEmail})</h6>
             <PinInput
               length={8}
               initialValue=""
               type="numeric"
               inputMode="number"
-              onComplete={(value) => {setOtp(value)}}
+              onComplete={(value) => { setOtp(value) }}
               style={{
                 display: "flex",
                 gap: "12px",
@@ -93,22 +107,25 @@ const OtpPage = () => {
               autoSelect={true}
               regexCriteria={/^[0-9]*$/}
             />
-            <Button
-              text="Continue"
-              ariaLabel="Continue"
-              className="w-full mt-5"
-              onClick={() => clickComplete()}
-              small
-              primary
-            />
+            <div className="flex justify-center">
+              <Button
+                className="mt-5"
+                onClick={handleSubmit}
+                text={verifyOtpLoading ? <Loader /> : "Continue"}
+                ariaLabel="Sign In Button"
+                disabled={verifyOtpLoading}
+                primary
+              />
+            </div>
             <div className="mt-5">
-              <p className="text-center timer-font">00:120 Sec</p>
+            <Timer ref={timerRef} initialSeconds={300} expiredText="OTP Has Expired!" />
               <p
-                className="text-center timer-font font-semibold mt-5 cursor-pointer"
-                onClick={resendOtpSubmit}
-              >
+                className="text-center timer-font font-semibold mt-5 cursor-pointer">
                 Didn&apos;t receive an OTP? &nbsp;
-                <span className="timer-font-span">RE-SEND</span>
+                <span className={`timer-font-span ${resendOtpLoading ? 'inactive cursor-not-allowed' : 'cursor-pointer'}`} onClick={!resendOtpLoading ? resendOtpSubmit : undefined}>
+                  RE-SEND
+                </span>
+
               </p>
             </div>
           </motion.div>

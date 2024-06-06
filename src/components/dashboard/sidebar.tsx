@@ -2,6 +2,8 @@ import React, { useState, useEffect, Fragment } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import Image from "next/image";
+import { notifyError, notifySuccess } from "@/util/utils";
+import Cookies from "js-cookie";
 
 interface DashboardSidebarProps {
   show: boolean;
@@ -13,9 +15,20 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
   setter,
 }) => {
   const router = useRouter();
-
   const navigateBack = () => {
     router.back();
+  };
+  const handleLogOut = async (values: any) => {
+    try {
+      Cookies.remove('accessToken');
+      localStorage.clear()
+      notifySuccess("Logged Out");
+      router.push({
+        pathname: "/onboarding/sign-in",
+      });
+    } catch (error) {
+      notifyError("Log Out Failed");
+    }
   };
 
   const className =
@@ -44,9 +57,8 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
         >
           <div>{icon}</div>
           <div
-            className={`text-sm font-semibold poppinsRegular ${
-              isActive ? "text-primary poppinsRegular" : "menuItemText"
-            }`}
+            className={`text-sm font-semibold poppinsRegular ${isActive ? "text-primary poppinsRegular" : "menuItemText"
+              }`}
           >
             {name}
           </div>
@@ -100,7 +112,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
         />
         <MenuItem
           name="Disbursement"
-          route="/dashboard/disbursement"
+          route="/dashboard/disbursements"
           icon={
             <Image
               src="/images/dashboard/disbursement/disbursement.svg"
@@ -168,10 +180,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
             />
           }
         />
-        <div className="mt-10">
+        <div className="mt-10" onClick={handleLogOut}>
           <MenuItem
             name="Log Out"
-            route="/contact"
+            route=""
             icon={
               <Image
                 src="/images/dashboard/logout.svg"
@@ -278,7 +290,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
           />
         </>
       );
-    } else if (router.pathname.includes("/dashboard/disbursement")) {
+    } else if (router.pathname.includes("/dashboard/disbursements")) {
       return (
         <>
           <div className="flex mt-10" onClick={navigateBack}>
@@ -298,7 +310,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
           </h1>
           <MenuItem
             name="Disbursement History"
-            route="/dashboard/disbursement"
+            route="/dashboard/disbursements"
             icon={
               <Image
                 src="/images/dashboard/disbursement/disbursement-history.svg"
@@ -312,7 +324,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
           />
           <MenuItem
             name="Disbursement"
-            route="/dashboard/disbursement/disburse"
+            route="/dashboard/disbursements/disburse"
             icon={
               <Image
                 src="/images/dashboard/disbursement/disbursement-img.svg"

@@ -176,7 +176,6 @@ const CollectionHistory = () => {
                     />
                   </div>
                 </div>
-
                 <div className="relative flex justify-end -mt-4">
                   <Dropdown onOpen={showFilter}>
                     <Filter

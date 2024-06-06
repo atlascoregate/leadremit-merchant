@@ -27,7 +27,7 @@ export async function updateSubAccountAmount(payload: any) {
 }
 export async function changeModeToLive(payload: any) {
   try {
-    const response = await api.put('/merchant/subaccounts/4/live', payload);
+    const response = await api.put(`/merchant/subaccounts/${payload.id}/live`, payload);
     return response;
   } catch (error) {
     throw error;
