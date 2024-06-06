@@ -111,7 +111,6 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
             onChange={handleChange}
           >
             <option value="Select Type">--Select bank--</option>
-
             {state.banks.map((bank: any, index) => (
               <option key={index} value={bank.code}>
                 {bank.name}
@@ -127,7 +126,6 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
             maxLength={10}
             {...formik.getFieldProps("accountNumber")}
           />
-
           <FloatingLabelInput
             label="Account name"
             id="accountName"

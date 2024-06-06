@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import Layout from "../../../components/layout/dashboard-layout";
 import Checkbox from "@/components/checkbox";
 import Image from "next/image";
+import ComingSoon from "@/components/coming-soon";
+import DashboardLayout from "../../../components/layout/dashboard-layout";
 
 
 const Webhook = () => {
@@ -16,8 +18,9 @@ const Webhook = () => {
     setIsCheckedConsent(checked);
   };
   return (
-    <Layout pageTitle="Webhook" icon="/dashboard/your-business/webhook">
-      <div>
+    <DashboardLayout pageTitle="Webhook" icon="/images/dashboard/your-business/webhook.svg">
+      <ComingSoon/>
+      {/* <div>
         <div className="m-2 lg:m-10 bg-white p-10 rounded mt-2">
           <Checkbox
             label="Enable Webhook"
@@ -43,8 +46,8 @@ const Webhook = () => {
 
           <p className="mt-20 text-right openSansRegular text-sm">Set Webhook</p>
         </div>
-      </div>
-    </Layout>
+      </div> */}
+    </DashboardLayout>
   );
 };
 

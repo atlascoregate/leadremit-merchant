@@ -25,7 +25,7 @@ const useKyc = create(
         set((state) => ({
           ...state,
         }));
-        return {  };
+        return { };
       },
       getKyc: async () => {
         set((state) => ({

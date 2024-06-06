@@ -8,7 +8,8 @@ import * as Yup from "yup";
 import { useRouter } from "next/router";
 import useDisbursement from "@/stores/useDisbursement";
 import { notifyError, notifySuccess } from "@/util/utils";
- 
+import Loader from "@/components/loader";
+
 
 interface DisbursementProps {
   isModalOpen: boolean;
@@ -27,7 +28,8 @@ const Disbursement: React.FC<DisbursementProps> = ({
   closeModal,
 }) => {
   const router = useRouter();
-  const { postDisbursementAmount } = useDisbursement();
+  const { postDisbursementAmount,disburse } = useDisbursement();
+  const [isLoading, setIsLoading] = useState(false);
   const formik = useFormik({
     initialValues: {
       accountNumber: "",
@@ -76,6 +78,7 @@ const Disbursement: React.FC<DisbursementProps> = ({
   };
 
   const postDisbursement = async () => {
+    setIsLoading(true);
     const payload = {
       amount: formik.values.amount,
       bank_code: state.selectedOption,
@@ -85,8 +88,9 @@ const Disbursement: React.FC<DisbursementProps> = ({
     try {
       const response = await postDisbursementAmount(payload);
       notifySuccess(response.message);
+      setIsLoading(false);
       router.push({
-        pathname: "/dashboard/disbursement/disburse/interbank-otp",
+        pathname: "/dashboard/disbursements/disburse/interbank-otp",
       });
 
     } catch (error) {
@@ -155,10 +159,9 @@ const Disbursement: React.FC<DisbursementProps> = ({
             readOnly
           />
           <Button
-            className="openSansLight text-white mt-2 text-xs p-2 rounded"
-            text="Submit"
-            ariaLabel="Submit"
-            disabled={!formik.isValid}
+            text={isLoading ? <Loader /> : "Submit"}
+            ariaLabel="Submit Button"
+            disabled={isLoading}
             primary
           />
         </form>

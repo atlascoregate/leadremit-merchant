@@ -279,7 +279,7 @@ const PaymentLinks = () => {
                         src="/images/dashboard/collections/more.svg"
                         className="cursor-pointer"
                         alt="More Icon"
-                        width={4}
+                        width={4} 
                         height={16}
                       />
 

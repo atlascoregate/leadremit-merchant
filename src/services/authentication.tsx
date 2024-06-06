@@ -66,6 +66,15 @@ export async function signUp(payload: any) {
   }
 }
 
+export async function logout() {
+  try {
+    const response = await api.get('/auth/logout');
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
+
 
 
 

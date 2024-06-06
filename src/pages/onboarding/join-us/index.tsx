@@ -17,9 +17,6 @@ const JoinUsPage: React.FC = () => {
   const closeModal = () => setIsModalOpen(false);
   const openNINModal = () => setIsNINModalOpen(true);
   const closeNINModal = () => setIsNINModalOpen(false);
-  const handleFileChange = (file: File) => {
-    console.log("Selected file:", file);
-  };
 
   const navigateBack = () => {
     router.back();
