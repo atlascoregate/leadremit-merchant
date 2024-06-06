@@ -95,25 +95,7 @@ const DisbursementHistory = () => {
         <div>
           {state.isLoading || getDisbursementHistoryLoading ? (
             <Fragment>
-              <Card className="w-[477px] mb-7">
-                <div className="flex justify-start items-center">
-                  <span className="block w-[130px] rounded-lg pb-1">
-                    <Skeleton className="h-2.5" />
-                  </span>
-                </div>
-
-                <div className="flex justify-between mt-16">
-                  <span className="block pb-1 w-[120px] rounded-lg">
-                    <Skeleton className="h-2.5" />
-                    <Skeleton className="h-2.5" />
-                  </span>
-                  <span className="block pb-1 w-[120px] rounded-lg">
-                    <Skeleton className="h-2.5" />
-                    <Skeleton className="h-2.5" />
-                  </span>
-                </div>
-              </Card>
-              <TableSkeleton noHeaders />
+              <TableSkeleton/>
             </Fragment>
           ) : state.disbursementHistory?.length !== 0 ? (
             <Fragment>

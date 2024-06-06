@@ -10,13 +10,10 @@ import NoSSR from "@/components/noSSR";
 import Button from "@/components/button";
 import { useRef, useState } from "react";
 import Loader from "@/components/loader";
-import Timer, { TimerRef } from '@/components/timer-component';
-
 
 const OtpPage = () => {
   const router = useRouter();
   const [otp, setOtp] = useState("");
-  const timerRef = useRef<TimerRef>(null);
   const [resendOtpLoading, setResendOtpLoading] = useState(false);
   const [verifyOtpLoading, setVerifyOtpLoading] = useState(false);
   const { source } = router.query;
@@ -29,9 +26,6 @@ const OtpPage = () => {
       const response = await resendOtp(verify_reference);
       notifySuccess(response.message);
       setResendOtpLoading(false)
-      if (timerRef.current) {
-        timerRef.current.resetTimer();
-      }
     } catch (error) {
       notifyError((error as Error).message);
       setResendOtpLoading(false)
@@ -118,7 +112,6 @@ const OtpPage = () => {
               />
             </div>
             <div className="mt-5">
-            <Timer ref={timerRef} initialSeconds={300} expiredText="OTP Has Expired!" />
               <p
                 className="text-center timer-font font-semibold mt-5 cursor-pointer">
                 Didn&apos;t receive an OTP? &nbsp;
