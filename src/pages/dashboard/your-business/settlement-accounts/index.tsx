@@ -116,6 +116,7 @@ const SettlementAccounts = () => {
         <AddSettlementAccount
           isModalOpen={isModalOpen}
           closeModal={closeModal}
+          fetchSettlementAccounts={fetchSettlementAccounts}
         />
       </div>
     </Layout>
