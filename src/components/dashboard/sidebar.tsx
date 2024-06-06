@@ -57,8 +57,9 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
         >
           <div>{icon}</div>
           <div
-            className={`text-sm font-semibold poppinsRegular ${isActive ? "text-primary poppinsRegular" : "menuItemText"
-              }`}
+            className={`text-sm font-semibold ${
+              isActive ? "text-primary" : "menuItemText"
+            }`}
           >
             {name}
           </div>
@@ -210,7 +211,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               height={3.5}
               priority
             />
-            <p className="ml-3 poppinsRegular text-[#a4b0c3] text-sm cursor-pointer">
+            <p className="ml-3 text-[#a4b0c3] text-sm cursor-pointer">
               Main Menu
             </p>
           </div>
@@ -301,7 +302,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               height={3.5}
               priority
             />
-            <p className="ml-3 poppinsRegular text-[#a4b0c3] text-sm cursor-pointer">
+            <p className="ml-3 text-[#a4b0c3] text-sm cursor-pointer">
               Main Menu
             </p>
           </div>
@@ -349,7 +350,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               height={3.5}
               priority
             />
-            <p className="ml-3 poppinsRegular text-[#a4b0c3] text-sm cursor-pointer">
+            <p className="ml-3 text-[#a4b0c3] text-sm cursor-pointer">
               Main Menu
             </p>
           </div>

@@ -50,7 +50,7 @@ const Dropdown = ({
           variants={dropDownAnimation}
           initial="hidden"
           animate="visible"
-          // ref={dropdownRef}
+          ref={dropdownRef}
         >
           <div
             className={`rounded-xl w-full ${className}`}

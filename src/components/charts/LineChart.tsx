@@ -53,7 +53,7 @@ const LineChart = ({
       ) : (
         <Fragment>
           <div className="flex justify-between">
-            <span className="block text-base font-semibold text-grey-300">
+            <span className="block text-base font-semibold text-grey-400">
               Disbursements and Collections
             </span>
 
@@ -64,11 +64,13 @@ const LineChart = ({
             onChange={handleChange}
           /> */}
 
-              <Select
+              {/* {/* <Select
                 options={secondOptions}
                 value={selectedOption}
                 onChange={handleChange}
               />
+               //TODO: Make it work
+               */}
             </div>
           </div>
 

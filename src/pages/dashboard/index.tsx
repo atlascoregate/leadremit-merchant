@@ -1,7 +1,7 @@
 import React, { ChangeEvent, useState, useEffect, Fragment } from "react";
 import DashboardLayout from "../../components/layout/dashboard-layout";
-import BarChart from "@/components/charts/BarChart";
 import LineChart from "@/components/charts/LineChart";
+import BarChart from "@/components/charts/BarChart";
 import Image from "next/image";
 import Card from "@/components/Card";
 import { dashboardAnalytics } from "@/util/constants";
@@ -31,20 +31,6 @@ const secondOptions = [
   { value: "10days", label: "Last 10 Days" },
   { value: "15days", label: "Last 15 Days" },
 ];
-
-const labelsSettlement = ["Sunday", "Monday", "Tuesday"];
-
-const dataSettlement = {
-  labels: labelsSettlement,
-  datasets: [
-    {
-      label: "Settlements",
-      data: [1000, 340, 709, 900],
-      backgroundColor: "#164988",
-      borderRadius: 5,
-    },
-  ],
-};
 
 const Dashboard = () => {
   const [selectedOption, setSelectedOption] = useState<string>(
@@ -91,7 +77,7 @@ const Dashboard = () => {
       settlement_balance,
       total_disbursements,
       total_collections,
-    } = balances.data;
+    } = balances?.data;
     setState((prevState) => ({
       ...prevState,
       available_balance,
@@ -118,7 +104,7 @@ const Dashboard = () => {
         <div>
           <div className="grid grid-cols-4 items-center gap-44 mb-2">
             <div className="flex items-center gap-3">
-              <span className="poppinsRegular col-span-2">My Balances</span>
+              <span className="interRegular col-span-2">My Balances</span>
               <div>
                 <Image
                   src={
@@ -147,57 +133,62 @@ const Dashboard = () => {
 
           <div className="grid grid-cols-3 gap-4">
             {state.isLoading ? (
-              <Card>
-                <div className="flex items justify-between">
-                  <span className="block w-[130px] rounded-lg pb-1">
+              <Card className="flex flex-col justify-between h-[170px]">
+                <div className="">
+                  <div className="flex justify-between">
+                    <span className="block w-[130px] rounded-lg pb-1">
+                      <Skeleton className="h-2.5" />
+                    </span>
+                    <Skeleton width={30} height={20} />
+                  </div>
+
+                  <span className="block w-[100px] rounded-lg pb-1">
                     <Skeleton className="h-2.5" />
                   </span>
-                  <Skeleton width={30} height={20} />
                 </div>
 
-                <span className="block w-[100px] rounded-lg pb-1">
-                  <Skeleton className="h-2.5" />
-                </span>
-                <div className="flex items-center justify-between flex-wrap mt-7">
-                  <span className="block w-[120px] rounded-lg pb-1 mt-5">
+                <div className="flex items-center justify-between flex-wrap">
+                  <span className="block w-[120px] rounded-lg pb-1">
                     <Skeleton className="h-2.5" />
                   </span>
-                  <span className="block w-[100px] rounded-lg pb-1 mt-5">
+                  <span className="block w-[100px] rounded-lg pb-1">
                     <Skeleton className="h-2.5" />
                   </span>
                 </div>
               </Card>
             ) : (
-              <Card className="bg-[url('/images/dashboard/card-background.svg')] bg-cover bg-no-repeat text-white">
-                <div className="flex items justify-between">
-                  <span className="text-sm poppinsLight">
-                    Available Balance
-                  </span>
+              <Card className="bg-[url('/images/dashboard/card-background.svg')] h-[170px] bg-cover bg-no-repeat text-white flex flex-col justify-between">
+                <div>
+                  <div className="flex justify-between">
+                    <span className="text-sm">
+                      Available Balance
+                    </span>
+                    <div>
+                      <Image
+                        src="/images/dashboard/nigeria-flag.svg"
+                        alt="Image 1"
+                        width={30}
+                        height={30}
+                        priority
+                      />
+                    </div>
+                  </div>
+
                   <div>
-                    <Image
-                      src="/images/dashboard/nigeria-flag.svg"
-                      alt="Image 1"
-                      width={30}
-                      height={30}
-                      priority
-                    />
+                    <h1 className="font-medium interRegular mt-2 text-xl">
+                      {showBalance ? state.available_balance : "********"}
+                    </h1>
                   </div>
                 </div>
 
-                <div className="flex">
-                  <h1 className="font-medium mt-2 text-xl">
-                    {showBalance ? state.available_balance : "********"}
-                  </h1>
-                </div>
-
-                <div className="flex items-center justify-between flex-wrap mt-7">
-                  <p className="mt-5 text-xs">
+                <div className="flex items-center justify-between flex-wrap">
+                  <p className="text-xs">
                     Ledger:&nbsp;
                     <span className="font-semibold text-xs">
                       {showBalance ? state.ledger_balance : "********"}
                     </span>
                   </p>
-                  <p className="mt-5 text-xs">
+                  <p className="text-xs">
                     Locked:&nbsp;
                     <span className="font-semibold text-xs">
                       {showBalance ? state.locked_balance : "********"}
@@ -208,7 +199,7 @@ const Dashboard = () => {
             )}
 
             {dashboardAnalytics.map((item: any, index: number) => (
-              <Card key={index}>
+              <Card key={index} className="flex flex-col justify-between">
                 {state.isLoading ? (
                   <Fragment>
                     <div className="flex justify-between items-center">
@@ -218,18 +209,15 @@ const Dashboard = () => {
                       <Skeleton circle width={48} height={48} />
                     </div>
 
-                    <div className="mt-6">
+                    <div className="">
                       <span className="block pb-1 w-[80px] rounded-lg">
-                        <Skeleton className="h-2.5" />
-                      </span>
-                      <span className="block pb-1 w-[50px] rounded-lg">
                         <Skeleton className="h-2.5" />
                       </span>
                     </div>
                   </Fragment>
                 ) : (
                   <Fragment>
-                    <div className="flex justify-between items-center gap-2 poppinsRegular">
+                    <div className="flex justify-between items-center gap-2">
                       <span className="pb-1 text-grey-400">{item.name}</span>
                       <Image
                         src={item.icon}
@@ -240,15 +228,14 @@ const Dashboard = () => {
                       />
                     </div>
 
-                    <div className="flex flex-col mt-12 text-sm leading-[25px]">
-                      <span className="font-semibold text-grey-400 text-xl pb-1">
+                    <div className="flex flex-col text-sm">
+                      <span className="font-semibold text-grey-400 text-xl">
                         {showBalance
                           ? item.name.includes("Disbursements")
                             ? state.total_disbursements
                             : state.total_collections
-                          : "******"}
+                          : "********"}
                       </span>
-                      <span className="text-xs pb-1">{item.percentage}</span>
                     </div>
                   </Fragment>
                 )}
@@ -257,8 +244,8 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-3 gap-4 w-full">
-          <div className="col-span-4 md:col-span-2">
+        <div className="mt-6 grid grid-cols-5 gap-4 w-full">
+          <div className="col-span-4 md:col-span-3">
             <LineChart
               labels={labels}
               chartData={state.transactions}
@@ -267,9 +254,8 @@ const Dashboard = () => {
             />
           </div>
 
-          <div className="col-span-4 md:col-span-1">
+          <div className="col-span-4 md:col-span-2">
             <BarChart
-              data={dataSettlement}
               settlementBalance={state.settlement_balance}
               isLoading={state.isLoading}
               showBalance={showBalance}

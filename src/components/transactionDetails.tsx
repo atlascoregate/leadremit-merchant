@@ -16,6 +16,26 @@ const TransactionDetails: React.FC<SettlementCollectionsProps> = ({
   setState,
   forCollections,
 }) => {
+  const {
+    status,
+    amount,
+    balance_before,
+    created_at,
+    reference,
+    session_id,
+    rrn,
+    charge,
+    current_balance,
+    net_amount,
+    value_date,
+    processing_fee,
+    sender,
+    settlement_reference,
+    ip_address,
+    initiated_by,
+    stan,
+    tag,
+  } = selectedItem || {};
   return (
     <div className="pt-5">
       <Image
@@ -36,81 +56,81 @@ const TransactionDetails: React.FC<SettlementCollectionsProps> = ({
             <div className="flex justify-around gap-20">
               <CollectionDetails
                 key1="Amount Sent"
-                value1={selectedItem.amount}
+                value1={amount}
                 key2="Balance Before"
-                value2={selectedItem.balance_before}
+                value2={balance_before}
                 key3="Value Date"
-                value3={selectedItem.created_at}
+                value3={created_at}
                 key4="Transaction Reference"
-                value4={selectedItem.reference || "Nil"}
+                value4={reference || "N/A"}
               />
 
               <CollectionDetails
                 key1="Merchant Name"
-                value1={selectedItem.sender.sender_name}
+                value1={sender.sender_name}
                 key2="Balance After"
-                value2={selectedItem.current_balance}
+                value2={current_balance}
                 key3="Value Date"
-                value3={selectedItem.value_date}
+                value3={value_date}
                 key4="Fees Charged"
-                value4={selectedItem.processing_fee}
+                value4={processing_fee}
               />
 
               <CollectionDetails
                 key1="Transaction Status"
-                value1={selectedItem.status}
+                value1={status}
                 key2="Session ID"
-                value2={selectedItem.session_id || "Nil"}
+                value2={session_id || "N/A"}
                 key3="Transaction Time"
-                value3={selectedItem.created_at}
+                value3={created_at}
               />
             </div>
           ) : (
             <div className="flex justify-around gap-20">
               <CollectionDetails
                 key1="Amount"
-                value1={selectedItem.amount}
+                value1={amount}
                 key2="Balance Before"
-                value2={selectedItem.balance_before}
+                value2={balance_before}
                 key3="Value Date"
-                value3={selectedItem.created_at}
+                value3={created_at}
                 key4="Session ID"
-                value4={selectedItem.session_id || "Nil"}
+                value4={session_id || "N/A"}
                 key5="RRN"
-                value5={selectedItem.rrn || "Nil"}
+                value5={rrn || "N/A"}
               />
 
               <CollectionDetails
                 key1="Fees Charged"
-                value1={selectedItem.charge}
+                value1={charge}
                 key2="Balance After"
-                value2={selectedItem.current_balance}
+                value2={current_balance}
                 key3="Amount Spent"
-                value3={selectedItem.net_amount}
+                value3={net_amount}
                 key4="IP Address"
-                value4={selectedItem.ip_address || "Nil"}
+                value4={ip_address || "N/A"}
                 key5="STAN"
-                value5={selectedItem.stan || "Nil"}
+                value5={stan || "N/A"}
               />
 
               <CollectionDetails
                 key1="Transaction Date"
-                value1={selectedItem.created_at}
+                value1={created_at}
                 key2="Transaction Ref"
-                value2={selectedItem.settlement_reference}
+                value2={settlement_reference}
                 key3="Amount Received"
-                value3={selectedItem.amount}
+                value3={amount}
                 key4="Initiated By"
-                value4={selectedItem.initiated_by || "Nil"}
+                value4={initiated_by || "N/A"}
               />
 
               <CollectionDetails
                 key1="Transaction Status"
-                value1={selectedItem.status}
+                value1={status}
                 key2="Tag"
-                value2={selectedItem.tag || "Nil"}
+                value2={tag || "N/A"}
                 key3="Transaction Time"
-                value3={selectedItem.created_at}
+                value3={created_at}
               />
             </div>
           )}
