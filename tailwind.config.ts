@@ -21,7 +21,7 @@ const config: Config = {
       'grey-100': "#A0A0A0",
       'grey-200': "#D9D9D9",
       'grey-300': "#8C8C8C",
-      'grey-400': "#545151",
+      'grey-400': "#3d3939",
       'danger': '#EB5757',
       'disabled': '#eeeeee',
       'success': '#27AE60',

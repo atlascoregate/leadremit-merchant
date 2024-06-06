@@ -113,11 +113,21 @@ const VirtualAccountTransaction = () => {
             </Table>
           </Fragment>
         ) : (
-          <EmptyState
-            title="No Virtual Account Transactions"
-            subTitle="We couldn't find any transactions to this virtual account"
-            image="/images/history.svg"
-          />
+          <Fragment>
+            <Image
+              src="/images/arrow-back.svg"
+              className="cursor-pointer"
+              width={36}
+              height={36}
+              onClick={() => router.back()}
+              alt="back icon"
+            />
+            <EmptyState
+              title="No Virtual Account Transactions"
+              subTitle="We couldn't find any transactions to this virtual account"
+              image="/images/history.svg"
+            />
+          </Fragment>
         )}
       </div>
     </Layout>

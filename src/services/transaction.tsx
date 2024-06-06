@@ -1,5 +1,6 @@
 import api from "@/util/api";
 import { apiEndpoints } from "@/util/endpoints";
+import { notifyError } from "@/util/utils";
 
 interface AddSettlementPayload {
   bank_code: string;
@@ -11,30 +12,38 @@ export async function getWalletBalances() {
   try {
     const response = await api.get(apiEndpoints.transaction.GET_BALANCE);
     return response;
-  } catch (error) {
-    throw error;
-  }
+  } catch (error) {}
 }
 
 export async function populateCharts() {
   try {
     const response = await api.get(apiEndpoints.transaction.GET_TRANSACTIONS);
     return response.data.transactions;
-  } catch (error) {
-    throw error;
-  }
+  } catch (error) {}
 }
 
 export const handleDashboardData = async () => {
-  const [balances, transactions] = await Promise.all([
+  const results = await Promise.allSettled([
     getWalletBalances(),
-    populateCharts()
+    populateCharts(),
   ]);
+
+  const balances = results[0].status === "fulfilled" ? results[0].value : null;
+  const transactions =
+    results[1].status === "fulfilled" ? results[1].value : null;
+
+  if (results[0].status === "rejected") {
+    notifyError(results[0].reason);
+  }
+  if (results[1].status === "rejected") {
+    notifyError(results[1].reason);
+  }
+
   return {
     balances,
-    transactions
-  }
-}
+    transactions,
+  };
+};
 
 export async function getSettlementAccounts() {
   try {

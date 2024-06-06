@@ -20,11 +20,12 @@ import { notifyError, notifySuccess } from "@/util/utils";
 import TableSkeleton from "@/components/TableSkeleton";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import Loader from "@/components/loader";
 
 interface paymentLinksProps {
   paymentLinks: any[];
   isLoading: boolean;
-  showDropdown: boolean;
+  isInitialLoad: boolean;
   dropdownIndex: null | number;
   showFilter: boolean;
   totalLinks: number;
@@ -41,7 +42,7 @@ const PaymentLinks = () => {
   const [state, setState] = useState<paymentLinksProps>({
     paymentLinks: [],
     isLoading: true,
-    showDropdown: false,
+    isInitialLoad: true,
     dropdownIndex: null,
     showFilter: false,
     totalLinks: 0,
@@ -58,16 +59,19 @@ const PaymentLinks = () => {
   const closeModal = () => setIsModalOpen(false);
 
   const fetchPaymentLinks = async () => {
-    const response = await getPaymentLinks(false);
-    const { total_links, active_links, paused_links } = response;
-    setState({
-      ...state,
-      paymentLinks: response.payment_links,
-      isLoading: false,
-      totalLinks: total_links,
-      activeLinks: active_links,
-      pausedLinks: paused_links,
-    });
+    try {
+      const response = await getPaymentLinks(false);
+      const { total_links, active_links, paused_links } = response;
+      setState({
+        ...state,
+        paymentLinks: response.payment_links,
+        totalLinks: total_links,
+        activeLinks: active_links,
+        pausedLinks: paused_links,
+        isInitialLoad: false,
+        isLoading: false,
+      });
+    } catch (error) {}
   };
 
   const handleDropdownToggle = (index: number | null, selectedItem: any) => {
@@ -88,6 +92,7 @@ const PaymentLinks = () => {
 
   const handleDisablePaymentLink = async () => {
     try {
+      setState({ ...state, isLoading: true });
       const response = await disablePaymentLink(sharedState?.selectedItem?.id);
       closeDisableModal();
       // @ts-ignore
@@ -96,6 +101,8 @@ const PaymentLinks = () => {
     } catch (error: any) {
       closeDisableModal();
       notifyError(error.message);
+    } finally {
+      setState({ ...state, isLoading: false });
     }
   };
 
@@ -108,7 +115,7 @@ const PaymentLinks = () => {
       pageTitle="Payment Links"
       icon="/images/dashboard/collections/payment-links.svg"
     >
-      {state.isLoading ? (
+      {state.isLoading && state.isInitialLoad ? (
         <Fragment>
           <div className="grid grid-cols-3 gap-5 mb-7">
             {Array.from({ length: 3 }).map((_, index) => (
@@ -117,7 +124,7 @@ const PaymentLinks = () => {
                   <span className="block pb-1 w-[60px] rounded-lg">
                     <Skeleton className="h-2.5" />
                   </span>
-                  <Skeleton circle width={48} height={48} />
+                  <Skeleton className="rounded-xl" width={26} height={26} />
                 </div>
 
                 <div className="mt-6">
@@ -235,7 +242,7 @@ const PaymentLinks = () => {
 
             <Table columns={columns} className="mt-7">
               {state.paymentLinks.map((item: any, index: number) => {
-                const paymentLink = `https://staging-checkout.sarepay.com/payment/${item.reference}`;
+                const paymentLink = `https://staging-checkout.sarepay.com/pay/link/${item.reference}`;
                 return (
                   <tr
                     key={index}
@@ -253,11 +260,13 @@ const PaymentLinks = () => {
                             : "text-danger bg-[#e0440326]"
                         }`}
                       >
-                        {item.status === 1 ? "Active" : "Disabled"}
+                        {item.status === 1 ? "Active" : "Inactive"}
                       </div>
                     </td>
-                    <td className="flex items-center gap-1 text-sm px-5 py-6 text-primary ">
-                      <Link href={paymentLink}>Payment Link</Link>
+                    <td className="flex items-center gap-1 text-sm px-5 py-6 text-primary">
+                      <Link href={paymentLink} target="_blank">
+                        Payment Link
+                      </Link>
                       {item?.link && (
                         <span onClick={() => copyToClipboard(paymentLink)}>
                           <Image
@@ -294,12 +303,14 @@ const PaymentLinks = () => {
                               onClick={() => handleModalClick(item, true)}
                             >
                               <IconWrapper
-                                src="/images/dashboard/collections/disable.svg"
+                                src={`/images/dashboard/collections/${item.status === 1 ? "disable.svg" : "enable.svg"}`}
                                 width={14}
                                 height={14}
-                                alt="Disable icon"
+                                alt="Status icon"
                               />
-                              <span>Disable</span>
+                              <span>
+                                {item.status === 1 ? "Disable" : "Enable"}
+                              </span>
                             </li>
                             <li>
                               <Link
@@ -347,23 +358,28 @@ const PaymentLinks = () => {
               <div className="flex flex-col">
                 <div className="flex justify-center">
                   <IconWrapper
-                    src="/images/dashboard/collections/delete.svg"
+                    src="/images/dashboard/collections/warning.svg"
                     width={94}
                     height={106}
-                    alt="Delete Icon"
+                    alt="Exclamation Icon"
                   />
                 </div>
 
                 <p className="text-3xl font-bold py-2">Head up!</p>
                 <p className="">
-                  Are you sure you want to disable this payment link?
+                  Are you sure you want to{" "}
+                  {sharedState?.selectedItem?.status === 1
+                    ? "disable"
+                    : "enable"}{" "}
+                  this payment link?
                 </p>
 
-                <div className="flex justify-center items-center gap-3 mt-4">
+                <div className="flex justify-center items-center gap-3 mt-5">
                   <Button
-                    text="Confirm"
+                    text={state.isLoading ? <Loader /> : "Confirm"}
                     ariaLabel="Confirm button"
                     onClick={handleDisablePaymentLink}
+                    disabled={state.isLoading}
                     primary
                     small
                   />

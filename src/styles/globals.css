@@ -303,7 +303,7 @@
 body {
   overflow: hidden;
   background-color: #fbfbfb;
-  font-family: PoppinsRegular;
+  font-family: interRegular;
 }
 
 .appInput {
@@ -344,6 +344,10 @@ body {
 
 .interLight {
   font-family: "InterLight";
+}
+
+.interRegular {
+  font-family: "InterRegular";
 }
 
 .sarepayAsh {

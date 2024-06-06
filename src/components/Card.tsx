@@ -8,7 +8,7 @@ interface CardProps {
 const Card = ({ children, className }: CardProps) => {
   return (
     <div
-      className={`bg-white border border-solid border-[#F1F1F1] p-5 rounded-[20px] shadow-sm cursor-pointer ${className}`}
+      className={`bg-white border border-solid border-[#F1F1F1] p-5 rounded-2xl shadow-sm cursor-pointer ${className}`}
     >
       {children}
     </div>

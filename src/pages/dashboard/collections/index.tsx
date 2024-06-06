@@ -193,7 +193,7 @@ const CollectionHistory = () => {
                     >
                       <td className="text-sm px-5 py-6">{index + 1}</td>
                       <td className="text-sm px-5 py-6">
-                        {item.reference || "Nil"}
+                        {item.reference || "N/A"}
                       </td>
                       <td className="text-sm px-5 py-6">
                         {item.processing_fee}

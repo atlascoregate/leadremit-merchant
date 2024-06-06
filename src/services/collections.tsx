@@ -13,7 +13,9 @@ export interface PaymentLinkPayload {
 export async function getCollectionHistory(params?: string) {
   try {
     const response = await api.get(
-      `${apiEndpoints.collections.GET_COLLECTION_HISTORY}${params ? `?${params}` : ""}`
+      `${apiEndpoints.collections.GET_COLLECTION_HISTORY}${
+        params ? `?${params}` : ""
+      }`
     );
     return response.data.collections;
   } catch (error) {
@@ -92,7 +94,8 @@ export async function getVirtualAccountTransactions(
 export async function createVirtualAccount(payload: any) {
   try {
     const response = await api.post(
-      apiEndpoints.collections.REQUEST_VIRTUAL_ACCOUNT, payload
+      apiEndpoints.collections.REQUEST_VIRTUAL_ACCOUNT,
+      payload
     );
     return response;
   } catch (error) {

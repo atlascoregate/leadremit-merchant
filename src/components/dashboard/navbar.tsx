@@ -22,7 +22,7 @@ const DashboardNavbar = ({ pageTitle, icon }: ComponentProps) => {
             height={20}
             priority
           />
-          <div className="text-lg text-primary poppinsRegular font-semibold">
+          <div className="text-lg text-primary font-semibold">
             {pageTitle}
           </div>
         </div>
@@ -46,11 +46,11 @@ const DashboardNavbar = ({ pageTitle, icon }: ComponentProps) => {
           />
 
           <div className="flex flex-col">
-            <span className="text-base font-normal poppinsRegular">
+            <span className="text-base font-normal">
               {capitalizeFirstLetter(business_name)}
             </span>
 
-            <span className="poppinsRegular text-sm">
+            <span className="text-sm">
               Welcome back,{" "}
               <span className="text-primary font-semibold">
                 {capitalizeFirstLetter(firstname)}
