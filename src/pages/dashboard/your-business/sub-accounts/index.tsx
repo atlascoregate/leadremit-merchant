@@ -227,7 +227,6 @@ const SubAccounts = () => {
   };
   return (
     <Layout pageTitle="Sub Account" icon="/images/dashboard/your-business/sub-accounts.svg">
-
       {state.isLoading ? (
         <Fragment>
           <div className="grid grid-cols-3 gap-5 mb-7">
@@ -239,7 +238,6 @@ const SubAccounts = () => {
                   </span>
                   <Skeleton circle width={48} height={48} />
                 </div>
-
                 <div className="mt-6">
                   <span className="block w-[130px] rounded-lg pb-1">
                     <Skeleton className="h-2.5" />
@@ -248,7 +246,6 @@ const SubAccounts = () => {
               </Card>
             ))}
           </div>
-
           <TableSkeleton noHeaders />
         </Fragment>
       ) : state?.subAccounts?.length === 0 ? (

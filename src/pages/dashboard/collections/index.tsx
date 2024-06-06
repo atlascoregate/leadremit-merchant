@@ -21,7 +21,7 @@ interface AccountProps {
   isLoading: boolean;
   showCollections: boolean;
 }
-/* eslint-disable react/display-name */
+
 const CollectionHistory = () => {
   const { selectedItem, handleClick } = useClickEvent();
 
