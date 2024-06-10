@@ -76,7 +76,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                 <div className="grid grid-cols-4 gap-4 p-4">
                   <p className="text-[#6E6893] text-sm">{userKyc?.created_at}</p>
                   <p className="text-[#6E6893] text-sm">{userKyc?.status}</p>
-                  <p className="text-[#6E6893] text-sm">{userKyc?.fields[13]?.value}</p>
+                  <p className="text-[#6E6893] text-sm">{userKyc?.fields[13]?.value ? userKyc?.fields[13]?.value : "N/A"}</p>
                   <p className="text-[#6E6893] text-sm">Driver License</p>
                 </div>
               </>

@@ -57,17 +57,16 @@ const KYCForm = () => {
         keys.forEach(key => {
             formData.append(key, kyc[key]);
         });
-    
         try {
             const response = await createKyc(formData);
-            console.log(response); 
-            const data = response.data;
-            console.log(data, "data");
-            notifySuccess(data.message);
+            // console.log(response);
+            // const data = response.data;
+            // notifySuccess(data.message);
             router.push({
                 pathname: "/dashboard/your-business/kyc-verification",
             });
         } catch (error) {
+            console.log(error)
             notifyError((error as Error).message);
         } finally {
             setIsLoading(false);

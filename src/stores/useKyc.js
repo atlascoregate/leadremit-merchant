@@ -24,8 +24,9 @@ const useKyc = create(
         const { data, message } = await createKyc(payload);
         set((state) => ({
           ...state,
+          message,
         }));
-        return { };
+        return {message };
       },
       getKyc: async () => {
         set((state) => ({
