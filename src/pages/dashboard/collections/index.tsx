@@ -31,9 +31,8 @@ const CollectionHistory = () => {
     showFilter,
     toggleFilter,
     handleLoaderVisibility,
+    getCollectiontHistoryLoading,
   } = useFilter();
-
-  const { getCollectiontHistoryLoading } = useFilter((state) => state);
 
   const [state, setState] = useState<AccountProps>({
     collectionHistory: [],
@@ -82,7 +81,7 @@ const CollectionHistory = () => {
   return (
     <Layout
       pageTitle="Collections History"
-      icon="/images/dashboard/collections/collections-history.svg"
+      icon="collection-history"
     >
       {state.showCollections ? (
         <TransactionDetails
@@ -177,7 +176,7 @@ const CollectionHistory = () => {
                   </div>
                 </div>
                 <div className="relative flex justify-end -mt-4">
-                  <Dropdown onOpen={showFilter}>
+                  <Dropdown onOpen={showFilter} onClose={toggleFilter}>
                     <Filter
                       filterCallback={fetchFilteredCollections}
                       resetCallback={fetchCollectionHistory}

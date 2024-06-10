@@ -64,7 +64,7 @@ const SettlementTransaction = () => {
   return (
     <Layout
       pageTitle="Settlement Transaction"
-      icon="/images/dashboard/logout.svg"
+      icon="settlement-history"
     >
       {state.showCollections ? (
         <TransactionDetails

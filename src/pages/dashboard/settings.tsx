@@ -4,7 +4,7 @@ import ComingSoon from "@/components/coming-soon";
 
 const Settings = () => {
   return (
-    <Layout pageTitle="Settings" icon="/images/dashboard/settings.svg">
+    <Layout pageTitle="Settings" icon="settings">
       <ComingSoon />
     </Layout>
   );

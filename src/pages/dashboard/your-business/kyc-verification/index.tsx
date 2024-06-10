@@ -34,7 +34,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
   }, [getKyc]);
 
   return (
-    <DashboardLayout pageTitle="KYC Verification" icon="/images/dashboard/your-business/business-bag.svg">
+    <DashboardLayout pageTitle="KYC Verification" icon="kyc">
       <div>
         {getKycLoading.isLoading ? (
           <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>

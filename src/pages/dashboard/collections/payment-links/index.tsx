@@ -111,10 +111,7 @@ const PaymentLinks = () => {
   };
 
   return (
-    <Layout
-      pageTitle="Payment Links"
-      icon="/images/dashboard/collections/payment-links.svg"
-    >
+    <Layout pageTitle="Payment Links" icon="link">
       {state.isLoading && state.isInitialLoad ? (
         <Fragment>
           <div className="grid grid-cols-3 gap-5 mb-7">
@@ -250,7 +247,7 @@ const PaymentLinks = () => {
                   >
                     <td className="text-sm px-5 py-6">{item.title}</td>
                     <td className="text-sm px-5 py-6">
-                      {numberWithCommas(item.amount)}
+                      &#8358;&nbsp;{numberWithCommas(item.amount)}
                     </td>
                     <td className="text-xs px-5 py-6">
                       <div
@@ -288,7 +285,7 @@ const PaymentLinks = () => {
                         src="/images/dashboard/collections/more.svg"
                         className="cursor-pointer"
                         alt="More Icon"
-                        width={4} 
+                        width={4}
                         height={16}
                       />
 
@@ -303,7 +300,11 @@ const PaymentLinks = () => {
                               onClick={() => handleModalClick(item, true)}
                             >
                               <IconWrapper
-                                src={`/images/dashboard/collections/${item.status === 1 ? "disable.svg" : "enable.svg"}`}
+                                src={`/images/dashboard/collections/${
+                                  item.status === 1
+                                    ? "disable.svg"
+                                    : "enable.svg"
+                                }`}
                                 width={14}
                                 height={14}
                                 alt="Status icon"

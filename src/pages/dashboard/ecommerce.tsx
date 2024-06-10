@@ -4,7 +4,7 @@ import ComingSoon from "@/components/coming-soon";
 
 const Ecommerce = () => {
   return (
-    <Layout pageTitle="E-commerce" icon="/images/dashboard/ecommerce.svg">
+    <Layout pageTitle="E-commerce" icon="ecommerce">
       <ComingSoon/>
     </Layout>
   );

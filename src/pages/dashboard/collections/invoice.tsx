@@ -4,7 +4,7 @@ import ComingSoon from "@/components/coming-soon";
 
 const Invoice = () => {
   return (
-    <Layout pageTitle="Invoice" icon="/images/dashboard/collections/invoice.svg">
+    <Layout pageTitle="Invoice" icon="invoice">
       <ComingSoon/>
     </Layout>
   );

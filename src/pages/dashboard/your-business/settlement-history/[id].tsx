@@ -46,7 +46,7 @@ const SettlementBreakdown = () => {
   return (
     <Layout
       pageTitle="Settlement Breakdown"
-      icon="/images/dashboard/logout.svg"
+      icon="settlement-history"
     >
       {getSettlementBreakdownLoading ? (
         <TableSkeleton />

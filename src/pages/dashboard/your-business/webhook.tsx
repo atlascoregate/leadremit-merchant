@@ -18,7 +18,7 @@ const Webhook = () => {
     setIsCheckedConsent(checked);
   };
   return (
-    <DashboardLayout pageTitle="Webhook" icon="/images/dashboard/your-business/webhook.svg">
+    <DashboardLayout pageTitle="Webhook" icon="webhook">
       <ComingSoon/>
       {/* <div>
         <div className="m-2 lg:m-10 bg-white p-10 rounded mt-2">

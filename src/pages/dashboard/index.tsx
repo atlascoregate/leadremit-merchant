@@ -6,6 +6,7 @@ import Image from "next/image";
 import Card from "@/components/Card";
 import { dashboardAnalytics } from "@/util/constants";
 import { handleDashboardData } from "@/services/transaction";
+import Icon from "@/components/icon";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 
@@ -38,6 +39,13 @@ const Dashboard = () => {
   );
 
   const [showBalance, setShowBalance] = useState<boolean>(false);
+  const [rotation, setRotation] = useState(0);
+
+  const handleRefresh = (e: React.MouseEvent<HTMLSpanElement> | undefined) => {
+    e?.stopPropagation();
+    setRotation(rotation + 360);
+    fetchDashboardData();
+  };
 
   const [state, setState] = useState<stateProps>({
     isLoading: true,
@@ -77,7 +85,7 @@ const Dashboard = () => {
       settlement_balance,
       total_disbursements,
       total_collections,
-    } = balances?.data;
+    } = balances?.data || {};
     setState((prevState) => ({
       ...prevState,
       available_balance,
@@ -99,7 +107,7 @@ const Dashboard = () => {
   const labels = state.transactions.map((label: any) => label.month);
 
   return (
-    <DashboardLayout pageTitle="Dashboard" icon="/images/dashboard/boxes.svg">
+    <DashboardLayout pageTitle="Dashboard" icon="dashboard">
       <div>
         <div>
           <div className="grid grid-cols-4 items-center gap-44 mb-2">
@@ -121,14 +129,14 @@ const Dashboard = () => {
                 />
               </div>
             </div>
-            <Image
-              src="/images/dashboard/refresh.svg"
-              className="cursor-pointer"
-              alt="Image 1"
-              width={28}
-              height={28}
-              priority
-            />
+            <div className="relative">
+              <Icon
+                name="refresh"
+                className={`absolute -top-4 cursor-pointer transition-transform duration-500 ease-in-out`}
+                style={{ transform: `rotate(${rotation}deg)` }}
+                onClick={(e) => handleRefresh(e)}
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-3 gap-4">
@@ -160,9 +168,7 @@ const Dashboard = () => {
               <Card className="bg-[url('/images/dashboard/card-background.svg')] h-[170px] bg-cover bg-no-repeat text-white flex flex-col justify-between">
                 <div>
                   <div className="flex justify-between">
-                    <span className="text-sm">
-                      Available Balance
-                    </span>
+                    <span className="text-sm">Available Balance</span>
                     <div>
                       <Image
                         src="/images/dashboard/nigeria-flag.svg"
