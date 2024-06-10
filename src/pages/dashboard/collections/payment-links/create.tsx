@@ -8,7 +8,7 @@ const CreatePaymentLink = () => {
   return (
     <Layout
       pageTitle="Create Payment Link"
-      icon="/images/dashboard/collections/payment-links.svg"
+      icon="link"
     >
       <Image
         src="/images/arrow-back.svg"

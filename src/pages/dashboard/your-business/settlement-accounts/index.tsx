@@ -52,7 +52,7 @@ const SettlementAccounts = () => {
   const closeModal = () => setIsModalOpen(false);
 
   return (
-    <Layout pageTitle="Settlement Accounts" icon="/images/dashboard/logout.svg">
+    <Layout pageTitle="Settlement Accounts" icon="settlement-accounts">
       <div className="">
         {state.isLoading ? (
           <TableSkeleton singleButton />

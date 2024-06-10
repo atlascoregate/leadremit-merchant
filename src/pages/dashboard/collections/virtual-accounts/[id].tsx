@@ -38,7 +38,7 @@ const VirtualAccountTransaction = () => {
   return (
     <Layout
       pageTitle="Virtual Account Transactions"
-      icon="/images/dashboard/logout.svg"
+      icon="virtual-accounts"
     >
       <div className="pt-5">
         {state.isLoading ? (

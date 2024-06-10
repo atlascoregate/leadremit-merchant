@@ -80,7 +80,7 @@ const OtpPage = () => {
           >
             <h1 className="h1-font">OTP Verification</h1>
             <p className="otp-e mt-1 mb-2">
-              We will send you one time password this email address</p>
+              We sent you a one time password to this email address</p>
             <h6 className="otp-email mb-8">({userEmail})</h6>
             <PinInput
               length={8}

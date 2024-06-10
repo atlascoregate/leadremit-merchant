@@ -5,7 +5,7 @@ import ComingSoon from "@/components/coming-soon";
 
 const Loan = () => {
   return (
-    <Layout pageTitle="Loan" icon="/images/dashboard/logout.svg">
+    <Layout pageTitle="Loan" icon="loans">
       <ComingSoon/>
     </Layout>
   );

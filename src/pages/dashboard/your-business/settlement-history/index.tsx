@@ -33,7 +33,7 @@ const SettlementHistory = () => {
   ];
 
   return (
-    <Layout pageTitle="Settlement History" icon="/images/dashboard/logout.svg">
+    <Layout pageTitle="Settlement History" icon="settlement-history">
       <div className="">
         {getSettlementHistoryLoading ? (
           <TableSkeleton />

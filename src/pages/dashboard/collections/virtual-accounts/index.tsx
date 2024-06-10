@@ -51,7 +51,7 @@ const VirtualAccounts = () => {
   return (
     <Layout
       pageTitle="Virtual Accounts"
-      icon="/images/dashboard/collections/virtual-accounts.svg"
+      icon="virtual-accounts"
     >
       <div className="">
         {state.isLoading ? (

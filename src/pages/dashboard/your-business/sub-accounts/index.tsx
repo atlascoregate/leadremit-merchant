@@ -1,4 +1,10 @@
-import React, { useState, useEffect, Fragment, useContext, ChangeEvent } from "react";
+import React, {
+  useState,
+  useEffect,
+  Fragment,
+  useContext,
+  ChangeEvent,
+} from "react";
 import Layout from "@/components/layout/dashboard-layout";
 import Card from "@/components/Card";
 import IconWrapper from "@/components/IconWrapper";
@@ -17,7 +23,7 @@ import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { useRouter } from "next/router";
 import useSubAccount from "@/stores/useSubAccount";
-import { changeModeToLive, deactivateSubAccount } from '@/services/sub-account';
+import { changeModeToLive, deactivateSubAccount } from "@/services/sub-account";
 import { useFormik } from "formik";
 import { getBanks, performNameCheck } from "@/services/bank";
 import FloatingLabelInput from "@/components/floating-input";
@@ -25,17 +31,17 @@ import * as Yup from "yup";
 import Loader from "@/components/loader";
 
 interface subAccountProps {
-  merchant_name: string,
-  mode: boolean,
-  contactEmail: string,
+  merchant_name: string;
+  mode: boolean;
+  contactEmail: string;
   banks: [];
   selectedOption: string;
   accountName: string;
   message: string;
   accountNumber: string;
   percentage: string;
-  isLoading: boolean,
-  subAccounts: [],
+  isLoading: boolean;
+  subAccounts: [];
   dropdownIndex: null | number;
   showFilter: boolean;
 }
@@ -48,7 +54,7 @@ const columns = [
   "mode",
   "message",
   "created at",
-  "action"
+  "action",
 ];
 
 const SubAccounts = () => {
@@ -77,14 +83,17 @@ const SubAccounts = () => {
       percentage: "",
     },
     validationSchema: Yup.object().shape({
-      accountNumber: Yup.string().required("Account number is required!").min(10, "Account number must be 10 digits"),
+      accountNumber: Yup.string()
+        .required("Account number is required!")
+        .min(10, "Account number must be 10 digits"),
       accountName: Yup.string().required("Account name is required!"),
       merchant_name: Yup.string().required("Merchant name is required!"),
       mode: Yup.boolean().required("Mode is required!"),
-      contactEmail: Yup.string().email("Invalid email format").required("Contact email is required!"),
+      contactEmail: Yup.string()
+        .email("Invalid email format")
+        .required("Contact email is required!"),
       message: Yup.string().required("Note is required!"),
       percentage: Yup.string().required("Percentage is required!"),
-
     }),
     validateOnMount: true,
     onSubmit: async (values, { resetForm }) => {
@@ -106,7 +115,6 @@ const SubAccounts = () => {
     subAccounts: [],
     dropdownIndex: null,
     showFilter: false,
-
   });
 
   const accountNumber = formik.values.accountNumber;
@@ -141,14 +149,14 @@ const SubAccounts = () => {
       mode: formik.values.mode,
       message: formik.values.message,
       percentage: formik.values.percentage,
-      id: activeId
+      id: activeId,
     };
     try {
       const response = await updateSubAccountAmount(payload);
       notifySuccess(response.message);
       setIsUpdateOpen(false);
       fetchSubAccountHistory();
-      resetForm();  // Reset the form here
+      resetForm(); // Reset the form here
     } catch (error) {
       setIsUpdateOpen(false);
       fetchSubAccountHistory();
@@ -226,7 +234,7 @@ const SubAccounts = () => {
     }
   };
   return (
-    <Layout pageTitle="Sub Account" icon="/images/dashboard/your-business/sub-accounts.svg">
+    <Layout pageTitle="Sub Account" icon="sub-accounts">
       {state.isLoading ? (
         <Fragment>
           <div className="grid grid-cols-3 gap-5 mb-7">
@@ -259,7 +267,9 @@ const SubAccounts = () => {
               ariaLabel="Create SubAccount"
               text="Create Sub Account"
               className="!w-44 !h-10"
-              onClick={() => router.push("/dashboard/your-business/sub-accounts/form")}
+              onClick={() =>
+                router.push("/dashboard/your-business/sub-accounts/form")
+              }
               primary
             />
           </Link>
@@ -322,15 +332,15 @@ const SubAccounts = () => {
                     className="border-b last:border-none border-grey-200"
                   >
                     <td className="text-sm px-5 py-6">{index + 1}</td>
+                    <td className="text-sm px-5 py-6">{item.merchant_name}</td>
+                    <td className="text-sm px-5 py-6">{item.merchant_key}</td>
                     <td className="text-sm px-5 py-6">
-                      {item.merchant_name}
+                      {item.email ? item.email : <p>Nil</p>}
                     </td>
-                    <td className="text-sm px-5 py-6">
-                      {item.merchant_key}
-                    </td>
-                    <td className="text-sm px-5 py-6">{item.email ? item.email : <p>Nil</p>}</td>
 
-                    <td className="text-sm px-5 py-6">{item.mode === 1 ? <p>Live</p> : <p>Not Live</p>}</td>
+                    <td className="text-sm px-5 py-6">
+                      {item.mode === 1 ? <p>Live</p> : <p>Not Live</p>}
+                    </td>
                     <td className="text-sm px-5 py-6">{item.message}</td>
 
                     <td className="text-sm px-5 py-6">{item.created_at}</td>
@@ -354,7 +364,8 @@ const SubAccounts = () => {
                           <ul className="list-none p-0">
                             <li
                               className="flex items-center gap-2 hover:text-primary"
-                              onClick={() => changeModal(item.id, "live")}                            >
+                              onClick={() => changeModal(item.id, "live")}
+                            >
                               <IconWrapper
                                 src="/images/dashboard/collections/edit.svg"
                                 width={14}
@@ -363,9 +374,7 @@ const SubAccounts = () => {
                               />
                               <span>Live</span>
                             </li>
-                            <li
-                              onClick={() => updateModal(item.id)}>
-
+                            <li onClick={() => updateModal(item.id)}>
                               <IconWrapper
                                 src="/images/dashboard/collections/transaction.svg"
                                 width={14}
@@ -376,8 +385,8 @@ const SubAccounts = () => {
                             </li>
                             <li
                               className="flex items-center gap-2 pb-5 hover:text-primary"
-                              onClick={() => changeModal(item.id, "disable")}>
-
+                              onClick={() => changeModal(item.id, "disable")}
+                            >
                               <IconWrapper
                                 src="/images/dashboard/collections/disable.svg"
                                 width={14}
@@ -433,10 +442,6 @@ const SubAccounts = () => {
             </div>
           </Modal>
 
-
-
-
-
           <Modal isOpen={isUpdateOpen} onClose={closeUpdateModal}>
             <form onSubmit={formik.handleSubmit}>
               <div className="grid grid-cols-2 gap-5">
@@ -467,8 +472,8 @@ const SubAccounts = () => {
                   maxLength={10}
                   {...formik.getFieldProps("mode")}
                   onChange={(e) => {
-                    const value = e.target.value.toLowerCase() === 'true';
-                    formik.setFieldValue('mode', value);
+                    const value = e.target.value.toLowerCase() === "true";
+                    formik.setFieldValue("mode", value);
                   }}
                 />
               </div>
@@ -482,7 +487,10 @@ const SubAccounts = () => {
                 {...formik.getFieldProps("contactEmail")}
               />
 
-              <p>If provided, this email address will get transaction notification</p>
+              <p>
+                If provided, this email address will get transaction
+                notification
+              </p>
               <div className="grid grid-cols-2 gap-5 mt-5">
                 <div>
                   <label className="text-sm">Select bank</label>
@@ -500,10 +508,8 @@ const SubAccounts = () => {
                     ))}
                   </select>
                 </div>
-
               </div>
               <div className="grid grid-cols-2 gap-5">
-
                 <FloatingLabelInput
                   label="Account number"
                   id="accountNumber"

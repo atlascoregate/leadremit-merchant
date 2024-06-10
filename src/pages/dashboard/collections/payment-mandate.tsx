@@ -4,7 +4,7 @@ import ComingSoon from "@/components/coming-soon";
 
 const PaymentMandate = () => {
   return (
-    <Layout pageTitle="Payment Mandate" icon="/images/dashboard/collections/payment-mandate.svg">
+    <Layout pageTitle="Payment Mandate" icon="payment-mandate">
       <ComingSoon/>
     </Layout>
   );
