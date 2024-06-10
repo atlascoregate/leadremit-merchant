@@ -1,6 +1,7 @@
 import Image from "next/image";
 import useAuthentication from "@/stores/useAuthentication";
 import { capitalizeFirstLetter } from "@/util/utils";
+import Icon from "../icon";
 
 interface ComponentProps {
   pageTitle: string;
@@ -14,17 +15,8 @@ const DashboardNavbar = ({ pageTitle, icon }: ComponentProps) => {
     <header className="fixed md:right-0 xl:left-[250px] z-10 bg-white w-full xl:w-auto">
       <div className="h-auto flex px-6 py-3 items-center justify-between">
         <div className="flex items-center gap-3">
-          <Image
-            src={icon}
-            alt="Page Icon"
-            className="menuDash"
-            width={20}
-            height={20}
-            priority
-          />
-          <div className="text-lg text-primary font-semibold">
-            {pageTitle}
-          </div>
+          <Icon name={icon} color="#164988" />
+          <div className="text-lg text-primary font-semibold">{pageTitle}</div>
         </div>
 
         <div className="flex items-center gap-5 cursor-pointer">
