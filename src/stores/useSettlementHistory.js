@@ -58,7 +58,6 @@ const useSettlementHistory = create(persist(
     {
         name: "selectedItem",
         whitelist: ["selectedItem"],
-        getStorage: () => localStorage,
     }
 )
 );

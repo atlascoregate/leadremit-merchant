@@ -18,7 +18,6 @@ const useClickEvent = create(persist(
     {
         name: "selectedItem",
         whitelist: ["selectedItem"],
-        getStorage: () => localStorage,
     }
 ));
 

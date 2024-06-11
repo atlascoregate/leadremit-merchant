@@ -156,7 +156,7 @@ const SubAccounts = () => {
       notifySuccess(response.message);
       setIsUpdateOpen(false);
       fetchSubAccountHistory();
-      resetForm(); // Reset the form here
+      resetForm(); 
     } catch (error) {
       setIsUpdateOpen(false);
       fetchSubAccountHistory();
@@ -262,14 +262,12 @@ const SubAccounts = () => {
           subTitle="We couldn't find any subaccount to this account"
           image="/images/dashboard/coin.svg"
         >
-          <Link href="/dashboard/your-business/sub-accounts/form">
+          <Link href="/dashboard/your-business/sub-accounts/create">
             <Button
               ariaLabel="Create SubAccount"
               text="Create Sub Account"
               className="!w-44 !h-10"
-              onClick={() =>
-                router.push("/dashboard/your-business/sub-accounts/form")
-              }
+              onClick={() => router.push("/dashboard/your-business/sub-accounts/create")}
               primary
             />
           </Link>
