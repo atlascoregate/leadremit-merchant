@@ -120,7 +120,6 @@ const useAuthentication = create(
     {
       name: "auth",
       whitelist: ["user", "accessToken"],
-      getStorage: () => localStorage,
     }
   )
 );

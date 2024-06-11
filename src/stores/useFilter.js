@@ -85,27 +85,6 @@ const useFilter = create(
                 }));
             }
         },
-        searchDisbursementHistory: async () => {
-            set((state) => ({
-                ...state,
-                getDisbursementHistoryLoading: true
-            }));
-            try {
-                const params = `query=${encodeURIComponent(searchInput)}`;
-                const disbursements = await getDisbursementHistory(params);
-                set((state) => ({
-                    ...state,
-                    disbursements,
-                }));
-                return { disbursements };
-            } finally {
-                set((state) => ({
-                    ...state,
-                    getDisbursementHistoryLoading: false,
-                    initiateSearch: false
-                }));
-            }
-        },
         handleLoaderVisibility: (visibility) => {
             set((state) => ({
                 ...state,

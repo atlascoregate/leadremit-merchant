@@ -128,7 +128,7 @@ const SubAccountForm: React.FC = ({ }) => {
     };
 
     return (
-        <Layout pageTitle="Disbursement" icon="/images/dashboard/disbursement/disbursement.svg">
+        <Layout pageTitle="Sub Account" icon="sub-accounts">
             <div className="lg:mx-36 lg:my-12 lg:p-10 bg-white">
                 <form onSubmit={formik.handleSubmit}>
                     <div className="grid grid-cols-2 gap-5">

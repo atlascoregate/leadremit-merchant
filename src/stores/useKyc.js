@@ -63,7 +63,6 @@ const useKyc = create(
     {
       name: "kyc",
       whitelist: [],
-      getStorage: () => localStorage,
     }
   )
 );

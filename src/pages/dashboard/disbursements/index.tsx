@@ -8,12 +8,11 @@ import { getDisbursementHistory } from "@/services/disbursement";
 import EmptyState from "@/components/EmptyState";
 import Button from "@/components/button";
 import Dropdown from "@/components/Dropdown";
-import TransactionDetails from "@/components/transactionDetails";
 import Filter from "@/components/Filter";
 import useClickEvent from "@/stores/useClickEvent";
 import useFilter from "@/stores/useFilter";
+import useSearch from "@/stores/useSearch";
 import TableSkeleton from "@/components/TableSkeleton";
-import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 
 interface DisbursementProps {
@@ -31,8 +30,13 @@ const DisbursementHistory = () => {
     showFilter,
     toggleFilter,
     handleLoaderVisibility,
-    searchDisbursementHistory,
   } = useFilter();
+
+  const {
+
+    handleSearchLoaderVisibility,
+    searchDisbursementHistory,
+  } = useSearch();
 
   const { getDisbursementHistoryLoading } = useFilter((state) => state);
 
@@ -62,15 +66,20 @@ const DisbursementHistory = () => {
     const { disbursements } = await filterDisbursementHistory();
     setState({ ...state, disbursementHistory: disbursements, isLoading: false });
   };
+  const fetchSearchedDisbursements = async () => {
+    const { disbursements } = await searchDisbursementHistory();
+    setState({ ...state, disbursementHistory: disbursements, isLoading: false });
+  };
+  const fetchSearchDisbursementHistory = async () => {
+    handleLoaderVisibility(true);
 
+    const disbursementHistory = await getDisbursementHistory();
+    setState({ ...state, disbursementHistory, isLoading: false });
+    handleLoaderVisibility(false);
+  };
   const handleActionClick = (item: any) => {
     handleClick(item);
     setState({ ...state, showDisbursements: true });
-  };
-
-  const handleChange = async (e: any) => {
-    const { disbursements } = await searchDisbursementHistory();
-    setState({ ...state, disbursementHistory: disbursements, isLoading: false });
   };
 
 
@@ -107,7 +116,7 @@ const DisbursementHistory = () => {
                     id="searchInput"
                     name="searchInput"
                     placeholder="Search by status"
-                    onChange={handleChange}
+                    onChange={fetchSearchedDisbursements}
                     className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                   />
                   <Image
