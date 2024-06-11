@@ -92,8 +92,8 @@ const Sidebar = () => {
               </Link>
             </li>
 
-            <div className="mt-9">
-              <ul className="list-none p-0">
+            <li className="mt-9">
+              <div>
                 {state.activeSidebar !== sidebarLinks && (
                   <>
                     <div
@@ -109,15 +109,18 @@ const Sidebar = () => {
                     </p>
                   </>
                 )}
-                {state.activeSidebar.map((item, idx) => {
-                  const { href, icon, title } = item;
+                <ul>
+                  {state.activeSidebar.map((item, idx) => {
+                    const { href, icon, title } = item;
 
-                  return (
-                    <li key={idx} className="mb-7 font-semibold">
-                      <ActiveLink href={href} icon={icon} title={title} />
-                    </li>
-                  );
-                })}
+                    return (
+                      <li key={idx} className="mb-7 font-semibold">
+                        <ActiveLink href={href} icon={icon} title={title} />
+                      </li>
+                    );
+                  })}
+                </ul>
+
                 <span
                   className="fixed bottom-10 flex items-center gap-3 p-2.5 cursor-pointer"
                   onClick={handleLogOut}
@@ -127,8 +130,8 @@ const Sidebar = () => {
                     Log Out
                   </span>
                 </span>
-              </ul>
-            </div>
+              </div>
+            </li>
           </ul>
         }
       </aside>
