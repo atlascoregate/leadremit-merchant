@@ -12,16 +12,16 @@ const SVG: React.FC<{ color: string }> = ({ color }) => {
       <path
         d="M21 1.58398L10 12.584"
         stroke={color}
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M21 1.58398L14 21.584L10 12.584L1 8.58398L21 1.58398Z"
         stroke={color}
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
