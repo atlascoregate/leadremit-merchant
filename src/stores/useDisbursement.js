@@ -2,7 +2,8 @@ import { create } from "zustand";
 import {
     postDisbursementAmount,
     verifyDisbursementOtp,
-    viewDisbursement
+    viewDisbursement,
+    getDisbursementHistory
 } from "@/services/disbursement";
 
 const initialState = {
@@ -57,6 +58,25 @@ const useDisbursement = create(
             return {
                 disbursements_details: data.disbursement,
             };
+        },
+        searchDisbursementHistory: async (searchParams) => {
+            set((state) => ({
+                ...state,
+                getDisbursementHistoryLoading: true
+            }));
+            try {
+                const disbursements = await getDisbursementHistory(searchParams);
+                set((state) => ({
+                    ...state,
+                    disbursements,
+                }));
+                return { disbursements };
+            } finally {
+                set((state) => ({
+                    ...state,
+                    getDisbursementHistoryLoading: false,
+                }));
+            }
         },
     }),
 );

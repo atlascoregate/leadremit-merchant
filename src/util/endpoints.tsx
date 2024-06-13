@@ -30,4 +30,7 @@ export const apiEndpoints = {
   disbursements: {
     GET_DISBURSEMENT_HISTORY: "/merchant/disbursements",
   },
+  settings: {
+    GET_API_CREDENTIALS: "/api-credentials",
+  },
 };

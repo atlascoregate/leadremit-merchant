@@ -72,7 +72,7 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
             priority
           />
           <div className="ml-3">
-            <h6 className="uploadText text-sm openSansLight">
+            <h6 className="uploadText text-sm">
               {text}
               <span className="text-red-600">*</span>
             </h6>

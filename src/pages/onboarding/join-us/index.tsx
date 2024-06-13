@@ -150,8 +150,8 @@ const JoinUsPage: React.FC = () => {
             </div>
           </div>
           <div className="w-3/4">
-            <h3 className="openSansBold text-lg">Enter Your NIN</h3>
-            <p className="text-sm openSansLight mt-2">
+            <h3 className="text-lg">Enter Your NIN</h3>
+            <p className="text-sm mt-2">
               Enter the BVN of the Business Owner.
             </p>
             <div className="mt-5">

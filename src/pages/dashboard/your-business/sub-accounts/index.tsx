@@ -220,7 +220,6 @@ const SubAccounts = () => {
       subAccounts: response.subaccounts,
     });
   };
-
   const nameCheck = async () => {
     const payload = {
       bank_code: state.selectedOption,
