@@ -115,7 +115,7 @@ const Disbursement: React.FC<DisbursementProps> = ({
     <Layout pageTitle="Disbursement" icon="/images/dashboard/disbursement/disbursement.svg">
       <div className="lg:mx-36 lg:my-12 lg:p-10 bg-[white]">
         <form onSubmit={formik.handleSubmit}>
-          <p className="ralewayRegular text-sm mb-10">Make New Interbank Disbursement</p>
+          <p className="text-sm mb-10">Make New Interbank Disbursement</p>
           <label className="text-sm">Select bank</label>
           <select
             className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"

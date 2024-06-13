@@ -488,7 +488,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
           )}
 
           <Button
-            className="openSansLight text-white mt-2 text-xs p-2 rounded"
+            className="text-white mt-2 text-xs p-2 rounded"
             text={state.isLoading ? <Loader /> : "Submit"}
             ariaLabel="Submit"
             disabled={!formik.isValid || state.isLoading}

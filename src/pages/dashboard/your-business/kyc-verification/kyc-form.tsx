@@ -8,6 +8,9 @@ import { notifyError, notifySuccess } from "@/util/utils";
 import { useRouter } from "next/router";
 import useKyc from "@/stores/useKyc";
 import Loader from "@/components/loader";
+import { collections, disbursement } from "@/constants";
+import SettlementAccounts from "../settlement-accounts";
+import { paymentLinksAnalytics } from "@/util/constants";
 
 const KYCForm = () => {
     const router = useRouter();
@@ -59,24 +62,18 @@ const KYCForm = () => {
         });
         try {
             const response = await createKyc(formData);
-            // console.log(response);
-            // const data = response.data;
-            // notifySuccess(data.message);
             router.push({
                 pathname: "/dashboard/your-business/kyc-verification",
             });
         } catch (error) {
-            console.log(error)
             notifyError((error as Error).message);
         } finally {
             setIsLoading(false);
         }
     };
     
-
-
     return (
-        <DashboardLayout pageTitle="KYC Verification" icon="/images/dashboard/your-business/business-bag.svg">
+        <DashboardLayout pageTitle="KYC Verification" icon="kyc">
             <div>
                 <div className="p-2 md:px-20 md:py-8 mt-20 md:mt-2">
                     <Image

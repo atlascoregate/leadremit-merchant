@@ -58,7 +58,7 @@ const InterBankOtp = () => {
         </div>
         <div className="lg:mx-20 lg:my-10 bg-white rounded p-10">
           <div>
-            <h6 className="openSansBold text-2xl">Confirm Interbank Details</h6>
+            <h6 className="text-2xl">Confirm Interbank Details</h6>
             <p className="mt-5">Send money with ease </p>
           </div>
           <div className="flex w-full">
@@ -87,26 +87,26 @@ const InterBankOtp = () => {
               <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-3 gap-4">
                 <div className="p-4">
                    <p className="text-[#8C8C8C] text-sm">Beneficiary Bank</p>
-                  <h6 className="openSansBold">bbb</h6>
+                  <h6 className="">bbb</h6>
                 </div>
 
                 <div className="p-4">
                   <p className="text-[#8C8C8C] text-sm">Account Number</p>
-                  <h6 className="openSansBold">{disburse_payload?.account_number}</h6>
+                  <h6 className="">{disburse_payload?.account_number}</h6>
                 </div>
 
                 <div className="p-4">
                    <p className="text-[#8C8C8C] text-sm">Beneficiary Name</p>
-                  <h6 className="openSansBold">{disburse_payload?.account_name}</h6>
+                  <h6 className="">{disburse_payload?.account_name}</h6>
                 </div>
 
                 <div className="p-4">
                    <p className="text-[#8C8C8C] text-sm">Amount to be sent </p>
-                  <h6 className="openSansBold">{disburse_payload?.amount}</h6>
+                  <h6 className="">{disburse_payload?.amount}</h6>
                 </div>
                 <div className="p-4">
                    <p className="text-[#8C8C8C] text-sm">Fee</p>
-                  <h6 className="openSansBold">{disburse?.total_charge}</h6>
+                  <h6 className="">{disburse?.total_charge}</h6>
                 </div>
               </div>
             </div>

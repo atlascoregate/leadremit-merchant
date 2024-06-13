@@ -5,17 +5,17 @@ const ComingSoon = () => {
   return (
     <div className='flex justify-center w-full'>
       <div>
-       <div className='w-full justify-center'>
+       <div className='w-full justify-center mt-20 ml-16'>
        <Image
           src="/images/coming-soon.svg"
           alt="Coming Soon"
-          width={600}
-          height={600}
+          width={500}
+          height={500}
           priority
         />
        </div>
-        <h1 className='text-center poppinsBold text-3xl'>Coming Soon</h1>
-        <p className='mt-5 poppinsLight'>Are you Ready to get something new from us. Then subscribe the news latter to get latest updates?</p>
+        <h1 className='text-center text-3xl'>Coming Soon</h1>
+        <p className='mt-5'>Are you Ready to get something new from us. Then subscribe the news latter to get latest updates?</p>
       </div>
     </div>
   );

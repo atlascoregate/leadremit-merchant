@@ -43,7 +43,7 @@ const DashboardNavbar = ({ pageTitle, icon }: ComponentProps) => {
             </span>
 
             <span className="text-sm">
-              Welcome back,{" "}
+              Welcome back,
               <span className="text-primary font-semibold">
                 {capitalizeFirstLetter(firstname)}
               </span>

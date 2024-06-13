@@ -216,7 +216,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
             </p>
           </div>
 
-          <h1 className="mt-12 text-white openSansBold">Your Business</h1>
+          <h1 className="mt-12 text-white">Your Business</h1>
 
           <MenuItem
             name="Kyc Verification"
@@ -306,7 +306,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               Main Menu
             </p>
           </div>
-          <h1 className="mt-12 text-white openSansBold">
+          <h1 className="mt-12 text-white">
             Disbursement History
           </h1>
           <MenuItem
@@ -354,7 +354,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               Main Menu
             </p>
           </div>
-          <h1 className="mt-12 text-white openSansBold">Collections</h1>
+          <h1 className="mt-12 text-white">Collections</h1>
           <MenuItem
             name="Collection History"
             route="/dashboard/collections"

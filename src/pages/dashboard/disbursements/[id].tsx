@@ -37,44 +37,44 @@ const DisbursementDetails = () => {
                 </div>
 
                 <div className="lg:mx-20 lg:my-10 bg-white rounded p-10">
-                    <h6 className="openSansBold text-2xl">Transaction Information</h6>
+                    <h6 className="text-2xl">Transaction Information</h6>
                     <div className="rounded-md mt-5 border-[#8C8C8C1A] border-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-3 gap-4">
 
                         <div className="p-4"> <p className="text-[#8C8C8C] text-sm">Transaction Date</p>
-                            <h6 className="openSansBold">{disbursements_details?.created_at}</h6></div>
+                            <h6 className="">{disbursements_details?.created_at}</h6></div>
 
                         <div className="p-4"><p className="text-[#8C8C8C] text-sm">Merchant Name</p>
-                            <h6 className="openSansBold">{disbursements_details?.recipient.recipient_account_number}</h6></div>
+                            <h6 className="">{disbursements_details?.recipient.recipient_account_number}</h6></div>
 
                         <div className="p-4"> <p className="text-[#8C8C8C] text-sm">Transaction Status</p>
-                            <h6 className="openSansBold">{disbursements_details?.status}</h6></div>
+                            <h6 className="">{disbursements_details?.status}</h6></div>
 
                         <div className="p-4">  <p className="text-[#8C8C8C] text-sm">Amount Sent</p>
-                            <h6 className="openSansBold">{disbursements_details?.amount}</h6></div>
+                            <h6 className="">{disbursements_details?.amount}</h6></div>
 
                         <div className="p-4">  <p className="text-[#8C8C8C] text-sm">Payment Destination</p>
-                            <h6 className="openSansBold">{disbursements_details?.recipient.recipient_name}</h6></div>
+                            <h6 className="">{disbursements_details?.recipient.recipient_name}</h6></div>
 
                         <div className="p-4"> <p className="text-[#8C8C8C] text-sm">Fee Charged - Source</p>
-                            <h6 className="openSansBold">{disbursements_details?.processing_fee}</h6></div>
+                            <h6 className="">{disbursements_details?.processing_fee}</h6></div>
 
                         <div className="p-4"> <p className="text-[#8C8C8C] text-sm">Balance After</p>
-                            <h6 className="openSansBold">{disbursements_details?.current_balance}</h6></div>
+                            <h6 className="">{disbursements_details?.current_balance}</h6></div>
 
                         <div className="p-4">   <p className="text-[#8C8C8C] text-sm">Inititated By</p>
-                            <h6 className="openSansBold">{disbursements_details?.sender}</h6></div>
+                            <h6 className="">{disbursements_details?.sender}</h6></div>
 
                         <div className="p-4"> <p className="text-[#8C8C8C] text-sm">Balance Before</p>
-                            <h6 className="openSansBold">{disbursements_details?.balance_before}</h6></div>
+                            <h6 className="">{disbursements_details?.balance_before}</h6></div>
 
                         <div className="p-4"> <p className="text-[#8C8C8C] text-sm">Narration</p>
-                            <h6 className="openSansBold">{disbursements_details?.recipient.narration}</h6></div>
+                            <h6 className="">{disbursements_details?.recipient.narration}</h6></div>
 
                         <div className="p-4"> <p className="text-[#8C8C8C] text-sm">Value Date</p>
-                            <h6 className="openSansBold">{disbursements_details?.value_date}</h6></div>
+                            <h6 className="">{disbursements_details?.value_date}</h6></div>
 
                         <div className="p-4"> <p className="text-[#8C8C8C] text-sm">Transaction Reference</p>
-                            <h6 className="openSansBold">{disbursements_details?.reference}<Image
+                            <h6 className="">{disbursements_details?.reference}<Image
                                 src="/images/dashboard/copy.svg"
                                 className="cursor-pointer"
                                 onClick={() => copyToClipboard(disbursements_details?.reference)}
