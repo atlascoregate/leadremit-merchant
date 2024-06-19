@@ -57,7 +57,7 @@ const Dropdown = ({
             {...restProps}
           ></div>
           <div
-            className={`px-2 md:px-5 ${profileMenu ? "pt-1" : "pt-4"} ${
+            className={`px-2 md:px-5 pt-4 ${
               forFilter ? "pb-4" : "pb-1"
             }`}
           >
