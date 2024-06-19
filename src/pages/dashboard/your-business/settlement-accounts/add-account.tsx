@@ -4,24 +4,30 @@ import Modal from "@/components/modal";
 import FloatingLabelInput from "@/components/floating-input";
 import { getBanks, performNameCheck } from "@/services/bank";
 import { addSettlementAccount } from "@/services/transaction";
-import Notify from "@/util/notify";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import { notifyError, notifySuccess } from "@/util/utils";
+import { Spinner } from "@/components/Spinner";
+import Loader from "@/components/loader";
 
 interface AddAccountProps {
   isModalOpen: boolean;
   closeModal: () => void;
+  fetchSettlementAccounts: () => void;
 }
 
 interface StateProps {
   banks: [];
   selectedOption: string;
   accountName: string;
+  isLoading: boolean;
+  isSubmitting: boolean;
 }
 
 const AddSettlementAccount: React.FC<AddAccountProps> = ({
   isModalOpen,
   closeModal,
+  fetchSettlementAccounts,
 }) => {
   const formik = useFormik({
     initialValues: {
@@ -29,7 +35,9 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
       accountName: "",
     },
     validationSchema: Yup.object().shape({
-      accountNumber: Yup.string().required("Account number is required!").min(10, "Account number must be 10 digits"),
+      accountNumber: Yup.string()
+        .required("Account number is required!")
+        .min(10, "Account number must be 10 digits"),
       accountName: Yup.string().required("Account name is required!"),
     }),
 
@@ -44,6 +52,8 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
     banks: [],
     selectedOption: "",
     accountName: "",
+    isLoading: false,
+    isSubmitting: false,
   });
 
   const accountNumber = formik.values.accountNumber;
@@ -75,13 +85,17 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
       account_name: formik.values.accountName,
     };
     try {
+      setState({ ...state, isSubmitting: true });
       const response = await addSettlementAccount(payload);
       // @ts-ignore
-      Notify.success(response.message);
+      notifySuccess(response.message);
       closeModal();
-    } catch (error) {
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      setState({ ...state, isSubmitting: false });
       closeModal();
-      Notify.error("Error creating settlement account");
+      fetchSettlementAccounts();
     }
   };
 
@@ -91,10 +105,13 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
       account_number: accountNumber,
     };
     try {
+      setState({ ...state, isLoading: true });
       const accountName = await performNameCheck(payload);
       formik.setFieldValue("accountName", accountName);
     } catch (error: any) {
-      Notify.error(error.message);
+      notifyError(error.message);
+    } finally {
+      setState({ ...state, isLoading: false });
     }
   };
 
@@ -103,19 +120,17 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
       <div className="mt-5">
         <form onSubmit={formik.handleSubmit}>
           <label className="text-sm">Select bank</label>
-        <select
-          className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
-          onChange={handleChange}
-        >
-          <option disabled defaultValue="Select bank">
-            Select bank
-          </option>
-          {state.banks.map((bank: any, index) => (
-            <option key={index} value={bank.code}>
-              {bank.name}
-            </option>
-          ))}
-        </select>
+          <select
+            className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+            onChange={handleChange}
+          >
+            <option value="Select Type">--Select bank--</option>
+            {state.banks.map((bank: any, index) => (
+              <option key={index} value={bank.code}>
+                {bank.name}
+              </option>
+            ))}
+          </select>
           <FloatingLabelInput
             label="Account number"
             id="accountNumber"
@@ -126,23 +141,33 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
             {...formik.getFieldProps("accountNumber")}
           />
 
-          <FloatingLabelInput
-            label="Account name"
-            id="accountName"
-            type="text"
-            htmlFor="accountName"
-            formik={formik}
-            {...formik.getFieldProps("accountName")}
-            readOnly
-          />
+          <div className="relative">
+            <FloatingLabelInput
+              label="Account name"
+              id="accountName"
+              type="text"
+              htmlFor="accountName"
+              formik={formik}
+              {...formik.getFieldProps("accountName")}
+              readOnly
+            />
 
-        <Button
-          className="openSansLight text-white mt-2 text-xs p-2 rounded"
-          text="Submit"
-          ariaLabel="Submit"
-          disabled={!formik.isValid}
-          primary
-        />
+            {state.isLoading && (
+              <div className="absolute left-[90%] top-5">
+                <span>
+                  <Spinner />
+                </span>
+              </div>
+            )}
+          </div>
+
+          <Button
+            className="openSansLight text-white mt-2 text-xs p-2 rounded"
+            text={state.isSubmitting ? <Loader /> : "Submit"}
+            ariaLabel="Submit"
+            disabled={!formik.isValid || state.isSubmitting || state.isLoading}
+            primary
+          />
         </form>
       </div>
     </Modal>

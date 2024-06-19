@@ -1,22 +1,36 @@
 export const apiEndpoints = {
-    transaction: {
-        GET_BALANCE: "/merchant/dashboard/balance",
-        GET_TRANSACTIONS: "/merchant/dashboard/transactions",
-        GET_SETTLEMENT_ACCOUNTS: "/merchant/settlements/accounts",
-        ADD_SETTLEMENT_ACCOUNT: "/merchant/settlements/accounts/store",
-        GET_SETTLEMENT_HISTORY: "/merchant/settlements/history",
-    },
-    disbursement:{
-        GET_DISBURSEMENT_HISTORY:"/merchant/disbursements"
-    },
-    collections: {
-        GET_COLLECTION_HISTORY: "/merchant/collections-history",
-        GET_PAYMENT_LINKS: "/merchant/payment-links",
-        CREATE_PAYMENT_LINK: "/merchant/payment-links/store",
-        UPDATE_PAYMENT_LINK: "/merchant/payment-links/update",
-    },
-    bank: {
-        GET_BANKS: "/utilities/banks",
-        NAME_CHECK: "/utilities/verify-account"
-    }
-}
+  transaction: {
+    GET_BALANCE: "/merchant/dashboard/balance",
+    GET_TRANSACTIONS: "/merchant/dashboard/transactions",
+    GET_SETTLEMENT_ACCOUNTS: "/merchant/settlements/accounts",
+    ADD_SETTLEMENT_ACCOUNT: "/merchant/settlements/accounts/store",
+    GET_SETTLEMENT_HISTORY: "/merchant/settlements/history",
+    POPULATE_SETTLEMENT_CHARTS: "/merchant/dashboard/settlement-chart",
+    GET_SUB_ACCOUNTS: "/merchant/subaccounts",
+  },
+  collections: {
+    GET_COLLECTION_HISTORY: "/merchant/collections-history",
+    GET_PAYMENT_LINKS: "/merchant/payment-links",
+    CREATE_PAYMENT_LINK: "/merchant/payment-links/store",
+    UPDATE_PAYMENT_LINK: "/merchant/payment-links/update",
+    GET_VIRTUAL_ACCOUNTS: "/merchant/virtual-accounts",
+    REQUEST_VIRTUAL_ACCOUNT: "/merchant/virtual-accounts/store",
+  },
+  bank: {
+    GET_BANKS: "/utilities/banks",
+    NAME_CHECK: "/utilities/verify-account",
+  },
+  subaccount: {
+    GET_SUBACCOUNT_HISTORY: "/merchant/subaccounts",
+    POST_SUBACCOUNT_AMOUNT: "/merchant/subaccounts/store",
+    UPDATE_SUBACCOUNT_AMOUNT:"/merchant/subaccounts/",
+    UPDATE_SUBACCOUNT_MODE:"/merchant/subaccounts/",
+    DEACTIVATE_SUBACCOUNT:"/merchant/subaccounts/",
+  },
+  disbursements: {
+    GET_DISBURSEMENT_HISTORY: "/merchant/disbursements",
+  },
+  settings: {
+    GET_API_CREDENTIALS: "/api-credentials",
+  },
+};

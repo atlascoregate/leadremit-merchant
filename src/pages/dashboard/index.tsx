@@ -1,23 +1,23 @@
-import React, { ChangeEvent, useState, useEffect } from "react";
+import React, { ChangeEvent, useState, useEffect, Fragment } from "react";
 import DashboardLayout from "../../components/layout/dashboard-layout";
-import BarChart from "../../components/charts/bar-chart";
-import LineChart from "@/components/LineChart";
+import LineChart from "@/components/charts/LineChart";
+import BarChart from "@/components/charts/BarChart";
 import Image from "next/image";
-import { getWalletBalances, populateCharts } from "@/services/transaction";
-import useAuthentication from "@/stores/useAuthentication";
-import {
-  numberWithCommas,
-  capitalizeFirstLetter
-} from "@/util/utils";
 import Card from "@/components/Card";
 import { dashboardAnalytics } from "@/util/constants";
-import NoSSR from "../../components/noSSR";
+import { handleDashboardData } from "@/services/transaction";
+import Icon from "@/components/icon";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 interface stateProps {
+  isLoading: boolean;
   available_balance: string;
   ledger_balance: string;
   locked_balance: string;
   settlement_balance: string;
+  total_disbursements: string;
+  total_collections: string;
   transactions: any[];
 }
 
@@ -33,33 +33,28 @@ const secondOptions = [
   { value: "15days", label: "Last 15 Days" },
 ];
 
-const labelsSettlement = ["Sunday", "Monday", "Tuesday"];
-
-const dataSettlement = {
-  labels: labelsSettlement,
-  datasets: [
-    {
-      label: "Dataset 1",
-      data: [1000, 340, 709, 900],
-      backgroundColor: "#164988",
-      borderRadius: 20,
-    },
-  ],
-};
-
-const Home = () => {
-  const { user } = useAuthentication();
-
+const Dashboard = () => {
   const [selectedOption, setSelectedOption] = useState<string>(
     options[0].value
   );
 
   const [showBalance, setShowBalance] = useState<boolean>(false);
+  const [rotation, setRotation] = useState(0);
+
+  const handleRefresh = (e: React.MouseEvent<HTMLSpanElement> | undefined) => {
+    e?.stopPropagation();
+    setRotation(rotation + 360);
+    fetchDashboardData();
+  };
+
   const [state, setState] = useState<stateProps>({
+    isLoading: true,
     available_balance: "",
     ledger_balance: "",
     locked_balance: "",
     settlement_balance: "",
+    total_disbursements: "",
+    total_collections: "",
     transactions: [],
   });
 
@@ -76,15 +71,21 @@ const Home = () => {
   }, []);
 
   const fetchDashboardData = async () => {
-    const response = await getWalletBalances();
-    const transactions = await populateCharts();
+    const response = await handleDashboardData();
+    setState((prevState) => ({
+      ...prevState,
+      isLoading: false,
+    }));
+    const { balances, transactions } = response;
 
     const {
       available_balance,
       ledger_balance,
       locked_balance,
       settlement_balance,
-    } = response.data;
+      total_disbursements,
+      total_collections,
+    } = balances?.data || {};
     setState((prevState) => ({
       ...prevState,
       available_balance,
@@ -92,6 +93,8 @@ const Home = () => {
       locked_balance,
       settlement_balance,
       transactions,
+      total_disbursements,
+      total_collections,
     }));
   };
 
@@ -99,134 +102,169 @@ const Home = () => {
     secondOptions,
     options,
     selectedOption,
-    handleChange
-  }
-  
-
+    handleChange,
+  };
   const labels = state.transactions.map((label: any) => label.month);
 
   return (
-    <DashboardLayout pageTitle="Dashboard" icon="/images/dashboard/boxes.svg">
-      <div className="">
-        <h1 className="openSansBold text-2xl">
-          Hi, {capitalizeFirstLetter(user?.name)}
-          <span>&#128075;&#127997;</span>
-        </h1>
-
-        <p className="mt-4 openSansRegular text-sm">
-          Here’s how your business is performing
-        </p>
-
-        <div className="mt-8">
-          <div className="flex gap-32 2xl:gap-52 mb-2">
-            <div className="flex items-center">
-              <div className="flex gap-3">
-                <span>My Balances</span>
+    <DashboardLayout pageTitle="Dashboard" icon="dashboard">
+      <div>
+        <div>
+          <div className="grid grid-cols-4 items-center gap-44 mb-2">
+            <div className="flex items-center gap-3">
+              <span className="interRegular col-span-2">My Balances</span>
+              <div>
                 <Image
-                  src="/images/dashboard/reboot.svg"
+                  src={
+                    showBalance
+                      ? "/images/eye-close-dark.svg"
+                      : "/images/eye-on-dark.svg"
+                  }
+                  onClick={toggleWalletBalance}
                   className="cursor-pointer"
-                  alt="Image 1"
-                  width={15}
-                  height={15}
+                  alt="Eye icons"
+                  width={28}
+                  height={28}
                   priority
                 />
               </div>
             </div>
-
-            <div>
-              <Image
-                src={
-                  showBalance
-                    ? "/images/eye-close-dark.svg"
-                    : "/images/eye-on-dark.svg"
-                }
-                onClick={toggleWalletBalance}
-                className="cursor-pointer"
-                alt="Eye icons"
-                width={24}
-                height={24}
-                priority
+            <div className="relative">
+              <Icon
+                name="refresh"
+                className={`absolute -top-4 cursor-pointer transition-transform duration-500 ease-in-out`}
+                style={{ transform: `rotate(${rotation}deg)` }}
+                onClick={(e) => handleRefresh(e)}
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-4 gap-3">
-            <Card>
-              <div className="flex justify-between">
-                <div className="flex items-center gap-2">
-                  <Image
-                    src="/images/dashboard/purse.svg"
-                    alt="Image 1"
-                    width={15}
-                    height={15}
-                    priority
-                  />
-                  <span className="text-sm">Available Balance</span>
+          <div className="grid grid-cols-3 gap-4">
+            {state.isLoading ? (
+              <Card className="flex flex-col justify-between h-[170px]">
+                <div className="">
+                  <div className="flex justify-between">
+                    <span className="block w-[130px] rounded-lg pb-1">
+                      <Skeleton className="h-2.5" />
+                    </span>
+                    <Skeleton width={30} height={20} />
+                  </div>
+
+                  <span className="block w-[100px] rounded-lg pb-1">
+                    <Skeleton className="h-2.5" />
+                  </span>
                 </div>
 
+                <div className="flex items-center justify-between flex-wrap">
+                  <span className="block w-[120px] rounded-lg pb-1">
+                    <Skeleton className="h-2.5" />
+                  </span>
+                  <span className="block w-[100px] rounded-lg pb-1">
+                    <Skeleton className="h-2.5" />
+                  </span>
+                </div>
+              </Card>
+            ) : (
+              <Card className="bg-[url('/images/dashboard/card-background.svg')] h-[170px] bg-cover bg-no-repeat text-white flex flex-col justify-between">
                 <div>
-                  <Image
-                    src="/images/dashboard/nigeria-flag.svg"
-                    alt="Image 1"
-                    width={30}
-                    height={30}
-                    priority
-                  />
-                </div>
-              </div>
-              <h1 className="font-semibold mt-2 text-2xl">
-                {showBalance ? state.available_balance : "********"}
-              </h1>
+                  <div className="flex justify-between">
+                    <span className="text-sm">Available Balance</span>
+                    <div>
+                      <Image
+                        src="/images/dashboard/nigeria-flag.svg"
+                        alt="Image 1"
+                        width={30}
+                        height={30}
+                        priority
+                      />
+                    </div>
+                  </div>
 
-              <div className="flex items-center justify-between flex-wrap mt-7">
-                <p className="mt-3 text-xs">
-                  Ledger:&nbsp;
-                  <span className="font-semibold text-xs">
-                    {showBalance ? state.ledger_balance : "********"}
-                  </span>
-                </p>
-                <p className="mt-3 text-xs">
-                  Locked:&nbsp;
-                  <span className="font-semibold text-xs">
-                    {showBalance ? state.locked_balance : "********"}
-                  </span>
-                </p>
-              </div>
-            </Card>
+                  <div>
+                    <h1 className="font-medium interRegular mt-2 text-xl">
+                      {showBalance ? state.available_balance : "********"}
+                    </h1>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between flex-wrap">
+                  <p className="text-xs">
+                    Ledger:&nbsp;
+                    <span className="font-semibold text-xs">
+                      {showBalance ? state.ledger_balance : "********"}
+                    </span>
+                  </p>
+                  <p className="text-xs">
+                    Locked:&nbsp;
+                    <span className="font-semibold text-xs">
+                      {showBalance ? state.locked_balance : "********"}
+                    </span>
+                  </p>
+                </div>
+              </Card>
+            )}
 
             {dashboardAnalytics.map((item: any, index: number) => (
-              <Card key={index}>
-                <div className="flex justify-end items-center gap-2">
-                  <Image
-                    src={item.icon}
-                    alt="Image 1"
-                    width={15}
-                    height={15}
-                    priority
-                  />
-                </div>
+              <Card key={index} className="flex flex-col justify-between">
+                {state.isLoading ? (
+                  <Fragment>
+                    <div className="flex justify-between items-center">
+                      <span className="block w-[130px] rounded-lg pb-1">
+                        <Skeleton className="h-2.5" />
+                      </span>
+                      <Skeleton circle width={48} height={48} />
+                    </div>
 
-                <div className="flex flex-col mt-10 text-sm leading-[25px]">
-                  <span>{item.name}</span>
-                  <span className="font-semibold text-2xl">
-                    ₦ {numberWithCommas(item.total)}
-                  </span>
-                  <span className="text-xs">{item.percentage}</span>
-                </div>
+                    <div className="">
+                      <span className="block pb-1 w-[80px] rounded-lg">
+                        <Skeleton className="h-2.5" />
+                      </span>
+                    </div>
+                  </Fragment>
+                ) : (
+                  <Fragment>
+                    <div className="flex justify-between items-center gap-2">
+                      <span className="pb-1 text-grey-400">{item.name}</span>
+                      <Image
+                        src={item.icon}
+                        alt="Card icons"
+                        width={32}
+                        height={32}
+                        priority
+                      />
+                    </div>
+
+                    <div className="flex flex-col text-sm">
+                      <span className="font-semibold text-grey-400 text-xl">
+                        {showBalance
+                          ? item.name.includes("Disbursements")
+                            ? state.total_disbursements
+                            : state.total_collections
+                          : "********"}
+                      </span>
+                    </div>
+                  </Fragment>
+                )}
               </Card>
             ))}
           </div>
         </div>
 
-        <div className="mt-7 grid grid-cols-4 gap-3 w-full">
+        <div className="mt-6 grid grid-cols-5 gap-4 w-full">
           <div className="col-span-4 md:col-span-3">
-            <LineChart labels={labels} chartData={state.transactions} lineChartProps={lineChartProps} />
+            <LineChart
+              labels={labels}
+              chartData={state.transactions}
+              lineChartProps={lineChartProps}
+              isLoading={state.isLoading}
+            />
           </div>
 
-          <div className="col-span-4 md:col-span-1">
+          <div className="col-span-4 md:col-span-2">
             <BarChart
-              data={dataSettlement}
               settlementBalance={state.settlement_balance}
+              isLoading={state.isLoading}
+              showBalance={showBalance}
             />
           </div>
         </div>
@@ -235,4 +273,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export default Dashboard;

@@ -5,7 +5,6 @@ import {
   createKyc,
 } from "@/services/kyc";
 import { persist } from "zustand/middleware";
-import api from "@/util/api";
 
 const initialState = {
   getKycLoading: false,
@@ -25,8 +24,9 @@ const useKyc = create(
         const { data, message } = await createKyc(payload);
         set((state) => ({
           ...state,
+          message,
         }));
-        return {  };
+        return {message };
       },
       getKyc: async () => {
         set((state) => ({
@@ -36,10 +36,16 @@ const useKyc = create(
         const { data } = await getKyc();
         set((state) => ({
           ...state,
-          userKyc: data[0].data,
+          userKyc: data[0][0],
         }));
-        return { userKyc: data[0].data };
+        return { userKyc: data[0][0]};
       },
+      setKycLoading: async (value) => {
+        set((state) => ({
+            ...state,
+            getKycLoading: value
+        })); 
+    },
       getKycMethods: async (payload) => {
         set((state) => ({
           ...state,
@@ -51,14 +57,12 @@ const useKyc = create(
          
         }));
         return {
-          
         };
       },
     }),
     {
       name: "kyc",
       whitelist: [],
-      getStorage: () => localStorage,
     }
   )
 );

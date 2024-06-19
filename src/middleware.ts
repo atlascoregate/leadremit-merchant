@@ -1,0 +1,18 @@
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+
+export default function middleware(req: NextRequest) {
+  const isAuthenticated = req.cookies.get("accessToken");
+  const { pathname } = req.nextUrl;
+  if (pathname === "/" && !isAuthenticated) return null;
+  if (!isAuthenticated) {
+    return NextResponse.redirect(new URL("/", req.url));
+  }
+  if (isAuthenticated && pathname === "/") {
+    return NextResponse.redirect(new URL("/dashboard", req.url));
+  }
+}
+export const config = {
+  matcher: ["/((?!api|dashboard|onboarding|static|.*\\..*|_next).*)"],
+};
+

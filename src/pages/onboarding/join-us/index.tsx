@@ -7,6 +7,7 @@ import Link from "next/link";
 import Button from "@/components/button";
 import Modal from "@/components/modal";
 import UploadComponent from "@/components/upload-component";
+import NoSSR from "@/components/noSSR";
 
 const JoinUsPage: React.FC = () => {
   const router = useRouter();
@@ -16,34 +17,33 @@ const JoinUsPage: React.FC = () => {
   const closeModal = () => setIsModalOpen(false);
   const openNINModal = () => setIsNINModalOpen(true);
   const closeNINModal = () => setIsNINModalOpen(false);
-  const handleFileChange = (file: File) => {
-    console.log("Selected file:", file);
-  };
 
   const navigateBack = () => {
     router.back();
   };
 
   return (
-    <>
+    <NoSSR>
       <div className="flex w-full">
         <Sidebar />
         <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10 h-screen overflow-scroll">
           <div className="flex w-full justify-between">
-            <div className="flex items-center" onClick={navigateBack}>
+            <div className="flex" onClick={navigateBack}>
               <Image
                 src="/images/arrow-back.svg"
-                alt="Arrow Back"
-                className="eye-icon"
-                width={6}
-                height={6}
-                priority
+                className="cursor-pointer pb-10"
+                width={20}
+                height={20}
+                alt="back icon"
               />
               <span className="ml-2 infoGrey openSansLight">Back</span>
             </div>
             <Link href="/">
               <h6 className="interLight text-sm">
-                Already have an account? <Link href="/onboarding/sign-in" className="span-font">Sign In</Link>
+                Already have an account?{" "}
+                <Link href="/onboarding/sign-in" className="span-font">
+                  Sign In
+                </Link>
               </h6>
             </Link>
           </div>
@@ -104,11 +104,22 @@ const JoinUsPage: React.FC = () => {
             />
           </div>
           <div>
-            <h3 className="openSansBold text-lg">Enter Business Registration Number</h3>
-            <p className="text-sm openSansRegular mt-3">Get the latest Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+            <h3 className="openSansBold text-lg">
+              Enter Business Registration Number
+            </h3>
+            <p className="text-sm openSansRegular mt-3">
+              Get the latest Lorem Ipsum is simply dummy text of the printing
+              and typesetting industry.
+            </p>
 
             <div className="relative mt-2 rounded-md shadow-sm">
-              <input type="text" name="nin" id="nin" className="block w-full text-gray-900 placeholder:text-gray-400 rounded-md bg-[#F4F6F9] p-[0.3rem]" placeholder="" />
+              <input
+                type="text"
+                name="nin"
+                id="nin"
+                className="block w-full text-gray-900 placeholder:text-gray-400 rounded-md bg-[#F4F6F9] p-[0.3rem]"
+                placeholder=""
+              />
               <div className="absolute inset-y-0 right-0 flex items-center">
                 <Button
                   text="Continue"
@@ -139,24 +150,33 @@ const JoinUsPage: React.FC = () => {
             </div>
           </div>
           <div className="w-3/4">
-            <h3 className="openSansBold text-lg">Enter Your NIN</h3>
-            <p className="text-sm openSansLight mt-2">Enter the BVN of the Business Owner.</p>
+            <h3 className="text-lg">Enter Your NIN</h3>
+            <p className="text-sm mt-2">
+              Enter the BVN of the Business Owner.
+            </p>
             <div className="mt-5">
               <div className="relative mt-2 rounded-md shadow-sm">
-                <input type="text" name="nin" id="nin" className="block w-full text-gray-900 placeholder:text-gray-400 rounded-md bg-[#F4F6F9] p-[0.3rem]" placeholder="" />
+                <input
+                  type="text"
+                  name="nin"
+                  id="nin"
+                  className="block w-full text-gray-900 placeholder:text-gray-400 rounded-md bg-[#F4F6F9] p-[0.3rem]"
+                  placeholder=""
+                />
                 <div className="absolute inset-y-0 right-0 flex items-center">
                   <Button
                     text="Continue"
                     ariaLabel="Continue"
                     primary
-                    onClick={() => router.push("/onboarding/sign-in")} />
+                    onClick={() => router.push("/onboarding/sign-in")}
+                  />
                 </div>
               </div>
             </div>
           </div>
         </div>
       </Modal>
-    </>
+    </NoSSR>
   );
 };
 

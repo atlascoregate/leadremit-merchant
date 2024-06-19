@@ -16,12 +16,16 @@ import EmptyState from "@/components/EmptyState";
 import Link from "next/link";
 import useClickEvent from "@/stores/useClickEvent";
 import { SharedStateContext } from "@/context/sharedState";
-import Notify from "@/util/notify";
+import { notifyError, notifySuccess } from "@/util/utils";
+import TableSkeleton from "@/components/TableSkeleton";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
+import Loader from "@/components/loader";
 
 interface paymentLinksProps {
   paymentLinks: any[];
   isLoading: boolean;
-  showDropdown: boolean;
+  isInitialLoad: boolean;
   dropdownIndex: null | number;
   showFilter: boolean;
   totalLinks: number;
@@ -38,7 +42,7 @@ const PaymentLinks = () => {
   const [state, setState] = useState<paymentLinksProps>({
     paymentLinks: [],
     isLoading: true,
-    showDropdown: false,
+    isInitialLoad: true,
     dropdownIndex: null,
     showFilter: false,
     totalLinks: 0,
@@ -55,16 +59,19 @@ const PaymentLinks = () => {
   const closeModal = () => setIsModalOpen(false);
 
   const fetchPaymentLinks = async () => {
-    const response = await getPaymentLinks(false);
-    const { total_links, active_links, paused_links } = response;
-    setState({
-      ...state,
-      paymentLinks: response.payment_links,
-      isLoading: false,
-      totalLinks: total_links,
-      activeLinks: active_links,
-      pausedLinks: paused_links,
-    });
+    try {
+      const response = await getPaymentLinks(false);
+      const { total_links, active_links, paused_links } = response;
+      setState({
+        ...state,
+        paymentLinks: response.payment_links,
+        totalLinks: total_links,
+        activeLinks: active_links,
+        pausedLinks: paused_links,
+        isInitialLoad: false,
+        isLoading: false,
+      });
+    } catch (error) {}
   };
 
   const handleDropdownToggle = (index: number | null, selectedItem: any) => {
@@ -85,14 +92,17 @@ const PaymentLinks = () => {
 
   const handleDisablePaymentLink = async () => {
     try {
+      setState({ ...state, isLoading: true });
       const response = await disablePaymentLink(sharedState?.selectedItem?.id);
       closeDisableModal();
       // @ts-ignore
-      Notify.success(response.message);
+      notifySuccess(response.message);
       fetchPaymentLinks();
-    } catch (error) {
+    } catch (error: any) {
       closeDisableModal();
-      Notify.error("Unable to disable this payment link");
+      notifyError(error.message);
+    } finally {
+      setState({ ...state, isLoading: false });
     }
   };
 
@@ -101,12 +111,30 @@ const PaymentLinks = () => {
   };
 
   return (
-    <Layout
-      pageTitle="Payment Links"
-      icon="/images/dashboard/collections/payment-links.svg"
-    >
-      {state.isLoading ? (
-        <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+    <Layout pageTitle="Payment Links" icon="link">
+      {state.isLoading && state.isInitialLoad ? (
+        <Fragment>
+          <div className="grid grid-cols-3 gap-5 mb-7">
+            {Array.from({ length: 3 }).map((_, index) => (
+              <Card key={index} className="!rounded-lg">
+                <div className="flex justify-between items-center">
+                  <span className="block pb-1 w-[60px] rounded-lg">
+                    <Skeleton className="h-2.5" />
+                  </span>
+                  <Skeleton className="rounded-xl" width={26} height={26} />
+                </div>
+
+                <div className="mt-6">
+                  <span className="block w-[130px] rounded-lg pb-1">
+                    <Skeleton className="h-2.5" />
+                  </span>
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          <TableSkeleton noHeaders />
+        </Fragment>
       ) : state.paymentLinks.length === 0 ? (
         <EmptyState
           title="No Payment Links found"
@@ -130,13 +158,13 @@ const PaymentLinks = () => {
               if (item.title.includes("total")) {
                 count = state.totalLinks;
               } else if (item.title.includes("active")) {
-                state.activeLinks;
+                count = state.activeLinks;
               } else {
                 count = state.pausedLinks;
               }
 
               return (
-                <Card key={index}>
+                <Card key={index} className="!rounded-lg">
                   <div className="flex justify-between items-center gap-2">
                     <span className="font-semibold text-2xl">
                       {numberWithCommas(count || 0)}
@@ -183,7 +211,7 @@ const PaymentLinks = () => {
                   id="searchInput"
                   name="searchInput"
                   placeholder="Search by status"
-                  className="border-0 h-[40px] w-[392px] bg-[#F5F8FA] text-sm px-12 rounded-md"
+                  className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                 />
 
                 <Image
@@ -205,106 +233,119 @@ const PaymentLinks = () => {
               </Link>
             </div>
 
-            <Dropdown onOpen={state.showFilter} onClose={closeDropdown}>
+            {/* <Dropdown onOpen={state.showFilter} onClose={closeDropdown}>
               <Filter />
-            </Dropdown>
+            </Dropdown> */}
 
             <Table columns={columns} className="mt-7">
-              {state.paymentLinks.map((item: any, index: number) => (
-                <tr
-                  key={index}
-                  className="border-b last:border-none border-grey-200"
-                >
-                  <td className="text-sm px-5 py-6">{item.title}</td>
-                  <td className="text-sm px-5 py-6">{item.amount}</td>
-                  <td className="text-xs px-5 py-6">
-                    <div
-                      className={`text-center rounded-xl py-1 px-3 ${
-                        item.status == 1
-                          ? "text-success bg-[#E9F7EF]"
-                          : "text-danger bg-[#e0440326]"
-                      }`}
-                    >
-                      {item.status === 1 ? "Active" : "Disabled"}
-                    </div>
-                  </td>
-                  <td className="flex items-center gap-1 text-sm px-5 py-6 text-primary ">
-                    <Link href={item?.link || ""}>{item?.link}</Link>
-                    {item?.link && (
-                      <span onClick={() => copyToClipboard(item?.link)}>
-                        <Image
-                          src="/images/dashboard/copy.svg"
-                          className="cursor-pointer"
-                          alt="Copy Icon"
-                          width={24}
-                          height={24}
-                        />
-                      </span>
-                    )}
-                  </td>
-                  <td className="text-sm px-5 py-6">{item.created_at}</td>
-                  <td
-                    className="text-sm px-5 py-6"
-                    onClick={() => handleDropdownToggle(index, item)}
+              {state.paymentLinks.map((item: any, index: number) => {
+                const paymentLink = `https://staging-checkout.sarepay.com/pay/link/${item.reference}`;
+                return (
+                  <tr
+                    key={index}
+                    className="border-b last:border-none border-grey-200"
                   >
-                    <Image
-                      src="/images/dashboard/collections/more.svg"
-                      className="cursor-pointer"
-                      alt="More Icon"
-                      width={4}
-                      height={16}
-                    />
-
-                    <div className="flex justify-end relative">
-                      <Dropdown
-                        onOpen={state.dropdownIndex === index}
-                        onClose={closeDropdown}
+                    <td className="text-sm px-5 py-6">{item.title}</td>
+                    <td className="text-sm px-5 py-6">
+                      &#8358;&nbsp;{numberWithCommas(item.amount)}
+                    </td>
+                    <td className="text-xs px-5 py-6">
+                      <div
+                        className={`text-center rounded-lg py-1 px-3 ${
+                          item.status == 1
+                            ? "text-success bg-[#E9F7EF]"
+                            : "text-danger bg-[#e0440326]"
+                        }`}
                       >
-                        <ul className="list-none p-0">
-                          <li
-                            className="flex items-center gap-2 pb-5 hover:text-primary"
-                            onClick={() => handleModalClick(item, true)}
-                          >
-                            <IconWrapper
-                              src="/images/dashboard/collections/disable.svg"
-                              width={14}
-                              height={14}
-                              alt="Disable icon"
-                            />
-                            <span>Disable</span>
-                          </li>
-                          <li>
-                            <Link
-                              href="/dashboard/collections/payment-links/transactions"
+                        {item.status === 1 ? "Active" : "Inactive"}
+                      </div>
+                    </td>
+                    <td className="flex items-center gap-1 text-sm px-5 py-6 text-primary">
+                      <Link href={paymentLink} target="_blank">
+                        Payment Link
+                      </Link>
+                      {item?.link && (
+                        <span onClick={() => copyToClipboard(paymentLink)}>
+                          <Image
+                            src="/images/dashboard/copy.svg"
+                            className="cursor-pointer"
+                            alt="Copy Icon"
+                            width={24}
+                            height={24}
+                          />
+                        </span>
+                      )}
+                    </td>
+                    <td className="text-sm px-5 py-6">{item.created_at}</td>
+                    <td
+                      className="text-sm px-5 py-6"
+                      onClick={() => handleDropdownToggle(index, item)}
+                    >
+                      <Image
+                        src="/images/dashboard/collections/more.svg"
+                        className="cursor-pointer"
+                        alt="More Icon"
+                        width={4}
+                        height={16}
+                      />
+
+                      <div className="flex justify-end relative">
+                        <Dropdown
+                          onOpen={state.dropdownIndex === index}
+                          onClose={closeDropdown}
+                        >
+                          <ul className="list-none p-0">
+                            <li
                               className="flex items-center gap-2 pb-5 hover:text-primary"
+                              onClick={() => handleModalClick(item, true)}
                             >
                               <IconWrapper
-                                src="/images/dashboard/collections/transaction.svg"
+                                src={`/images/dashboard/collections/${
+                                  item.status === 1
+                                    ? "disable.svg"
+                                    : "enable.svg"
+                                }`}
                                 width={14}
                                 height={14}
-                                alt="Transaction icon"
+                                alt="Status icon"
                               />
-                              <span>Transactions</span>
-                            </Link>
-                          </li>
-                          <li
-                            className="flex items-center gap-2 hover:text-primary"
-                            onClick={openModal}
-                          >
-                            <IconWrapper
-                              src="/images/dashboard/collections/edit.svg"
-                              width={14}
-                              height={14}
-                              alt="Edit icon"
-                            />
-                            <span>Edit</span>
-                          </li>
-                        </ul>
-                      </Dropdown>
-                    </div>
-                  </td>
-                </tr>
-              ))}
+                              <span>
+                                {item.status === 1 ? "Disable" : "Enable"}
+                              </span>
+                            </li>
+                            <li>
+                              <Link
+                                href="/dashboard/collections/payment-links/transactions"
+                                className="flex items-center gap-2 pb-5 hover:text-primary"
+                              >
+                                <IconWrapper
+                                  src="/images/dashboard/collections/transaction.svg"
+                                  width={14}
+                                  height={14}
+                                  alt="Transaction icon"
+                                />
+                                <span>Transactions</span>
+                              </Link>
+                            </li>
+                            <li
+                              className="flex items-center gap-2 hover:text-primary"
+                              onClick={openModal}
+                            >
+                              <IconWrapper
+                                src="/images/dashboard/collections/edit.svg"
+                                width={14}
+                                height={14}
+                                alt="Edit icon"
+                              />
+                              <span>Edit</span>
+                            </li>
+                          </ul>
+                        </Dropdown>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
             </Table>
           </Card>
           <Modal isOpen={isModalOpen} onClose={closeModal}>
@@ -318,23 +359,28 @@ const PaymentLinks = () => {
               <div className="flex flex-col">
                 <div className="flex justify-center">
                   <IconWrapper
-                    src="/images/dashboard/collections/delete.svg"
+                    src="/images/dashboard/collections/warning.svg"
                     width={94}
                     height={106}
-                    alt="Delete Icon"
+                    alt="Exclamation Icon"
                   />
                 </div>
 
                 <p className="text-3xl font-bold py-2">Head up!</p>
                 <p className="">
-                  Are you sure you want to disable this payment link?
+                  Are you sure you want to{" "}
+                  {sharedState?.selectedItem?.status === 1
+                    ? "disable"
+                    : "enable"}{" "}
+                  this payment link?
                 </p>
 
-                <div className="flex justify-center items-center gap-3 mt-4">
+                <div className="flex justify-center items-center gap-3 mt-5">
                   <Button
-                    text="Confirm"
+                    text={state.isLoading ? <Loader /> : "Confirm"}
                     ariaLabel="Confirm button"
                     onClick={handleDisablePaymentLink}
+                    disabled={state.isLoading}
                     primary
                     small
                   />

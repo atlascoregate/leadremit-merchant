@@ -1,21 +1,26 @@
 import { DateRangePicker } from "react-date-range";
-import { useState } from "react";
 import Button from "./button";
-
+import useFilter from "@/stores/useFilter";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 
-const Filter = () => {
-  const initialRange = {
-    startDate: new Date(),
-    endDate: new Date(),
-    key: "selection",
+interface FilterProps {
+  filterCallback: () => void;
+  resetCallback: () => void;
+}
+
+const Filter: React.FC<FilterProps> = ({ filterCallback, resetCallback }) => {
+  const { handleDateChange, selectionRange, toggleFilter, handleReset } =
+    useFilter();
+
+  const handleFilter = async () => {
+    toggleFilter();
+    await filterCallback();
   };
 
-  const [selectionRange, setSelectionRange] = useState(initialRange);
-
-  const handleDateChange = (ranges: any) => {
-    setSelectionRange(ranges.selection);
+  const resetFilter = () => {
+    handleReset();
+    resetCallback();
   };
 
   return (
@@ -31,8 +36,20 @@ const Filter = () => {
       />
 
       <div className="flex justify-end items-center gap-5">
-        <Button text="Reset" ariaLabel="Reset" small primary />
-        <Button text="Filter" ariaLabel="Filter" small primary />
+        <Button
+          text="Reset"
+          ariaLabel="Reset"
+          onClick={resetFilter}
+          small
+          primary
+        />
+        <Button
+          text="Filter"
+          ariaLabel="Filter"
+          onClick={() => handleFilter()}
+          small
+          primary
+        />
       </div>
     </div>
   );

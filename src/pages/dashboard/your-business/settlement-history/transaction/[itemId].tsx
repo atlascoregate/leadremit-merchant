@@ -9,6 +9,7 @@ import { useRouter } from "next/router";
 import EmptyState from "@/components/EmptyState";
 import TransactionDetails from "@/components/transactionDetails";
 import useSettlementHistory from "@/stores/useSettlementHistory";
+import TableSkeleton from "@/components/TableSkeleton";
 
 interface SettlementTransactionProps {
   transactions: any[];
@@ -63,7 +64,7 @@ const SettlementTransaction = () => {
   return (
     <Layout
       pageTitle="Settlement Transaction"
-      icon="/images/dashboard/logout.svg"
+      icon="settlement-history"
     >
       {state.showCollections ? (
         <TransactionDetails
@@ -73,25 +74,25 @@ const SettlementTransaction = () => {
         />
       ) : (
         <div className="pt-5">
-          <Image
-            src="/images/arrow-back.svg"
-            className="cursor-pointer"
-            width={36}
-            height={36}
-            onClick={() => router.back()}
-            alt="back icon"
-          />
-          <h2 className="text-xl pt-5 font-semibold">
-            Manage Settlement Transaction
-          </h2>
-          <p className="text-sm pt-3 pb-5">
-            Manage settlement transaction within your company{" "}
-          </p>
-          <Card>
-            {state.isLoading ? (
-              <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
-            ) : state.transactions.length !== 0 ? (
-              <Fragment>
+          {state.isLoading ? (
+            <TableSkeleton />
+          ) : state.transactions.length !== 0 ? (
+            <Fragment>
+              <Image
+                src="/images/arrow-back.svg"
+                className="cursor-pointer"
+                width={36}
+                height={36}
+                onClick={() => router.back()}
+                alt="back icon"
+              />
+              <h2 className="text-xl pt-5 font-semibold">
+                Manage Settlement Transaction
+              </h2>
+              <p className="text-sm pt-3 pb-5">
+                Manage settlement transaction within your company{" "}
+              </p>
+              <Card>
                 <div className="flex justify-between pb-5">
                   <div className="relative">
                     <input
@@ -99,7 +100,7 @@ const SettlementTransaction = () => {
                       id="searchInput"
                       name="searchInput"
                       placeholder="Search by status"
-                      className="border-0 h-[40px] w-[392px] bg-[#F5F8FA] text-sm px-12 rounded-md"
+                      className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                     />
 
                     <Image
@@ -168,15 +169,15 @@ const SettlementTransaction = () => {
                     </tr>
                   ))}
                 </Table>
-              </Fragment>
-            ) : (
-              <EmptyState
-                title="No Settlement History Breakdown"
-                subTitle="We couldn't find any settlement breakdown to this account"
-                image="/images/history.svg"
-              />
-            )}
-          </Card>
+              </Card>
+            </Fragment>
+          ) : (
+            <EmptyState
+              title="No Settlement History Breakdown"
+              subTitle="We couldn't find any settlement breakdown to this account"
+              image="/images/history.svg"
+            />
+          )}
         </div>
       )}
     </Layout>

@@ -25,7 +25,7 @@ const TableRow: React.FC<TableProps> = ({ numbering, item, hasAction }) => {
           return (
             <td key={key} className="text-xs px-5 py-6">
               <div
-                className={`text-center rounded-xl py-1 px-3 ${statusClassName}`}
+                className={`text-center rounded-lg py-1 px-3 ${statusClassName}`}
               >
                 {value}
               </div>

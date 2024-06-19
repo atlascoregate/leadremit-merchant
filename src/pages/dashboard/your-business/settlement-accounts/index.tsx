@@ -8,6 +8,7 @@ import { getSettlementAccounts } from "@/services/transaction";
 import AddSettlementAccount from "./add-account";
 import EmptyState from "@/components/EmptyState";
 import TableRow from "@/components/TableRow";
+import TableSkeleton from "@/components/TableSkeleton";
 
 interface AccountProps {
   accounts: any[];
@@ -51,15 +52,15 @@ const SettlementAccounts = () => {
   const closeModal = () => setIsModalOpen(false);
 
   return (
-    <Layout pageTitle="Settlement Accounts" icon="/images/dashboard/logout.svg">
+    <Layout pageTitle="Settlement Accounts" icon="settlement-accounts">
       <div className="">
         {state.isLoading ? (
-          <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+          <TableSkeleton singleButton />
         ) : state.accounts.length !== 0 ? (
           <Fragment>
-            <h2 className="text-xl font-semibold">Manage Settlement Account</h2>
+            <h2 className="text-xl font-semibold">Manage Settlements Account</h2>
             <p className="text-sm pt-3 pb-5">
-              Manage settlement account within your company{" "}
+              Manage settlement accounts within your company{" "}
             </p>
 
             <Card>
@@ -70,7 +71,7 @@ const SettlementAccounts = () => {
                     id="searchInput"
                     name="searchInput"
                     placeholder="Search users by name, email or date"
-                    className="border-0 h-[40px] w-[392px] bg-[#F5F8FA] text-sm px-12 rounded-md"
+                    className="border-0 h-[40px] w-[392px] bg-[#F5F8FA] outline-none text-sm px-12 rounded-md"
                   />
 
                   <Image
@@ -115,6 +116,7 @@ const SettlementAccounts = () => {
         <AddSettlementAccount
           isModalOpen={isModalOpen}
           closeModal={closeModal}
+          fetchSettlementAccounts={fetchSettlementAccounts}
         />
       </div>
     </Layout>

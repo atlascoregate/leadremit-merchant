@@ -11,31 +11,54 @@ import Dropdown from "@/components/Dropdown";
 import TransactionDetails from "@/components/transactionDetails";
 import Filter from "@/components/Filter";
 import useClickEvent from "@/stores/useClickEvent";
+import useFilter from "@/stores/useFilter";
+import TableSkeleton from "@/components/TableSkeleton";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 interface AccountProps {
   collectionHistory: any[];
   isLoading: boolean;
-  showFilter: boolean;
   showCollections: boolean;
 }
 
 const CollectionHistory = () => {
   const { selectedItem, handleClick } = useClickEvent();
 
+  const {
+    filterCollectionHistory,
+    initiateFilter,
+    showFilter,
+    toggleFilter,
+    handleLoaderVisibility,
+    getCollectiontHistoryLoading,
+  } = useFilter();
+
   const [state, setState] = useState<AccountProps>({
     collectionHistory: [],
     isLoading: true,
-    showFilter: false,
     showCollections: false,
   });
 
   useEffect(() => {
-    fetchCollectionHistory();
+    if (initiateFilter) {
+      fetchFilteredCollections();
+    } else {
+      fetchCollectionHistory();
+    }
   }, []);
 
   const fetchCollectionHistory = async () => {
+    handleLoaderVisibility(true);
+
     const collectionHistory = await getCollectionHistory();
     setState({ ...state, collectionHistory, isLoading: false });
+    handleLoaderVisibility(false);
+  };
+
+  const fetchFilteredCollections = async () => {
+    const { collections } = await filterCollectionHistory();
+    setState({ ...state, collectionHistory: collections, isLoading: false });
   };
 
   const handleActionClick = (item: any) => {
@@ -58,7 +81,7 @@ const CollectionHistory = () => {
   return (
     <Layout
       pageTitle="Collections History"
-      icon="/images/dashboard/collections/collections-history.svg"
+      icon="collection-history"
     >
       {state.showCollections ? (
         <TransactionDetails
@@ -69,11 +92,32 @@ const CollectionHistory = () => {
         />
       ) : (
         <div>
-          {state.isLoading ? (
-            <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+          {state.isLoading || getCollectiontHistoryLoading ? (
+            <Fragment>
+              <Card className="w-[477px] mb-7">
+                <div className="flex justify-start items-center">
+                  <span className="block w-[130px] rounded-lg pb-1">
+                    <Skeleton className="h-2.5" />
+                  </span>
+                </div>
+
+                <div className="flex justify-between mt-16">
+                  <span className="block pb-1 w-[120px] rounded-lg">
+                    <Skeleton className="h-2.5" />
+                    <Skeleton className="h-2.5" />
+                  </span>
+                  <span className="block pb-1 w-[120px] rounded-lg">
+                    <Skeleton className="h-2.5" />
+                    <Skeleton className="h-2.5" />
+                  </span>
+                </div>
+              </Card>
+
+              <TableSkeleton noHeaders />
+            </Fragment>
           ) : state.collectionHistory.length !== 0 ? (
             <Fragment>
-              <Card className="w-[477px]">
+              <Card className="w-[477px] !rounded-xl">
                 <span className="font-bold text-sm uppercase">
                   Bank: Access Bank
                 </span>
@@ -103,7 +147,7 @@ const CollectionHistory = () => {
                       id="searchInput"
                       name="searchInput"
                       placeholder="Search by status"
-                      className="border-0 h-[40px] w-[392px] bg-[#F5F8FA] text-sm px-12 rounded-md"
+                      className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                     />
 
                     <Image
@@ -119,9 +163,7 @@ const CollectionHistory = () => {
                     <Button
                       ariaLabel="Filter button"
                       text="Filter"
-                      onClick={() =>
-                        setState({ ...state, showFilter: !state.showFilter })
-                      }
+                      onClick={() => toggleFilter()}
                       className="!w-24 !h-10"
                       plain
                     />
@@ -133,10 +175,12 @@ const CollectionHistory = () => {
                     />
                   </div>
                 </div>
-
-                <div className="flex justify-end">
-                  <Dropdown onOpen={state.showFilter}>
-                    <Filter />
+                <div className="relative flex justify-end -mt-4">
+                  <Dropdown onOpen={showFilter} onClose={toggleFilter}>
+                    <Filter
+                      filterCallback={fetchFilteredCollections}
+                      resetCallback={fetchCollectionHistory}
+                    />
                   </Dropdown>
                 </div>
 
@@ -148,7 +192,7 @@ const CollectionHistory = () => {
                     >
                       <td className="text-sm px-5 py-6">{index + 1}</td>
                       <td className="text-sm px-5 py-6">
-                        {item.reference || "Nil"}
+                        {item.reference || "N/A"}
                       </td>
                       <td className="text-sm px-5 py-6">
                         {item.processing_fee}
@@ -158,7 +202,9 @@ const CollectionHistory = () => {
                         {item.balance_before}
                       </td>
 
-                      <td className="text-sm px-5 py-6">{item.current_balance}</td>
+                      <td className="text-sm px-5 py-6">
+                        {item.current_balance}
+                      </td>
                       <td className="text-sm px-5 py-6">{item.created_at}</td>
                       <td className="text-sm px-5 py-6">{item.status}</td>
 

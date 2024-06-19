@@ -1,13 +1,12 @@
 import { create } from "zustand";
 import {
-    getDisbursementHistory,
     postDisbursementAmount,
     verifyDisbursementOtp,
-    viewDisbursement
+    viewDisbursement,
+    getDisbursementHistory
 } from "@/services/disbursement";
 
 const initialState = {
-    getDisbursementHistoryLoading: false,
     postDisbursementAmountLoading: false,
     verifyDisbursementOtp: false,
     viewDisbursementLoading: false,
@@ -16,43 +15,21 @@ const initialState = {
 const useDisbursement = create(
     (set, get) => ({
         ...initialState,
-        getDisbursementHistory: async (filter) => {
+        postDisbursementAmount: async (payload) => {
             set((state) => ({
                 ...state,
-                getDisbursementHistoryLoading: true
             }));
-            try {
-                const { data, message } = await getDisbursementHistory(filter);
-                set((state) => ({
-                    ...state,
-                    disbursements: data.disbursements,
-                }));
-                return { disbursements: data.disbursements };
-            } finally {
-                set((state) => ({
-                    ...state,
-                    getDisbursementHistoryLoading: false
-                }));
-            }
-        },
-        postDisbursementAmount: async () => {
+            const { data, message } = await  postDisbursementAmount(payload);
             set((state) => ({
                 ...state,
-                postDisbursementLoading: true
+                disburse:data,
+                disburse_payload:payload
             }));
-            try {
-                const { data, message } = await postDisbursementAmount();
-                set((state) => ({
-                    ...state,
-
-                }));
-                return {};
-            } finally {
-                set((state) => ({
-                    ...state,
-                    getDisbursementHistoryLoading: false
-                }));
-            }
+            return {
+                message,
+                disburse:data,
+                disburse_payload:payload,
+            };
         },
         verifyDisbursementOtp: async (payload) => {
             set((state) => ({
@@ -62,10 +39,10 @@ const useDisbursement = create(
             const { data, message } = await verifyDisbursementOtp(payload);
             set((state) => ({
                 ...state,
-
+                message,
             }));
             return {
-
+                message
             };
         },
         viewDisbursement: async (payload) => {
@@ -81,6 +58,25 @@ const useDisbursement = create(
             return {
                 disbursements_details: data.disbursement,
             };
+        },
+        searchDisbursementHistory: async (searchParams) => {
+            set((state) => ({
+                ...state,
+                getDisbursementHistoryLoading: true
+            }));
+            try {
+                const disbursements = await getDisbursementHistory(searchParams);
+                set((state) => ({
+                    ...state,
+                    disbursements,
+                }));
+                return { disbursements };
+            } finally {
+                set((state) => ({
+                    ...state,
+                    getDisbursementHistoryLoading: false,
+                }));
+            }
         },
     }),
 );

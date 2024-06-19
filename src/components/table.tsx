@@ -14,11 +14,11 @@ const Table: React.FC<TableProps> = ({
 
   return (
     <div className="overflow-x-scroll">
-      <table className={`table w-full ${className}`}>
+      <table className={`table w-full whitespace-nowrap ${className}`}>
         <thead>
-          <tr className="openSansBold text-white sarepayGrey text-sm uppercase">
+          <tr className="text-white sarepayGrey text-sm uppercase">
             {columns.map((column: any, index: number) => (
-              <th key={index} className="text-left p-5 bg-[#f5f8fa]">
+              <th key={index} className="text-left p-4 bg-[#f5f8fa] first:rounded-s-lg last:rounded-e-lg">
                 {column}
               </th>
             ))}

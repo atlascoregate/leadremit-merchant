@@ -37,28 +37,28 @@ const TabComponent: React.FC = () => {
         <div className=" mt-10">
             <div className="flex border p-2 rounded">
                 <button
-                    className={`${activeTab === 1 ? 'bg-blue-500 text-white openSansThin rounded' : 'openSansLight'
+                    className={`${activeTab === 1 ? 'bg-blue-500 text-white rounded' : ''
                         } px-4 py-2`}
                     onClick={() => handleTabClick(1)}
                 >
                     cUrl
                 </button>
                 <button
-                    className={`${activeTab === 2 ? 'bg-blue-500 text-white openSansThin rounded' : 'openSansLight'
+                    className={`${activeTab === 2 ? 'bg-blue-500 text-white rounded' : ''
                         } px-4 py-2`}
                     onClick={() => handleTabClick(2)}
                 >
                     PHP
                 </button>
                 <button
-                    className={`${activeTab === 3 ? 'bg-blue-500 text-white openSansThin rounded' : 'openSansLight'
+                    className={`${activeTab === 3 ? 'bg-blue-500 text-white rounded' : ''
                         } px-4 py-2`}
                     onClick={() => handleTabClick(3)}
                 >
                     Nodejs-Request
                 </button>
                 <button
-                    className={`${activeTab === 4 ? 'bg-blue-500 text-white openSansThin rounded' : 'openSansLight'
+                    className={`${activeTab === 4 ? 'bg-blue-500 text-white rounded' : ''
                         } px-4 py-2`}
                     onClick={() => handleTabClick(4)}
                 >
@@ -69,13 +69,13 @@ const TabComponent: React.FC = () => {
                 {activeTab === 1 && <div>
 
 
-                    <pre className='text-[#007AB5] ralewayRegular'>{requestScript}</pre>
+                    <pre className='text-[#007AB5]'>{requestScript}</pre>
 
 
                 </div>}
-                {activeTab === 2 && <pre className='text-[#007AB5] ralewayRegular'>{requestScript}</pre>}
-                {activeTab === 3 && <pre className='text-[#007AB5] ralewayRegular'>{requestScript}</pre>}
-                {activeTab === 4 && <pre  className='text-[#007AB5] ralewayRegular'>{requestScript}</pre>}
+                {activeTab === 2 && <pre className='text-[#007AB5]'>{requestScript}</pre>}
+                {activeTab === 3 && <pre className='text-[#007AB5]'>{requestScript}</pre>}
+                {activeTab === 4 && <pre  className='text-[#007AB5]'>{requestScript}</pre>}
             </div>
         </div>
     );

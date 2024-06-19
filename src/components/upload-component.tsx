@@ -1,9 +1,10 @@
-import React, { ChangeEvent, useRef } from "react";
+import React, { ChangeEvent, useRef, useState } from "react";
 import Image from "next/image";
-
+import { uploadKycFile } from "@/services/kyc";
+import { notifyError } from "@/util/utils";
 
 interface UploadComponentProps {
-  onFileChange: (file: File, name: string) => void;
+  onFileUpload: (file: string, name: string) => void;
   buttonText?: string;
   supportedFormats?: string[];
   name: string;
@@ -11,28 +12,56 @@ interface UploadComponentProps {
 }
 
 const UploadComponent: React.FC<UploadComponentProps> = ({
-  onFileChange,
+  onFileUpload,
   buttonText = "Browse",
-  supportedFormats = ["IMAGE/JPEG", "IMAGE/PNG", "APPLICATION/PDF",],
+  supportedFormats = ["image/jpeg", "image/jpg", "image/png", "application/pdf"],
   name,
   text,
 }) => {
-  const fileInputRef = useRef(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
 
   const handleButtonClick = () => {
-    // fileInputRef?.current?.click();
+    fileInputRef.current?.click();
   };
 
-  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files && event.target.files[0];
     if (file) {
-      onFileChange(file, name);
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("folder", "kyc_documents");
+      const fileUrl = URL.createObjectURL(file);
+      setPreviewUrl(fileUrl);
+      setUploadedFile(file);
+
+      try {
+        const response = await uploadKycFile(formData);
+        onFileUpload(response.data.file, name);
+      } catch (error) {
+        notifyError((error as Error).message);
+        URL.revokeObjectURL(fileUrl);
+        setPreviewUrl(null);
+        setUploadedFile(null);
+      }
     }
   };
+
+  const handleDelete = () => {
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+    }
+    setPreviewUrl(null);
+    setUploadedFile(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
   return (
     <div className="upload-container mb-5">
-      <div className="flex w-full justify-center">
-      </div>
+      <div className="flex w-full justify-center"></div>
       <div className="flex w-full justify-between mt-5 p-2">
         <div className="flex">
           <Image
@@ -43,22 +72,57 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
             priority
           />
           <div className="ml-3">
-            <h6 className="uploadText text-sm openSansLight">{text}<span className="text-red-600">*</span></h6>
-            <p className="text-xs uploadP mt-1">JPG, PNG or PDF, file size no more than 10MB</p>
+            <h6 className="uploadText text-sm">
+              {text}
+              <span className="text-red-600">*</span>
+            </h6>
+            <p className="text-xs uploadP mt-1">
+              JPG, PNG or PDF, file size no more than 10MB
+            </p>
           </div>
         </div>
         <div>
-          <button onClick={handleButtonClick} className="uploadButton text-xs">SELECT FILE</button>
+          <button
+            onClick={handleButtonClick}
+            className="uploadButton text-xs"
+            type="button"
+          >
+            {buttonText.toUpperCase()}
+          </button>
           <input
             type="file"
             ref={fileInputRef}
-            style={{ display: 'none' }}
             name={name}
             onChange={handleFileChange}
-            accept={supportedFormats.map(format => `${format.toLowerCase()}`).join(', ')}
+            accept={supportedFormats.join(", ")}
+            className="hidden"
           />
-        </div>      
         </div>
+      </div>
+      {previewUrl && (
+        <div className="mt-4">
+          <div className="relative">
+            <Image
+              src={previewUrl}
+              alt={"Preview"}
+              width={100}
+              height={100}
+
+            />
+            <button
+              onClick={handleDelete}
+              className="absolute top-0 right-0 bg-red-500 rounded-full p-1"
+            >
+              <Image
+                src="/images/dashboard/collections/delete.svg"
+                alt="Delete"
+                width={10}
+                height={10}
+
+              />            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

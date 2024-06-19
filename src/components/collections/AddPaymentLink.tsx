@@ -1,3 +1,4 @@
+import { ChangeEvent } from "react";
 import Card from "@/components/Card";
 import FloatingLabelInput from "@/components/floating-input";
 import Button from "@/components/button";
@@ -5,14 +6,23 @@ import { useRouter } from "next/router";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { addPaymentLink } from "@/services/collections";
-import Notify from "@/util/notify";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import useClickEvent from "@/stores/useClickEvent";
+import { notifyError, notifySuccess } from "@/util/utils";
+import Loader from "../loader";
+import { getSubaccounts } from "@/services/transaction";
+import { PaymentLinkPayload } from "@/services/collections";
 
 interface AddPaymentLinkProps {
   createLink?: boolean;
   fetchPaymentLinks?: () => void;
   closeModal?: () => void;
+}
+
+interface PaymentLinkState {
+  businessType: string;
+  selectedSubAccount: string;
+  subAccounts: any[];
 }
 
 const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
@@ -22,6 +32,13 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
 }) => {
   const router = useRouter();
   const { selectedItem } = useClickEvent();
+
+  const [isLoading, setIsLoading] = useState(false);
+  const [state, setState] = useState<PaymentLinkState>({
+    businessType: "",
+    selectedSubAccount: "",
+    subAccounts: [],
+  });
 
   const formik = useFormik({
     initialValues: {
@@ -56,15 +73,21 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
   }, []);
 
   const createAndUpdatePaymentLink = async () => {
+    setIsLoading(true);
     let updateStatus;
     let id;
 
-    const payload = {
+    const payload: PaymentLinkPayload = {
       title: formik.values.title,
       amount: formik.values.amount,
       description: formik.values.description,
       redirect_url: formik.values.redirectUrl,
+      account_type: state.businessType,
     };
+
+    if (state.selectedSubAccount) {
+      payload["subaccount_id"] = state.selectedSubAccount;
+    }
     if (createLink) {
       updateStatus = false;
       id = "";
@@ -75,23 +98,45 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
     try {
       const response = await addPaymentLink(payload, updateStatus, id);
       // @ts-ignore
-      Notify.success(response.message);
+      notifySuccess(response.message);
       closeModal && closeModal();
 
       setTimeout(() => {
         createLink ? router.back() : fetchPaymentLinks && fetchPaymentLinks();
       }, 900);
-    } catch (error) {
+    } catch (error: any) {
       closeModal && closeModal();
-      Notify.error(
-        `Error ${createLink ? "creating" : "updating"} payment link`
-      );
+      notifyError(error.message);
+    } finally {
+      setIsLoading(false);
     }
   };
 
+  useEffect(() => {
+    if (state.businessType === "subaccount") {
+      fetchSubAccounts();
+    }
+  }, [state.businessType]);
+
+  const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
+    const { value } = e.target;
+    setState({ ...state, [e.target.name]: value });
+  };
+
+  const fetchSubAccounts = async () => {
+    const subAccounts = await getSubaccounts();
+    setState({ ...state, subAccounts });
+  };
+
+  const buttonText = createLink ? "Create payment link" : "Update Payment Link";
+
   return (
     <div className="flex justify-center">
-      <Card className={`mt-5 w-[648px] ${createLink && "!p-20"}`}>
+      <Card
+        className={`mt-5 w-[648px] border-[#e2dfdf] ${
+          !createLink ? "p-8" : "py-20 px-24"
+        }`}
+      >
         <form onSubmit={formik.handleSubmit}>
           <FloatingLabelInput
             label="Payment link name"
@@ -132,12 +177,41 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
             {...formik.getFieldProps("redirectUrl")}
           />
 
+          <select
+            className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+            onChange={handleChange}
+            name="businessType"
+            value={state.businessType}
+          >
+            <option value="Virtual account type">--Business type--</option>
+
+            <option value="main">Main</option>
+            <option value="subaccount">Sub-account</option>
+          </select>
+
+          {state.businessType === "subaccount" && (
+            <select
+              className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+              onChange={handleChange}
+              name="selectedSubAccount"
+              value={state.selectedSubAccount}
+            >
+              <option value="">--Select sub-account--</option>
+
+              {state.subAccounts.map((option: any) => (
+                <option key={option.id} value={option.id}>
+                  {option.merchant_name}
+                </option>
+              ))}
+            </select>
+          )}
+
           <div className="flex justify-center mt-5">
             <Button
-              text={createLink ? "Create payment link" : "Update Payment Link"}
+              text={isLoading ? <Loader /> : buttonText}
               className="w-[400px]"
               ariaLabel="Create payment link"
-              disabled={!formik.isValid}
+              disabled={!formik.isValid || isLoading}
               primary
             />
           </div>

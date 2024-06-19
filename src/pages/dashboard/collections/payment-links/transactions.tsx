@@ -10,6 +10,7 @@ import TableRow from "@/components/TableRow";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import useClickEvent from "@/stores/useClickEvent";
+import TableSkeleton from "@/components/TableSkeleton";
 
 interface AccountProps {
   transactions: any[];
@@ -42,7 +43,7 @@ const PaymentLinkTransactions = () => {
     charges: item.charges,
     date: item.created_at,
     status: item.status,
-  }))
+  }));
 
   const columns = [
     "s/n",
@@ -60,34 +61,44 @@ const PaymentLinkTransactions = () => {
       pageTitle="Payment Link Transactions"
       icon="/images/dashboard/logout.svg"
     >
-      <Image
-        src="/images/arrow-back.svg"
-        className="cursor-pointer"
-        width={36}
-        height={36}
-        onClick={() => router.back()}
-        alt="back icon"
-      />
       <div className="mt-5">
         {state.isLoading ? (
-          <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+          <TableSkeleton />
         ) : formattedData.length === 0 ? (
-          <EmptyState
-            title="No Transactions found"
-            subTitle="We couldn't find any transactions for this payment link"
-            image="/images/dashboard/collections/payment-links-empty.svg"
-          >
-            <Link href="/dashboard/collections/payment-links/create">
-              <Button
-                ariaLabel="Create Link"
-                text="Create Payment Link"
-                primary
-                medium
-              />
-            </Link>
-          </EmptyState>
+          <Fragment>
+            <Image
+              src="/images/arrow-back.svg"
+              className="cursor-pointer"
+              width={36}
+              height={36}
+              onClick={() => router.back()}
+              alt="back icon"
+            />
+            <EmptyState
+              title="No Transactions found"
+              subTitle="We couldn't find any transactions for this payment link"
+              image="/images/dashboard/collections/payment-links-empty.svg"
+            >
+              <Link href="/dashboard/collections/payment-links/create">
+                <Button
+                  ariaLabel="Create Link"
+                  text="Create Payment Link"
+                  primary
+                  medium
+                />
+              </Link>
+            </EmptyState>
+          </Fragment>
         ) : (
           <Fragment>
+            <Image
+              src="/images/arrow-back.svg"
+              className="cursor-pointer"
+              width={36}
+              height={36}
+              onClick={() => router.back()}
+              alt="back icon"
+            />
             <h2 className="text-xl font-semibold">
               Manage Payment Transactions
             </h2>
@@ -103,7 +114,7 @@ const PaymentLinkTransactions = () => {
                     id="searchInput"
                     name="searchInput"
                     placeholder="Search users by name, email or date"
-                    className="border-0 h-[40px] w-[392px] bg-[#F5F8FA] text-sm px-12 rounded-md"
+                    className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                   />
 
                   <Image

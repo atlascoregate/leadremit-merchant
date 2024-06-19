@@ -1,34 +1,24 @@
 import { create } from "zustand";
-import {
-  signIn,
-  signUp,
-  verifyOtp,
-  resendOtp,
-  newPassword,
-  forgotPassword,
-  forgotPasswordOtp,
-} from "@/services/authentication";
+import { signIn, signUp, verifyOtp, resendOtp, newPassword, forgotPassword, forgotPasswordOtp,logOut } from "@/services/authentication";
 import { persist } from "zustand/middleware";
-import Notify from "@/util/notify";
 import api from "@/util/api";
+import Cookies from "js-cookie";
 
-const accessGet = globalThis.localStorage?.getItem('auth')
-const accessGetParse = accessGet ? JSON?.parse(accessGet) : null
+const accessGet = globalThis.localStorage?.getItem('auth');
+const accessGetParse = accessGet ? JSON?.parse(accessGet) : null;
 const initialState = {
   accessToken: accessGetParse?.state?.accessToken || null,
   user: accessGetParse?.state?.user || null,
   signInLoading: false,
   signUpLoading: false,
-  verifyOtpLoading: false,
   resetPasswordOtpLoading:false,
-  resendOtpLoading: false,
   newPasswordLoading: false,
   forgotPasswordLoading: false,
   forgotPasswordOtpLoading: false,
-  
 };
 
 api.defaults.headers.common.Authorization = `Bearer ${initialState.accessToken}`;
+
 const useAuthentication = create(
   persist(
     (set, get) => ({
@@ -54,15 +44,16 @@ const useAuthentication = create(
         set((state) => ({
           ...state,
           verify_reference: data.verify_reference,
+          signInLoading: false,
         }));
         return { verify_reference: data.verify_reference, message };
       },
       verifyOtp: async (payload) => {
         set((state) => ({
           ...state,
-          verifyOtpLoading: true,
         }));
         const { data, message } = await verifyOtp(payload);
+        Cookies.set('accessToken', data.token);
         set((state) => ({
           ...state,
           user: data.user,
@@ -70,7 +61,8 @@ const useAuthentication = create(
         }));
         return {
           user: data.user,
-          accessToken: data.token, message
+          accessToken: data.token, 
+          message
         };
       },
       forgotPassword: async (payload) => {
@@ -111,7 +103,6 @@ const useAuthentication = create(
       resendOtp: async (payload) => {
         set((state) => ({
           ...state,
-          resendOtpLoading: true,
         }));
         const { data, message } = await resendOtp(payload);
         set((state) => ({
@@ -129,14 +120,12 @@ const useAuthentication = create(
     {
       name: "auth",
       whitelist: ["user", "accessToken"],
-      getStorage: () => localStorage,
     }
   )
 );
 
 useAuthentication.subscribe((state) => {
   api.defaults.headers.common.Authorization = `Bearer ${state.accessToken}`;
-  
 });
 
 export default useAuthentication;
