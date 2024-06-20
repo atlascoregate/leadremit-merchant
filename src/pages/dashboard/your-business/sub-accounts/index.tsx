@@ -156,7 +156,7 @@ const SubAccounts = () => {
       notifySuccess(response.message);
       setIsUpdateOpen(false);
       fetchSubAccountHistory();
-      resetForm(); 
+      resetForm();
     } catch (error) {
       setIsUpdateOpen(false);
       fetchSubAccountHistory();
@@ -273,6 +273,10 @@ const SubAccounts = () => {
         </EmptyState>
       ) : (
         <Fragment>
+          <h2 className="text-xl font-semibold">Manage Sub Account</h2>
+          <p className="text-sm pt-3 pb-5">
+            Manage sub accounts within your company
+          </p>
           <Card className="mt-10">
             <div className="flex justify-between pb-5">
               <div className="flex gap-3">

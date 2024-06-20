@@ -39,14 +39,13 @@ const Dashboard = () => {
   );
 
   const [showBalance, setShowBalance] = useState<boolean>(false);
+  
   const [rotation, setRotation] = useState(0);
-
   const handleRefresh = (e: React.MouseEvent<HTMLSpanElement> | undefined) => {
     e?.stopPropagation();
     setRotation(rotation + 360);
     fetchDashboardData();
   };
-
   const [state, setState] = useState<stateProps>({
     isLoading: true,
     available_balance: "",
@@ -104,7 +103,7 @@ const Dashboard = () => {
     selectedOption,
     handleChange,
   };
-  const labels = state.transactions.map((label: any) => label.month);
+  const labels = state?.transactions?.map((label: any) => label.month);
 
   return (
     <DashboardLayout pageTitle="Dashboard" icon="dashboard">
@@ -138,7 +137,6 @@ const Dashboard = () => {
               />
             </div>
           </div>
-
           <div className="grid grid-cols-3 gap-4">
             {state.isLoading ? (
               <Card className="flex flex-col justify-between h-[170px]">
@@ -154,7 +152,6 @@ const Dashboard = () => {
                     <Skeleton className="h-2.5" />
                   </span>
                 </div>
-
                 <div className="flex items-center justify-between flex-wrap">
                   <span className="block w-[120px] rounded-lg pb-1">
                     <Skeleton className="h-2.5" />
