@@ -10,9 +10,11 @@ const ApiKeysTab = () => {
   const getAPICredentialsDetails = async () => {
     try {
       const response = await getAPICredentials();
+      console.log(response,"response")
       setApiCredentials(response)
       notifySuccess(response.message)
     } catch (error) {
+      console.log(error,"error")
       notifyError((error as Error).message)
     }
   };

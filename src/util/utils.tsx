@@ -1,5 +1,5 @@
-import Notify from "./notify";
 import { toast } from "sonner";
+import Cookies from "js-cookie";
 
 export const capitalizeFirstLetter = (word: string) => {
   if (word?.length === 0) {
@@ -64,4 +64,14 @@ export const notifySuccess = (successMessage: string) => {
       border: "#E9F7EF",
     },
   });
+};
+
+export const removeCookies = (keysToRemove: any[]) => {
+  keysToRemove.forEach((key) => {
+    Cookies.remove(key);
+  });
+};
+
+export const getToken = () => {
+  return Cookies.get("accessToken");
 };
