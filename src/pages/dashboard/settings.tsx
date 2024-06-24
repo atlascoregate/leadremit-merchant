@@ -42,7 +42,7 @@ const Settings = () => {
 
   return (
     <Layout pageTitle="Settings" icon="settings">
-      <div className="px-32">
+      <div className="px-32 mt-16">
         <h2 className="text-3xl font-semibold">Settings</h2>
         <p className="font-normal pt-1">Manage your preferences</p>
 

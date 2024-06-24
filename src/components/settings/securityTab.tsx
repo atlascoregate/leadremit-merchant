@@ -29,7 +29,7 @@ const SecurityTab = () => {
         .email("Enter a valid email")
         .required("Email address is required!"),
       password: Yup.string().required("Password is required!"),
-      password_confirmation: Yup.string().required("Password is required!"),
+      password_confirmation: Yup.string().required("Password confirmation is required!"),
     }),
     validateOnMount: true,
     onSubmit: async (values) => {
@@ -55,61 +55,68 @@ const SecurityTab = () => {
       setIsLoading(false);
     }
   };
-  return <div>
-    <Card className="w-[477px] !rounded-xl">
-      <h6>Password</h6>
-      <p>We’ll send instruction to your email to change your password</p>
-      <Button
-        text="Change Password"
-        ariaLabel="Change Password Button"
-        onClick={openModal}
-        small
-        primary
-      />
-    </Card>
-    <Modal isOpen={isModalOpen} onClose={closeModal}>
-      <div className="mt-5">
-        <h6>Change Password</h6>
-        <p>We’ll send instruction to your email to change your password</p>
-        <form onSubmit={formik.handleSubmit} className="my-auto">
-          <FloatingLabelInput
-            label="Email Address"
-            id="email"
-            type="text"
-            htmlFor="email"
-            formik={formik}
-            {...formik.getFieldProps("email")}
-          />
-          <FloatingLabelInput
-            label="Password"
-            id="password"
-            type="password"
-            htmlFor="password"
-            formik={formik}
-            {...formik.getFieldProps("password")}
-          />
-          <FloatingLabelInput
-            label="New Password"
-            id="password_confirmation"
-            type="password"
-            htmlFor="password_confirmation"
-            formik={formik}
-            {...formik.getFieldProps("password_confirmation")}
-          />
-          <p className="forgot-font text-end cursor-pointer" onClick={() => router.push("/onboarding/forgot-password")}>Forgot Password?</p>
-          <div className="flex justify-center">
-            <Button
-              className="!w-4/5 mt-5"
-              text={isLoading ? <Loader /> : "Sign In"}
-              ariaLabel="Sign In Button"
-              disabled={isLoading}
-              primary
+
+  return (
+    <div>
+      <Card className="w-[477px] !rounded-xl p-6">
+        <h6 className="font-bold">Password</h6>
+        <p className="font-thin mt-3">We’ll send instruction to your email to change your password</p>
+        <div className="mt-5">  
+          <Button
+          text="Change Password"
+          ariaLabel="Change Password Button"
+          className="w-full"
+          onClick={openModal}
+          small
+          primary
+        />
+        </div>
+      </Card>
+      <Modal isOpen={isModalOpen} onClose={closeModal}>
+        <div className="p-6">
+          <h6 className="font-bold text-2xl">Change Password</h6>
+          <p className="mt-5 font-thin">Reduce your risk of exposure by changing your password.</p>
+          <form onSubmit={formik.handleSubmit} className="my-auto mt-10">
+            <FloatingLabelInput
+              label="Email Address"
+              id="email"
+              type="text"
+              htmlFor="email"
+              formik={formik}
+              {...formik.getFieldProps("email")}
             />
-          </div>
-        </form>
-      </div>
-    </Modal>
-  </div>;
+            <FloatingLabelInput
+              label="Password"
+              id="password"
+              type="password"
+              htmlFor="password"
+              formik={formik}
+              {...formik.getFieldProps("password")}
+            />
+            <FloatingLabelInput
+              label="New Password"
+              id="password_confirmation"
+              type="password"
+              htmlFor="password_confirmation"
+              formik={formik}
+              {...formik.getFieldProps("password_confirmation")}
+            />
+            <span className="font-thin">Tips: Using a passphrase of random words (like: S3nd c@sh dear) is secure and easy to remember</span>
+            <div className="flex justify-center mt-5">
+              <Button
+                className="w-full"
+                text={isLoading ? <Loader /> : "Change Password"}
+                ariaLabel="Change Password Button"
+                disabled={isLoading}
+                primary
+                type="submit"
+              />
+            </div>
+          </form>
+        </div>
+      </Modal>
+    </div>
+  );
 };
 
 export default SecurityTab;

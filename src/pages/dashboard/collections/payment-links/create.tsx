@@ -18,7 +18,6 @@ const CreatePaymentLink = () => {
         onClick={() => router.back()}
         alt="back icon"
       />
-
       <AddPaymentLink createLink />
     </Layout>
   );

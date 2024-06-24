@@ -36,8 +36,7 @@ export default function OnboardingSidebar() {
           priority
         />
       </div>
-      <p className="text-white p-font">
-     
+      <p className="text-white mt-5">
         The passage experienced a surge in popularity
         <br /> during the 1960s when Letraset used it on their <br />
         dry-transfer sheets, and again during the 90s as <br />
@@ -54,7 +53,7 @@ export default function OnboardingSidebar() {
           priority
         />
       </div>
-      <div className="pb-20 flex justify-end">
+      <div className="pb-20 flex justify-end mt-20">
         <Image
           src="/images/curve.svg"
           alt="curve-image"
