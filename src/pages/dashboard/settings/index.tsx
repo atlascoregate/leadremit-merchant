@@ -1,5 +1,5 @@
 import { ReactElement, useState } from "react";
-import Layout from "../../components/layout/dashboard-layout";
+import Layout from "@/components/layout/dashboard-layout"
 import ProfileTab from "@/components/settings/profileTab";
 import SecurityTab from "@/components/settings/securityTab";
 import ApiKeysTab from "@/components/settings/apiKeysTab";
@@ -61,7 +61,7 @@ const Settings = () => {
           ))}
         </div>
 
-        <div className="mt-5">
+        <div className="mt-7">
           {selectedTab}
         </div>
       </div>

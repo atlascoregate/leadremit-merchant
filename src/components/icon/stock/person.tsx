@@ -1,10 +1,10 @@
 import React from "react";
 
-const SVG = () => {
+const SVG:React.FC<{ size: string }> = ({ size }) => {
   return (
     <svg
-      width="32"
-      height="32"
+      width={size}
+      height={size}
       viewBox="0 0 32 32"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

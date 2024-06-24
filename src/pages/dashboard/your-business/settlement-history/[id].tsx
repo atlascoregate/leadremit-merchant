@@ -9,6 +9,7 @@ import Card from "@/components/Card";
 import { useRouter } from "next/router";
 import EmptyState from "@/components/EmptyState";
 import useSettlementHistory from "@/stores/useSettlementHistory";
+import useClickEvent from "@/stores/useClickEvent";
 import TableSkeleton from "@/components/TableSkeleton";
 
 const SettlementBreakdown = () => {
@@ -19,10 +20,10 @@ const SettlementBreakdown = () => {
   const {
     getSettlementBreakdown,
     settlementRefs,
-    handleClick,
     getSettlementBreakdownLoading,
-    selectedItem,
   } = useSettlementHistory();
+
+  const { handleClick } = useClickEvent();
 
   useEffect(() => {
     if (id) {
@@ -46,7 +47,7 @@ const SettlementBreakdown = () => {
   return (
     <Layout
       pageTitle="Settlement Breakdown"
-      icon="settlement-history"
+      icon="history"
     >
       {getSettlementBreakdownLoading ? (
         <TableSkeleton />

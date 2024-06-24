@@ -32,5 +32,12 @@ export const apiEndpoints = {
   },
   settings: {
     GET_API_CREDENTIALS: "/api-credentials",
+    GET_ROLES: "/merchant/roles",
+    GET_USERS: "/merchant/users",
+    ADD_USER: "/merchant/users/store",
+    GET_PERMISSIONS: "/utilities/permissions",
+    CHANGE_USER_STATUS: "/merchant/users/status",
+    GET_ROLE_PERMISSIONS: "/merchant/roles",
+    ADD_ROLE: "/merchant/roles/create"
   },
 };

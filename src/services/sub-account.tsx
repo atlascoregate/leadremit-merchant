@@ -1,6 +1,6 @@
 import api from "@/util/api";
 
-export async function getSubAccountHistory(filter: any) {
+export async function getSubAccountHistory(filter?: any) {
   try {
     const response = await api.get('/merchant/subaccounts', { params: filter });
     return response;

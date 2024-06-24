@@ -7,7 +7,12 @@ import Modal from "@/components/modal";
 import Dropdown from "@/components/Dropdown";
 import { paymentLinksAnalytics } from "@/util/constants";
 import Image from "next/image";
-import { numberWithCommas, copyToClipboard } from "@/util/utils";
+import {
+  numberWithCommas,
+  copyToClipboard,
+  notifyError,
+  notifySuccess,
+} from "@/util/utils";
 import { getPaymentLinks, disablePaymentLink } from "@/services/collections";
 import Button from "@/components/button";
 import Table from "@/components/table";
@@ -16,7 +21,6 @@ import EmptyState from "@/components/EmptyState";
 import Link from "next/link";
 import useClickEvent from "@/stores/useClickEvent";
 import { SharedStateContext } from "@/context/sharedState";
-import { notifyError, notifySuccess } from "@/util/utils";
 import TableSkeleton from "@/components/TableSkeleton";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
@@ -264,17 +268,15 @@ const PaymentLinks = () => {
                       <Link href={paymentLink} target="_blank">
                         Payment Link
                       </Link>
-                      {item?.link && (
-                        <span onClick={() => copyToClipboard(paymentLink)}>
-                          <Image
-                            src="/images/dashboard/copy.svg"
-                            className="cursor-pointer"
-                            alt="Copy Icon"
-                            width={24}
-                            height={24}
-                          />
-                        </span>
-                      )}
+                      <span onClick={() => copyToClipboard(paymentLink)}>
+                        <Image
+                          src="/images/dashboard/copy.svg"
+                          className="cursor-pointer"
+                          alt="Copy Icon"
+                          width={24}
+                          height={24}
+                        />
+                      </span>
                     </td>
                     <td className="text-sm px-5 py-6">{item.created_at}</td>
                     <td

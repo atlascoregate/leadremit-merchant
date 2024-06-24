@@ -121,7 +121,7 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
         <form onSubmit={formik.handleSubmit}>
           <label className="text-sm">Select bank</label>
           <select
-            className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+            className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
             onChange={handleChange}
           >
             <option value="Select Type">--Select bank--</option>

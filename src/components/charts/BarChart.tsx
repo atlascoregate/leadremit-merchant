@@ -27,6 +27,7 @@ interface Props {
   settlementBalance: string;
   isLoading: boolean;
   showBalance: boolean;
+  settlements: any[];
 }
 
 interface chartOptions {
@@ -63,41 +64,32 @@ export const options: chartOptions = {
   },
 };
 
-const labelsSettlement = [
-  "Sunday",
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-];
-
-const data = {
-  labels: labelsSettlement,
-  datasets: [
-    {
-      label: "Weekly Settlement History",
-      data: [36000, 26000, 45000, 30200, 54000, 22000, 68000],
-      backgroundColor: [
-        "#2B8A85",
-        "#F8C232",
-        "#F6941C",
-        "#F56422",
-        "#CC4C58",
-        "#5F4D98",
-        "#17578D",
-      ],
-      barThickness: 25
-    },
-  ],
-};
-
 const BarChart: React.FC<Props> = ({
   settlementBalance,
   isLoading,
   showBalance,
+  settlements,
 }) => {
+  const data = {
+    labels: settlements.map((data: any) => data.day),
+    datasets: [
+      {
+        label: "Weekly Settlement History",
+        data: settlements.map((data: any) => data.total_amount),
+        backgroundColor: [
+          "#2B8A85",
+          "#F8C232",
+          "#F6941C",
+          "#F56422",
+          "#CC4C58",
+          "#5F4D98",
+          "#17578D",
+        ],
+        barThickness: 25,
+      },
+    ],
+  };
+
   return (
     <div className="bg-white p-5 rounded-xl h-[480px]">
       {isLoading ? (
@@ -113,7 +105,7 @@ const BarChart: React.FC<Props> = ({
         </div>
       ) : (
         <Fragment>
-          <span className="block text-grey-400 text-base font-semibold">
+          <span className="block text-grey-400 text-base font-medium">
             Settlement Balance
           </span>
           <h1 className="font-semibold mt-2 text-xl text-grey-400">

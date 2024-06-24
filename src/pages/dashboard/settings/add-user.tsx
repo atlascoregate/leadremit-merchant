@@ -1,0 +1,189 @@
+import React, { useState, useEffect, ChangeEvent } from "react";
+import Button from "@/components/button";
+import Modal from "@/components/modal";
+import FloatingLabelInput from "@/components/floating-input";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import { notifyError, notifySuccess } from "@/util/utils";
+import Loader from "@/components/loader";
+import { addUser } from "@/services/settings";
+import { getRoles } from "@/services/settings";
+
+interface AddAccountProps {
+  isModalOpen: boolean;
+  closeModal: () => void;
+  fetchUsers: () => void;
+}
+
+interface StateProps {
+  isLoading: boolean;
+  roles: any[];
+  selectedRole: string;
+}
+
+const AddUser: React.FC<AddAccountProps> = ({
+  isModalOpen,
+  closeModal,
+  fetchUsers,
+}) => {
+  const formik = useFormik({
+    initialValues: {
+      fullName: "",
+      email: "",
+      password: "",
+      phone: "",
+    },
+    validationSchema: Yup.object().shape({
+      fullName: Yup.string().required("Full name is required!"),
+      email: Yup.string()
+        .email("Invalid email address")
+        .required("Email address is required!"),
+
+      password: Yup.string()
+        .required("Password is required!")
+        .matches(
+          /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/,
+          "Password must have at least: 1 upper case, 1 digit, 1 special character and minimum eight characters"
+        ),
+
+      phone: Yup.string()
+        .required("Phone number is required!")
+        .min(11, "Phone should contain 11 digits"),
+    }),
+
+    validateOnMount: true,
+
+    onSubmit: async () => {
+      createUser();
+    },
+  });
+
+  useEffect(() => {
+    fetchRoles();
+  }, []);
+
+  const fetchRoles = async () => {
+    try {
+      const roles = await getRoles();
+      setState({ ...state, roles, isLoading: false });
+    } catch (error) {}
+  };
+
+  const [state, setState] = useState<StateProps>({
+    isLoading: false,
+    roles: [],
+    selectedRole: "",
+  });
+
+  const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
+    const { value } = e.target;
+    setState({ ...state, selectedRole: value });
+  };
+
+  const createUser = async () => {
+    const { fullName, email, password, phone } = formik.values;
+    const payload = {
+      name: fullName,
+      email: email,
+      password: password,
+      phone: phone,
+      role: state.selectedRole,
+    };
+    try {
+      setState({ ...state, isLoading: true });
+      const response = await addUser(payload);
+      // @ts-ignore
+      notifySuccess("User created successfully");
+      closeModal();
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      setState({ ...state, isLoading: false });
+      closeModal();
+      fetchUsers();
+      resetState();
+    }
+  };
+
+  const resetState = () => {
+    setState({
+      ...state,
+      isLoading: false,
+      selectedRole: "",
+    });
+    formik.setValues({
+      fullName: "",
+      email: "",
+      password: "",
+      phone: "",
+    });
+  };
+
+  return (
+    <Modal isOpen={isModalOpen} onClose={closeModal}>
+      <div className="mt-5">
+        <form onSubmit={formik.handleSubmit}>
+          <FloatingLabelInput
+            label="Full name"
+            id="fullName"
+            type="text"
+            htmlFor="fullName"
+            formik={formik}
+            {...formik.getFieldProps("fullName")}
+          />
+
+          <FloatingLabelInput
+            label="Phone Number"
+            id="phone"
+            type="text"
+            htmlFor="phone"
+            formik={formik}
+            maxLength={11}
+            {...formik.getFieldProps("phone")}
+          />
+
+          <FloatingLabelInput
+            label="Email Address"
+            id="email"
+            type="text"
+            htmlFor="email"
+            formik={formik}
+            {...formik.getFieldProps("email")}
+          />
+
+          <FloatingLabelInput
+            label="Password"
+            id="password"
+            type="password"
+            htmlFor="password"
+            formik={formik}
+            {...formik.getFieldProps("password")}
+          />
+
+          <select
+            className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+            onChange={handleChange}
+          >
+            <option value="Select Type">--Select role--</option>
+
+            {state.roles.map((option: any) => (
+              <option key={option.id} value={option.id}>
+                {option.name}
+              </option>
+            ))}
+          </select>
+
+          <Button
+            className="openSansLight text-white mt-2 text-xs p-2 rounded"
+            text={state.isLoading ? <Loader /> : "Submit"}
+            ariaLabel="Submit"
+            disabled={!formik.isValid || state.isLoading}
+            primary
+          />
+        </form>
+      </div>
+    </Modal>
+  );
+};
+
+export default AddUser;
