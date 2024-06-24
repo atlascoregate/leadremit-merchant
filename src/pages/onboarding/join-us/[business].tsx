@@ -5,11 +5,10 @@ import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import * as Yup from "yup";
-import { notifyError } from "@/util/utils";
+import { capitalizeFirstLetter, notifyError } from "@/util/utils";
 import { useFormik } from "formik";
 import { useState } from "react";
 import FloatingLabelInput from "@/components/floating-input";
-import NoSSR from "@/components/noSSR";
 import Loader from "@/components/loader";
 import Modal from "@/components/modal";
 
@@ -21,6 +20,12 @@ const RegisterPage: React.FC = () => {
   const openSuccessModal = () => setIsSuccessModalOpen(true);
   const closeSuccessModal = () => setIsSuccessModalOpen(false);
   const { business } = router.query;
+
+  const capitalizedBusiness = typeof business === 'string' 
+    ? capitalizeFirstLetter(business) 
+    : (Array.isArray(business) && business.length > 0 
+      ? capitalizeFirstLetter(business[0]) 
+      : '');
 
   const formik = useFormik({
     initialValues: {
@@ -91,29 +96,30 @@ const RegisterPage: React.FC = () => {
         <Sidebar />
         <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10 h-screen overflow-scroll">
           <div className="flex w-full justify-between">
-            <div className="flex cursor-pointer" onClick={navigateBack}>
+            <div className="flex" onClick={navigateBack}>
               <Image
-                src="/images/arrow-back.svg"
-                className="cursor-pointer pb-10"
-                width={20}
-                height={20}
-                alt="back icon"
+                src="/images/black-back-arrow.svg"
+                className="cursor-pointer"
+                width={15}
+                height={5}
+                onClick={() => router.back()}
+                alt="Back Icon"
               />
-              <span className="ml-2 infoGrey openSansLight">Back</span>
+              <span className="ml-1 font-light">Back</span>
             </div>
             <Link href="/onboarding/sign-in">
-              <h6 className="interLight text-sm">
-                Already have an account?{" "}
-                <span className="span-font">Sign In</span>
+              <h6 className="font-light text-sm">
+                Already have an account?
+                <span className="font-bold ml-1 sarepayPrimary">Sign In</span>
               </h6>
             </Link>
           </div>
-          <form onSubmit={formik.handleSubmit} className="my-auto">
-            <h1 className="h1-font">Register Individual Account!</h1>
-            <p className="otp-e mt-1 mb-5">
+          <form onSubmit={formik.handleSubmit} className="mt-10">
+            <h1 className="text-2xl font-bold">Register {capitalizedBusiness} Account!</h1>
+            <p className="font-light mt-1 mb-5">
               For the purpose of industry regulation, your details are required.
             </p>
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid grid-cols-2 gap-5 mt-10">
               <FloatingLabelInput
                 label="Business Name"
                 id="business_name"
@@ -207,7 +213,7 @@ const RegisterPage: React.FC = () => {
               height={24}
               priority
             />
-            <span className="ml-3 interLight infoGrey text-xs">
+            <span className="ml-3  infoGrey text-xs">
               Your Info is safely secured
             </span>
           </div>

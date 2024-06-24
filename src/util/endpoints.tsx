@@ -32,5 +32,7 @@ export const apiEndpoints = {
   },
   settings: {
     GET_API_CREDENTIALS: "/api-credentials",
+    GENERATE_ACCESS_KEY: "/api-credentials/rotate-access-keys",
+    GENERATE_ENCRYPTION_KEY: "/api-credentials/rotate-encryption-keys",
   },
 };

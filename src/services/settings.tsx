@@ -11,3 +11,26 @@ export async function getAPICredentials() {
     throw error;
   }
 }
+
+export async function generateAccessKey() {
+  try {
+    const response = await api.post(
+      apiEndpoints.settings.GENERATE_ACCESS_KEY
+    );
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function generateEncrytionKey() {
+  try {
+    const response = await api.post(
+      apiEndpoints.settings.GENERATE_ENCRYPTION_KEY
+    );
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+

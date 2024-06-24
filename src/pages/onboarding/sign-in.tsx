@@ -64,15 +64,17 @@ const SignInPage: React.FC = () => {
       <NoSSR>
         <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-32 lg:py-10">
           <div className="flex w-full justify-end">
-            <h6 className="interLight text-sm">
-              Don&apos;t have an account?{" "}
-              <Link href="/onboarding/join-us" className="span-font">
+            <h6 className="font-thin text-sm">
+              Don&apos;t have an account?
+              <Link href="/onboarding/join-us" className="sarepayPrimary font-bold ml-1">
                 Sign Up
               </Link>
             </h6>
           </div>
-          <div className="my-40">
-            <form onSubmit={formik.handleSubmit} className="my-auto">
+          <div className="mt-48">
+            <h1 className="font-bold text-2xl">Sign In</h1>
+            <p className="font-light text-sm mt-2 mb-2">Kindly provide your login details</p>
+            <form onSubmit={formik.handleSubmit} className="mt-10">
               <FloatingLabelInput
                 label="Email Address"
                 id="email"
@@ -89,12 +91,9 @@ const SignInPage: React.FC = () => {
                 formik={formik}
                 {...formik.getFieldProps("password")}
               />
-
-              <p className="forgot-font text-end cursor-pointer" onClick={() => router.push("/onboarding/forgot-password")}>Forgot Password?</p>
-
-              <div className="flex justify-center">
+              <p className="text-sm font-bold text-end cursor-pointer" onClick={() => router.push("/onboarding/forgot-password")}>Forgot Password?</p>
+              <div className="flex justify-center mt-12">
                 <Button
-                  className="!w-4/5 mt-5"
                   text={isLoading ? <Loader /> : "Sign In"}
                   ariaLabel="Sign In Button"
                   disabled={isLoading}
@@ -110,7 +109,7 @@ const SignInPage: React.FC = () => {
                 height={24}
                 priority
               />
-              <span className="ml-3 interLight infoGrey text-xs">
+              <span className="ml-3 infoGrey text-xs">
                 Your Info is safely secured
               </span>
             </div>
