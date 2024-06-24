@@ -75,10 +75,30 @@ export async function getPermissionsByRoleId(id: string) {
   }
 }
 
-export async function addRole(payload: { name: string, permissions: any[] }) {
+export async function addRole(payload: { name: string; permissions: any[] }) {
   try {
     const response = await api.post(apiEndpoints.settings.ADD_ROLE, payload);
     return response;
+  } catch(error) {
+    throw error;
+  }
+}
+
+export async function generateAccessKey() {
+  try {
+    const response = await api.post(apiEndpoints.settings.GENERATE_ACCESS_KEY);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function generateEncrytionKey() {
+  try {
+    const response = await api.post(
+      apiEndpoints.settings.GENERATE_ENCRYPTION_KEY
+    );
+    return response.data;
   } catch (error) {
     throw error;
   }

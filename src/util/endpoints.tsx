@@ -38,6 +38,8 @@ export const apiEndpoints = {
     GET_PERMISSIONS: "/utilities/permissions",
     CHANGE_USER_STATUS: "/merchant/users/status",
     GET_ROLE_PERMISSIONS: "/merchant/roles",
-    ADD_ROLE: "/merchant/roles/create"
+    ADD_ROLE: "/merchant/roles/create",
+    GENERATE_ACCESS_KEY: "/api-credentials/rotate-access-keys",
+    GENERATE_ENCRYPTION_KEY: "/api-credentials/rotate-encryption-keys",
   },
 };

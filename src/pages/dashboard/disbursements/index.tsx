@@ -108,6 +108,11 @@ const DisbursementHistory = () => {
           </Fragment>
         ) : state.disbursementHistory?.length !== 0 ? (
           <Fragment>
+              <h2 className="text-xl font-semibold">Manage Disbursement History</h2>
+            <p className="text-sm pt-3 pb-5">
+              Manage disbursement accounts within your company
+            </p>
+
             <Card className="mt-10">
               <div className="flex justify-between pb-5">
                 <div className="relative">

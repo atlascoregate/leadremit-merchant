@@ -84,7 +84,7 @@ const Sidebar = () => {
                 <Image
                   src="/images/sarepay-logo.svg"
                   alt="SarePayLogo"
-                  className="mt-3"
+                  className="mt-6"
                   width={120}
                   height={120}
                   priority
@@ -92,7 +92,7 @@ const Sidebar = () => {
               </Link>
             </li>
 
-            <li className="mt-9">
+            <li className="mt-20">
               <div>
                 {state.activeSidebar !== sidebarLinks && (
                   <>

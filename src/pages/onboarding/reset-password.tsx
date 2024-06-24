@@ -92,7 +92,7 @@ const ResetPasswordPage: React.FC = () => {
             height={24}
             priority
           />
-          <span className="ml-3 interLight infoGrey text-xs">Your Info is safely secured</span>
+          <span className="ml-3  infoGrey text-xs">Your Info is safely secured</span>
         </div>
       </div>
     </div>

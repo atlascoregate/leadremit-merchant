@@ -8,14 +8,17 @@ import { MultiStepAnimation } from "@/animations";
 import { motion } from "framer-motion";
 import NoSSR from "@/components/noSSR";
 import Button from "@/components/button";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Loader from "@/components/loader";
+import CountdownTimer from "@/components/countdown-timer";
 
 const OtpPage = () => {
   const router = useRouter();
   const [otp, setOtp] = useState("");
   const [resendOtpLoading, setResendOtpLoading] = useState(false);
   const [verifyOtpLoading, setVerifyOtpLoading] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(true);
+  const [countdown, setCountdown] = useState(60); 
   const { source } = router.query;
   const { verifyOtp, resendOtp, forgotPasswordOtp, verify_reference } = useAuthentication();
   const userEmail = typeof window !== "undefined" ? localStorage?.getItem("user-email") : "";
@@ -25,7 +28,9 @@ const OtpPage = () => {
     try {
       const response = await resendOtp(verify_reference);
       notifySuccess(response.message);
-      setResendOtpLoading(false)
+      setCountdown(30);
+      setIsDisabled(true);
+      setResendOtpLoading(false);
     } catch (error) {
       notifyError((error as Error).message);
       setResendOtpLoading(false)
@@ -59,29 +64,40 @@ const OtpPage = () => {
     }
   };
 
+  useEffect(() => {
+    if (countdown > 0) {
+      const timer = setTimeout(() => {
+        setCountdown(countdown - 1);
+      }, 1000);
+      return () => clearTimeout(timer);
+    } else {
+      setIsDisabled(false);
+    }
+  }, [countdown]);
+
   return (
     <NoSSR>
       <div className="flex w-full">
         <Sidebar />
         <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
           <div className="flex w-full justify-end">
-            <h6 className="interLight text-sm">
-              Already have an account?{" "}
-              <Link href="/onboarding/sign-in" className="span-font">
+            <h6 className="font-thin text-sm">
+              Already have an account?
+              <Link href="/onboarding/sign-in" className="ml-1 sarepayPrimary font-bold">
                 Sign In
               </Link>
             </h6>
           </div>
           <motion.div
-            className="mt-40"
+            className="mt-52"
             variants={MultiStepAnimation}
             initial="hidden"
             animate="visible"
           >
-            <h1 className="h1-font">OTP Verification</h1>
-            <p className="otp-e mt-1 mb-2">
+            <h1 className="font-bold text-2xl">OTP Verification</h1>
+            <p className="font-light text-sm mt-2 mb-2">
               We sent you a one time password to this email address</p>
-            <h6 className="otp-email mb-8">({userEmail})</h6>
+            <h6 className="font-bold mb-8">({userEmail})</h6>
             <PinInput
               length={8}
               initialValue=""
@@ -111,14 +127,17 @@ const OtpPage = () => {
                 primary
               />
             </div>
-            <div className="mt-5">
-              <p
-                className="text-center timer-font font-semibold mt-5 cursor-pointer">
+            <div>
+              {isDisabled ? <CountdownTimer initialSeconds={60} /> : <p className="text-center font-bold mt-5">Resend OTP</p>
+              }              <p
+                className="text-center font-thin cursor-pointer mt-5">
                 Didn&apos;t receive an OTP? &nbsp;
-                <span className={`timer-font-span ${resendOtpLoading ? 'inactive cursor-not-allowed' : 'cursor-pointer'}`} onClick={!resendOtpLoading ? resendOtpSubmit : undefined}>
-                  RE-SEND
+                <span
+                  className={`font-bold ${isDisabled ? 'cursor-not-allowed opacity-50' : 'sarepayPrimary'}`}
+                  onClick={isDisabled ? (e) => e.preventDefault() : resendOtpSubmit}
+                >
+                  {isDisabled ? `RE-SEND` : 'RE-SEND'}
                 </span>
-
               </p>
             </div>
           </motion.div>
