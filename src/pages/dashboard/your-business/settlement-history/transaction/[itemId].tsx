@@ -8,7 +8,7 @@ import { getSettlementTransactions } from "@/services/transaction";
 import { useRouter } from "next/router";
 import EmptyState from "@/components/EmptyState";
 import TransactionDetails from "@/components/transactionDetails";
-import useSettlementHistory from "@/stores/useSettlementHistory";
+import useClickEvent from "@/stores/useClickEvent";
 import TableSkeleton from "@/components/TableSkeleton";
 
 interface SettlementTransactionProps {
@@ -20,7 +20,7 @@ interface SettlementTransactionProps {
 
 const SettlementTransaction = () => {
   const router = useRouter();
-  const { selectedItem } = useSettlementHistory();
+  const { selectedItem, rehydrated } = useClickEvent();
 
   const [state, setState] = useState<SettlementTransactionProps>({
     transactions: [],
@@ -31,14 +31,16 @@ const SettlementTransaction = () => {
 
   useEffect(() => {
     fetchSettlementTransactions();
-  }, []);
+  }, [rehydrated, selectedItem]);
 
   const fetchSettlementTransactions = async () => {
-    const transactions = await getSettlementTransactions(
-      selectedItem.settlement_id,
-      selectedItem.id
-    );
-    setState({ ...state, transactions, isLoading: false });
+    if (rehydrated) {
+      const transactions = await getSettlementTransactions(
+        selectedItem?.settlement_id,
+        selectedItem?.id
+      );
+      setState({ ...state, transactions, isLoading: false });
+    }
   };
 
   const handleClick = (item: any) => {

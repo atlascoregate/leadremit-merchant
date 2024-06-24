@@ -12,9 +12,11 @@ import TransactionDetails from "@/components/transactionDetails";
 import Filter from "@/components/Filter";
 import useClickEvent from "@/stores/useClickEvent";
 import useFilter from "@/stores/useFilter";
+import useAuthentication from "@/stores/useAuthentication";
 import TableSkeleton from "@/components/TableSkeleton";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { copyToClipboard } from "@/util/utils";
 
 interface AccountProps {
   collectionHistory: any[];
@@ -24,6 +26,7 @@ interface AccountProps {
 
 const CollectionHistory = () => {
   const { selectedItem, handleClick } = useClickEvent();
+  const { user } = useAuthentication();
 
   const {
     filterCollectionHistory,
@@ -79,10 +82,7 @@ const CollectionHistory = () => {
   ];
 
   return (
-    <Layout
-      pageTitle="Collections History"
-      icon="collection-history"
-    >
+    <Layout pageTitle="Collections History" icon="collection-history">
       {state.showCollections ? (
         <TransactionDetails
           selectedItem={selectedItem}
@@ -104,11 +104,11 @@ const CollectionHistory = () => {
                 <div className="flex justify-between mt-16">
                   <span className="block pb-1 w-[120px] rounded-lg">
                     <Skeleton className="h-2.5" />
-                    <Skeleton className="h-2.5" />
+                    <Skeleton className="h-2.5" width={80} />
                   </span>
                   <span className="block pb-1 w-[120px] rounded-lg">
                     <Skeleton className="h-2.5" />
-                    <Skeleton className="h-2.5" />
+                    <Skeleton className="h-2.5" width={80} />
                   </span>
                 </div>
               </Card>
@@ -118,23 +118,41 @@ const CollectionHistory = () => {
           ) : state.collectionHistory.length !== 0 ? (
             <Fragment>
               <Card className="w-[477px] !rounded-xl">
-                <span className="font-bold text-sm uppercase">
-                  Bank: Access Bank
+                <span className="font-semibold text-sm uppercase">Bank:</span>
+                &nbsp;
+                <span className="font-normal text-sm uppercase">
+                  {user?.account_details?.bank_name}
                 </span>
-
                 <div className="flex justify-between mt-16">
                   <ul>
-                    <li className="uppercase text-xs font-bold leading-8">
+                    <li className="uppercase text-xs font-semibold leading-8">
                       account name:
                     </li>
-                    <li className="font-normal">Arinze Ihemedu</li>
+                    <li className="font-normal text-sm">
+                      {user?.account_details?.account_name}
+                    </li>
                   </ul>
 
                   <ul>
-                    <li className="uppercase text-xs font-bold leading-8">
+                    <li className="uppercase text-xs font-semibold leading-8">
                       account number:
                     </li>
-                    <li className="font-normal">1228669894</li>
+                    <li className="font-normal text-sm flex items-center gap-2">
+                      {user?.account_details?.account_number}
+                      <span
+                        onClick={() =>
+                          copyToClipboard(user?.account_details?.account_number)
+                        }
+                      >
+                        <Image
+                          src="/images/dashboard/copy.svg"
+                          className="cursor-pointer"
+                          alt="Copy Icon"
+                          width={24}
+                          height={24}
+                        />
+                      </span>
+                    </li>
                   </ul>
                 </div>
               </Card>

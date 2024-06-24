@@ -19,6 +19,7 @@ interface stateProps {
   total_disbursements: string;
   total_collections: string;
   transactions: any[];
+  settlements: any[];
 }
 
 const options = [
@@ -55,6 +56,7 @@ const Dashboard = () => {
     total_disbursements: "",
     total_collections: "",
     transactions: [],
+    settlements: [],
   });
 
   const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
@@ -75,7 +77,7 @@ const Dashboard = () => {
       ...prevState,
       isLoading: false,
     }));
-    const { balances, transactions } = response;
+    const { balances, transactions, settlements } = response;
 
     const {
       available_balance,
@@ -92,6 +94,7 @@ const Dashboard = () => {
       locked_balance,
       settlement_balance,
       transactions,
+      settlements,
       total_disbursements,
       total_collections,
     }));
@@ -111,7 +114,7 @@ const Dashboard = () => {
         <div>
           <div className="grid grid-cols-4 items-center gap-44 mb-2">
             <div className="flex items-center gap-3">
-              <span className="interRegular col-span-2">My Balances</span>
+              <span className="col-span-2">My Balances</span>
               <div>
                 <Image
                   src={
@@ -178,7 +181,7 @@ const Dashboard = () => {
                   </div>
 
                   <div>
-                    <h1 className="font-medium interRegular mt-2 text-xl">
+                    <h1 className="font-medium mt-2 text-xl">
                       {showBalance ? state.available_balance : "********"}
                     </h1>
                   </div>
@@ -260,6 +263,7 @@ const Dashboard = () => {
           <div className="col-span-4 md:col-span-2">
             <BarChart
               settlementBalance={state.settlement_balance}
+              settlements={state.settlements}
               isLoading={state.isLoading}
               showBalance={showBalance}
             />

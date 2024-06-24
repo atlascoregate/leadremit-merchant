@@ -53,7 +53,7 @@ const LineChart = ({
       ) : (
         <Fragment>
           <div className="flex justify-between">
-            <span className="block text-base font-semibold text-grey-400">
+            <span className="block text-base font-medium text-grey-400">
               Disbursements and Collections
             </span>
 

@@ -1,10 +1,73 @@
 import api from "@/util/api";
 import { apiEndpoints } from "@/util/endpoints";
 
+interface AddUser {
+  name: string;
+  email: string;
+  phone: string;
+  role: string;
+}
+
 export async function getAPICredentials() {
   try {
+    const response = await api.get(apiEndpoints.settings.GET_API_CREDENTIALS);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function getUsers() {
+  try {
+    const response = await api.get(apiEndpoints.settings.GET_USERS);
+    return response.data.users;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function addUser(payload: AddUser) {
+  try {
+    const response = await api.post(apiEndpoints.settings.ADD_USER, payload);
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function getRoles() {
+  try {
+    const response = await api.get(apiEndpoints.settings.GET_ROLES);
+    return response.data[0].roles;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function getPermissions() {
+  try {
+    const response = await api.get(apiEndpoints.settings.GET_PERMISSIONS);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function changeUserStatus(id: string) {
+  try {
     const response = await api.get(
-      apiEndpoints.settings.GET_API_CREDENTIALS
+      `${apiEndpoints.settings.CHANGE_USER_STATUS}/${id}`
+    );
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function getPermissionsByRoleId(id: string) {
+  try {
+    const response = await api.get(
+      `${apiEndpoints.settings.GET_ROLE_PERMISSIONS}/${id}`
     );
     return response.data;
   } catch (error) {
@@ -12,11 +75,18 @@ export async function getAPICredentials() {
   }
 }
 
+export async function addRole(payload: { name: string; permissions: any[] }) {
+  try {
+    const response = await api.post(apiEndpoints.settings.ADD_ROLE, payload);
+    return response;
+  } catch(error) {
+    throw error;
+  }
+}
+
 export async function generateAccessKey() {
   try {
-    const response = await api.post(
-      apiEndpoints.settings.GENERATE_ACCESS_KEY
-    );
+    const response = await api.post(apiEndpoints.settings.GENERATE_ACCESS_KEY);
     return response.data;
   } catch (error) {
     throw error;
@@ -33,4 +103,3 @@ export async function generateEncrytionKey() {
     throw error;
   }
 }
-

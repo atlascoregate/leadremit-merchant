@@ -17,7 +17,7 @@ interface VirtualAccountTransactionProps {
 
 const VirtualAccountTransaction = () => {
   const router = useRouter();
-  const { selectedItem } = useClickEvent();
+  const { selectedItem, rehydrated } = useClickEvent();
 
   const [state, setState] = useState<VirtualAccountTransactionProps>({
     transactions: [],
@@ -26,20 +26,19 @@ const VirtualAccountTransaction = () => {
 
   useEffect(() => {
     fetchVirtualAccountTransactions();
-  }, []);
+  }, [rehydrated, selectedItem]);
 
   const fetchVirtualAccountTransactions = async () => {
-    const transactions = await getVirtualAccountTransactions(selectedItem.id);
-    setState({ ...state, transactions, isLoading: false });
+    if (rehydrated) {
+      const transactions = await getVirtualAccountTransactions(selectedItem.id);
+      setState({ ...state, transactions, isLoading: false });
+    }
   };
 
   const columns = ["s/n", "amount", "net amount", "charge", "sender"];
 
   return (
-    <Layout
-      pageTitle="Virtual Account Transactions"
-      icon="virtual-accounts"
-    >
+    <Layout pageTitle="Virtual Account Transactions" icon="virtual-accounts">
       <div className="pt-5">
         {state.isLoading ? (
           <TableSkeleton />
