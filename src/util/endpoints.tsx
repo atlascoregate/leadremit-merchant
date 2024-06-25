@@ -1,4 +1,7 @@
 export const apiEndpoints = {
+  user: {
+    GET_BANK_DETAILS: "/merchant/settlements/accounts/default-account",
+  },
   transaction: {
     GET_BALANCE: "/merchant/dashboard/balance",
     GET_TRANSACTIONS: "/merchant/dashboard/transactions",

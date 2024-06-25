@@ -5,32 +5,32 @@ export const sidebarLinks = [
     title: "Dashboard",
   },
   {
-    href: "/dashboard/your-business/kyc-verification",
+    href: "/your-business/kyc-verification",
     icon: "business",
     title: "Your Business",
   },
   {
-    href: "/dashboard/disbursements",
+    href: "/disbursements",
     icon: "disbursement",
     title: "Disbursement",
   },
   {
-    href: "/dashboard/collections",
+    href: "/collections",
     icon: "collections",
     title: "Collections",
   },
   {
-    href: "/dashboard/ecommerce",
+    href: "/ecommerce",
     icon: "ecommerce",
     title: "E-commerce",
   },
   {
-    href: "/dashboard/loan",
+    href: "/loan",
     icon: "loans",
     title: "Loans",
   },
   {
-    href: "/dashboard/settings",
+    href: "/settings",
     icon: "settings",
     title: "Settings",
   },
@@ -38,27 +38,27 @@ export const sidebarLinks = [
 
 export const yourBusiness = [
   {
-    href: "/dashboard/your-business/kyc-verification",
+    href: "/your-business/kyc-verification",
     icon: "kyc",
     title: "Kyc Verification",
   },
   {
-    href: "/dashboard/your-business/webhook",
+    href: "/your-business/webhook",
     icon: "webhook",
     title: "Webhook",
   },
   {
-    href: "/dashboard/your-business/sub-accounts",
+    href: "/your-business/sub-accounts",
     icon: "sub-accounts",
     title: "Sub Accounts",
   },
   {
-    href: "/dashboard/your-business/settlement-accounts",
+    href: "/your-business/settlement-accounts",
     icon: "settlement-accounts",
     title: "Settlement Accounts",
   },
   {
-    href: "/dashboard/your-business/settlement-history",
+    href: "/your-business/settlement-history",
     icon: "history",
     title: "Settlement History",
   },
@@ -66,12 +66,12 @@ export const yourBusiness = [
 
 export const disbursement = [
   {
-    href: "/dashboard/disbursements",
+    href: "/disbursements",
     icon: "disbursement-history",
     title: "Disbursement History",
   },
   {
-    href: "/dashboard/disbursements/disburse",
+    href: "/disbursements/disburse",
     icon: "disbursement",
     title: "Disbursement",
   },
@@ -79,27 +79,27 @@ export const disbursement = [
 
 export const collections = [
   {
-    href: "/dashboard/collections",
+    href: "/collections",
     icon: "collection-history",
     title: "Collection History",
   },
   {
-    href: "/dashboard/collections/virtual-accounts",
+    href: "/collections/virtual-accounts",
     icon: "virtual-accounts",
     title: "Virtual Accounts",
   },
   {
-    href: "/dashboard/collections/payment-links",
+    href: "/collections/payment-links",
     icon: "link",
     title: "Payment Links",
   },
   {
-    href: "/dashboard/collections/invoice",
+    href: "/collections/invoice",
     icon: "invoice",
     title: "Invoice",
   },
   {
-    href: "/dashboard/collections/payment-mandate",
+    href: "/collections/payment-mandate",
     icon: "payment-mandate",
     title: "Payment Mandate",
   },

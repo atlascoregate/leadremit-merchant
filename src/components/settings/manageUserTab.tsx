@@ -4,7 +4,7 @@ import Link from "next/link";
 const ManageUserTab = () => {
   return (
     <div className="flex items-center gap-5">
-      <Link href="/dashboard/settings/manage-users">
+      <Link href="/settings/manage-users">
         <Card className="cursor-pointer">
           <div className="flex items-center gap-5">
             <Icon name="user" size="32" />
@@ -18,7 +18,7 @@ const ManageUserTab = () => {
         </Card>
       </Link>
 
-      <Link href="/dashboard/settings/manage-roles">
+      <Link href="/settings/manage-roles">
         <Card className="cursor-pointer">
           <div className="flex items-center gap-5">
             <Icon name="person" />

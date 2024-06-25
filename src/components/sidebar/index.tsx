@@ -7,8 +7,7 @@ import Icon from "../icon";
 import { useRouter } from "next/router";
 import { yourBusiness, disbursement, collections } from "@/constants";
 import { useState } from "react";
-import { notifyError, notifySuccess } from "@/util/utils";
-import Cookies from "js-cookie";
+import { handleLogOut } from "@/util/utils";
 
 interface StateProps {
   activeSidebar: any[];
@@ -22,22 +21,9 @@ const Sidebar = () => {
   });
   const router = useRouter();
 
-  const handleLogOut = async () => {
-    try {
-      Cookies.remove("accessToken");
-      localStorage.clear();
-      notifySuccess("Logged Out");
-      router.push({
-        pathname: "/onboarding/sign-in",
-      });
-    } catch (error) {
-      notifyError("Log Out Failed");
-    }
-  };
-
   const renderSidebarMenu = () => {
     switch (true) {
-      case router.pathname.includes("/dashboard/your-business"):
+      case router.pathname.includes("/your-business"):
         setState({
           ...state,
           activeSidebar: yourBusiness,
@@ -45,7 +31,7 @@ const Sidebar = () => {
         });
         break;
 
-      case router.pathname.includes("/dashboard/disbursements"):
+      case router.pathname.includes("/disbursements"):
         setState({
           ...state,
           activeSidebar: disbursement,
@@ -53,7 +39,7 @@ const Sidebar = () => {
         });
         break;
 
-      case router.pathname.includes("/dashboard/collections"):
+      case router.pathname.includes("/collections"):
         setState({
           ...state,
           activeSidebar: collections,

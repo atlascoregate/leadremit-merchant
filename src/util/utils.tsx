@@ -52,3 +52,14 @@ export const removeCookies = (keysToRemove: any[]) => {
 export const getToken = () => {
   return Cookies.get("accessToken");
 };
+
+export const handleLogOut = async () => {
+  try {
+    Cookies.remove("accessToken");
+    localStorage.clear();
+    notifySuccess("Logged Out");
+    window.location.href = "/onboarding/sign-in";
+  } catch (error) {
+    notifyError("Log Out Failed");
+  }
+};

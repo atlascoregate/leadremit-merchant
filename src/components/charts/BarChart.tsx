@@ -71,11 +71,11 @@ const BarChart: React.FC<Props> = ({
   settlements,
 }) => {
   const data = {
-    labels: settlements.map((data: any) => data.day),
+    labels: settlements?.map((data: any) => data.day),
     datasets: [
       {
         label: "Weekly Settlement History",
-        data: settlements.map((data: any) => data.total_amount),
+        data: settlements?.map((data: any) => data.total_amount),
         backgroundColor: [
           "#2B8A85",
           "#F8C232",
@@ -116,7 +116,7 @@ const BarChart: React.FC<Props> = ({
             <Bar options={options} data={data} />
           </div>
 
-          <Link href="/dashboard/your-business/settlement-history">
+          <Link href="/your-business/settlement-history">
             <Button
               text="See all settlements"
               ariaLabel="Settlements button"

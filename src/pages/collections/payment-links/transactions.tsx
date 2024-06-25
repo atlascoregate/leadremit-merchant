@@ -1,0 +1,151 @@
+import React, { useState, useEffect, Fragment } from "react";
+import Layout from "@/components/layout";
+import Table from "@/components/table";
+import Image from "next/image";
+import Button from "@/components/button";
+import Card from "@/components/Card";
+import { getPaymentLinks } from "@/services/collections";
+import EmptyState from "@/components/EmptyState";
+import TableRow from "@/components/TableRow";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import useClickEvent from "@/stores/useClickEvent";
+import TableSkeleton from "@/components/TableSkeleton";
+
+interface AccountProps {
+  transactions: any[];
+  isLoading: boolean;
+}
+
+const PaymentLinkTransactions = () => {
+  const { selectedItem } = useClickEvent();
+  const router = useRouter();
+
+  const [state, setState] = useState<AccountProps>({
+    transactions: [],
+    isLoading: true,
+  });
+
+  useEffect(() => {
+    fetchPaymentLinkTransactions();
+  }, []);
+
+  const fetchPaymentLinkTransactions = async () => {
+    const transactions = await getPaymentLinks(true, selectedItem.id);
+    setState({ ...state, transactions, isLoading: false });
+  };
+
+  const formattedData = state.transactions.map((item: any) => ({
+    reference: item.reference,
+    trx_id: item.singlecharge_id,
+    sender: item.sender,
+    amount: item.amount,
+    charges: item.charges,
+    date: item.created_at,
+    status: item.status,
+  }));
+
+  const columns = [
+    "s/n",
+    "reference",
+    "trx id",
+    "from",
+    "amount",
+    "charges",
+    "created at",
+    "status",
+  ];
+
+  return (
+    <Layout
+      pageTitle="Payment Link Transactions"
+      icon="/images/dashboard/logout.svg"
+    >
+      <div className="mt-5">
+        {state.isLoading ? (
+          <TableSkeleton />
+        ) : formattedData.length === 0 ? (
+          <Fragment>
+            <Image
+              src="/images/arrow-back.svg"
+              className="cursor-pointer"
+              width={36}
+              height={36}
+              onClick={() => router.back()}
+              alt="back icon"
+            />
+            <EmptyState
+              title="No Transactions found"
+              subTitle="We couldn't find any transactions for this payment link"
+              image="/images/dashboard/collections/payment-links-empty.svg"
+            >
+              <Link href="/dashboard/collections/payment-links/create">
+                <Button
+                  ariaLabel="Create Link"
+                  text="Create Payment Link"
+                  primary
+                  medium
+                />
+              </Link>
+            </EmptyState>
+          </Fragment>
+        ) : (
+          <Fragment>
+            <Image
+              src="/images/arrow-back.svg"
+              className="cursor-pointer"
+              width={36}
+              height={36}
+              onClick={() => router.back()}
+              alt="back icon"
+            />
+            <h2 className="text-xl font-semibold">
+              Manage Payment Transactions
+            </h2>
+            <p className="text-sm pt-3 pb-5">
+              Manage payment transactions within your company{" "}
+            </p>
+
+            <Card>
+              <div className="flex justify-between pb-5">
+                <div className="relative">
+                  <input
+                    type="text"
+                    id="searchInput"
+                    name="searchInput"
+                    placeholder="Search users by name, email or date"
+                    className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
+                  />
+
+                  <Image
+                    src="/images/search.svg"
+                    width={20}
+                    height={20}
+                    alt="Search Icon"
+                    className="absolute top-[10px] left-3"
+                  />
+                </div>
+
+                <Link href="/dashboard/collections/payment-links/create">
+                  <Button
+                    ariaLabel="Create Link"
+                    text="Create Payment Link"
+                    primary
+                    medium
+                  />
+                </Link>
+              </div>
+              <Table columns={columns} className="mt-7">
+                {formattedData.map((item: any, index: number) => (
+                  <TableRow key={index} item={item} numbering={index} />
+                ))}
+              </Table>
+            </Card>
+          </Fragment>
+        )}
+      </div>
+    </Layout>
+  );
+};
+
+export default PaymentLinkTransactions;
