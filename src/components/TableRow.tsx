@@ -47,7 +47,7 @@ const TableRow: React.FC<TableProps> = ({ numbering, item, hasAction }) => {
           onClick={() => {
             handleClick(item);
             router.push(
-              `/dashboard/your-business/settlement-history/${item.id}`
+              `/your-business/settlement-history/${item.id}`
             );
           }}
         >
