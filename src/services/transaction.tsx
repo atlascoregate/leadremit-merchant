@@ -26,11 +26,16 @@ export const handleDashboardData = async () => {
   const results = await Promise.allSettled([
     getWalletBalances(),
     populateCharts(),
+    populateSettlementCharts(),
   ]);
 
   const balances = results[0].status === "fulfilled" ? results[0].value : null;
+
   const transactions =
     results[1].status === "fulfilled" ? results[1].value : null;
+
+  const settlements =
+    results[2].status === "fulfilled" ? results[2].value : null;
 
   if (results[0].status === "rejected") {
     notifyError(results[0].reason);
@@ -38,10 +43,14 @@ export const handleDashboardData = async () => {
   if (results[1].status === "rejected") {
     notifyError(results[1].reason);
   }
+  if (results[2].status === "rejected") {
+    notifyError(results[2].reason);
+  }
 
   return {
     balances,
     transactions,
+    settlements,
   };
 };
 
@@ -106,11 +115,11 @@ export async function getSettlementTransactions(
   }
 }
 
-export async function getSubaccounts() {
+export async function populateSettlementCharts() {
   try {
-    const response = await api.get(apiEndpoints.transaction.GET_SUB_ACCOUNTS);
-    return response.data.subaccounts;
-  } catch (error) {
-    throw error;
-  }
+    const response = await api.get(
+      apiEndpoints.transaction.POPULATE_SETTLEMENT_CHARTS
+    );
+    return response.data.settlements;
+  } catch (error) {}
 }

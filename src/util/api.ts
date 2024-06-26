@@ -1,11 +1,10 @@
 import Axios from "axios";
 import useNetworkLoaderStore from "@/stores/useNetworkLoaderStore";
 import { CustomHttpError } from "./errors/CustomHttpError";
-import logout from "@/util/logout";
 import env from "@/config/env";
+import { handleLogOut } from "./utils";
 
 const { baseUrl } = env;
-
 
 const api = Axios.create({
   baseURL: baseUrl,
@@ -56,6 +55,9 @@ api.interceptors.response.use(
   },
   function (err) {
     hideLoadingBar();
+    if (err.response && err.response.status === 401) {
+      handleLogOut();
+    }
     if (!err.response) {
       return Promise.reject(
         new CustomHttpError(

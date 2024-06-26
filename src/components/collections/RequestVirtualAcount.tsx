@@ -3,7 +3,7 @@ import Button from "@/components/button";
 import Modal from "@/components/modal";
 import FloatingLabelInput from "@/components/floating-input";
 import { createVirtualAccount } from "@/services/collections";
-import { getSubaccounts } from "@/services/transaction";
+import { getSubAccountHistory } from "@/services/sub-account";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { notifyError, notifySuccess } from "@/util/utils";
@@ -169,8 +169,8 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
   };
 
   const fetchSubAccounts = async () => {
-    const subAccounts = await getSubaccounts();
-    setState({ ...state, subAccounts });
+    const response = await getSubAccountHistory();
+    setState({ ...state, subAccounts: response.data.subaccounts });
   };
 
   const requestVirtualAccount = async () => {
@@ -242,7 +242,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
         <form onSubmit={formik.handleSubmit}>
           <label className="text-sm">Virtual account type</label>
           <select
-            className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+            className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
             onChange={handleChange}
             name="virtualType"
             value={state.virtualType}
@@ -270,7 +270,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
                 <Fragment>
                   <label className="text-sm">Select Type</label>
                   <select
-                    className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+                    className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
                     onChange={handleChange}
                     name="accountType"
                     value={state.accountType}
@@ -357,7 +357,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
                               {...formik.getFieldProps("dob")}
                             />
                             <select
-                              className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+                              className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
                               onChange={handleChange}
                               name="businessType"
                               value={state.businessType}
@@ -374,7 +374,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
                           <div className="grid gris-cols-2 gap-4">
                             {state.businessType === "subaccount" && (
                               <select
-                                className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+                                className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
                                 onChange={handleChange}
                                 name="selectedSubAccount"
                                 value={state.selectedSubAccount}
@@ -446,7 +446,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
                               {...formik.getFieldProps("nin")}
                             />
                             <select
-                              className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+                              className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
                               onChange={handleChange}
                               name="businessType"
                               value={state.businessType}
@@ -461,7 +461,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
 
                             {state.businessType === "subaccount" && (
                               <select
-                                className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+                                className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
                                 onChange={handleChange}
                                 name="selectedSubAccount"
                                 value={state.selectedSubAccount}

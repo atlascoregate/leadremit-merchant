@@ -6,7 +6,6 @@ import { useRouter } from "next/router";
 import Link from "next/link";
 import Button from "@/components/button";
 import Modal from "@/components/modal";
-import UploadComponent from "@/components/upload-component";
 import NoSSR from "@/components/noSSR";
 
 const JoinUsPage: React.FC = () => {
@@ -30,26 +29,25 @@ const JoinUsPage: React.FC = () => {
           <div className="flex w-full justify-between">
             <div className="flex" onClick={navigateBack}>
               <Image
-                src="/images/arrow-back.svg"
-                className="cursor-pointer pb-10"
-                width={20}
-                height={20}
-                alt="back icon"
+                src="/images/black-back-arrow.svg"
+                className="cursor-pointer"
+                width={15}
+                height={5}
+                onClick={() => router.back()}
+                alt="Back Icon"
               />
-              <span className="ml-2 infoGrey openSansLight">Back</span>
+              <span className="ml-1 font-light">Back</span>
             </div>
-            <Link href="/">
-              <h6 className="interLight text-sm">
-                Already have an account?{" "}
-                <Link href="/onboarding/sign-in" className="span-font">
-                  Sign In
-                </Link>
-              </h6>
-            </Link>
+            <h6 className="font-light text-sm">
+              Already have an account?
+              <Link href="/onboarding/sign-in" className="ml-1 font-bold sarepayPrimary">
+                Sign In
+              </Link>
+            </h6>
           </div>
           <div className="mt-10">
-            <h1 className="h1-font">Join Us!</h1>
-            <p className="otp-e mt-1">Choose the best account type for you</p>
+            <h1 className="font-bold text-2xl">Join Us!</h1>
+            <p className="font-light mt-1">Choose the best account type for you</p>
             <div className="mt-10">
               <BoxComponent
                 imageUrl1="/images/starter.svg"

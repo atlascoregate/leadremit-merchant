@@ -53,7 +53,7 @@ const LineChart = ({
       ) : (
         <Fragment>
           <div className="flex justify-between">
-            <span className="block text-base font-semibold text-grey-400">
+            <span className="block text-base font-medium text-grey-400">
               Disbursements and Collections
             </span>
 
@@ -80,14 +80,14 @@ const LineChart = ({
               datasets: [
                 {
                   label: "Disbursement",
-                  data: chartData.map((data: any) => data.disbursements),
+                  data: chartData?.map((data: any) => data.disbursements),
                   fill: false,
                   borderColor: "#cc3a40",
                   backgroundColor: "#cc3a40",
                 },
                 {
                   label: "Collection",
-                  data: chartData.map((data: any) => data.collections),
+                  data: chartData?.map((data: any) => data.collections),
                   fill: false,
                   borderColor: "#59bc79",
                   backgroundColor: "#59bc79",

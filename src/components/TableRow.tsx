@@ -1,6 +1,7 @@
 import { useRouter } from "next/router";
 import Image from "next/image";
 import useSettlementHistory from "@/stores/useSettlementHistory";
+import useClickEvent from "@/stores/useClickEvent";
 
 interface TableProps {
   numbering: number;
@@ -11,7 +12,7 @@ interface TableProps {
 const TableRow: React.FC<TableProps> = ({ numbering, item, hasAction }) => {
   const router = useRouter();
 
-  const { handleClick } = useSettlementHistory();
+  const { handleClick } = useClickEvent();
 
   return (
     <tr className="border-b last:border-none border-grey-200">
@@ -46,7 +47,7 @@ const TableRow: React.FC<TableProps> = ({ numbering, item, hasAction }) => {
           onClick={() => {
             handleClick(item);
             router.push(
-              `/dashboard/your-business/settlement-history/${item.id}`
+              `/your-business/settlement-history/${item.id}`
             );
           }}
         >

@@ -3,6 +3,7 @@ import { persist } from "zustand/middleware";
 
 const initialState = {
     selectedItem: null,
+    rehydrated: false,
 };
 
 const useClickEvent = create(persist(
@@ -14,10 +15,14 @@ const useClickEvent = create(persist(
                 selectedItem: item,
             }));
         },
+        setRehydrated: () => set({ rehydrated: true }),
     }),
     {
         name: "selectedItem",
         whitelist: ["selectedItem"],
+        onRehydrateStorage: () => (state) => {
+            state.setRehydrated();
+        },
     }
 ));
 

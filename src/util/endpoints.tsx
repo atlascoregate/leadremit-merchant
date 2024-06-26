@@ -1,4 +1,7 @@
 export const apiEndpoints = {
+  user: {
+    GET_BANK_DETAILS: "/merchant/settlements/accounts/default-account",
+  },
   transaction: {
     GET_BALANCE: "/merchant/dashboard/balance",
     GET_TRANSACTIONS: "/merchant/dashboard/transactions",
@@ -32,5 +35,14 @@ export const apiEndpoints = {
   },
   settings: {
     GET_API_CREDENTIALS: "/api-credentials",
+    GET_ROLES: "/merchant/roles",
+    GET_USERS: "/merchant/users",
+    ADD_USER: "/merchant/users/store",
+    GET_PERMISSIONS: "/utilities/permissions",
+    CHANGE_USER_STATUS: "/merchant/users/status",
+    GET_ROLE_PERMISSIONS: "/merchant/roles",
+    ADD_ROLE: "/merchant/roles/create",
+    GENERATE_ACCESS_KEY: "/api-credentials/rotate-access-keys",
+    GENERATE_ENCRYPTION_KEY: "/api-credentials/rotate-encryption-keys",
   },
 };

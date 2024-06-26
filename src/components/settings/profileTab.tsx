@@ -1,43 +1,55 @@
 import Card from "@/components/Card";
 import useAuthentication from "@/stores/useAuthentication";
 import { capitalizeFirstLetter } from "@/util/utils";
+import Image from "next/image";
 
 const ProfileTab = () => {
   const { business_name, firstname, email, phone } = useAuthentication().user || {};
 
-  return <div>
+  return (
     <Card className="w-[477px] !rounded-xl">
-      <div className="flex justify-between">
-        <div>
-          <span>Contact Person</span>
-          <p>{capitalizeFirstLetter(firstname)}</p>
+      <div className="flex flex-col space-y-4 p-4">
+        <div className="flex justify-between">
+          <div className="w-1/2 pr-2">
+            <span className="block font-medium">Contact Person</span>
+            <p className="font-thin">{capitalizeFirstLetter(firstname) || "N/A "}</p>
+          </div>
+          <div className="w-1/2 pl-2">
+            <span className="block font-medium">Business Name</span>
+            <p className="font-thin">{capitalizeFirstLetter(business_name) || "N/A"}</p>
+          </div>
         </div>
-        <div>
-          <span>Business Name</span>
-          <p>{capitalizeFirstLetter(business_name)}</p>
+        <div className="flex justify-between">
+          <div className="w-1/2 pr-2">
+            <span className="block font-medium">Business Email</span>
+            <p className="font-thin">{email || "N/A"}</p>
+          </div>
+          <div className="w-1/2 pl-2">
+            <span className="block font-medium">Phone Number</span>
+            <p className="font-thin">{phone || "N/A"}</p>
+          </div>
+        </div>
+        <div className="flex justify-between">
+          <div className="w-1/2 pr-2">
+            <span className="block font-medium">Country</span>
+            <div className="flex">
+              <Image
+                src="/images/nigeria.svg"
+                width={20}
+                height={20}
+                alt="Nigeria Icon"
+              />
+             <p className="font-thin">Nigeria</p>
+            </div>
+          </div>
+          <div className="w-1/2 pl-2">
+            <span className="block font-medium">Business Id</span>
+            <p className="font-thin">62f38ea6ad0e294bcdb795f6</p>
+          </div>
         </div>
       </div>
-      <div className="flex justify-between">
-        <div>
-          <span>Business Email</span>
-          <p>{email}</p>
-        </div>
-        <div>
-          <span>Phone Number</span>
-          <p>{phone}</p>
-        </div>
-      </div>
-      <div className="flex justify-between">
-        <div>
-          <span>Country</span>
-          <p>Lauda Ten</p>
-        </div>
-        <div>
-          <span>Business ID</span>
-          <p>Lauda Ten</p>
-        </div>
-      </div>
-    </Card></div>;
+    </Card>
+  );
 };
 
 export default ProfileTab;

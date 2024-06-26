@@ -60,16 +60,16 @@ const ForgotPassword: React.FC = () => {
       <Sidebar />
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
         <div className="flex w-full justify-end">
-          <h6 className="interLight text-sm">
-            Already have an account? <Link href="/onboarding/sign-in" className="span-font">Sign In</Link>
+          <h6 className="font-thin text-sm">
+            Already have an account? <Link href="/onboarding/sign-in" className="font-bold sarepayPrimary">Sign In</Link>
           </h6>
         </div>
-        <div className="my-40">
-          <h1 className="h1-font">Relax, we have you covered.</h1>
-          <p className="forgot-e mt-1 mb-5">
+        <div className="mt-52">
+          <h1 className="font-bold text-2xl">Relax, we have you covered.</h1>
+          <p className="font-light mt-1 mb-5">
             Provide your email address to reset the password.
           </p>
-          <form onSubmit={formik.handleSubmit} className="my-auto">
+          <form onSubmit={formik.handleSubmit} className="mt-10">
             <FloatingLabelInput
               label="Email"
               id="email"
@@ -80,17 +80,16 @@ const ForgotPassword: React.FC = () => {
             />
             <div className="flex justify-center">
               <Button
-                className="!w-4/5 mt-5"
-                text={isLoading ? <Loader /> : "Send password reset email"}
+                text={isLoading ? <Loader /> : "Send Password Reset Email"}
                 ariaLabel="Reset Password Button"
                 disabled={isLoading}
                 primary
               />
             </div>
             <div className="mt-10">
-              <p className="text-center rem-font">
+              <p className="text-center text-sm font-light">
                 Remember account password?
-                <Link href="/"><span className="rem-font-span"> Login</span></Link>
+                <Link href="/"><span className="font-bold"> Login</span></Link>
               </p>
             </div>
           </form>

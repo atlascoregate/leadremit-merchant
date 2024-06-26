@@ -5,7 +5,6 @@
 body {
   overflow: hidden;
   background-color: #fbfbfb;
-  font-family: interRegular;
 }
 
 .appInput {
@@ -117,11 +116,6 @@ body {
   border-color: #007bff;
 }
 
-.p-font {
-  font-family: "InterLight";
-  line-height: 28px;
-}
-
 .box-container {
   padding: 20px;
   border-radius: 5px;
@@ -170,6 +164,26 @@ body {
 .overlay {
   background: rgba(0, 0, 0, 0.5);
 }
-.inactive{
+
+.inactive {
   color: #9499a1;
+}
+
+.underline-animation {
+  position: relative;
+}
+
+.underline-animation::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 15px;
+  height: 1.5px;
+  background-color: #000;
+  transition: width 0.3s ease-in-out;
+}
+
+.underline-animation:hover::after {
+  width: 100%;
 }
