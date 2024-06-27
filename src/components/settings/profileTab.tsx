@@ -9,6 +9,16 @@ const ProfileTab = () => {
   return (
     <Card className="w-[477px] !rounded-xl">
       <div className="flex flex-col space-y-4 p-4">
+        <div>
+          <Image
+            src="/images/dashboard/avatar.avif"
+            alt="Profile Picture"
+            width={100}
+            height={100}
+            className="rounded-full"
+            priority
+          />
+        </div>
         <div className="flex justify-between">
           <div className="w-1/2 pr-2">
             <span className="block font-medium">Contact Person</span>
