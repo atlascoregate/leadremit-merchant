@@ -113,7 +113,7 @@ const CollectionHistory = () => {
     "balance after",
     "date",
     "status",
-    "",
+    "action",
   ];
 
   return (
@@ -243,9 +243,9 @@ const CollectionHistory = () => {
                         {item.reference || "N/A"}
                       </td>
                       <td className="text-sm px-5 py-6">
-                        {item.processing_fee}
+                        {item.amount}
                       </td>
-                      <td className="text-sm px-5 py-6">{item.amount}</td>
+                      <td className="text-sm px-5 py-6">{item.processing_fee}</td>
                       <td className="text-sm px-5 py-6">
                         {item.balance_before}
                       </td>
@@ -256,7 +256,7 @@ const CollectionHistory = () => {
                       <td className="text-sm px-5 py-6">{item.created_at}</td>
                       <td className="text-sm px-5 py-6">{item.status}</td>
 
-                      <td onClick={() => handleActionClick(item)}>
+                      <td className="text-sm px-5 py-6" onClick={() => handleActionClick(item)}>
                         <IconWrapper
                           src="/images/eye-on-dark.svg"
                           className="cursor-pointer"

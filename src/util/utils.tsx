@@ -58,7 +58,7 @@ export const handleLogOut = async () => {
     Cookies.remove("accessToken");
     localStorage.clear();
     notifySuccess("Logged Out");
-    window.location.href = "/onboarding/sign-in";
+    location.reload();
   } catch (error) {
     notifyError("Log Out Failed");
   }
