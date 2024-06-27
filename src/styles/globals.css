@@ -2,9 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
 body {
-  overflow: hidden;
-  background-color: #fbfbfb;
+  overflow: auto;
+  /* background-color: #fbfbfb; */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@font-face {
+  font-family: "Poppins-Semibold";
+  src: url("../../public/fonts/Poppins-SemiBold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Poppins-Regular";
+  src: url("../../public/fonts/Poppins-Regular.ttf") format("truetype");
 }
 
 .appInput {
@@ -186,6 +202,21 @@ body {
 
 .underline-animation:hover::after {
   width: 100%;
+}
+
+.Poppins-Regular {
+  font-family: "Poppins-Regular", sans-serif;
+}
+
+.Poppins-Semibold {
+  font-family: "Poppins-Semibold", sans-serif;
+}
+
+.testimonials-section {
+  background-image: url("../../public/images/testimonials-bg.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 .webhookInput{

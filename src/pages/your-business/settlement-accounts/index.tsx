@@ -85,7 +85,7 @@ const SettlementAccounts = () => {
 
                 <Button
                   ariaLabel="settlement button"
-                  text="Add Settlement"
+                  text="Add Settlement Account"
                   onClick={openModal}
                   primary
                   medium
