@@ -143,16 +143,21 @@ export default function Home() {
         </ul>
 
         <div className="hidden md:flex items-center gap-3">
-          <button className="border border-primary h-[40px] text-primary rounded-lg text-sm cursor-pointer px-7">
-            Login
-          </button>
-          <button className="bg-primary h-[40px] text-white rounded-lg text-sm cursor-pointer px-7">
-            Sign Up
-          </button>
+          <Link href="/onboarding/sign-in">
+            <button className="border border-primary h-[40px] text-primary rounded-lg text-sm cursor-pointer px-7">
+              Login
+            </button>
+          </Link>
+
+          <Link href="/onboarding/join-us">
+            <button className="bg-primary h-[40px] text-white rounded-lg text-sm cursor-pointer px-7">
+              Sign Up
+            </button>
+          </Link>
         </div>
       </header>
 
-      <section className="pt-[220px] pb-28 xl:h-screen">
+      <section className="pt-[220px] pb-28">
         <div className="flex justify-center flex-col xl:flex-row text-center xl:text-left items-center gap-5">
           <div className="w-[576px]">
             <h1 className="text-5xl font-semibold leading-[60px] w-[533px]">
@@ -181,7 +186,6 @@ export default function Home() {
                     alt={partner.alt}
                   />
                 ))}
-                
               </div>
             </div>
           </div>
