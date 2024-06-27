@@ -70,13 +70,12 @@ const DisbursementHistory = () => {
   const columns = [
     "s/n",
     "ref",
-    "reference",
-    "processing fee",
     "amount",
+    "processing fee",
     "balance before",
     "current balance",
-    "created at",
     "status",
+    "created at",
     "",
   ];
 
@@ -168,9 +167,9 @@ const DisbursementHistory = () => {
                       {item.reference || "Nil"}
                     </td>
                     <td className="text-sm px-5 py-6">
-                      {item.processing_fee}
+                      {item.amount}
                     </td>
-                    <td className="text-sm px-5 py-6">{item.amount}</td>
+                    <td className="text-sm px-5 py-6">{item.processing_fee}</td>
                     <td className="text-sm px-5 py-6">
                       {item.balance_before}
                     </td>
@@ -178,8 +177,8 @@ const DisbursementHistory = () => {
                     <td className="text-sm px-5 py-6">
                       {item.current_balance}
                     </td>
-                    <td className="text-sm px-5 py-6">{item.created_at}</td>
                     <td className="text-sm px-5 py-6">{item.status}</td>
+                    <td className="text-sm px-5 py-6">{item.created_at}</td>
 
                     <td onClick={() => handleActionClick(item)}>
                       <IconWrapper

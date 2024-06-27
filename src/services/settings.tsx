@@ -86,7 +86,9 @@ export async function addRole(payload: { name: string; permissions: any[] }) {
 
 export async function generateAccessKey() {
   try {
-    const response = await api.post(apiEndpoints.settings.GENERATE_ACCESS_KEY);
+    const response = await api.post(
+      apiEndpoints.settings.GENERATE_ACCESS_KEY
+    );
     return response.data;
   } catch (error) {
     throw error;
@@ -103,3 +105,4 @@ export async function generateEncrytionKey() {
     throw error;
   }
 }
+
