@@ -16,7 +16,7 @@ export async function getDisbursementHistory(params?: string) {
   }
 }
 
-export async function postDisbursementAmount(payload: any) {
+export async function addDisbursement(payload: any) {
   try {
     const response = await api.post('/merchant/disbursements/interbank', payload);
     return response;

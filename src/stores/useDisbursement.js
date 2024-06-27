@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import {
-    postDisbursementAmount,
+    addDisbursement,
     verifyDisbursementOtp,
     viewDisbursement,
     getDisbursementHistory
@@ -15,11 +15,11 @@ const initialState = {
 const useDisbursement = create(
     (set, get) => ({
         ...initialState,
-        postDisbursementAmount: async (payload) => {
+        postDisbursementAccount: async (payload) => {
             set((state) => ({
                 ...state,
             }));
-            const { data, message } = await  postDisbursementAmount(payload);
+            const { data, message } = await addDisbursement(payload);
             set((state) => ({
                 ...state,
                 disburse:data,

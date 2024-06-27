@@ -1,35 +1,38 @@
 import React, { useState, useEffect, ChangeEvent } from "react";
 import Button from "@/components/button";
-import Layout from "@/components/layout";
+import Modal from "@/components/modal";
 import FloatingLabelInput from "@/components/floating-input";
 import { getBanks, performNameCheck } from "@/services/bank";
+import useDisbursement from "@/stores/useDisbursement";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useRouter } from "next/router";
-import useDisbursement from "@/stores/useDisbursement";
 import { notifyError, notifySuccess } from "@/util/utils";
+import { Spinner } from "@/components/Spinner";
 import Loader from "@/components/loader";
+import Layout from "@/components/layout";
+import Card from "@/components/Card";
 
 
-interface DisbursementProps {
-  isModalOpen: boolean;
-  closeModal: () => void;
+interface Bank {
+  code: string;
+  name: string;
 }
 
 interface StateProps {
   amount: string;
-  banks: [];
+  banks: Bank[];
   selectedOption: string;
   accountName: string;
+  isLoading: boolean;
+  isSubmitting: boolean;
 }
 
-const Disbursement: React.FC<DisbursementProps> = ({
-  isModalOpen,
-  closeModal,
-}) => {
+const AddDisbursementAccount: React.FC = () => {
+  const { postDisbursementAccount, disburse } = useDisbursement();
+  const [bankCode, setBankCode] = useState('');
   const router = useRouter();
-  const { postDisbursementAmount,disburse } = useDisbursement();
-  const [isLoading, setIsLoading] = useState(false);
+
   const formik = useFormik({
     initialValues: {
       accountNumber: "",
@@ -37,23 +40,34 @@ const Disbursement: React.FC<DisbursementProps> = ({
       amount: "",
     },
     validationSchema: Yup.object().shape({
-      accountNumber: Yup.string().required("Account number is required!").min(10, "Account number must be 10 digits"),
+      accountNumber: Yup.string()
+        .required("Account number is required!")
+        .matches(/^\d{10}$/, "Account number must be exactly 10 digits and contain only numbers"),
       accountName: Yup.string().required("Account name is required!"),
+      amount: Yup.string()
+        .required("Amount is required!")
+        .matches(/^\d+$/, "Amount must contain only numbers"),
     }),
-
     validateOnMount: true,
-
     onSubmit: async () => {
-      postDisbursement();
+      createDisbursementAccount();
     },
   });
+  
 
   const [state, setState] = useState<StateProps>({
     banks: [],
     selectedOption: "",
     accountName: "",
+    isLoading: false,
+    isSubmitting: false,
     amount: "",
   });
+
+  const getBankName = (code:any) => {
+    const bank = state.banks.find(bank => bank.code === code);
+    return bank ? bank.name : 'Bank not found';
+  };
 
   const accountNumber = formik.values.accountNumber;
 
@@ -73,28 +87,29 @@ const Disbursement: React.FC<DisbursementProps> = ({
   };
 
   const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
+    setBankCode(e.target.value);
     const { value } = e.target;
     setState({ ...state, selectedOption: value });
   };
 
-  const postDisbursement = async () => {
-    setIsLoading(true);
+  const createDisbursementAccount = async () => {
     const payload = {
-      amount: formik.values.amount,
       bank_code: state.selectedOption,
       account_number: formik.values.accountNumber,
       account_name: formik.values.accountName,
+      amount: formik.values.amount,
     };
     try {
-      const response = await postDisbursementAmount(payload);
+      setState({ ...state, isSubmitting: true });
+      const response = await postDisbursementAccount(payload);
+      // @ts-ignore
       notifySuccess(response.message);
-      setIsLoading(false);
+      localStorage.setItem("user-bank", getBankName(bankCode));
       router.push({
         pathname: "/disbursements/disburse/interbank-otp",
       });
-
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
     }
   };
 
@@ -104,37 +119,37 @@ const Disbursement: React.FC<DisbursementProps> = ({
       account_number: accountNumber,
     };
     try {
+      setState({ ...state, isLoading: true });
       const accountName = await performNameCheck(payload);
       formik.setFieldValue("accountName", accountName);
     } catch (error: any) {
       notifyError(error.message);
+    } finally {
+      setState({ ...state, isLoading: false });
     }
   };
 
   return (
     <Layout pageTitle="Disbursement" icon="/images/dashboard/disbursement/disbursement.svg">
-      <div className="lg:mx-36 lg:my-12 lg:p-10 bg-[white]">
+      <Card className="lg:mx-36 lg:my-12 lg:p-10">
         <form onSubmit={formik.handleSubmit}>
           <p className="text-sm mb-10">Make New Interbank Disbursement</p>
           <label className="text-sm">Select bank</label>
           <select
-            className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+            className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
             onChange={handleChange}
           >
-            <option disabled defaultValue="Select bank">
-              Select bank
-            </option>
+            <option value="Select Type">--Select bank--</option>
             {state.banks.map((bank: any, index) => (
               <option key={index} value={bank.code}>
                 {bank.name}
               </option>
             ))}
           </select>
-
           <FloatingLabelInput
             label="Amount"
             id="amount"
-            type="text"
+            type="number"
             htmlFor="amount"
             formik={formik}
             maxLength={10}
@@ -149,25 +164,37 @@ const Disbursement: React.FC<DisbursementProps> = ({
             maxLength={10}
             {...formik.getFieldProps("accountNumber")}
           />
-          <FloatingLabelInput
-            label="Account name"
-            id="accountName"
-            type="text"
-            htmlFor="accountName"
-            formik={formik}
-            {...formik.getFieldProps("accountName")}
-            readOnly
-          />
+          <div className="relative">
+            <FloatingLabelInput
+              label="Account name"
+              id="accountName"
+              type="text"
+              htmlFor="accountName"
+              formik={formik}
+              {...formik.getFieldProps("accountName")}
+              readOnly
+            />
+
+            {state.isLoading && (
+              <div className="absolute left-[90%] top-5">
+                <span>
+                  <Spinner />
+                </span>
+              </div>
+            )}
+          </div>
+
           <Button
-            text={isLoading ? <Loader /> : "Submit"}
-            ariaLabel="Submit Button"
-            disabled={isLoading}
+            className="openSansLight text-white mt-2 text-xs p-2 rounded"
+            text={state.isSubmitting ? <Loader /> : "Submit"}
+            ariaLabel="Submit"
+            disabled={!formik.isValid || state.isSubmitting || state.isLoading}
             primary
           />
         </form>
-      </div>
+      </Card>
     </Layout>
   );
 };
 
-export default Disbursement;
+export default AddDisbursementAccount;
