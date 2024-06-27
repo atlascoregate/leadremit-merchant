@@ -26,12 +26,16 @@ export const apiEndpoints = {
   subaccount: {
     GET_SUBACCOUNT_HISTORY: "/merchant/subaccounts",
     POST_SUBACCOUNT_AMOUNT: "/merchant/subaccounts/store",
-    UPDATE_SUBACCOUNT_AMOUNT:"/merchant/subaccounts/",
-    UPDATE_SUBACCOUNT_MODE:"/merchant/subaccounts/",
-    DEACTIVATE_SUBACCOUNT:"/merchant/subaccounts/",
+    UPDATE_SUBACCOUNT_AMOUNT: "/merchant/subaccounts/",
+    UPDATE_SUBACCOUNT_MODE: "/merchant/subaccounts/",
+    DEACTIVATE_SUBACCOUNT: "/merchant/subaccounts/",
   },
   disbursements: {
     GET_DISBURSEMENT_HISTORY: "/merchant/disbursements",
+  },
+  webhooks: {
+    GET_WEBHOOK: "/merchant/webhook",
+    UPDATE_WEBHOOK: "/merchant/webhook/store",
   },
   settings: {
     GET_API_CREDENTIALS: "/api-credentials",

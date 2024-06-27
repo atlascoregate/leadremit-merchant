@@ -91,7 +91,6 @@ const CollectionHistory = () => {
 
   const fetchBankDetails = async () => {
     const bankDetails = await getBankDetails();
-    console.log(bankDetails);
     setState((prevState) => ({
       ...prevState,
       bankDetails,

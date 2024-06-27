@@ -3,6 +3,7 @@ import Card from "@/components/Card";
 import { copyToClipboard, notifyError } from "@/util/utils";
 import Image from "next/image";
 import { getAPICredentials, generateAccessKey, generateEncrytionKey } from "@/services/settings";
+import KeyDisplay from "../key-display";
 
 const ApiKeysTab = () => {
   const [apiCredentials, setApiCredentials] = useState({
@@ -44,18 +45,6 @@ const ApiKeysTab = () => {
     } catch (error) {
       notifyError((error as Error).message);
     }
-  };
-
-  const KeyDisplay: React.FC<{ label: string, value: string }> = ({ label, value }) => {
-    return (
-      <div className="flex items-center rounded-lg p-2">
-        <span className="bg-[#D3D3D3] sarepayPrimary font-semibold rounded-l-lg px-3 py-2">{label}</span>
-        <span className="bg-[#EEEEEE] text-gray-700 font-mono flex-1 px-3 py-2">{value}</span>
-        <span className="bg-[#D3D3D3] p-2 rounded-r-lg cursor-pointer" onClick={() => copyToClipboard(value)}>
-          <Image src="/images/dashboard/copy.svg" alt="Copy Icon" width={20} height={20} />
-        </span>
-      </div>
-    );
   };
 
   return (

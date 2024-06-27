@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { getToken, removeCookies } from '@/util/utils';
+import { getToken, handleLogOut } from '@/util/utils';
 
 let inactivityTimer: any;
 
@@ -8,9 +8,9 @@ const startInactivityTimer = (router: any) => {
   if (!isAuthenticated) return;
 
   inactivityTimer = setTimeout(() => {
-    logoutUser();
-    router.push("/");
-  }, 300000);
+    handleLogOut();
+    router.push("/onboarding/sign-in");
+  }, 60000);
 };
 
 const resetInactivityTimer = () => {
@@ -39,16 +39,6 @@ const useIdleTimer = (router: any) => {
       window.removeEventListener('touchstart', handleActivity);
     };
   }, []);
-};
-
-const logoutUser = () => {
-  removeCookies([
-    "token",
-    "expiresIn",
-    "refreshToken",
-    "lastTokenRefreshTime",
-  ]);
-  localStorage.clear();
 };
 
 export default useIdleTimer;

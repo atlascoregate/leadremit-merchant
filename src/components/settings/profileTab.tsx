@@ -20,13 +20,13 @@ const ProfileTab = () => {
           </div>
         </div>
         <div className="flex justify-between">
-          <div className="w-1/2 pr-2">
-            <span className="block font-medium">Business Email</span>
-            <p className="font-thin">{email || "N/A"}</p>
-          </div>
-          <div className="w-1/2 pl-2">
+          <div className="w-1/2">
             <span className="block font-medium">Phone Number</span>
             <p className="font-thin">{phone || "N/A"}</p>
+          </div>
+          <div className="w-1/2 pl-2">
+            <span className="block font-medium">Business Email</span>
+            <p className="font-thin">{email || "N/A"}</p>
           </div>
         </div>
         <div className="flex justify-between">
@@ -39,7 +39,7 @@ const ProfileTab = () => {
                 height={20}
                 alt="Nigeria Icon"
               />
-             <p className="font-thin">Nigeria</p>
+              <p className="font-thin">Nigeria</p>
             </div>
           </div>
           <div className="w-1/2 pl-2">
