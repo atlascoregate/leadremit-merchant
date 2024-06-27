@@ -105,12 +105,20 @@ const BarChart: React.FC<Props> = ({
         </div>
       ) : (
         <Fragment>
-          <span className="block text-grey-400 text-base font-medium">
-            Settlement Balance
-          </span>
-          <h1 className="font-semibold mt-2 text-xl text-grey-400">
-            {showBalance ? settlementBalance : "********"}
-          </h1>
+          <div className="flex justify-between">
+            <div>
+              <span className="text-grey-400 text-base font-medium">
+                Settlement Balance
+              </span>
+              <h1 className="font-semibold mt-2 text-xl text-grey-400">
+                {showBalance ? settlementBalance : "********"}
+              </h1>
+            </div>
+
+            <div>
+              <p className="text-xs">showing balance for last 7 days</p>
+            </div>
+          </div>
 
           <div className="h-[300px]">
             <Bar options={options} data={data} />

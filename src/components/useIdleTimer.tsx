@@ -7,10 +7,10 @@ const startInactivityTimer = (router: any) => {
   const isAuthenticated = getToken();
   if (!isAuthenticated) return;
 
-  inactivityTimer = setTimeout(() => {
-    handleLogOut();
-    router.push("/onboarding/sign-in");
-  }, 60000);
+  // inactivityTimer = setTimeout(() => {
+  //   handleLogOut();
+  //   router.push("/onboarding/sign-in");
+  // }, 60000);
 };
 
 const resetInactivityTimer = () => {
