@@ -55,9 +55,9 @@ api.interceptors.response.use(
   },
   function (err) {
     hideLoadingBar();
-    if (err.response && err.response.status === 401) {
-      handleLogOut();
-    }
+    // if (err.response && err.response.status === 401) {
+    //   handleLogOut();
+    // }
     if (!err.response) {
       return Promise.reject(
         new CustomHttpError(

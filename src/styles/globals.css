@@ -187,3 +187,7 @@ body {
 .underline-animation:hover::after {
   width: 100%;
 }
+
+.webhookInput{
+  border:none!important;
+}

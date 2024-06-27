@@ -76,7 +76,6 @@ const AddRole = () => {
       name: formik.values.roleName,
       permissions: selectedIds,
     };
-    console.log(payload);
     try {
       setState({ ...state, isLoading: true });
       const response = await addRole(payload);

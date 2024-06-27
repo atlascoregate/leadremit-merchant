@@ -43,12 +43,6 @@ export const notifySuccess = (successMessage: string) => {
   return toast.success(successMessage);
 };
 
-export const removeCookies = (keysToRemove: any[]) => {
-  keysToRemove.forEach((key) => {
-    Cookies.remove(key);
-  });
-};
-
 export const getToken = () => {
   return Cookies.get("accessToken");
 };
