@@ -37,49 +37,51 @@ const Navbar = ({ pageTitle, icon }: ComponentProps) => {
           <div className="text-lg text-primary font-semibold">{pageTitle}</div>
         </div>
 
-        <div className="flex items-center gap-5 cursor-pointer">
-          <Image
-            src="/images/dashboard/notification.svg"
-            alt="Notification"
-            width={32}
-            height={32}
-            onClick={() =>
-              setState({
-                ...state,
-                showNotifications: !state.showNotifications,
-              })
-            }
-          />
-          <span className="h-6 border-l border-solid border-[#97beed]"></span>
-          <Link href="/settings">
+        <div className="flex items-center cursor-pointer">
+          <div className="flex gap-5 items-center">
             <Image
-              src="/images/dashboard/avatar.avif"
-              alt="Profile Picture"
-              width={35}
-              height={35}
-              className="rounded-full"
-              priority
+              src="/images/dashboard/notification.svg"
+              alt="Notification"
+              width={32}
+              height={32}
+              onClick={() =>
+                setState({
+                  ...state,
+                  showNotifications: !state.showNotifications,
+                })
+              }
             />
-          </Link>
+            <span className="h-6 border-l border-solid border-[#97beed]"></span>
+            <Link href="/settings">
+              <Image
+                src="/images/dashboard/avatar.avif"
+                alt="Profile Picture"
+                width={35}
+                height={35}
+                className="rounded-full"
+                priority
+              />
+            </Link>
 
-          <div
-            className="flex items-center gap-5"
-            onClick={() =>
-              setState({ ...state, showProfileMenu: !state.showProfileMenu })
-            }
-          >
-            <div className="flex flex-col">
-              <span className="text-base font-semibold">
-                {capitalizeFirstLetter(business_name)}
-              </span>
-              <span className="text-sm">
-                Welcome back,
-                <span className="text-primary font-semibold">
-                  {capitalizeFirstLetter(firstname)}
+            <div
+              className="flex items-center gap-5"
+              onClick={() =>
+                setState({ ...state, showProfileMenu: !state.showProfileMenu })
+              }
+            >
+              <div className="flex flex-col">
+                <span className="text-base font-semibold">
+                  {capitalizeFirstLetter(business_name)}
                 </span>
-              </span>
+                <span className="text-sm">
+                  Welcome back,
+                  <span className="text-primary font-semibold">
+                    {capitalizeFirstLetter(firstname)}
+                  </span>
+                </span>
+              </div>
+              <Icon name="caret-down" className="flex" />
             </div>
-            <Icon name="caret-down" className="flex" />
           </div>
 
           <div className="hidden md:block">
@@ -87,7 +89,7 @@ const Navbar = ({ pageTitle, icon }: ComponentProps) => {
               <Dropdown
                 onOpen={state.showProfileMenu}
                 onClose={closeDropdown}
-                className="shadow-lg w-[230px] fixed z-10 right-16 top-[63px]"
+                className="shadow-lg w-[230px] fixed z-10 right-5 top-[63px]"
               >
                 <ul className="list-none p-0">
                   <li

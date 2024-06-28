@@ -272,7 +272,7 @@ export default function Home() {
               partnerships with financial institutions. low processing fee! Just
               what you need for your business
             </p>
-          </div>
+        </div>
         </div>
       </section>
 

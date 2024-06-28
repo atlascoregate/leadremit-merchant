@@ -7,19 +7,30 @@ import Card from "@/components/Card";
 import { getSettlementAccounts } from "@/services/transaction";
 import AddSettlementAccount from "./add-account";
 import EmptyState from "@/components/EmptyState";
-import TableRow from "@/components/TableRow";
 import TableSkeleton from "@/components/TableSkeleton";
+import useClickEvent from "@/stores/useClickEvent";
+import IconWrapper from "@/components/IconWrapper";
+import Modal from "@/components/modal";
+import Loader from "@/components/loader";
+import { EnableOrDisableAccount } from "@/services/transaction";
+import { notifyError, notifySuccess } from "@/util/utils";
+import Icon from "@/components/icon";
 
 interface AccountProps {
   accounts: any[];
   isLoading: boolean;
+  isAddAccountModalOpen: boolean;
+  isChangeStatusModalOpen: boolean;
 }
-
 const SettlementAccounts = () => {
   const [state, setState] = useState<AccountProps>({
     accounts: [],
     isLoading: true,
+    isAddAccountModalOpen: false,
+    isChangeStatusModalOpen: false,
   });
+
+  const { handleClick, selectedItem } = useClickEvent();
 
   useEffect(() => {
     fetchSettlementAccounts();
@@ -27,7 +38,12 @@ const SettlementAccounts = () => {
 
   const fetchSettlementAccounts = async () => {
     const accounts = await getSettlementAccounts();
-    setState({ ...state, accounts, isLoading: false });
+
+    setState((prevState) => ({
+      ...prevState,
+      accounts,
+      isLoading: false,
+    }));
   };
 
   const columns = [
@@ -37,28 +53,70 @@ const SettlementAccounts = () => {
     "bank",
     "status",
     "date",
+    "action",
   ];
 
-  const formattedData = state.accounts.map((item: any) => ({
-    account_name: item.account_name,
-    account_number: item.account_number,
-    bank: item.bank_name,
-    status: item.status,
-    date: item.created_at,
-  }))
+  const openAddAccountModal = () => {
+    setState((prevState) => ({
+      ...prevState,
+      isAddAccountModalOpen: true,
+    }));
+  };
+  const closeAddAccountModal = () => {
+    setState((prevState) => ({
+      ...prevState,
+      isAddAccountModalOpen: false,
+    }));
+  };
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
+  const openChangeStatusModal = () => {
+    setState((prevState) => ({
+      ...prevState,
+      isChangeStatusModalOpen: true,
+    }));
+  };
+
+  const closeChangeStatusModal = () => {
+    setState((prevState) => ({
+      ...prevState,
+      isChangeStatusModalOpen: false,
+    }));
+  };
+
+  const handleStatusChange = (item: any) => {
+    handleClick(item);
+    openChangeStatusModal();
+  };
+
+  const handleEnableOrDisableAccount = async () => {
+    setState({ ...state, isLoading: true });
+    const decider = selectedItem.status === "Active" ? "disable" : "enable";
+    try {
+      const response = await EnableOrDisableAccount(selectedItem.id, decider);
+      //@ts-ignore
+      notifySuccess(response?.message);
+      fetchSettlementAccounts();
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      setState({ ...state, isLoading: false });
+      closeChangeStatusModal();
+    }
+  };
+
+  const enableClass = "border border-success text-success";
+  const disableClass = "border border-danger text-danger";
 
   return (
     <Layout pageTitle="Settlement Accounts" icon="settlement-accounts">
       <div className="">
-        {state.isLoading ? (
+        {state.isLoading && !state.isChangeStatusModalOpen ? (
           <TableSkeleton singleButton />
         ) : state.accounts.length !== 0 ? (
           <Fragment>
-            <h2 className="text-xl font-semibold">Manage Settlements Account</h2>
+            <h2 className="text-xl font-semibold">
+              Manage Settlements Account
+            </h2>
             <p className="text-sm pt-3 pb-5">
               Manage settlement accounts within your company{" "}
             </p>
@@ -86,15 +144,58 @@ const SettlementAccounts = () => {
                 <Button
                   ariaLabel="settlement button"
                   text="Add Settlement Account"
-                  onClick={openModal}
+                  onClick={openAddAccountModal}
                   primary
                   medium
                 />
               </div>
               <Table columns={columns} className="mt-7">
-                {formattedData.map((item: any, index: number) => (
-                  <TableRow key={index} item={item} numbering={index} />
-                ))}
+                {state.accounts.map((item: any, index: number) => {
+                  const activeItem = item.status === "Active";
+                  return (
+                    <tr
+                      key={index}
+                      className="border-b last:border-none border-grey-200"
+                    >
+                      <td className="text-sm px-5 py-6">{index + 1}</td>
+                      <td className="text-sm px-5 py-6">{item.account_name}</td>
+                      <td className="text-sm px-5 py-6">
+                        {item.account_number}
+                      </td>
+                      <td className="text-sm px-5 py-6">{item.bank_name}</td>
+                      <td className="text-xs px-5 py-6">
+                        <div
+                          className={`text-center rounded-lg py-1 px-3 ${
+                            item.status === "Successful" ||
+                            item.status === "Active"
+                              ? "text-success bg-[#E9F7EF]"
+                              : "text-danger bg-[#e0440326]"
+                          }`}
+                        >
+                          {item.status}
+                        </div>
+                      </td>
+                      <td className="text-sm px-5 py-6">{item.created_at}</td>
+                      <td
+                        className="text-xs px-5 py-6"
+                        onClick={() => {
+                          handleStatusChange(item);
+                        }}
+                      >
+                        <div
+                          className={`text-center flex gap-1 items-center rounded-lg py-1 px-3 ${
+                            activeItem ? disableClass : enableClass
+                          }`}
+                        >
+                          <Icon
+                            name={activeItem ? "red-cross" : "green-check"}
+                          />
+                          {activeItem ? "Disable" : "Enable"}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </Table>
             </Card>
           </Fragment>
@@ -108,14 +209,56 @@ const SettlementAccounts = () => {
               text="Add Settlement Account"
               ariaLabel="Add settlement button"
               className="!w-[191px] !h-[48px]"
-              onClick={openModal}
+              onClick={openAddAccountModal}
               primary
             />
           </EmptyState>
         )}
+        <Modal
+          isOpen={state.isChangeStatusModalOpen}
+          onClose={closeChangeStatusModal}
+        >
+          <div className="flex justify-center text-center">
+            <div className="flex flex-col">
+              <div className="flex justify-center">
+                <IconWrapper
+                  src="/images/dashboard/collections/warning.svg"
+                  width={94}
+                  height={106}
+                  alt="Exclamation Icon"
+                />
+              </div>
+
+              <p className="text-3xl font-bold py-2">Head up!</p>
+              <p className="">
+                Are you sure you want to{" "}
+                {selectedItem?.status === "Active" ? "disable" : "enable"} this
+                account?
+              </p>
+
+              <div className="flex justify-center items-center gap-3 mt-5">
+                <Button
+                  text={state.isLoading ? <Loader /> : "Confirm"}
+                  ariaLabel="Confirm button"
+                  onClick={handleEnableOrDisableAccount}
+                  disabled={state.isLoading}
+                  primary
+                  small
+                />
+                <Button
+                  text="Cancel"
+                  ariaLabel="Cancel button"
+                  onClick={closeChangeStatusModal}
+                  plain
+                  small
+                />
+              </div>
+            </div>
+          </div>
+        </Modal>
         <AddSettlementAccount
-          isModalOpen={isModalOpen}
-          closeModal={closeModal}
+          isModalOpen={state.isAddAccountModalOpen}
+          closeModal={closeAddAccountModal}
           fetchSettlementAccounts={fetchSettlementAccounts}
         />
       </div>
