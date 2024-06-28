@@ -13,7 +13,7 @@ const initialState = {
     selectionRange: initialDateDate,
     getCollectiontHistoryLoading: false,
     getDisbursementHistoryLoading: false,
-    initiateFilter: false,
+    // initiateFilter: false,
     showFilter: false
 };
 
@@ -33,18 +33,17 @@ const useFilter = create(
             return { showFilter };
         },
         handleDateChange: (ranges) => {
-            const { initiateFilter } = get();
+            // const { initiateFilter } = get();
             set((state) => ({
                 ...state,
                 selectionRange: ranges.selection,
-                initiateFilter: true
             }));
-            return { selectionRange: ranges.selection, initiateFilter };
+            return { selectionRange: ranges.selection };
         },
         filterCollectionHistory: async () => {
             set((state) => ({
                 ...state,
-                getCollectiontHistoryLoading: true
+                getCollectiontHistoryLoading: true,
             }));
             try {
                 const { selectionRange } = get();

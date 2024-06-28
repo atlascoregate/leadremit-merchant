@@ -106,16 +106,6 @@ const Sidebar = () => {
                     );
                   })}
                 </ul>
-
-                <span
-                  className="fixed bottom-10 flex items-center gap-3 p-2.5 cursor-pointer"
-                  onClick={handleLogOut}
-                >
-                  <Icon name="logout" />
-                  <span className="mt-0.5 font-semi-bold text-[#a4b0c3] text-sm">
-                    Log Out
-                  </span>
-                </span>
               </div>
             </li>
           </ul>

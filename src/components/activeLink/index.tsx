@@ -15,7 +15,7 @@ const ActiveLink = ({ router, href, icon, title }: ActiveLinkProps) => {
     router.push(href);
   };
 
-  const isActive = router.pathname.startsWith(href);
+  const isActive = router.pathname === href;
 
   return (
     <div className="flex items-center justify-between pr-0.5">

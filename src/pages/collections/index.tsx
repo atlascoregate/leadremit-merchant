@@ -37,7 +37,6 @@ const CollectionHistory = () => {
 
   const {
     filterCollectionHistory,
-    initiateFilter,
     showFilter,
     toggleFilter,
     handleLoaderVisibility,
@@ -60,12 +59,8 @@ const CollectionHistory = () => {
   }, []);
 
   useEffect(() => {
-    if (initiateFilter) {
-      fetchFilteredCollections();
-    } else {
-      fetchCollectionHistory();
-    }
-  }, [initiateFilter]);
+    fetchCollectionHistory();
+  }, []);
 
   const fetchCollectionHistory = async () => {
     handleLoaderVisibility(true);
@@ -241,10 +236,10 @@ const CollectionHistory = () => {
                       <td className="text-sm px-5 py-6">
                         {item.reference || "N/A"}
                       </td>
+                      <td className="text-sm px-5 py-6">{item.amount}</td>
                       <td className="text-sm px-5 py-6">
-                        {item.amount}
+                        {item.processing_fee}
                       </td>
-                      <td className="text-sm px-5 py-6">{item.processing_fee}</td>
                       <td className="text-sm px-5 py-6">
                         {item.balance_before}
                       </td>
@@ -255,7 +250,10 @@ const CollectionHistory = () => {
                       <td className="text-sm px-5 py-6">{item.created_at}</td>
                       <td className="text-sm px-5 py-6">{item.status}</td>
 
-                      <td className="text-sm px-5 py-6" onClick={() => handleActionClick(item)}>
+                      <td
+                        className="text-sm px-5 py-6"
+                        onClick={() => handleActionClick(item)}
+                      >
                         <IconWrapper
                           src="/images/eye-on-dark.svg"
                           className="cursor-pointer"
