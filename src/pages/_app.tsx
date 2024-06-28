@@ -14,7 +14,7 @@ const inter = Inter({
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
-  useIdleTimer(router);
+  // useIdleTimer(router);
   return (
     <SharedState>
       <main className={`${inter.variable} font-sans`}>

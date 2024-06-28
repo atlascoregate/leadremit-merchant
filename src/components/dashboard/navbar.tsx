@@ -51,7 +51,6 @@ const Navbar = ({ pageTitle, icon }: ComponentProps) => {
             }
           />
           <span className="h-6 border-l border-solid border-[#97beed]"></span>
-
           <Link href="/settings">
             <Image
               src="/images/dashboard/avatar.avif"
@@ -73,7 +72,6 @@ const Navbar = ({ pageTitle, icon }: ComponentProps) => {
               <span className="text-base font-semibold">
                 {capitalizeFirstLetter(business_name)}
               </span>
-
               <span className="text-sm">
                 Welcome back,
                 <span className="text-primary font-semibold">
