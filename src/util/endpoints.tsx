@@ -9,7 +9,8 @@ export const apiEndpoints = {
     ADD_SETTLEMENT_ACCOUNT: "/merchant/settlements/accounts/store",
     GET_SETTLEMENT_HISTORY: "/merchant/settlements/history",
     POPULATE_SETTLEMENT_CHARTS: "/merchant/dashboard/settlement-chart",
-    GET_SUB_ACCOUNTS: "/merchant/subaccounts",
+    CHANGE_ACCOUNT_STATUS: "/merchant/settlements/accounts",
+    
   },
   collections: {
     GET_COLLECTION_HISTORY: "/merchant/collections-history",

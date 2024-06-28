@@ -144,7 +144,7 @@ export default function Home() {
 
         <div className="hidden md:flex items-center gap-3">
           <Link href="/onboarding/sign-in">
-            <button className="border border-primary h-[40px] text-primary rounded-lg text-sm cursor-pointer px-7">
+            <button className="border border-primary h-[40px] text-primary hover:bg-primary hover:text-white rounded-lg text-sm cursor-pointer px-7">
               Login
             </button>
           </Link>
@@ -170,9 +170,11 @@ export default function Home() {
               your business to make and accept fast and seamless payments
               anywhere in the world
             </p>
-            <button className="border border-primary h-[45px] mt-5 text-primary rounded-lg text-sm cursor-pointer px-10">
-              Get Started
-            </button>
+            <Link href="/onboarding/join-us">
+              <button className="border border-primary hover:bg-primary hover:text-white h-[45px] mt-5 text-primary rounded-lg text-sm cursor-pointer px-10">
+                Get Started
+              </button>
+            </Link>
 
             <div className="mt-12 mb-7 xl:mb-0">
               <p className="font-black">Trusted by Companies and Partners</p>
@@ -270,7 +272,7 @@ export default function Home() {
               partnerships with financial institutions. low processing fee! Just
               what you need for your business
             </p>
-          </div>
+        </div>
         </div>
       </section>
 
@@ -285,13 +287,17 @@ export default function Home() {
           </p>
 
           <div className="flex items-center gap-5 mt-5">
-            <button className="bg-primary h-[45px] mt-5 text-white rounded-lg text-sm cursor-pointer px-10">
-              Get Started
-            </button>
+            <Link href="/onboarding/join-us">
+              <button className="bg-primary h-[45px] mt-5 text-white rounded-lg text-sm cursor-pointer px-10">
+                Get Started
+              </button>
+            </Link>
 
-            <button className="border border-primary h-[45px] mt-5 text-primary rounded-lg text-sm cursor-pointer px-10">
-              Learn More
-            </button>
+            <Link href="/onboarding/join-us">
+              <button className="border border-primary hover:bg-primary hover:text-white h-[45px] mt-5 text-primary rounded-lg text-sm cursor-pointer px-10">
+                Learn More
+              </button>
+            </Link>
           </div>
         </div>
 

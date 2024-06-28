@@ -269,21 +269,12 @@ const PaymentLinks = () => {
                       <Link href={paymentLink} target="_blank">
                         Payment Link
                       </Link>
-                      {/* <span onClick={() => copyToClipboard(paymentLink)}> */}
                       <Icon
                         name="copy"
                         size="15"
                         className="cursor-pointer"
                         onClick={() => copyToClipboard(paymentLink)}
                       />
-                      {/* <Image
-                          src="/images/dashboard/copy.svg"
-                          className="cursor-pointer"
-                          alt="Copy Icon"
-                          width={24}
-                          height={24}
-                        /> */}
-                      {/* </span> */}
                     </td>
                     <td className="text-sm px-5 py-6">{item.created_at}</td>
                     <td

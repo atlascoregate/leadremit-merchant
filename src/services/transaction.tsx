@@ -123,3 +123,14 @@ export async function populateSettlementCharts() {
     return response.data.settlements;
   } catch (error) {}
 }
+
+export async function EnableOrDisableAccount(id: number, targetStatus: string) {
+  try {
+    const response = await api.put(
+      `${apiEndpoints.transaction.CHANGE_ACCOUNT_STATUS}/${id}/${targetStatus}`
+    );
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
