@@ -58,7 +58,7 @@ const useFilter = create(
                 set((state) => ({
                     ...state,
                     getCollectiontHistoryLoading: false,
-                    initiateFilter: false
+                    // initiateFilter: false
                 }));
             }
         },
@@ -80,7 +80,7 @@ const useFilter = create(
                 set((state) => ({
                     ...state,
                     getDisbursementHistoryLoading: false,
-                    initiateFilter: false
+                    // initiateFilter: false
                 }));
             }
         },
@@ -96,7 +96,7 @@ const useFilter = create(
                 ...state,
                 selectionRange: initialDateDate,
                 showFilter: false,
-                initiateFilter: false
+                // initiateFilter: false
             }));
         },
     })
