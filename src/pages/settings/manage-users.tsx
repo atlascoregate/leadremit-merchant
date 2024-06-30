@@ -41,6 +41,8 @@ const ManageUsers = () => {
     isInitialLoad: true,
   });
 
+  const [isUpdateUser, setIsUpdateUser] = useState(false);
+
   useEffect(() => {
     fetchUsers();
   }, []);
@@ -65,6 +67,7 @@ const ManageUsers = () => {
       dropdownIndex: state.dropdownIndex === index ? null : index,
     });
     handleClick(selectedItem, true);
+    setIsUpdateUser(true);
   };
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -209,7 +212,7 @@ const ManageUsers = () => {
                       >
                         <ul className="list-none">
                           <li
-                            className="flex items-center gap-2 hover:text-primary pb-5"
+                            className="flex items-center gap-2 hover:text-primary"
                             onClick={() => handleModalClick(item, true)}
                           >
                             <Image
@@ -227,6 +230,18 @@ const ManageUsers = () => {
                                 ? "Deactivate"
                                 : "Activate"}
                             </span>
+                          </li>
+                          <li
+                            className="flex items-center gap-2 hover:text-primary py-5"
+                            onClick={openModal}
+                          >
+                            <IconWrapper
+                              src="/images/dashboard/collections/edit.svg"
+                              width={14}
+                              height={14}
+                              alt="Edit icon"
+                            />
+                            <span>Edit</span>
                           </li>
                           <li className="flex items-center gap-2 hover:text-primary">
                             <Icon name="delete" color="#EB5757" />
@@ -311,6 +326,7 @@ const ManageUsers = () => {
         isModalOpen={isModalOpen}
         closeModal={closeModal}
         fetchUsers={fetchUsers}
+        isUpdateUser={isUpdateUser}
       />
     </Layout>
   );

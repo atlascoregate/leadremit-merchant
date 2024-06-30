@@ -100,7 +100,7 @@ const Sidebar = () => {
                     const { href, icon, title } = item;
 
                     return (
-                      <li key={idx} className="mb-7 font-semibold">
+                      <li key={idx} className="mb-7 font-medium">
                         <ActiveLink href={href} icon={icon} title={title} />
                       </li>
                     );

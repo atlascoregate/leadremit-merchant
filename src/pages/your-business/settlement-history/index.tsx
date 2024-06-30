@@ -23,7 +23,6 @@ const SettlementHistory = () => {
 
   const columns = [
     "s/n",
-    "settlement ID",
     "amount",
     "date",
     "settlement status",
@@ -31,6 +30,14 @@ const SettlementHistory = () => {
     "approval status",
     "action",
   ];
+
+  const formattedData = settlements?.map((item: any) => ({
+    amount: item.total_amount,
+    date: item.created_at,
+    settlement_status: item.settlement_status,
+    settlement_date: item.settlement_date,
+    approval_status: item.approval_status
+  }))
 
   return (
     <Layout pageTitle="Settlement History" icon="history">
@@ -90,7 +97,7 @@ const SettlementHistory = () => {
               </div> */}
 
               <Table columns={columns} className="mt-7">
-                {settlements?.map((item: any, index: number) => (
+                {formattedData?.map((item: any, index: number) => (
                   <TableRow
                     key={index}
                     item={item}
