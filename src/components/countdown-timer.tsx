@@ -26,7 +26,7 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({ initialSeconds }) => {
     return (
         <div className="flex flex-col items-center mt-5">
             <div id="countdown" className="font-bold">
-                {formatTime(seconds)} Secs
+            You can resend a new code in  {formatTime(seconds)} Secs
             </div>
         </div>
     );

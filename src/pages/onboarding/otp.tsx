@@ -8,7 +8,7 @@ import { MultiStepAnimation } from "@/animations";
 import { motion } from "framer-motion";
 import NoSSR from "@/components/noSSR";
 import Button from "@/components/button";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Loader from "@/components/loader";
 import CountdownTimer from "@/components/countdown-timer";
 
@@ -18,7 +18,7 @@ const OtpPage = () => {
   const [resendOtpLoading, setResendOtpLoading] = useState(false);
   const [verifyOtpLoading, setVerifyOtpLoading] = useState(false);
   const [isDisabled, setIsDisabled] = useState(true);
-  const [countdown, setCountdown] = useState(60); 
+  const [countdown, setCountdown] = useState(60);
   const { source } = router.query;
   const { verifyOtp, resendOtp, forgotPasswordOtp, verify_reference } = useAuthentication();
   const userEmail = typeof window !== "undefined" ? localStorage?.getItem("user-email") : "";
