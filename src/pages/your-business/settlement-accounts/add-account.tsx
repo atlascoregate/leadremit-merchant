@@ -139,6 +139,7 @@ const AddSettlementAccount: React.FC<AddAccountProps> = ({
             formik={formik}
             maxLength={10}
             {...formik.getFieldProps("accountNumber")}
+            numberOnly
           />
 
           <div className="relative">

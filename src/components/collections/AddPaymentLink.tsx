@@ -49,7 +49,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
     },
     validationSchema: Yup.object().shape({
       title: Yup.string().required("Payment link name is required!"),
-      amount: Yup.string().notRequired(),
+      amount: Yup.string().required("Amount is required!"),
       description: Yup.string().required("Description is required!"),
       redirectUrl: Yup.string().notRequired(),
     }),
@@ -153,7 +153,6 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
             id="amount"
             type="text"
             htmlFor="amount"
-            tooltip="Leave empty to allow customers enter desired amount"
             formik={formik}
             {...formik.getFieldProps("amount")}
           />

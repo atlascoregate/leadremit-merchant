@@ -16,6 +16,7 @@ type FloatingLabelInputProps = {
   formik?: FormikProps<any>;
   maxLength?: number | undefined;
   tooltip?: string | undefined;
+  numberOnly?: boolean;
 };
 
 const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
@@ -32,6 +33,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   maxLength,
   tooltip,
   className,
+  numberOnly,
 }) => {
   const errorMessage = formik && name && formik.errors[name];
   const hasError = errorMessage && formik.touched[name];
@@ -43,6 +45,18 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
     setShowPassword((prevState) => !prevState);
   };
 
+  const handleNumberInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    const key = e.key;
+    const isCmdOrCtrlV = (e.metaKey || e.ctrlKey) && key === "v";
+
+    if (numberOnly && !isCmdOrCtrlV) {
+      // Allow only numeric characters (0-9) and backspace
+      if (!/^[0-9]$/.test(key) && key !== "Backspace") {
+        e.preventDefault();
+      }
+    }
+  };
+
   return (
     <div className="relative w-full mr-2 pb-6">
       <input
@@ -52,6 +66,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
         value={value}
         onChange={onChange}
         onBlur={onBlur}
+        onKeyDown={handleNumberInput}
         className={`tracking-body-large w-full h-[60px] px-2 text-sm text-gray-900 bg-transparent rounded-md border-[1px] focus:outline-none focus:border-black peer ${
           hasError ? "border-danger" : "border-[#dcdcdc]"
         }`}
@@ -61,7 +76,11 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
 
       {type === "password" && (
         <Image
-          src={showPassword ? "/images/eye-close-dark.svg" : "/images/eye-on-dark.svg"}
+          src={
+            showPassword
+              ? "/images/eye-close-dark.svg"
+              : "/images/eye-on-dark.svg"
+          }
           alt={showPassword ? "Hide password" : "Show password"}
           className="absolute left-[90%] top-[20%] cursor-pointer"
           width={28}

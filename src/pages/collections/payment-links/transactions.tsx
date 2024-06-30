@@ -31,7 +31,7 @@ const PaymentLinkTransactions = () => {
   }, []);
 
   const fetchPaymentLinkTransactions = async () => {
-    const transactions = await getPaymentLinks(true, selectedItem.id);
+    const transactions = await getPaymentLinks(true, selectedItem?.id);
     setState({ ...state, transactions, isLoading: false });
   };
 
@@ -57,10 +57,7 @@ const PaymentLinkTransactions = () => {
   ];
 
   return (
-    <Layout
-      pageTitle="Payment Link Transactions"
-      icon="/images/dashboard/logout.svg"
-    >
+    <Layout pageTitle="Payment Link Transactions" icon="link">
       <div className="mt-5">
         {state.isLoading ? (
           <TableSkeleton />
@@ -99,12 +96,14 @@ const PaymentLinkTransactions = () => {
               onClick={() => router.back()}
               alt="back icon"
             />
-            <h2 className="text-xl font-semibold">
-              Manage Payment Transactions
-            </h2>
-            <p className="text-sm pt-3 pb-5">
-              Manage payment transactions within your company{" "}
-            </p>
+            <div className="mt-5">
+              <h2 className="text-xl font-semibold">
+                Manage Payment Link Transactions
+              </h2>
+              <p className="text-sm pt-3 pb-5">
+                Manage payment link transactions within your company{" "}
+              </p>
+            </div>
 
             <Card>
               <div className="flex justify-between pb-5">
@@ -126,7 +125,7 @@ const PaymentLinkTransactions = () => {
                   />
                 </div>
 
-                <Link href="/dashboard/collections/payment-links/create">
+                <Link href="/collections/payment-links/create">
                   <Button
                     ariaLabel="Create Link"
                     text="Create Payment Link"
