@@ -88,7 +88,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
       )}
       <div>
         {hasError && (
-          <span className="text-danger inline-block text-sm font-medium pt-1">
+          <span className="text-danger inline-block text-xs font-medium pt-1">
             {typeof errorMessage === "string" && errorMessage}
           </span>
         )}

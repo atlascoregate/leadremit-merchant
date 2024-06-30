@@ -11,21 +11,76 @@ import { useState } from "react";
 import FloatingLabelInput from "@/components/floating-input";
 import Loader from "@/components/loader";
 import Modal from "@/components/modal";
+import UploadCACFile from "@/components/upload-sample";
+import { useParams } from "next/navigation";
+
+type RegisterType = {
+  firstname: string;
+  lastname: string;
+  email: string;
+  phone: string;
+  bvn: string;
+  cac_document: string;
+  nin: string;
+  registration_number: string;
+  password: string;
+  password_confirmation: string;
+  business_name: string;
+  business_type: string;
+  agree_to_terms: boolean;
+};
 
 const RegisterPage: React.FC = () => {
   const router = useRouter();
+  const params = useParams();
   const { signUp } = useAuthentication();
   const [isLoading, setIsLoading] = useState(false);
-  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
-  const openSuccessModal = () => setIsSuccessModalOpen(true);
-  const closeSuccessModal = () => setIsSuccessModalOpen(false);
-  const { business } = router.query;
+  const [cacModal, setCACModal] = useState(false);
+  const [ninModal, setNINModal] = useState(false);
+  const [successModal, setSuccessModal] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [register, setRegister] = useState<RegisterType>({
+    firstname: "",
+    lastname: "",
+    email: "",
+    phone: "",
+    bvn: "",
+    cac_document: "",
+    nin: "",
+    registration_number: "",
+    password: "",
+    password_confirmation: "",
+    business_name: "",
+    business_type: params?.business as string,
+    agree_to_terms: false,
+  });
 
-  const capitalizedBusiness = typeof business === 'string' 
-    ? capitalizeFirstLetter(business) 
-    : (Array.isArray(business) && business.length > 0 
-      ? capitalizeFirstLetter(business[0]) 
+  const navigateBack = () => {
+    router.back();
+  };
+
+  const onFileUpload = (file: File, name: string) => {
+    setRegister({ ...register, [name]: file });
+    const fileUrl = URL.createObjectURL(file);
+    setPreviewUrl(fileUrl);
+  };
+
+  const capitalizedBusiness = typeof params?.business === 'string'
+    ? capitalizeFirstLetter(params?.business)
+    : (Array.isArray(params?.business) && params?.business.length > 0
+      ? capitalizeFirstLetter(params?.business[0])
       : '');
+
+  const passwordValidation = Yup.string()
+    .required("Password is required!")
+    .matches(
+      /[!@#$%^&*(),.?":{}|<>]/,
+      "Password must contain at least one symbol."
+    )
+    .matches(
+      /\d/,
+      "Password must contain at least one number."
+    );
 
   const formik = useFormik({
     initialValues: {
@@ -34,61 +89,110 @@ const RegisterPage: React.FC = () => {
       email: "",
       phone: "",
       bvn: "",
+      cac_document: "",
+      nin: "",
       registration_number: "",
       password: "",
       password_confirmation: "",
       business_name: "",
+      agree_to_terms: false,
+      business_type: params?.business,
     },
     validationSchema: Yup.object().shape({
       firstname: Yup.string().required("First Name is required!"),
       lastname: Yup.string().required("Last Name is required!"),
       phone: Yup.string().required("Phone is required!"),
       bvn: Yup.string().required("BVN is required!"),
-      registration_number: Yup.string().required("Registration Number is required!"),
+      nin: Yup.string(),
+      cac_document: Yup.string(),
+      registration_number: Yup.string(),
       email: Yup.string()
         .email("Enter a valid email")
         .required("Email address is required!"),
-      password: Yup.string().required("Password is required!"),
-      password_confirmation: Yup.string().required("Password Confirmation is required!"),
+      password: passwordValidation,
+      password_confirmation: passwordValidation,
       business_name: Yup.string().required("Business Name is required!"),
+      agree_to_terms: Yup.boolean()
+        .oneOf([true], "You must agree to the terms before proceeding")
+        .required("You must agree to the terms"),
     }),
-
     validateOnMount: true,
-
     onSubmit: async (values) => {
       handleSubmit(values);
     },
   });
 
+  const handleRegisteredOrNgoSubmit = async (values: any) => {
+    setRegister(values);
+    setNINModal(true);
+  };
+
+  const handleStarterSubmit = async (values: any) => {
+    setRegister(values);
+    setNINModal(true);
+  };
+
   const handleSubmit = async (values: any) => {
+    if (capitalizedBusiness === "Registered" || capitalizedBusiness === "Ngo") {
+      await handleRegisteredOrNgoSubmit(values);
+    } else {
+      await handleStarterSubmit(values);
+    }
+  };
+
+  const sampleSubmit = async (values: any) => {
     setIsLoading(true);
-    const payload = {
-      business_type: business,
-      business_name: values.business_name,
-      firstname: values.firstname,
-      lastname: values.lastname,
-      phone: values.phone,
-      bvn: values.bvn,
-      registration_number: values.registration_number,
-      email: values.email,
-      password: values.password,
-      password_confirmation: values.password_confirmation,
-      agree_to_terms: true,
-    };
+    const formData = new FormData();
+
+    const starterKeys: (keyof RegisterType)[] = [
+      "firstname",
+      "lastname",
+      "email",
+      "phone",
+      "bvn",
+      "nin",
+      "password",
+      "password_confirmation",
+      "business_name",
+      "business_type",
+      "agree_to_terms",
+    ];
+
+    const registeredKeys: (keyof RegisterType)[] = [
+      "firstname",
+      "lastname",
+      "email",
+      "phone",
+      "bvn",
+      "nin",
+      "registration_number",
+      "password",
+      "password_confirmation",
+      "business_name",
+      "cac_document",
+      "business_type",
+      "agree_to_terms",
+    ];
+
+    const keys = capitalizedBusiness === "Starter" ? starterKeys : registeredKeys;
+    keys.forEach((key) => {
+      if (values[key] !== undefined) {
+        formData.append(key, values[key] as string | Blob);
+      }
+    });
+
     try {
-      const response = await signUp(payload);
-      setIsSuccessModalOpen(true);
+      const response = await signUp(formData);
+      setCACModal(false)
+      setNINModal(false)
+      formik.resetForm(); 
+      setSuccessModal(true)
     } catch (error) {
       notifyError((error as Error).message);
     } finally {
       setIsLoading(false);
     }
   };
-
-  const navigateBack = () => {
-    router.back();
-  };
-
 
   return (
     <>
@@ -121,14 +225,6 @@ const RegisterPage: React.FC = () => {
             </p>
             <div className="grid grid-cols-2 gap-5 mt-10">
               <FloatingLabelInput
-                label="Business Name"
-                id="business_name"
-                type="text"
-                htmlFor="business_name"
-                formik={formik}
-                {...formik.getFieldProps("business_name")}
-              />
-              <FloatingLabelInput
                 label="First Name"
                 id="firstname"
                 type="text"
@@ -136,8 +232,6 @@ const RegisterPage: React.FC = () => {
                 formik={formik}
                 {...formik.getFieldProps("firstname")}
               />
-            </div>
-            <div className="grid grid-cols-2 gap-5">
               <FloatingLabelInput
                 label="Last Name"
                 id="lastname"
@@ -145,6 +239,16 @@ const RegisterPage: React.FC = () => {
                 htmlFor="lastname"
                 formik={formik}
                 {...formik.getFieldProps("lastname")}
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-5">
+              <FloatingLabelInput
+                label="Business Name"
+                id="business_name"
+                type="text"
+                htmlFor="business_name"
+                formik={formik}
+                {...formik.getFieldProps("business_name")}
               />
               <FloatingLabelInput
                 label="Phone"
@@ -158,18 +262,10 @@ const RegisterPage: React.FC = () => {
             <FloatingLabelInput
               label="BVN"
               id="bvn"
-              type="text"
+              type="number"
               htmlFor="bvn"
               formik={formik}
               {...formik.getFieldProps("bvn")}
-            />
-            <FloatingLabelInput
-              label="Registration Number"
-              id="registration_number"
-              type="text"
-              htmlFor="registration_number"
-              formik={formik}
-              {...formik.getFieldProps("registration_number")}
             />
             <FloatingLabelInput
               label="Email Address"
@@ -195,10 +291,25 @@ const RegisterPage: React.FC = () => {
               formik={formik}
               {...formik.getFieldProps("password_confirmation")}
             />
-            <div className="flex justify-center">
+            <div className="flex items-center">
+              <input
+                id="agree_to_terms"
+                type="checkbox"
+                className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
+                checked={formik.values.agree_to_terms}
+                onChange={formik.handleChange}
+              />
+              <label htmlFor="agree_to_terms" className="ml-2 block text-sm text-gray-900">
+                I consent to the collection and processing of my personal data in line with data regulations as described in the <span className="font-bold sarepayPrimary">Sarepay Privacy Policy </span>             </label>
+            </div>
+            {formik.touched.agree_to_terms && formik.errors.agree_to_terms ? (
+              <div className="text-danger inline-block text-xs font-medium pt-1">
+                {formik.errors.agree_to_terms}</div>
+            ) : null}
+            <div className="flex justify-center mt-5">
               <Button
                 className="w-full"
-                text={isLoading ? <Loader /> : "Sign Up"}
+                text="Sign Up"
                 ariaLabel="Sign Up Button"
                 disabled={isLoading}
                 primary
@@ -213,24 +324,128 @@ const RegisterPage: React.FC = () => {
               height={24}
               priority
             />
-            <span className="ml-3  infoGrey text-xs">
+            <span className="ml-3 infoGrey text-xs">
               Your Info is safely secured
             </span>
           </div>
         </div>
       </div>
-      <Modal isOpen={isSuccessModalOpen} onClose={closeSuccessModal}>
-        <div className=" text-center">
-          <h1 className=" openSansBold text-lg mb-3">Success</h1>
-          <p className="text-sm openSansThin text-[#004262]">
-            A Verification Email as been sent your email
-          </p>
+      <Modal isOpen={ninModal} onClose={() => setNINModal(false)}>
+        <div className="flex">
+          <div>
+            <Image
+              src="/images/nimc.svg"
+              alt="nimc-image"
+              width={500}
+              height={500}
+              priority
+            />
+          </div>
+          <div>
+            <h3 className="font-bold">Enter NIN Number</h3>
+            <p>Get the latest Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+            <div className="mt-10">
+              <FloatingLabelInput
+                label="NIN"
+                id="nin"
+                type="text"
+                htmlFor="nin"
+                formik={formik}
+                {...formik.getFieldProps("nin")}
+              />
+              <Button
+                ariaLabel="Submit"
+                text={isLoading ? <Loader /> : "Submit"}
+                onClick={async () => {
+                  if (capitalizedBusiness === "Registered" || capitalizedBusiness === "Ngo") {
+                    setRegister({
+                      ...register,
+                      nin: formik.values.nin,
+                    });
+                    setNINModal(false);
+                    setCACModal(true);
+                  } else {
+                    await sampleSubmit({
+                      ...register,
+                      nin: formik.values.nin,
+                    });
+                    setNINModal(false);
+                  }
+                }}
+                disabled={!formik.values.nin}
+                primary
+              />
+            </div>
+          </div>
+        </div>
+      </Modal>
+      <Modal isOpen={cacModal} onClose={() => setCACModal(false)}>
+        <div className="flex">
+          <div className="mr-5">
+            <Image
+              src={previewUrl ? previewUrl : "/images/cac.svg"}
+              alt="cac-image"
+              width={600}
+              height={600}
+              priority
+            />
+          </div>
+          <div>
+            <h3 className="font-bold">Enter Business Registration Number</h3>
+            <p className="mt-5 mb-5">Get the latest Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+            <div>
+              <FloatingLabelInput
+                label="Registration Number"
+                id="registration_number"
+                type="text"
+                htmlFor="registration_number"
+                formik={formik}
+                {...formik.getFieldProps("registration_number")}
+              />
+              <UploadCACFile
+                onFileUpload={onFileUpload}
+                buttonText="Select File"
+                supportedFormats={["JPEG", "PNG", "GIF"]}
+                name="cac_document"
+                previewUrl={previewUrl} 
+              />
+              <Button
+                ariaLabel="Submit"
+                text={isLoading ? <Loader /> : "Submit"}
+                onClick={async () => {
+                  await sampleSubmit({
+                    ...register,
+                    registration_number: formik.values.registration_number,
+                  });
+                }}
+                primary
+                disabled={!formik.values.registration_number}
+              />
+            </div>
+
+          </div>
+        </div>
+      </Modal>
+      <Modal isOpen={successModal}>
+        <div className="w-full flex justify-center">
+          <Image
+            src="/images/circle-check-full.svg"
+            alt="check-image"
+            width={100}
+            height={100}
+            priority
+          />
+        </div>
+        <h6 className="text-center font-bold mt-5 text-2xl">Success</h6>
+        <p className="sarepayPrimary mt-5 text-center">A Verification Email as been sent your email <br />{register?.email}</p>
+        <div className="mt-5">
           <Button
-            className="w-full"
-            text="Sign In"
-            ariaLabel="Sign In Button"
+            ariaLabel="Log In"
+            text="Log In"
             primary
-            onClick={() => router.push("/onboarding/sign-in")}
+            onClick={() => {
+              router.push("/onboarding/sign-in");
+            }}
           />
         </div>
       </Modal>
