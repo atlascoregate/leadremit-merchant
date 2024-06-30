@@ -28,9 +28,7 @@ const SignInPage: React.FC = () => {
         .required("Email address is required!"),
       password: Yup.string().required("Password is required!"),
     }),
-
     validateOnMount: true,
-
     onSubmit: async (values) => {
       handleSubmit(values);
     },

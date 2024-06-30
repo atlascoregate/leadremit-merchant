@@ -1,12 +1,29 @@
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 export default function OnboardingSidebar() {
+  const [currentIndex, setCurrentIndex] = useState(0);
   const backgroundImageUrl: string = "/images/background.png";
   const styles: React.CSSProperties = {
     backgroundImage: `url(${backgroundImageUrl})`,
     backgroundSize: "cover",
     height: "100vh",
   };
+
+  const texts = [
+    "<p>Join our leading-edge payment infrastructure solution designed to simplify and secure your financial transactions.</p>",
+    "<p>Begin your journey in just three straightforward steps: <br/> Sign up, integrate seamlessly, and securely process payments. <br/> Join us and enjoy a seamless payment experience.</p>",
+    "<p>Don’t miss out! <br/> Join thousands of satisfied customers who trust Sarepay for their payment collection and disbursement needs. <br/> Sign up now!</p>"
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % texts.length);
+    }, 3000); 
+
+    return () => clearInterval(interval);
+  }, [texts.length]);
+
   return (
     <div className="w-1/2 p-4 lg:p-20 hidden md:block" style={styles}>
       <div className="pb-20">
@@ -28,7 +45,7 @@ export default function OnboardingSidebar() {
         />
       </div>
       <div className="mb-2">
-      <Image
+        <Image
           src="/images/quote.svg"
           alt="quote-image"
           width={20}
@@ -36,21 +53,10 @@ export default function OnboardingSidebar() {
           priority
         />
       </div>
-      <p className="text-white mt-5">
-        The passage experienced a surge in popularity
-        <br /> during the 1960s when Letraset used it on their <br />
-        dry-transfer sheets, and again during the 90s as <br />
-        desktop publishers bundled the text with their
-        <br /> software.
-      </p>
-      <div className="mt-10 flex">
-        <p className="text-white mr-2">Vincent Obi</p>
-        <Image
-          src="/images/circle-check-full.svg"
-          alt="check-image"
-          width={12}
-          height={24}
-          priority
+      <div className="carousel">
+        <div
+          className="carousel-text text-white mt-5 active"
+          dangerouslySetInnerHTML={{ __html: texts[currentIndex] }}
         />
       </div>
       <div className="pb-20 flex justify-end mt-20">
