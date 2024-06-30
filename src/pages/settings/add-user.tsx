@@ -78,7 +78,7 @@ const AddUser: React.FC<AddUserProps> = ({
   }, []);
 
   useEffect(() => {
-    if (isUpdateUser && selectedItem.id) {
+    if (isUpdateUser && selectedItem?.id) {
       formik.setValues({
         fullName: `${selectedItem.firstname} ${selectedItem.lastname}`,
         email: selectedItem.email,
@@ -86,7 +86,7 @@ const AddUser: React.FC<AddUserProps> = ({
         phone: selectedItem.phone,
       });
     }
-  }, [isUpdateUser, selectedItem.id]);
+  }, [isUpdateUser, selectedItem?.id]);
 
   const fetchRoles = async () => {
     try {
@@ -123,7 +123,7 @@ const AddUser: React.FC<AddUserProps> = ({
 
     if (isUpdateUser) {
       updateStatus = true;
-      id = selectedItem.id;
+      id = selectedItem?.id;
     } else {
       updateStatus = false;
       id = "";
