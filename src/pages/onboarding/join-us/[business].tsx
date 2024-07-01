@@ -13,6 +13,7 @@ import Loader from "@/components/loader";
 import Modal from "@/components/modal";
 import UploadCACFile from "@/components/upload-sample";
 import { useParams } from "next/navigation";
+import WebPageTitle from "@/components/WebPageTitle";
 
 type RegisterType = {
   firstname: string;
@@ -65,11 +66,12 @@ const RegisterPage: React.FC = () => {
     setPreviewUrl(fileUrl);
   };
 
-  const capitalizedBusiness = typeof params?.business === 'string'
-    ? capitalizeFirstLetter(params?.business)
-    : (Array.isArray(params?.business) && params?.business.length > 0
+  const capitalizedBusiness =
+    typeof params?.business === "string"
+      ? capitalizeFirstLetter(params?.business)
+      : Array.isArray(params?.business) && params?.business.length > 0
       ? capitalizeFirstLetter(params?.business[0])
-      : '');
+      : "";
 
   const passwordValidation = Yup.string()
     .required("Password is required!")
@@ -77,10 +79,7 @@ const RegisterPage: React.FC = () => {
       /[!@#$%^&*(),.?":{}|<>]/,
       "Password must contain at least one symbol."
     )
-    .matches(
-      /\d/,
-      "Password must contain at least one number."
-    );
+    .matches(/\d/, "Password must contain at least one number.");
 
   const formik = useFormik({
     initialValues: {
@@ -174,7 +173,8 @@ const RegisterPage: React.FC = () => {
       "agree_to_terms",
     ];
 
-    const keys = capitalizedBusiness === "Starter" ? starterKeys : registeredKeys;
+    const keys =
+      capitalizedBusiness === "Starter" ? starterKeys : registeredKeys;
     keys.forEach((key) => {
       if (values[key] !== undefined) {
         formData.append(key, values[key] as string | Blob);
@@ -183,10 +183,10 @@ const RegisterPage: React.FC = () => {
 
     try {
       const response = await signUp(formData);
-      setCACModal(false)
-      setNINModal(false)
-      formik.resetForm(); 
-      setSuccessModal(true)
+      setCACModal(false);
+      setNINModal(false);
+      formik.resetForm();
+      setSuccessModal(true);
     } catch (error) {
       notifyError((error as Error).message);
     } finally {
@@ -197,13 +197,17 @@ const RegisterPage: React.FC = () => {
   return (
     <>
       <div className="flex w-full">
+        <WebPageTitle
+          title={`${capitalizeFirstLetter(
+            params.business as string
+          )} | Sarepay Merchant Portal`}
+        />
         <Sidebar />
         <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10 h-screen overflow-scroll">
           <div className="flex w-full justify-between">
-            <div className="flex" onClick={navigateBack}>
+            <div className="flex cursor-pointer" onClick={navigateBack}>
               <Image
                 src="/images/black-back-arrow.svg"
-                className="cursor-pointer"
                 width={15}
                 height={5}
                 onClick={() => router.back()}
@@ -219,7 +223,9 @@ const RegisterPage: React.FC = () => {
             </Link>
           </div>
           <form onSubmit={formik.handleSubmit} className="mt-10">
-            <h1 className="text-2xl font-bold">Register {capitalizedBusiness} Account!</h1>
+            <h1 className="text-2xl font-bold">
+              Register {capitalizedBusiness} Account!
+            </h1>
             <p className="font-light mt-1 mb-5">
               For the purpose of industry regulation, your details are required.
             </p>
@@ -299,12 +305,21 @@ const RegisterPage: React.FC = () => {
                 checked={formik.values.agree_to_terms}
                 onChange={formik.handleChange}
               />
-              <label htmlFor="agree_to_terms" className="ml-2 block text-sm text-gray-900">
-                I consent to the collection and processing of my personal data in line with data regulations as described in the <span className="font-bold sarepayPrimary">Sarepay Privacy Policy </span>             </label>
+              <label
+                htmlFor="agree_to_terms"
+                className="ml-2 block text-sm text-gray-900"
+              >
+                I consent to the collection and processing of my personal data
+                in line with data regulations as described in the{" "}
+                <span className="font-bold sarepayPrimary">
+                  Sarepay Privacy Policy{" "}
+                </span>{" "}
+              </label>
             </div>
             {formik.touched.agree_to_terms && formik.errors.agree_to_terms ? (
               <div className="text-danger inline-block text-xs font-medium pt-1">
-                {formik.errors.agree_to_terms}</div>
+                {formik.errors.agree_to_terms}
+              </div>
             ) : null}
             <div className="flex justify-center mt-5">
               <Button
@@ -343,7 +358,10 @@ const RegisterPage: React.FC = () => {
           </div>
           <div>
             <h3 className="font-bold">Enter NIN Number</h3>
-            <p>Get the latest Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+            <p>
+              Get the latest Lorem Ipsum is simply dummy text of the printing
+              and typesetting industry.
+            </p>
             <div className="mt-10">
               <FloatingLabelInput
                 label="NIN"
@@ -357,7 +375,10 @@ const RegisterPage: React.FC = () => {
                 ariaLabel="Submit"
                 text={isLoading ? <Loader /> : "Submit"}
                 onClick={async () => {
-                  if (capitalizedBusiness === "Registered" || capitalizedBusiness === "Ngo") {
+                  if (
+                    capitalizedBusiness === "Registered" ||
+                    capitalizedBusiness === "Ngo"
+                  ) {
                     setRegister({
                       ...register,
                       nin: formik.values.nin,
@@ -392,7 +413,10 @@ const RegisterPage: React.FC = () => {
           </div>
           <div>
             <h3 className="font-bold">Enter Business Registration Number</h3>
-            <p className="mt-5 mb-5">Get the latest Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+            <p className="mt-5 mb-5">
+              Get the latest Lorem Ipsum is simply dummy text of the printing
+              and typesetting industry.
+            </p>
             <div>
               <FloatingLabelInput
                 label="Registration Number"
@@ -407,7 +431,7 @@ const RegisterPage: React.FC = () => {
                 buttonText="Select File"
                 supportedFormats={["JPEG", "PNG", "GIF"]}
                 name="cac_document"
-                previewUrl={previewUrl} 
+                previewUrl={previewUrl}
               />
               <Button
                 ariaLabel="Submit"
@@ -422,7 +446,6 @@ const RegisterPage: React.FC = () => {
                 disabled={!formik.values.registration_number}
               />
             </div>
-
           </div>
         </div>
       </Modal>
@@ -437,7 +460,10 @@ const RegisterPage: React.FC = () => {
           />
         </div>
         <h6 className="text-center font-bold mt-5 text-2xl">Success</h6>
-        <p className="sarepayPrimary mt-5 text-center">A Verification Email as been sent your email <br />{register?.email}</p>
+        <p className="sarepayPrimary mt-5 text-center">
+          A Verification Email as been sent your email <br />
+          {register?.email}
+        </p>
         <div className="mt-5">
           <Button
             ariaLabel="Log In"

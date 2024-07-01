@@ -4,6 +4,7 @@ import ProfileTab from "@/components/settings/profileTab";
 import SecurityTab from "@/components/settings/securityTab";
 import ApiKeysTab from "@/components/settings/apiKeysTab";
 import ManageUserTab from "@/components/settings/manageUserTab";
+import WebPageTitle from "@/components/WebPageTitle";
 
 const tabs = [
   {
@@ -42,6 +43,7 @@ const Settings = () => {
 
   return (
     <Layout pageTitle="Settings" icon="settings">
+      <WebPageTitle title="Settings | Sarepay Merchant Portal" />
       <div className="px-32 mt-16">
         <h2 className="text-3xl font-semibold">Settings</h2>
         <p className="font-normal pt-1">Manage your preferences</p>

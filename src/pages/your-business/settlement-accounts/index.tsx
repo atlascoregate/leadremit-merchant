@@ -15,6 +15,7 @@ import Loader from "@/components/loader";
 import { EnableOrDisableAccount } from "@/services/transaction";
 import { notifyError, notifySuccess } from "@/util/utils";
 import Icon from "@/components/icon";
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface AccountProps {
   accounts: any[];
@@ -109,6 +110,7 @@ const SettlementAccounts = () => {
 
   return (
     <Layout pageTitle="Settlement Accounts" icon="settlement-accounts">
+      <WebPageTitle title="Settlement Accounts | Sarepay Merchant Portal" />
       <div className="">
         {state.isLoading && !state.isChangeStatusModalOpen ? (
           <TableSkeleton singleButton />

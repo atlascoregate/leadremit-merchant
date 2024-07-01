@@ -29,6 +29,7 @@ import { getBanks, performNameCheck } from "@/services/bank";
 import FloatingLabelInput from "@/components/floating-input";
 import * as Yup from "yup";
 import Loader from "@/components/loader";
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface subAccountProps {
   merchant_name: string;
@@ -234,6 +235,7 @@ const SubAccounts = () => {
   };
   return (
     <Layout pageTitle="Sub Account" icon="sub-accounts">
+      <WebPageTitle title="Sub accounts | Sarepay Merchant Portal" />
       {state.isLoading ? (
         <Fragment>
           <div className="grid grid-cols-3 gap-5 mb-7">

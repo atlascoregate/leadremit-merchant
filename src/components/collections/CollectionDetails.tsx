@@ -26,27 +26,27 @@ const CollectionDetails = ({
     <div>
       <div className="flex flex-col gap-y-2 pb-7">
         <span className="text-xs text-grey-300 font-semibold">{key1}</span>
-        <span className="text-sm font-semibold">{value1}</span>
+        <span className="text-sm font-medium">{value1}</span>
       </div>
 
       <div className="flex flex-col gap-y-2 pb-7">
         <span className="text-xs text-grey-300 font-semibold">{key2}</span>
-        <span className="text-sm font-semibold">{value2}</span>
+        <span className="text-sm font-medium">{value2}</span>
       </div>
 
       <div className="flex flex-col gap-y-2 pb-7">
         <span className="text-xs text-grey-300 font-semibold">{key3}</span>
-        <span className="text-sm font-semibold">{value3}</span>
+        <span className="text-sm font-medium">{value3}</span>
       </div>
 
       <div className="flex flex-col gap-y-2 pb-7">
         <span className="text-xs text-grey-300 font-semibold">{key4}</span>
-        <span className="text-sm font-semibold">{value4}</span>
+        <span className="text-sm font-medium">{value4}</span>
       </div>
 
       <div className="flex flex-col gap-y-2">
         <span className="text-xs text-grey-300 font-semibold">{key5}</span>
-        <span className="text-sm font-semibold">{value5}</span>
+        <span className="text-sm font-medium">{value5}</span>
       </div>
     </div>
   );

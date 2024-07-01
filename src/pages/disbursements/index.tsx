@@ -14,6 +14,7 @@ import useFilter from "@/stores/useFilter";
 import TableSkeleton from "@/components/TableSkeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import useDisbursement from "@/stores/useDisbursement";
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface DisbursementProps {
   disbursementHistory: any[];
@@ -98,8 +99,9 @@ const DisbursementHistory = () => {
   return (
     <Layout
       pageTitle="Disbursements History"
-      icon="/images/dashboard/disbursement/disbursement-history.svg"
+      icon="disbursement"
     >
+      <WebPageTitle title="Disbursement History | Sarepay Merchant Portal" />
       <div>
         {state.isLoading || getDisbursementHistoryLoading ? (
           <Fragment>

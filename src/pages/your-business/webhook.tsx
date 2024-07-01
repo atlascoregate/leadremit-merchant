@@ -6,6 +6,7 @@ import { updateWebhookCredentials, generateWebhookCredentials } from "@/services
 import Image from "next/image";
 import { copyToClipboard } from "@/util/utils";
 import Button from "@/components/button";
+import WebPageTitle from "@/components/WebPageTitle";
 
 type UpdateWebhook = {
   webhook: string,
@@ -67,6 +68,7 @@ const Webhook = () => {
 
   return (
     <Layout pageTitle="Webhook" icon="webhook">
+      <WebPageTitle title="Webhook | Sarepay Merchant Portal" />
       <div className="p-36">
         <Card>
           <div className="mt-5s">

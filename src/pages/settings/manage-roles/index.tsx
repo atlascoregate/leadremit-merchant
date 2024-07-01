@@ -12,6 +12,7 @@ import TableSkeleton from "@/components/TableSkeleton";
 import { getRoles } from "@/services/settings";
 import Link from "next/link";
 import useClickEvent from "@/stores/useClickEvent";
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface StateProps {
   isLoading: boolean;
@@ -49,6 +50,7 @@ const ManageRoles = () => {
 
   return (
     <Layout pageTitle="Manage Roles" icon="person">
+      <WebPageTitle title="Manage Roles | Sarepay Merchant Portal" />
       {state.isLoading ? (
         <TableSkeleton />
       ) : state.roles?.length !== 0 ? (

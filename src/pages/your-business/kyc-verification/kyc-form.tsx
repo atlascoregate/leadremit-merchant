@@ -8,6 +8,7 @@ import { notifyError } from "@/util/utils";
 import { useRouter } from "next/router";
 import useKyc from "@/stores/useKyc";
 import Loader from "@/components/loader";
+import WebPageTitle from "@/components/WebPageTitle";
 
 const KYCForm = () => {
   const router = useRouter();
@@ -85,7 +86,7 @@ const KYCForm = () => {
     try {
       const response = await createKyc(formData);
       router.push({
-        pathname: "/dashboard/your-business/kyc-verification",
+        pathname: "/your-business/kyc-verification",
       });
     } catch (error) {
       notifyError((error as Error).message);
@@ -96,6 +97,7 @@ const KYCForm = () => {
 
   return (
     <Layout pageTitle="KYC Verification" icon="kyc">
+      <WebPageTitle title="Submit KYC Document | Sarepay Merchant Portal" />
       <div>
         <div className="p-2 md:px-20 md:py-8 mt-20 md:mt-2">
           <Image
@@ -103,8 +105,8 @@ const KYCForm = () => {
             alt="Back Arrow"
             className="cursor-pointer"
             onClick={() => router.back()}
-            width={60}
-            height={60}
+            width={36}
+            height={36}
             priority
           />
           <form onSubmit={handleSubmit}>

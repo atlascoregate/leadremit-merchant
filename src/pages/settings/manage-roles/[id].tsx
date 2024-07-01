@@ -10,6 +10,7 @@ import "react-loading-skeleton/dist/skeleton.css";
 import EmptyState from "@/components/EmptyState";
 import Link from "next/link";
 import Button from "@/components/button";
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface StateProps {
   isLoading: boolean;
@@ -40,6 +41,7 @@ const Permissions = () => {
   };
   return (
     <Layout pageTitle="Role Permissions" icon="person">
+      <WebPageTitle title="Role Permissions | Sarepay Merchant Portal" />
       <Image
         src="/images/arrow-back.svg"
         className="cursor-pointer"

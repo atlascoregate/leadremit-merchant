@@ -13,17 +13,8 @@ const TableRow: React.FC<TableProps> = ({ numbering, item, hasAction }) => {
   const router = useRouter();
   const { handleClick } = useClickEvent();
 
-  const successKeyIndicators = [
-    "status",
-    "approval_status",
-    "settlement_status",
-  ];
-  const successValueIndicators = [
-    "Successful",
-    "Active",
-    "Approved",
-    "settlement_status",
-  ];
+  const successKeyIndicators = ["status", "approval_status"];
+  const successValueIndicators = ["Successful", "Active", "Approved"];
 
   return (
     <tr className="border-b last:border-none border-grey-200">

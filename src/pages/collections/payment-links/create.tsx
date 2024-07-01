@@ -2,14 +2,13 @@ import Layout from "@/components/layout";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import AddPaymentLink from "@/components/collections/AddPaymentLink";
+import WebPageTitle from "@/components/WebPageTitle";
 const CreatePaymentLink = () => {
   const router = useRouter();
 
   return (
-    <Layout
-      pageTitle="Create Payment Link"
-      icon="link"
-    >
+    <Layout pageTitle="Create Payment Link" icon="link">
+      <WebPageTitle title="Create Payment Link | Sarepay Merchant Portal" />
       <Image
         src="/images/arrow-back.svg"
         className="cursor-pointer"
