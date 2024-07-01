@@ -199,7 +199,7 @@ const RegisterPage: React.FC = () => {
       <div className="flex w-full">
         <WebPageTitle
           title={`${capitalizeFirstLetter(
-            params.business as string
+            params?.business as string
           )} | Sarepay Merchant Portal`}
         />
         <Sidebar />
