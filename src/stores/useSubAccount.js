@@ -1,8 +1,8 @@
 import { create } from "zustand";
 import {
-    getSubAccountHistory,
     postSubAccountAmount,
     updateSubAccountAmount,
+    getSubaccountHistory,
 } from "@/services/sub-account";
 
 const initialState = {
@@ -15,22 +15,22 @@ const initialState = {
 const useSubAccount = create(
     (set, get) => ({
         ...initialState,
-        getSubAccountHistory: async (filter) => {
+        searchSubaccountHistory: async (searchParams) => {
             set((state) => ({
                 ...state,
-                getSubAccountHistoryLoading: true
+                getSubaccountHistoryLoading: true
             }));
             try {
-                const { data, message } = await getSubAccountHistory(filter);
+                const subaccounts = await getSubaccountHistory(searchParams);
                 set((state) => ({
                     ...state,
-                    subaccounts: data.subaccounts,
+                    subaccounts,
                 }));
-                return { subaccounts: data.subaccounts };
+                return { subaccounts };
             } finally {
                 set((state) => ({
                     ...state,
-                    getSubAccountHistoryLoading: false
+                    getSubaccountHistoryLoading: false,
                 }));
             }
         },

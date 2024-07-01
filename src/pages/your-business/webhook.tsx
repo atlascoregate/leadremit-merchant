@@ -38,7 +38,12 @@ const Webhook = () => {
     const fetchWebhook = async () => {
       try {
         const response = await generateWebhookCredentials();
-        setWebhook(response.webhook);
+        console.log('Webhook response:', response);
+        setWebhook({
+          webhook: response.data.webhook, 
+          enable_webhook: response.data.enable_webhook 
+        });
+        console.log('Webhook', webhook);
       } catch (error) {
         notifyError("Failed to fetch webhook details");
       }

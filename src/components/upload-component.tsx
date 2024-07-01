@@ -2,6 +2,7 @@ import React, { ChangeEvent, useRef, useState } from "react";
 import Image from "next/image";
 import { uploadKycFile } from "@/services/kyc";
 import { notifyError } from "@/util/utils";
+import { Spinner } from "./Spinner";
 
 interface UploadComponentProps {
   onFileUpload: (file: string, name: string) => void;
@@ -21,6 +22,8 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
 
   const handleButtonClick = () => {
     fileInputRef.current?.click();
@@ -35,15 +38,19 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
       const fileUrl = URL.createObjectURL(file);
       setPreviewUrl(fileUrl);
       setUploadedFile(file);
+      setIsUploading(true);
 
       try {
         const response = await uploadKycFile(formData);
         onFileUpload(response.data.file, name);
+        setUploadedFileName(file.name);
       } catch (error) {
         notifyError((error as Error).message);
         URL.revokeObjectURL(fileUrl);
         setPreviewUrl(null);
         setUploadedFile(null);
+      } finally {
+        setIsUploading(false);
       }
     }
   };
@@ -54,6 +61,7 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
     }
     setPreviewUrl(null);
     setUploadedFile(null);
+    setUploadedFileName(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
@@ -99,6 +107,16 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
           />
         </div>
       </div>
+      {isUploading && (
+        <div className="mt-4 text-center text-blue-500">
+          <Spinner />
+        </div>
+      )}
+      {uploadedFileName && (
+        <div className="mt-4 text-center sarepayPrimary font-bold">
+          Uploaded file: {uploadedFileName}
+        </div>
+      )}
       {previewUrl && (
         <div className="mt-4">
           <div className="relative">
@@ -107,7 +125,6 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
               alt={"Preview"}
               width={100}
               height={100}
-
             />
             <button
               onClick={handleDelete}
@@ -118,8 +135,8 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
                 alt="Delete"
                 width={10}
                 height={10}
-
-              />            </button>
+              />
+            </button>
           </div>
         </div>
       )}

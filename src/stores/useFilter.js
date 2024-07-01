@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { getCollectionHistory } from "@/services/collections";
 import { getDisbursementHistory } from "@/services/disbursement";
+import { getSubaccountHistory } from "@/services/sub-account";
 import moment from "moment";
 
 const initialDateDate = {
@@ -65,7 +66,7 @@ const useFilter = create(
         filterDisbursementHistory: async () => {
             set((state) => ({
                 ...state,
-                getDisbursementHistoryLoading: true
+                getDisbursementHistoryLoading: true,
             }));
             try {
                 const { selectionRange } = get();
@@ -79,7 +80,29 @@ const useFilter = create(
             } finally {
                 set((state) => ({
                     ...state,
-                    getDisbursementHistoryLoading: false,
+                    getDisbursementHistory: false,
+                    // initiateFilter: false
+                }));
+            }
+        },
+        filterSubaccountHistory: async () => {
+            set((state) => ({
+                ...state,
+                getSubaccountHistoryLoading: true,
+            }));
+            try {
+                const { selectionRange } = get();
+                const params = `start_date=${formatDate(selectionRange.startDate)}&end_date=${formatDate(selectionRange.endDate)}`
+                const subaccounts = await getSubaccountHistory(params);
+                set((state) => ({
+                    ...state,
+                    subaccounts,
+                }));
+                return { subaccounts };
+            } finally {
+                set((state) => ({
+                    ...state,
+                    getDSubaccountHistory: false,
                     // initiateFilter: false
                 }));
             }
