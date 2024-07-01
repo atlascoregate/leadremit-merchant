@@ -9,7 +9,6 @@ const WebPageTitle = ({ title }: ComponentProps) => {
       <Head>
         <title>{title}</title>
         <meta property="og:title" content="Manage your business, create virtual accounts and payment links" key="title" />
-        <link rel="icon" href="/favicon.ico" />
       </Head>
     </div>
   );
