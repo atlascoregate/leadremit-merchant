@@ -9,6 +9,7 @@ import { notifyError, notifySuccess } from "@/util/utils";
 import { useFormik } from "formik";
 import * as Yup from 'yup';
 import Loader from "@/components/loader";
+import WebPageTitle from "@/components/WebPageTitle";
 
 const ForgotPassword: React.FC = () => {
   const router = useRouter();
@@ -57,6 +58,7 @@ const ForgotPassword: React.FC = () => {
 
   return (
     <div className="flex w-full">
+      <WebPageTitle title="Forgot Password | Sarepay Merchant Portal" />
       <Sidebar />
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
         <div className="flex w-full justify-end">

@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import useClickEvent from "@/stores/useClickEvent";
 import TableSkeleton from "@/components/TableSkeleton";
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface AccountProps {
   transactions: any[];
@@ -58,6 +59,7 @@ const PaymentLinkTransactions = () => {
 
   return (
     <Layout pageTitle="Payment Link Transactions" icon="link">
+      <WebPageTitle title="Payment Link Transactions | Sarepay Merchant Portal" />
       <div className="mt-5">
         {state.isLoading ? (
           <TableSkeleton />

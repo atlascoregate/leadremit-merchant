@@ -11,6 +11,7 @@ import { useState } from "react";
 import FloatingLabelInput from "@/components/floating-input";
 import NoSSR from "@/components/noSSR";
 import Loader from "@/components/loader";
+import WebPageTitle from "@/components/WebPageTitle";
 
 const SignInPage: React.FC = () => {
   const router = useRouter();
@@ -58,6 +59,7 @@ const SignInPage: React.FC = () => {
 
   return (
     <div className="flex w-full">
+      <WebPageTitle title="Login | Sarepay Merchant Portal" />
       <Sidebar />
       <NoSSR>
         <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-32 lg:py-10">

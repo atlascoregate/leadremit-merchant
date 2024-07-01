@@ -18,6 +18,7 @@ import "react-loading-skeleton/dist/skeleton.css";
 import { copyToClipboard } from "@/util/utils";
 import { getBankDetails } from "@/services/user";
 import Icon from "@/components/icon";
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface BankDetails {
   bank_name: string;
@@ -112,6 +113,7 @@ const CollectionHistory = () => {
 
   return (
     <Layout pageTitle="Collections History" icon="collection-history">
+      <WebPageTitle title="Collections History | Sarepay Merchant Portal" />
       {state.showCollections ? (
         <TransactionDetails
           selectedItem={selectedItem}

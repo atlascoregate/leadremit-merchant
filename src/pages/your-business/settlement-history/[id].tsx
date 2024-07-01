@@ -11,6 +11,7 @@ import EmptyState from "@/components/EmptyState";
 import useSettlementHistory from "@/stores/useSettlementHistory";
 import useClickEvent from "@/stores/useClickEvent";
 import TableSkeleton from "@/components/TableSkeleton";
+import WebPageTitle from "@/components/WebPageTitle";
 
 const SettlementBreakdown = () => {
   const router = useRouter();
@@ -45,10 +46,8 @@ const SettlementBreakdown = () => {
   ];
 
   return (
-    <Layout
-      pageTitle="Settlement Breakdown"
-      icon="history"
-    >
+    <Layout pageTitle="Settlement Breakdown" icon="history">
+      <WebPageTitle title="Settlement Breakdown | Sarepay Merchant Portal" />
       {getSettlementBreakdownLoading ? (
         <TableSkeleton />
       ) : settlementRefs?.length !== 0 ? (
@@ -124,7 +123,7 @@ const SettlementBreakdown = () => {
                     className="text-sm px-5 py-6"
                     onClick={() => {
                       router.push(
-                        `/dashboard/your-business/settlement-history/transaction/${item.id}`
+                        `/your-business/settlement-history/transaction/${item.id}`
                       );
                       handleClick(item);
                     }}

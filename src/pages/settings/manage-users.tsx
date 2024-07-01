@@ -20,6 +20,7 @@ import Loader from "@/components/loader";
 import IconWrapper from "@/components/IconWrapper";
 import { changeUserStatus } from "@/services/settings";
 import { notifyError, notifySuccess } from "@/util/utils";
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface StateProps {
   isLoading: boolean;
@@ -107,6 +108,7 @@ const ManageUsers = () => {
 
   return (
     <Layout pageTitle="Manage Users" icon="user">
+      <WebPageTitle title="Manage Users | Sarepay Merchant Portal" />
       {state.isLoading && state.isInitialLoad ? (
         <TableSkeleton />
       ) : state.users?.length !== 0 ? (

@@ -7,8 +7,7 @@ import { useRouter } from "next/router";
 import { notifyError, notifySuccess } from "@/util/utils";
 import { Form, Formik } from "formik";
 import * as Yup from 'yup';
-
-
+import WebPageTitle from "@/components/WebPageTitle";
 
 const ResetPasswordPage: React.FC = () => {
   const router = useRouter();
@@ -33,6 +32,7 @@ const ResetPasswordPage: React.FC = () => {
 
   return (
     <div className="flex w-full">
+      <WebPageTitle title="Reset Password | Sarepay Merchant Portal" />
       <Sidebar />
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
         <Formik

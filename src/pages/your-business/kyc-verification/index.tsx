@@ -7,6 +7,7 @@ import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
 import EmptyState from "@/components/EmptyState";
 import Image from "next/image";
+import WebPageTitle from "@/components/WebPageTitle";
 
 
 interface BusinessProps {
@@ -35,6 +36,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
 
   return (
     <Layout pageTitle="KYC Verification" icon="kyc">
+      <WebPageTitle title="KYC | Sarepay Merchant Portal" />
       <div>
         {getKycLoading.isLoading ? (
           <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
@@ -42,7 +44,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
           <Card>
             <div className="flex justify-between p-5">
               <h6 className="secondaryColor openSansBold">You are verified</h6>
-              <Link href="/dashboard/your-business/kyc-verification/kyc-form">
+              <Link href="/your-business/kyc-verification/kyc-form">
                 <Button text="Submit New Document" ariaLabel="Submit New Document" primary medium />
               </Link>
             </div>
@@ -92,7 +94,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
               text="Add KYC Account"
               ariaLabel="Add KYC Account"
               className="!w-[191px] !h-[48px]"
-              onClick={() => router.push(`/dashboard/your-business/kyc-verification/kyc-form`)}
+              onClick={() => router.push(`/your-business/kyc-verification/kyc-form`)}
             />
           </EmptyState>
         )}

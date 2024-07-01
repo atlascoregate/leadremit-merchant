@@ -12,7 +12,7 @@ import { Spinner } from "@/components/Spinner";
 import Loader from "@/components/loader";
 import Layout from "@/components/layout";
 import Card from "@/components/Card";
-
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface Bank {
   code: string;
@@ -30,7 +30,7 @@ interface StateProps {
 
 const AddDisbursementAccount: React.FC = () => {
   const { postDisbursementAccount, disburse } = useDisbursement();
-  const [bankCode, setBankCode] = useState('');
+  const [bankCode, setBankCode] = useState("");
   const router = useRouter();
 
   const formik = useFormik({
@@ -42,7 +42,10 @@ const AddDisbursementAccount: React.FC = () => {
     validationSchema: Yup.object().shape({
       accountNumber: Yup.string()
         .required("Account number is required!")
-        .matches(/^\d{10}$/, "Account number must be exactly 10 digits and contain only numbers"),
+        .matches(
+          /^\d{10}$/,
+          "Account number must be exactly 10 digits and contain only numbers"
+        ),
       accountName: Yup.string().required("Account name is required!"),
       amount: Yup.string()
         .required("Amount is required!")
@@ -53,7 +56,6 @@ const AddDisbursementAccount: React.FC = () => {
       createDisbursementAccount();
     },
   });
-  
 
   const [state, setState] = useState<StateProps>({
     banks: [],
@@ -64,9 +66,9 @@ const AddDisbursementAccount: React.FC = () => {
     amount: "",
   });
 
-  const getBankName = (code:any) => {
-    const bank = state.banks.find(bank => bank.code === code);
-    return bank ? bank.name : 'Bank not found';
+  const getBankName = (code: any) => {
+    const bank = state.banks.find((bank) => bank.code === code);
+    return bank ? bank.name : "Bank not found";
   };
 
   const accountNumber = formik.values.accountNumber;
@@ -130,69 +132,74 @@ const AddDisbursementAccount: React.FC = () => {
   };
 
   return (
-    <Layout pageTitle="Disbursement" icon="/images/dashboard/disbursement/disbursement.svg">
-      <Card className="lg:mx-36 lg:my-12 lg:p-10">
-        <form onSubmit={formik.handleSubmit}>
-          <p className="text-sm mb-10">Make New Interbank Disbursement</p>
-          <label className="text-sm">Select bank</label>
-          <select
-            className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
-            onChange={handleChange}
-          >
-            <option value="Select Type">--Select bank--</option>
-            {state.banks.map((bank: any, index) => (
-              <option key={index} value={bank.code}>
-                {bank.name}
-              </option>
-            ))}
-          </select>
-          <FloatingLabelInput
-            label="Amount"
-            id="amount"
-            type="number"
-            htmlFor="amount"
-            formik={formik}
-            maxLength={10}
-            {...formik.getFieldProps("amount")}
-          />
-          <FloatingLabelInput
-            label="Account number"
-            id="accountNumber"
-            type="text"
-            htmlFor="accountNumber"
-            formik={formik}
-            maxLength={10}
-            {...formik.getFieldProps("accountNumber")}
-          />
-          <div className="relative">
+    <Layout pageTitle="Disbursement" icon="disbursement">
+      <WebPageTitle title="Disbursement | Sarepay Merchant Portal" />
+      <div className="flex justify-center">
+        <Card extraPadding>
+          <form onSubmit={formik.handleSubmit}>
+            <p className="text-sm mb-10">Make New Interbank Disbursement</p>
+            <label className="text-sm">Select bank</label>
+            <select
+              className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+              onChange={handleChange}
+            >
+              <option value="Select Type">--Select bank--</option>
+              {state.banks.map((bank: any, index) => (
+                <option key={index} value={bank.code}>
+                  {bank.name}
+                </option>
+              ))}
+            </select>
             <FloatingLabelInput
-              label="Account name"
-              id="accountName"
-              type="text"
-              htmlFor="accountName"
+              label="Amount"
+              id="amount"
+              type="number"
+              htmlFor="amount"
               formik={formik}
-              {...formik.getFieldProps("accountName")}
-              readOnly
+              maxLength={10}
+              {...formik.getFieldProps("amount")}
             />
+            <FloatingLabelInput
+              label="Account number"
+              id="accountNumber"
+              type="text"
+              htmlFor="accountNumber"
+              formik={formik}
+              maxLength={10}
+              {...formik.getFieldProps("accountNumber")}
+            />
+            <div className="relative">
+              <FloatingLabelInput
+                label="Account name"
+                id="accountName"
+                type="text"
+                htmlFor="accountName"
+                formik={formik}
+                {...formik.getFieldProps("accountName")}
+                readOnly
+              />
 
-            {state.isLoading && (
-              <div className="absolute left-[90%] top-5">
-                <span>
-                  <Spinner />
-                </span>
-              </div>
-            )}
-          </div>
+              {state.isLoading && (
+                <div className="absolute left-[90%] top-5">
+                  <span>
+                    <Spinner />
+                  </span>
+                </div>
+              )}
+            </div>
 
-          <Button
-            className="openSansLight text-white mt-2 text-xs p-2 rounded"
-            text={state.isSubmitting ? <Loader /> : "Submit"}
-            ariaLabel="Submit"
-            disabled={!formik.isValid || state.isSubmitting || state.isLoading}
-            primary
-          />
-        </form>
-      </Card>
+            <Button
+              className="openSansLight text-white mt-2 text-xs p-2 rounded"
+              text={state.isSubmitting ? <Loader /> : "Submit"}
+              ariaLabel="Submit"
+              disabled={
+                !formik.isValid || state.isSubmitting || state.isLoading
+              }
+              primary
+            />
+          </form>
+        </Card>
+      </div>
     </Layout>
   );
 };

@@ -11,6 +11,7 @@ import IconWrapper from "@/components/IconWrapper";
 import useClickEvent from "@/stores/useClickEvent";
 import { useRouter } from "next/router";
 import TableSkeleton from "@/components/TableSkeleton";
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface AccountProps {
   virtualAccounts: any[];
@@ -49,10 +50,8 @@ const VirtualAccounts = () => {
   const closeModal = () => setIsModalOpen(false);
 
   return (
-    <Layout
-      pageTitle="Virtual Accounts"
-      icon="virtual-accounts"
-    >
+    <Layout pageTitle="Virtual Accounts" icon="virtual-accounts">
+      <WebPageTitle title="Virtual Accounts | Sarepay Merchant Portal" />
       <div className="">
         {state.isLoading ? (
           <TableSkeleton singleButton />
@@ -110,9 +109,7 @@ const VirtualAccounts = () => {
                       className="text-sm px-5 py-6"
                       onClick={() => {
                         handleClick(item);
-                        router.push(
-                          `/collections/virtual-accounts/${item.id}`
-                        );
+                        router.push(`/collections/virtual-accounts/${item.id}`);
                       }}
                     >
                       <IconWrapper

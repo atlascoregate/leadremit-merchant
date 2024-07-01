@@ -7,13 +7,17 @@ import Card from "@/components/Card";
 import Dropdown from "@/components/Dropdown";
 import Filter from "@/components/Filter";
 import EmptyState from "@/components/EmptyState";
-import TableRow from "@/components/TableRow";
 import useSettlementHistory from "@/stores/useSettlementHistory";
 import TableSkeleton from "@/components/TableSkeleton";
+import useClickEvent from "@/stores/useClickEvent";
+import { useRouter } from "next/router";
+import WebPageTitle from "@/components/WebPageTitle";
 
 const SettlementHistory = () => {
   const { getSettlementHistoryLoading, getSettlementHistory, settlements } =
     useSettlementHistory();
+  const { handleClick } = useClickEvent();
+  const router = useRouter();
 
   const [showFilter, setShowFilter] = useState(false);
 
@@ -31,16 +35,9 @@ const SettlementHistory = () => {
     "action",
   ];
 
-  const formattedData = settlements?.map((item: any) => ({
-    amount: item.total_amount,
-    date: item.created_at,
-    settlement_status: item.settlement_status,
-    settlement_date: item.settlement_date,
-    approval_status: item.approval_status
-  }))
-
   return (
     <Layout pageTitle="Settlement History" icon="history">
+      <WebPageTitle title="Settlement History | Sarepay Merchant Portal" />
       <div className="">
         {getSettlementHistoryLoading ? (
           <TableSkeleton />
@@ -97,13 +94,58 @@ const SettlementHistory = () => {
               </div> */}
 
               <Table columns={columns} className="mt-7">
-                {formattedData?.map((item: any, index: number) => (
-                  <TableRow
-                    key={index}
-                    item={item}
-                    numbering={index}
-                    hasAction
-                  />
+                {settlements?.map((item: any, index: number) => (
+                  <tr
+                    key={item.id}
+                    className="border-b last:border-none border-grey-200"
+                  >
+                    <td className="text-sm px-5 py-6">{index + 1}</td>
+                    <td className="text-sm px-5 py-6">{item.total_amount}</td>
+                    <td className="text-sm px-5 py-6">{item.created_at}</td>
+                    <td className="text-xs px-5 py-6">
+                      <div
+                        className={`text-center rounded-lg py-1 px-3 ${
+                          item.settlement_status === "Approved"
+                            ? "text-success bg-[#E9F7EF]"
+                            : "text-danger bg-[#e0440326]"
+                        }`}
+                      >
+                        {item.settlement_status}
+                      </div>
+                    </td>
+                    <td className="text-sm px-5 py-6">
+                      {item.settlement_date}
+                    </td>
+                    <td className="text-xs px-5 py-6">
+                      <div
+                        className={`text-center rounded-lg py-1 px-3 ${
+                          item.approval_status === "Approved"
+                            ? "text-success bg-[#E9F7EF]"
+                            : "text-danger bg-[#e0440326]"
+                        }`}
+                      >
+                        {item.approval_status}
+                      </div>
+                    </td>
+                    <td
+                      className="text-sm px-5 py-6"
+                      onClick={() => {
+                        handleClick(item);
+                        router.push(
+                          `/your-business/settlement-history/${item.id}`
+                        );
+                      }}
+                    >
+                      <Image
+                        src="/images/eye-on-dark.svg"
+                        className="cursor-pointer"
+                        alt="Eye Icon"
+                        width={24}
+                        height={24}
+                        priority
+                      />
+                    </td>
+                  </tr>
                 ))}
               </Table>
             </Card>
