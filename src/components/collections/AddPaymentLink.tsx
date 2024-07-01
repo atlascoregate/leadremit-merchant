@@ -10,7 +10,7 @@ import { useState, useEffect } from "react";
 import useClickEvent from "@/stores/useClickEvent";
 import { notifyError, notifySuccess } from "@/util/utils";
 import Loader from "../loader";
-import { getSubAccountHistory } from "@/services/sub-account";
+import { getSubaccountHistory } from "@/services/sub-account";
 import { PaymentLinkPayload } from "@/services/collections";
 
 interface AddPaymentLinkProps {
@@ -124,7 +124,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
   };
 
   const fetchSubAccounts = async () => {
-    const response = await getSubAccountHistory();
+    const response = await getSubaccountHistory();
     setState({ ...state, subAccounts: response.data.subaccounts });
   };
 

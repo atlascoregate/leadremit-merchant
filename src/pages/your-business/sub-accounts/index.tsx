@@ -23,12 +23,14 @@ import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { useRouter } from "next/router";
 import useSubAccount from "@/stores/useSubAccount";
-import { changeModeToLive, deactivateSubAccount } from "@/services/sub-account";
+import { changeModeToLive, deactivateSubAccount,getSubaccountHistory } from "@/services/sub-account";
 import { useFormik } from "formik";
 import { getBanks, performNameCheck } from "@/services/bank";
 import FloatingLabelInput from "@/components/floating-input";
 import * as Yup from "yup";
 import Loader from "@/components/loader";
+import useFilter from "@/stores/useFilter";
+import Filter from "@/components/Filter";
 import WebPageTitle from "@/components/WebPageTitle";
 
 interface subAccountProps {
@@ -45,6 +47,8 @@ interface subAccountProps {
   subAccounts: [];
   dropdownIndex: null | number;
   showFilter: boolean;
+  subaccountHistory:[],
+  shoSubaccounts:false,
 }
 
 const columns = [
@@ -65,13 +69,24 @@ const SubAccounts = () => {
   const [modalType, setModalType] = useState("");
   const [isUpdateOpen, setIsUpdateOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-
   const closeUpdateModal = () => setIsUpdateOpen(false);
   const { handleModalClick, sharedState } = useContext(SharedStateContext)!;
   const [isModalOpen, setIsModalOpen] = useState(false);
   const closeModal = () => setIsModalOpen(false);
   const openModal = () => setIsModalOpen(true);
-  const { getSubAccountHistory, updateSubAccountAmount } = useSubAccount();
+  const { updateSubAccountAmount } = useSubAccount();
+  const [searchInput, setSearchInput] = useState('');
+  const {
+    searchSubaccountHistory,
+  } = useSubAccount();
+
+  const {
+    filterSubaccountHistory,
+    showFilter,
+    toggleFilter,
+    handleLoaderVisibility,
+    getDisbursementHistoryLoading,
+  } = useFilter();
 
   const formik = useFormik({
     initialValues: {
@@ -116,6 +131,8 @@ const SubAccounts = () => {
     subAccounts: [],
     dropdownIndex: null,
     showFilter: false,
+    subaccountHistory: [],
+    shoSubaccounts: false,
   });
 
   const accountNumber = formik.values.accountNumber;
@@ -215,10 +232,10 @@ const SubAccounts = () => {
   };
 
   const fetchSubAccountHistory = async () => {
-    const response = await getSubAccountHistory();
+    const response = await getSubaccountHistory();
     setState({
       ...state,
-      subAccounts: response.subaccounts,
+      subAccounts: response,
     });
   };
   const nameCheck = async () => {
@@ -233,6 +250,47 @@ const SubAccounts = () => {
       notifyError(error.message);
     }
   };
+
+  const fetchSearchedSubaccounts = async () => {
+    const { subaccounts } = await searchSubaccountHistory({ search: searchInput });
+    setState({ ...state, subaccountHistory: subaccounts, isLoading: false });
+  };
+
+  useEffect(() => {
+    fetchSubaccountHistory();
+  }, []);
+
+  const fetchSubaccountHistory = async () => {
+    handleLoaderVisibility(true);
+    const subaccountHistory = await getSubaccountHistory();
+    setState((prevState) => ({
+      ...prevState,
+      subaccountHistory,
+      isLoading: false,
+    }));
+    handleLoaderVisibility(false);
+  };
+
+  const handleParamsChange = (event: any) => {
+    setSearchInput(event.target.value);
+  };
+
+  const fetchFilteredSubaccounts = async () => {
+    const { subaccounts } = await filterSubaccountHistory();
+    setState((prevState) => ({
+      ...prevState,
+      subaccountHistory: subaccounts,
+      isLoading: false,
+    }));
+  };
+
+  useEffect(() => {
+    if (searchInput) {
+      fetchSearchedSubaccounts();
+    } else {
+      fetchSubaccountHistory();
+    }
+  }, [searchInput]);
   return (
     <Layout pageTitle="Sub Account" icon="sub-accounts">
       <WebPageTitle title="Sub accounts | Sarepay Merchant Portal" />
@@ -282,15 +340,13 @@ const SubAccounts = () => {
           <Card className="mt-10">
             <div className="flex justify-between pb-5">
               <div className="flex gap-3">
-                <Button
-                  ariaLabel="Filter button"
-                  text="Filter"
-                  className="!w-24 !h-10"
-                  onClick={() =>
-                    setState({ ...state, showFilter: !state.showFilter })
-                  }
-                  plain
-                />
+              <Button
+                    ariaLabel="Filter button"
+                    text="Filter"
+                    onClick={() => toggleFilter()}
+                    className="!w-24 !h-10"
+                    plain
+                  />
                 <Button
                   ariaLabel="Export button"
                   text="Export"
@@ -300,13 +356,14 @@ const SubAccounts = () => {
               </div>
 
               <div className="relative">
-                <input
-                  type="text"
-                  id="searchInput"
-                  name="searchInput"
-                  placeholder="Search by status"
-                  className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
-                />
+              <input
+                    type="text"
+                    id="searchInput"
+                    name="searchInput"
+                    placeholder="Search by status"
+                    onChange={handleParamsChange}
+                    className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
+                  />
 
                 <Image
                   src="/images/search.svg"
@@ -326,7 +383,14 @@ const SubAccounts = () => {
                 />
               </Link>
             </div>
-
+            <div className="relative flex justify-end -mt-4">
+                <Dropdown onOpen={showFilter} onClose={toggleFilter}>
+                  <Filter
+                    filterCallback={fetchFilteredSubaccounts}
+                    resetCallback={fetchSubaccountHistory}
+                  />
+                </Dropdown>
+              </div>
             <Table columns={columns} className="mt-7">
               {state?.subAccounts?.map((item: any, index: number) => {
                 return (
@@ -335,18 +399,18 @@ const SubAccounts = () => {
                     className="border-b last:border-none border-grey-200"
                   >
                     <td className="text-sm px-5 py-6">{index + 1}</td>
-                    <td className="text-sm px-5 py-6">{item.merchant_name}</td>
-                    <td className="text-sm px-5 py-6">{item.merchant_key}</td>
+                    <td className="text-sm px-5 py-6">{item.merchant_name || "N/A"}</td>
+                    <td className="text-sm px-5 py-6">{item.merchant_key || "N/A"}</td>
                     <td className="text-sm px-5 py-6">
-                      {item.email ? item.email : <p>Nil</p>}
+                      {item.email || "N/A"}
                     </td>
 
                     <td className="text-sm px-5 py-6">
                       {item.mode === 1 ? <p>Live</p> : <p>Not Live</p>}
                     </td>
-                    <td className="text-sm px-5 py-6">{item.message}</td>
+                    <td className="text-sm px-5 py-6">{item.message || "N/A"}</td>
 
-                    <td className="text-sm px-5 py-6">{item.created_at}</td>
+                    <td className="text-sm px-5 py-6">{item.created_at || "N/A"}</td>
                     <td
                       className="text-sm px-5 py-6"
                       onClick={() => handleDropdownToggle(index, item)}
@@ -422,7 +486,7 @@ const SubAccounts = () => {
 
                 <p className="text-3xl font-bold py-2">Head up!</p>
                 <p className="">
-                  Are you sure you want to disable this payment link?
+                  Are you sure you want to disable this subaccount?
                 </p>
 
                 <div className="flex justify-center items-center gap-3 mt-4">

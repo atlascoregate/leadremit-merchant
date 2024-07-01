@@ -1,9 +1,15 @@
 import api from "@/util/api";
+import env from "@/config/env";
+import { apiEndpoints } from "@/util/endpoints";
 
-export async function getSubAccountHistory(filter?: any) {
+export async function getSubaccountHistory(params?: string) {
   try {
-    const response = await api.get('/merchant/subaccounts', { params: filter });
-    return response;
+    const response = await api.get(
+      `${apiEndpoints.subaccount.GET_SUBACCOUNT_HISTORY}${
+        params ? `?${params}` : ""
+      }`
+    );
+    return response.data.subaccounts;
   } catch (error) {
     throw error;
   }

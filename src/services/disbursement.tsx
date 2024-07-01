@@ -2,13 +2,15 @@ import api from "@/util/api";
 import env from "@/config/env";
 import { apiEndpoints } from "@/util/endpoints";
 
+
 const { baseUrl } = env;
 
 export async function getDisbursementHistory(params?: string) {
   try {
     const response = await api.get(
-      `${apiEndpoints.disbursements.GET_DISBURSEMENT_HISTORY}`,
-      {params}
+      `${apiEndpoints.disbursements.GET_DISBURSEMENT_HISTORY}${
+        params ? `?${params}` : ""
+      }`
     );
     return response.data.disbursements;
   } catch (error) {

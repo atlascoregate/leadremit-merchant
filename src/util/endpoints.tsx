@@ -49,5 +49,6 @@ export const apiEndpoints = {
     ADD_ROLE: "/merchant/roles/create",
     GENERATE_ACCESS_KEY: "/api-credentials/rotate-access-keys",
     GENERATE_ENCRYPTION_KEY: "/api-credentials/rotate-encryption-keys",
+    UPDATE_PROFILE: "/merchant/profile/update",
   },
 };

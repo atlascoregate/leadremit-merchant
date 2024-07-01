@@ -3,7 +3,7 @@ import Button from "@/components/button";
 import Modal from "@/components/modal";
 import FloatingLabelInput from "@/components/floating-input";
 import { createVirtualAccount } from "@/services/collections";
-import { getSubAccountHistory } from "@/services/sub-account";
+import { getSubaccountHistory } from "@/services/sub-account";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { notifyError, notifySuccess } from "@/util/utils";
@@ -169,7 +169,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
   };
 
   const fetchSubAccounts = async () => {
-    const response = await getSubAccountHistory();
+    const response = await getSubaccountHistory();
     setState({ ...state, subAccounts: response.data.subaccounts });
   };
 

@@ -106,7 +106,7 @@ const SubAccountForm: React.FC = ({ }) => {
             notifySuccess(response.message);
             setIsLoading(false);
             router.push({
-                pathname: "/dashboard/your-business/sub-accounts",
+                pathname: "your-business/sub-accounts",
             });
         } catch (error) {
             notifyError((error as Error).message);
