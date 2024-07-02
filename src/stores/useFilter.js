@@ -14,6 +14,7 @@ const initialState = {
     selectionRange: initialDateDate,
     getCollectiontHistoryLoading: false,
     getDisbursementHistoryLoading: false,
+    getSubaccountHistoryLoading: false,
     // initiateFilter: false,
     showFilter: false
 };
@@ -107,11 +108,34 @@ const useFilter = create(
                 }));
             }
         },
+        filterSubaccountHistory: async () => {
+            set((state) => ({
+                ...state,
+                getSubaccountHistoryLoading: true,
+            }));
+            try {
+                const { selectionRange } = get();
+                const params = `start_date=${formatDate(selectionRange.startDate)}&end_date=${formatDate(selectionRange.endDate)}`
+                const subaccounts = await getSubaccountHistory(params);
+                set((state) => ({
+                    ...state,
+                    subaccounts,
+                }));
+                return { subaccounts };
+            } finally {
+                set((state) => ({
+                    ...state,
+                    getSubaccountHistoryLoading: false,
+                    // initiateFilter: false
+                }));
+            }
+        },
         handleLoaderVisibility: (visibility) => {
             set((state) => ({
                 ...state,
                 getCollectiontHistoryLoading: visibility,
                 getDisbursementHistoryLoading: visibility,
+                getSubaccountHistoryLoading: visibility,
             }));
         },
         handleReset: () => {

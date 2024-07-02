@@ -137,7 +137,7 @@ const AddDisbursementAccount: React.FC = () => {
       <div className="flex justify-center">
         <Card extraPadding>
           <form onSubmit={formik.handleSubmit}>
-            <p className="text-sm mb-10">Make New Interbank Disbursement</p>
+            <h1 className="font-bold mb-10">Make New Interbank Disbursement</h1>
             <label className="text-sm">Select bank</label>
             <select
               className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
