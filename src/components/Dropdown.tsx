@@ -51,7 +51,7 @@ const Dropdown = ({
           ref={dropdownRef}
         >
           <div
-            className={`rounded-xl w-full ${className}`}
+            className={`rounded-xl w-[150px] ${className}`}
             {...restProps}
           ></div>
           <div

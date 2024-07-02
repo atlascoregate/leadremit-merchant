@@ -8,27 +8,35 @@ import { getDisbursementHistory } from "@/services/disbursement";
 import EmptyState from "@/components/EmptyState";
 import Button from "@/components/button";
 import Dropdown from "@/components/Dropdown";
+import TransactionDetails from "@/components/transactionDetails";
 import Filter from "@/components/Filter";
 import useClickEvent from "@/stores/useClickEvent";
 import useFilter from "@/stores/useFilter";
 import TableSkeleton from "@/components/TableSkeleton";
+import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { copyToClipboard } from "@/util/utils";
+import { getBankDetails } from "@/services/user";
+import Icon from "@/components/icon";
+import WebPageTitle from "@/components/WebPageTitle";
 import useDisbursement from "@/stores/useDisbursement";
 import { useRouter } from "next/router";
-import WebPageTitle from "@/components/WebPageTitle";
+
 
 interface DisbursementsProps {
-  disbursementHistory: any[];
+  disbursementsHistory: any[];
   isLoading: boolean;
   showDisbursements: boolean;
 }
 
 const DisbursementHistory = () => {
   const [searchInput, setSearchInput] = useState('');
+  const { selectedItem, handleClick } = useClickEvent();
   const router = useRouter();
   const {
     searchDisbursementHistory,
   } = useDisbursement();
+
 
   const {
     filterDisbursementHistory,
@@ -39,15 +47,14 @@ const DisbursementHistory = () => {
   } = useFilter();
 
   const [state, setState] = useState<DisbursementsProps>({
-    disbursementHistory: [],
+    disbursementsHistory: [],
     isLoading: true,
     showDisbursements: false,
   });
 
-  const fetchSearchedDisbursements = async () => {
-    const { disbursements } = await searchDisbursementHistory({ search: searchInput });
-    setState({ ...state, disbursementHistory: disbursements, isLoading: false });
-  };
+  useEffect(() => {
+    fetchBankDetails();
+  }, []);
 
   useEffect(() => {
     fetchDisbursementHistory();
@@ -55,26 +62,38 @@ const DisbursementHistory = () => {
 
   const fetchDisbursementHistory = async () => {
     handleLoaderVisibility(true);
-    const disbursementHistory = await getDisbursementHistory();
+
+    const disbursementsHistory = await getDisbursementHistory();
+
     setState((prevState) => ({
       ...prevState,
-      disbursementHistory,
+      disbursementsHistory,
       isLoading: false,
     }));
     handleLoaderVisibility(false);
-  };
-
-  const handleParamsChange = (event: any) => {
-    setSearchInput(event.target.value);
   };
 
   const fetchFilteredDisbursements = async () => {
     const { disbursements } = await filterDisbursementHistory();
     setState((prevState) => ({
       ...prevState,
-      disbursementHistory: disbursements,
+      disbursementsHistory: disbursements,
       isLoading: false,
     }));
+  };
+
+  const fetchBankDetails = async () => {
+    const bankDetails = await getBankDetails();
+    setState((prevState) => ({
+      ...prevState,
+      bankDetails,
+      isLoading: false,
+    }));
+  };
+
+  const handleActionClick = (item: any) => {
+    handleClick(item);
+    setState({ ...state, showDisbursements: true });
   };
 
   const columns = [
@@ -89,6 +108,15 @@ const DisbursementHistory = () => {
     "action",
   ];
 
+  const handleParamsChange = (event: any) => {
+    setSearchInput(event.target.value);
+  };
+
+  const fetchSearchedDisbursements = async () => {
+    const { disbursements } = await searchDisbursementHistory({ search: searchInput });
+    setState({ ...state, disbursementsHistory: disbursements, isLoading: false });
+  };
+
   useEffect(() => {
     if (searchInput) {
       fetchSearchedDisbursements();
@@ -96,10 +124,17 @@ const DisbursementHistory = () => {
       fetchDisbursementHistory();
     }
   }, [searchInput]);
-  
+
+
   return (
-    <Layout pageTitle="Disbursement History" icon="disbursement-history">
-      <WebPageTitle title="Disbursement History | Sarepay Merchant Portal" />
+    <Layout pageTitle="Disbursements History" icon="disbursement">
+      <WebPageTitle title="Disbursements History | Sarepay Merchant Portal" />
+      <div>
+              <h2 className="text-xl font-semibold">Manage Disbursement History</h2>
+              <p className="text-sm pt-3 pb-5">
+                Manage disbursement accounts within your company
+              </p>
+            </div>
       <div>
         <h2 className="text-xl font-semibold">Manage Disbursement History</h2>
         <p className="text-sm pt-3 pb-5">
@@ -111,12 +146,12 @@ const DisbursementHistory = () => {
           <Fragment>
             <TableSkeleton noHeaders />
           </Fragment>
-        ) : state.disbursementHistory?.length !== 0 ? (
+        ) : state.disbursementsHistory.length !== 0 ? (
           <Fragment>
             <Card className="mt-10">
               <div className="flex justify-between pb-5">
                 <div className="relative">
-                  <input
+                <input
                     type="text"
                     id="searchInput"
                     name="searchInput"
@@ -159,7 +194,7 @@ const DisbursementHistory = () => {
               </div>
 
               <Table columns={columns} className="mt-7">
-                {state.disbursementHistory?.map((item: any, index: number) => (
+                {state.disbursementsHistory.map((item: any, index: number) => (
                   <tr
                     key={index}
                     className="border-b last:border-none border-grey-200"
@@ -192,6 +227,7 @@ const DisbursementHistory = () => {
                         height={24}
                       />
                     </td>
+
                   </tr>
                 ))}
               </Table>

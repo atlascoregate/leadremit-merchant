@@ -11,6 +11,7 @@ import Button from "@/components/button";
 import { useEffect, useState } from "react";
 import Loader from "@/components/loader";
 import CountdownTimer from "@/components/countdown-timer";
+import WebPageTitle from "@/components/WebPageTitle";
 
 const OtpPage = () => {
   const router = useRouter();
@@ -76,6 +77,8 @@ const OtpPage = () => {
   }, [countdown]);
 
   return (
+<div>
+  <WebPageTitle title="OTP | Sarepay Merchant Portal" />
     <NoSSR>
       <div className="flex w-full">
         <Sidebar />
@@ -144,6 +147,7 @@ const OtpPage = () => {
         </div>
       </div>
     </NoSSR>
+    </div>
   );
 };
 

@@ -79,7 +79,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                 alt="KYC Dropdown"
               />
               {userKyc.fields.slice(0, 1).map((item: Field, index: number) => (
-                <p key={index.toString() + item.value} className="font-bold">{item.value}</p>
+                <p key={index.toString() + item.value}>{item.value}</p>
               ))}
               <p>{userKyc.status}</p> 
               {userKyc.fields.slice(1, 3).map((item: Field, index: number) => (
