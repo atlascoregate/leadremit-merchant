@@ -85,6 +85,8 @@ const AddUser: React.FC<AddUserProps> = ({
         password: selectedItem.password,
         phone: selectedItem.phone,
       });
+    } else {
+      resetState();
     }
   }, [isUpdateUser, selectedItem?.id]);
 

@@ -77,10 +77,12 @@ export async function addSettlementAccount(payload: AddSettlementPayload) {
   }
 }
 
-export async function getSettlementHistory() {
+export async function getSettlementHistory(params?: string) {
   try {
     const response = await api.get(
-      apiEndpoints.transaction.GET_SETTLEMENT_HISTORY
+      `${apiEndpoints.transaction.GET_SETTLEMENT_HISTORY}${
+        params ? `?${params}` : ""
+      }`
     );
     return response.data.settlements;
   } catch (error) {

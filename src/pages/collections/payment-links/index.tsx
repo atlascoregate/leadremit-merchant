@@ -90,7 +90,7 @@ const PaymentLinks = () => {
 
   const closeDropdown = () => {
     setState({
-      ...state,
+    ...state,
       dropdownIndex: null,
       showFilter: false,
     });

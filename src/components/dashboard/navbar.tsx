@@ -6,7 +6,6 @@ import Icon from "../icon";
 import Link from "next/link";
 import Dropdown from "../Dropdown";
 import { handleLogOut } from "@/util/utils";
-import Notifications from "../Notifications";
 
 interface ComponentProps {
   pageTitle: string;
@@ -18,14 +17,12 @@ const Navbar = ({ pageTitle, icon }: ComponentProps) => {
 
   const [state, setState] = useState({
     showProfileMenu: false,
-    showNotifications: false,
   });
 
   const closeDropdown = () => {
     setState({
       ...state,
       showProfileMenu: false,
-      showNotifications: false,
     });
   };
 
@@ -39,19 +36,6 @@ const Navbar = ({ pageTitle, icon }: ComponentProps) => {
 
         <div className="flex items-center cursor-pointer">
           <div className="flex gap-5 items-center">
-            <Image
-              src="/images/dashboard/notification.svg"
-              alt="Notification"
-              width={32}
-              height={32}
-              onClick={() =>
-                setState({
-                  ...state,
-                  showNotifications: !state.showNotifications,
-                })
-              }
-            />
-            <span className="h-6 border-l border-solid border-[#97beed]"></span>
             <Link href="/settings">
               <Image
                 src="/images/dashboard/avatar.avif"
@@ -74,7 +58,7 @@ const Navbar = ({ pageTitle, icon }: ComponentProps) => {
                   {capitalizeFirstLetter(business_name)}
                 </span>
                 <span className="text-sm">
-                  Welcome back,
+                  Welcome back,&nbsp;
                   <span className="text-primary font-semibold">
                     {capitalizeFirstLetter(firstname)}
                   </span>
@@ -100,18 +84,6 @@ const Navbar = ({ pageTitle, icon }: ComponentProps) => {
                     <span>Log Out</span>
                   </li>
                 </ul>
-              </Dropdown>
-            }
-          </div>
-
-          <div className="hidden md:block">
-            {
-              <Dropdown
-                onOpen={state.showNotifications}
-                onClose={closeDropdown}
-                className="shadow-lg w-[400px] fixed z-10 right-[350px] top-[63px]"
-              >
-                <Notifications />
               </Dropdown>
             }
           </div>
