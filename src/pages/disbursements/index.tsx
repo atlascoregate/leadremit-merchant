@@ -130,12 +130,6 @@ const DisbursementHistory = () => {
     <Layout pageTitle="Disbursements History" icon="disbursement">
       <WebPageTitle title="Disbursements History | Sarepay Merchant Portal" />
       <div>
-              <h2 className="text-xl font-semibold">Manage Disbursement History</h2>
-              <p className="text-sm pt-3 pb-5">
-                Manage disbursement accounts within your company
-              </p>
-            </div>
-      <div>
         <h2 className="text-xl font-semibold">Manage Disbursement History</h2>
         <p className="text-sm pt-3 pb-5">
           Manage disbursement accounts within your company
@@ -151,7 +145,7 @@ const DisbursementHistory = () => {
             <Card className="mt-10">
               <div className="flex justify-between pb-5">
                 <div className="relative">
-                <input
+                  <input
                     type="text"
                     id="searchInput"
                     name="searchInput"

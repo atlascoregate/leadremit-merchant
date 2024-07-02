@@ -90,7 +90,7 @@ const JoinUsPage: React.FC = () => {
                 fifthItem="Constitution/Memorandum of Guidance. "
                 imageUrl2="/images/next-icon.svg"
                 businessType="non-profit"
-                onClick={() => router.push("/onboarding/join-us/ngo")}
+                onClick={() => router.push("/onboarding/join-us/non-profit")}
               />
             </div>
           </div>

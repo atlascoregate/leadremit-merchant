@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 
 export default function OnboardingSidebar() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const backgroundImageUrl: string = "/images/background.png";
+  const backgroundImageUrl = "/images/background.png";
+
   const styles: React.CSSProperties = {
     backgroundImage: `url(${backgroundImageUrl})`,
     backgroundSize: "cover",
@@ -19,7 +20,7 @@ export default function OnboardingSidebar() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % texts.length);
-    }, 3000); 
+    }, 5000);
 
     return () => clearInterval(interval);
   }, [texts.length]);

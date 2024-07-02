@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/icon";
+import WebPageTitle from "@/components/WebPageTitle";
 
 const features = [
   {
@@ -125,14 +126,15 @@ const partners = [
 
 export default function Home() {
   return (
-    <div className="Poppins-Regular">
+    <>
+    <WebPageTitle title="Home | Sarepay Merchant Portal" />
+     <div className="Poppins-Regular">
       <header className="fixed left-0 right-0 top-0 bg-white z-10 flex items-center gap-3 xl:gap-6 justify-around border border-primary py-3 rounded-2xl mx-5 xl:mx-[90px] my-[37px]">
         <Image
           src="/images/logo-blue.svg"
           width={169}
           height={42}
-          alt="Sarepay Logo"
-        />
+          alt="Sarepay Logo" />
 
         <ul className="hidden md:flex justify-center gap-10">
           {links.map((link) => (
@@ -164,7 +166,6 @@ export default function Home() {
               Payments made easy with SarePay
             </h1>
             <p className="text-base font-normal pt-2 md:pt-7 leading-7 w-full md:w-[574px]">
-              {" "}
               SarePay redefines your business as you make and accept fast and
               seamless payments anywhere in the world should be SarePay helps
               your business to make and accept fast and seamless payments
@@ -185,8 +186,7 @@ export default function Home() {
                     src={partner.src}
                     width={partner.width}
                     height={partner.height}
-                    alt={partner.alt}
-                  />
+                    alt={partner.alt} />
                 ))}
               </div>
             </div>
@@ -226,8 +226,7 @@ export default function Home() {
           src="/images/stacked-cards.svg"
           width={437}
           height={467}
-          alt="Stacked cards"
-        />
+          alt="Stacked cards" />
 
         <div className="w-[486px]">
           <p className="text-4xl font-semibold leading-[50px]">
@@ -252,8 +251,7 @@ export default function Home() {
           src="/images/landing-image2.svg"
           alt="Landing page image"
           width={608}
-          height={556}
-        />
+          height={556} />
 
         <div className="w-[486px] pr-5 xl:pr-0">
           <p className="text-4xl font-semibold leading-[50px]">
@@ -272,7 +270,7 @@ export default function Home() {
               partnerships with financial institutions. low processing fee! Just
               what you need for your business
             </p>
-        </div>
+          </div>
         </div>
       </section>
 
@@ -336,8 +334,7 @@ export default function Home() {
             src="/images/landing-image3.svg"
             width={490}
             height={318}
-            alt="Landing page image"
-          />
+            alt="Landing page image" />
         </div>
 
         <div className="flex flex-col items-center justify-center gap-5 w-[487px]">
@@ -387,13 +384,11 @@ export default function Home() {
           {testimonials.map((testimonial) => (
             <div
               key={testimonial.id}
-              className={`p-10 rounded-lg ${
-                testimonial.name === "Laguda Temitayo"
+              className={`p-10 rounded-lg ${testimonial.name === "Laguda Temitayo"
                   ? "text-white bg-[#164988]"
                   : testimonial.name === "Emmanuel Obadofin"
-                  ? "bg-[#F5F8FA]"
-                  : "bg-[#F1FAFF]"
-              }`}
+                    ? "bg-[#F5F8FA]"
+                    : "bg-[#F1FAFF]"}`}
             >
               <p>{testimonial.quote}</p>
 
@@ -404,8 +399,7 @@ export default function Home() {
                   width={60}
                   height={60}
                   className="rounded-full"
-                  priority
-                />
+                  priority />
 
                 <div>
                   <p className="Poppins-Semibold">{testimonial.name}</p>
@@ -428,8 +422,7 @@ export default function Home() {
                 width={120}
                 height={120}
                 placeholder="blur"
-                blurDataURL={"/images/sarepay-logo.svg"}
-              />
+                blurDataURL={"/images/sarepay-logo.svg"} />
             </Link>
 
             <p className="text-sm md:w-[339px] font-semibold leading-6 mt-5">
@@ -514,6 +507,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-    </div>
+    </div></>
   );
 }

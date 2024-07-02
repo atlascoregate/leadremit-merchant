@@ -70,16 +70,13 @@ const RegisterPage: React.FC = () => {
     typeof params?.business === "string"
       ? capitalizeFirstLetter(params?.business)
       : Array.isArray(params?.business) && params?.business.length > 0
-      ? capitalizeFirstLetter(params?.business[0])
-      : "";
+        ? capitalizeFirstLetter(params?.business[0])
+        : "";
 
   const passwordValidation = Yup.string()
-    .required("Password is required!")
-    .matches(
-      /[!@#$%^&*(),.?":{}|<>]/,
-      "Password must contain at least one symbol."
-    )
-    .matches(/\d/, "Password must contain at least one number.");
+        .required("Password is required!")
+        .matches(/[!@#$%^&*(),.?":{}|<>]/, "Password must contain at least one symbol.")
+        .matches(/\d/, "Password must contain at least one number.");
 
   const formik = useFormik({
     initialValues: {
@@ -100,16 +97,24 @@ const RegisterPage: React.FC = () => {
     validationSchema: Yup.object().shape({
       firstname: Yup.string().required("First Name is required!"),
       lastname: Yup.string().required("Last Name is required!"),
-      phone: Yup.string().required("Phone is required!"),
-      bvn: Yup.string().required("BVN is required!"),
-      nin: Yup.string(),
+      phone: Yup.string()
+        .required("Phone number is required!")
+        .matches(/^\d{11}$/, 'Phone number must be exactly 11 digits'),
+      bvn: Yup.string()
+        .required("BVN is required!")
+        .matches(/^\d{11}$/, 'BVN must be exactly 11 digits'),
+      nin: Yup.string()
+        .matches(/^\d{11}$/, 'NIN must be exactly 11 digits'),
       cac_document: Yup.string(),
       registration_number: Yup.string(),
       email: Yup.string()
-        .email("Enter a valid email")
-        .required("Email address is required!"),
-      password: passwordValidation,
-      password_confirmation: passwordValidation,
+      .email("Enter a valid email")
+      .required("Email address is required!")
+      .matches(/\.com$/, 'Email must end with .com'),
+        password: passwordValidation,
+        password_confirmation: Yup.string()
+          .oneOf([Yup.ref('password')], 'Passwords must match')
+          .required('Confirm Password is required'),
       business_name: Yup.string().required("Business Name is required!"),
       agree_to_terms: Yup.boolean()
         .oneOf([true], "You must agree to the terms before proceeding")
@@ -132,12 +137,14 @@ const RegisterPage: React.FC = () => {
   };
 
   const handleSubmit = async (values: any) => {
-    if (capitalizedBusiness === "Registered" || capitalizedBusiness === "Ngo") {
+    if (capitalizedBusiness === "Registered" || capitalizedBusiness === "Non-profit") {
       await handleRegisteredOrNgoSubmit(values);
     } else {
       await handleStarterSubmit(values);
     }
   };
+
+  console.log(capitalizedBusiness)
 
   const sampleSubmit = async (values: any) => {
     setIsLoading(true);
@@ -173,15 +180,16 @@ const RegisterPage: React.FC = () => {
       "agree_to_terms",
     ];
 
-    const keys =
-      capitalizedBusiness === "Starter" ? starterKeys : registeredKeys;
+    const keys = capitalizedBusiness === "Starter" ? starterKeys : registeredKeys;
     keys.forEach((key) => {
       if (values[key] !== undefined) {
         formData.append(key, values[key] as string | Blob);
+        formData.append('business_type', values.business_type);
       }
     });
 
     try {
+      console.log(params.business, "params")
       const response = await signUp(formData);
       setCACModal(false);
       setNINModal(false);
@@ -263,15 +271,17 @@ const RegisterPage: React.FC = () => {
                 htmlFor="phone"
                 formik={formik}
                 {...formik.getFieldProps("phone")}
+                numberOnly
               />
             </div>
             <FloatingLabelInput
               label="BVN"
               id="bvn"
-              type="number"
+              type="text"
               htmlFor="bvn"
               formik={formik}
               {...formik.getFieldProps("bvn")}
+              numberOnly
             />
             <FloatingLabelInput
               label="Email Address"
@@ -310,10 +320,10 @@ const RegisterPage: React.FC = () => {
                 className="ml-2 block text-sm text-gray-900"
               >
                 I consent to the collection and processing of my personal data
-                in line with data regulations as described in the{" "}
-                <span className="font-bold sarepayPrimary">
-                  Sarepay Privacy Policy{" "}
-                </span>{" "}
+                in line with data regulations as described in the
+                 <span className="ml-1 font-bold sarepayPrimary">
+                  Sarepay Privacy Policy
+                </span>
               </label>
             </div>
             {formik.touched.agree_to_terms && formik.errors.agree_to_terms ? (
@@ -345,23 +355,20 @@ const RegisterPage: React.FC = () => {
           </div>
         </div>
       </div>
-      <Modal isOpen={ninModal} onClose={() => setNINModal(false)}>
+      <Modal isOpen={ninModal} onClose={() => setNINModal(false)} width="500px">
         <div className="flex">
-          <div>
+          <div className="mr-2">
             <Image
               src="/images/nimc.svg"
               alt="nimc-image"
-              width={500}
-              height={500}
+              width={300}
+              height={300}
               priority
             />
           </div>
           <div>
             <h3 className="font-bold">Enter NIN Number</h3>
-            <p>
-              Get the latest Lorem Ipsum is simply dummy text of the printing
-              and typesetting industry.
-            </p>
+            <p className="mb-5">Enter the BVN of the Business Owner</p>
             <div className="mt-10">
               <FloatingLabelInput
                 label="NIN"
@@ -370,6 +377,7 @@ const RegisterPage: React.FC = () => {
                 htmlFor="nin"
                 formik={formik}
                 {...formik.getFieldProps("nin")}
+                numberOnly
               />
               <Button
                 ariaLabel="Submit"
@@ -377,7 +385,7 @@ const RegisterPage: React.FC = () => {
                 onClick={async () => {
                   if (
                     capitalizedBusiness === "Registered" ||
-                    capitalizedBusiness === "Ngo"
+                    capitalizedBusiness === "Non-profit"
                   ) {
                     setRegister({
                       ...register,
@@ -400,23 +408,19 @@ const RegisterPage: React.FC = () => {
           </div>
         </div>
       </Modal>
-      <Modal isOpen={cacModal} onClose={() => setCACModal(false)}>
+      <Modal isOpen={cacModal} onClose={() => setCACModal(false)} width="500px">
         <div className="flex">
           <div className="mr-5">
             <Image
               src={previewUrl ? previewUrl : "/images/cac.svg"}
               alt="cac-image"
-              width={600}
+              width={400}
               height={600}
               priority
             />
           </div>
           <div>
-            <h3 className="font-bold">Enter Business Registration Number</h3>
-            <p className="mt-5 mb-5">
-              Get the latest Lorem Ipsum is simply dummy text of the printing
-              and typesetting industry.
-            </p>
+            <h3 className="font-bold mb-5">Enter Business Registration Number</h3>
             <div>
               <FloatingLabelInput
                 label="Registration Number"
@@ -460,9 +464,9 @@ const RegisterPage: React.FC = () => {
           />
         </div>
         <h6 className="text-center font-bold mt-5 text-2xl">Success</h6>
-        <p className="sarepayPrimary mt-5 text-center">
+        <p className=" mt-5 text-center">
           A Verification Email as been sent your email <br />
-          {register?.email}
+          <span className="sarepayPrimary">{register?.email}</span>
         </p>
         <div className="mt-5">
           <Button
