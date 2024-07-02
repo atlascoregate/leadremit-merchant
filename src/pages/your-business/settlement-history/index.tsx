@@ -85,9 +85,9 @@ const SettlementHistory = () => {
               </div>
 
               {/* <div className="flex justify-end">
-                <Dropdown onOpen={showFilter}>
+                <Dropdown onOpen={showFilter} onClose={toggleFilter}>
                   <Filter
-                    filterCallback={fetchFilteredCollections}
+                    filterCallback={fetchFilteredSettlements}
                     resetCallback={getSettlementHistory}
                   />
                 </Dropdown>

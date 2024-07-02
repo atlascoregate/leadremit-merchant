@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from "react";
+import React, { useState, useEffect, Fragment, useCallback } from "react";
 import Layout from "@/components/layout";
 import Table from "@/components/table";
 import Image from "next/image";
@@ -27,14 +27,16 @@ const PaymentLinkTransactions = () => {
     isLoading: true,
   });
 
+  const fetchPaymentLinkTransactions = async () => {
+    if (selectedItem?.id) {
+      const transactions = await getPaymentLinks(true, selectedItem?.id);
+      setState({ ...state, transactions, isLoading: false });
+    }
+  };
+
   useEffect(() => {
     fetchPaymentLinkTransactions();
-  }, []);
-
-  const fetchPaymentLinkTransactions = async () => {
-    const transactions = await getPaymentLinks(true, selectedItem?.id);
-    setState({ ...state, transactions, isLoading: false });
-  };
+  }, [selectedItem?.id]);
 
   const formattedData = state.transactions.map((item: any) => ({
     reference: item.reference,

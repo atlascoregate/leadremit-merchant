@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from "react";
+import React, { useState, useEffect, Fragment, useCallback } from "react";
 import Layout from "@/components/layout";
 import Table from "@/components/table";
 import Image from "next/image";
@@ -59,13 +59,8 @@ const CollectionHistory = () => {
     fetchBankDetails();
   }, []);
 
-  useEffect(() => {
-    fetchCollectionHistory();
-  }, []);
-
-  const fetchCollectionHistory = async () => {
+  const fetchCollectionHistory = useCallback(async () => {
     handleLoaderVisibility(true);
-
     const collectionHistory = await getCollectionHistory();
 
     setState((prevState) => ({
@@ -74,7 +69,11 @@ const CollectionHistory = () => {
       isLoading: false,
     }));
     handleLoaderVisibility(false);
-  };
+  }, [handleLoaderVisibility])
+
+  useEffect(() => {
+    fetchCollectionHistory();
+  }, [fetchCollectionHistory]);
 
   const fetchFilteredCollections = async () => {
     const { collections } = await filterCollectionHistory();

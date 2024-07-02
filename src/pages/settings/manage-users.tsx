@@ -60,6 +60,7 @@ const ManageUsers = () => {
       ...state,
       dropdownIndex: null,
     });
+    setIsUpdateUser(false);
   };
 
   const handleDropdownToggle = (index: number | null, selectedItem: any) => {
@@ -73,7 +74,10 @@ const ManageUsers = () => {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setIsUpdateUser(false);
+  } 
 
   const closeDisableModal = () => {
     sharedState.setShowModal(false);
@@ -96,6 +100,11 @@ const ManageUsers = () => {
     }
   };
 
+  const handleCreateUser = () => {
+    setIsUpdateUser(false);
+    openModal();
+  };
+
   const columns = [
     "s/n",
     "full name",
@@ -110,7 +119,7 @@ const ManageUsers = () => {
     <Layout pageTitle="Manage Users" icon="user">
       <WebPageTitle title="Manage Users | Sarepay Merchant Portal" />
       {state.isLoading && state.isInitialLoad ? (
-        <TableSkeleton />
+        <TableSkeleton singleButton />
       ) : state.users?.length !== 0 ? (
         <Fragment>
           <Image
@@ -125,44 +134,7 @@ const ManageUsers = () => {
           <p className="text-sm pt-3 pb-5">Manage users within your company</p>
 
           <Card>
-            <div className="flex justify-between pb-5">
-              <div className="flex gap-3">
-                <Button
-                  ariaLabel="Filter button"
-                  text="Filter"
-                  className="!w-24 !h-10"
-                  // onClick={() =>
-                  //   setState({ ...state, showFilter: !state.showFilter })
-                  // }
-                  plain
-                />
-
-                <Button
-                  ariaLabel="Export button"
-                  text="Export"
-                  className="!w-24 !h-10"
-                  plain
-                />
-              </div>
-
-              <div className="relative">
-                <input
-                  type="text"
-                  id="searchInput"
-                  name="searchInput"
-                  placeholder="Search by status"
-                  className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
-                />
-
-                <Image
-                  src="/images/search.svg"
-                  width={20}
-                  height={20}
-                  alt="Search Icon"
-                  className="absolute top-[10px] left-3"
-                />
-              </div>
-
+            <div className="pb-5">
               <Button
                 ariaLabel="Create User"
                 text="Create New User"
@@ -317,7 +289,7 @@ const ManageUsers = () => {
             <Button
               ariaLabel="Create User"
               text="Create New User"
-              onClick={openModal}
+              onClick={handleCreateUser}
               primary
               medium
             />
