@@ -8,7 +8,7 @@ import * as Yup from "yup";
 import { addPaymentLink } from "@/services/collections";
 import { useState, useEffect } from "react";
 import useClickEvent from "@/stores/useClickEvent";
-import { notifyError, notifySuccess } from "@/util/utils";
+import { notifyError, notifySuccess, removeCommasFromValue } from "@/util/utils";
 import Loader from "../loader";
 import { getSubaccountHistory } from "@/services/sub-account";
 import { PaymentLinkPayload } from "@/services/collections";
@@ -77,11 +77,13 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
     let updateStatus;
     let id;
 
+    const { title, amount, description, redirectUrl } = formik.values;
+
     const payload: PaymentLinkPayload = {
-      title: formik.values.title,
-      amount: formik.values.amount,
-      description: formik.values.description,
-      redirect_url: formik.values.redirectUrl,
+      title,
+      amount: removeCommasFromValue(amount),
+      description,
+      redirect_url: redirectUrl,
       account_type: state.businessType,
     };
 

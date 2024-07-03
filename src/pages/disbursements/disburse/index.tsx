@@ -7,7 +7,7 @@ import useDisbursement from "@/stores/useDisbursement";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useRouter } from "next/router";
-import { notifyError, notifySuccess } from "@/util/utils";
+import { notifyError, notifySuccess, removeCommasFromValue } from "@/util/utils";
 import { Spinner } from "@/components/Spinner";
 import Loader from "@/components/loader";
 import Layout from "@/components/layout";
@@ -48,8 +48,7 @@ const AddDisbursementAccount: React.FC = () => {
         ),
       accountName: Yup.string().required("Account name is required!"),
       amount: Yup.string()
-        .required("Amount is required!")
-        .matches(/^\d+$/, "Amount must contain only numbers"),
+        .required("Amount is required!"),
     }),
     validateOnMount: true,
     onSubmit: async () => {
@@ -99,7 +98,7 @@ const AddDisbursementAccount: React.FC = () => {
       bank_code: state.selectedOption,
       account_number: formik.values.accountNumber,
       account_name: formik.values.accountName,
-      amount: formik.values.amount,
+      amount: removeCommasFromValue(formik.values.amount),
     };
     try {
       setState({ ...state, isSubmitting: true });
@@ -137,7 +136,7 @@ const AddDisbursementAccount: React.FC = () => {
       <div className="flex justify-center">
         <Card extraPadding>
           <form onSubmit={formik.handleSubmit}>
-            <h1 className="font-bold mb-10">Make New Interbank Disbursement</h1>
+            <h1 className="font-semibold mb-10">Make New Interbank Disbursement</h1>
             <label className="text-sm">Select bank</label>
             <select
               className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
@@ -153,11 +152,11 @@ const AddDisbursementAccount: React.FC = () => {
             <FloatingLabelInput
               label="Amount"
               id="amount"
-              type="number"
+              type="text"
               htmlFor="amount"
               formik={formik}
-              maxLength={10}
               {...formik.getFieldProps("amount")}
+              numberOnly
             />
             <FloatingLabelInput
               label="Account number"
@@ -167,6 +166,7 @@ const AddDisbursementAccount: React.FC = () => {
               formik={formik}
               maxLength={10}
               {...formik.getFieldProps("accountNumber")}
+              numberOnly
             />
             <div className="relative">
               <FloatingLabelInput
