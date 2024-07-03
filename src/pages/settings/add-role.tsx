@@ -17,6 +17,7 @@ import { useRouter } from "next/router";
 import { getPermissions } from "@/services/settings";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface StateProps {
   isLoading: boolean;
@@ -57,7 +58,12 @@ const AddRole = () => {
   const fetchPermissions = async () => {
     try {
       const permissions = await getPermissions();
-      setState({ ...state, permissions, isLoading: false, isInitialLoad: false });
+      setState({
+        ...state,
+        permissions,
+        isLoading: false,
+        isInitialLoad: false,
+      });
     } catch (error) {}
   };
 
@@ -76,7 +82,6 @@ const AddRole = () => {
       name: formik.values.roleName,
       permissions: selectedIds,
     };
-    console.log(payload);
     try {
       setState({ ...state, isLoading: true });
       const response = await addRole(payload);
@@ -92,6 +97,7 @@ const AddRole = () => {
 
   return (
     <Layout pageTitle="Add Role" icon="person">
+      <WebPageTitle title="Add Role | Sarepay Merchant Portal" />
       <Image
         src="/images/arrow-back.svg"
         className="cursor-pointer"

@@ -3,11 +3,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { dropDownAnimation } from "@/animations";
 
-interface ModalProps {
+interface DropdownProps {
   className?: string;
   children: ReactNode;
   onOpen: boolean;
-  profileMenu?: boolean;
   forFilter?: boolean;
   onClose?: () => void;
 }
@@ -17,10 +16,9 @@ const Dropdown = ({
   children,
   onOpen,
   onClose,
-  profileMenu,
   forFilter,
   ...restProps
-}: ModalProps) => {
+}: DropdownProps) => {
   //Handle click outside modal
   const dropdownRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -53,7 +51,7 @@ const Dropdown = ({
           ref={dropdownRef}
         >
           <div
-            className={`rounded-xl w-full ${className}`}
+            className={`rounded-xl w-[150px] ${className}`}
             {...restProps}
           ></div>
           <div

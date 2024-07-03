@@ -70,7 +70,7 @@ const Sidebar = () => {
                 <Image
                   src="/images/sarepay-logo.svg"
                   alt="SarePayLogo"
-                  className="mt-6"
+                  className="mt-3"
                   width={120}
                   height={120}
                   priority
@@ -78,7 +78,7 @@ const Sidebar = () => {
               </Link>
             </li>
 
-            <li className="mt-20">
+            <li className="mt-10">
               <div>
                 {state.activeSidebar !== sidebarLinks && (
                   <>
@@ -100,22 +100,12 @@ const Sidebar = () => {
                     const { href, icon, title } = item;
 
                     return (
-                      <li key={idx} className="mb-7 font-semibold">
+                      <li key={idx} className="mb-7 font-medium">
                         <ActiveLink href={href} icon={icon} title={title} />
                       </li>
                     );
                   })}
                 </ul>
-
-                <span
-                  className="fixed bottom-10 flex items-center gap-3 p-2.5 cursor-pointer"
-                  onClick={handleLogOut}
-                >
-                  <Icon name="logout" />
-                  <span className="mt-0.5 font-semi-bold text-[#a4b0c3] text-sm">
-                    Log Out
-                  </span>
-                </span>
               </div>
             </li>
           </ul>

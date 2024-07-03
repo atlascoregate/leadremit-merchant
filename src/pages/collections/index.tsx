@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from "react";
+import React, { useState, useEffect, Fragment, useCallback } from "react";
 import Layout from "@/components/layout";
 import Table from "@/components/table";
 import Image from "next/image";
@@ -18,6 +18,7 @@ import "react-loading-skeleton/dist/skeleton.css";
 import { copyToClipboard } from "@/util/utils";
 import { getBankDetails } from "@/services/user";
 import Icon from "@/components/icon";
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface BankDetails {
   bank_name: string;
@@ -37,7 +38,6 @@ const CollectionHistory = () => {
 
   const {
     filterCollectionHistory,
-    initiateFilter,
     showFilter,
     toggleFilter,
     handleLoaderVisibility,
@@ -59,17 +59,8 @@ const CollectionHistory = () => {
     fetchBankDetails();
   }, []);
 
-  useEffect(() => {
-    if (initiateFilter) {
-      fetchFilteredCollections();
-    } else {
-      fetchCollectionHistory();
-    }
-  }, [initiateFilter]);
-
-  const fetchCollectionHistory = async () => {
+  const fetchCollectionHistory = useCallback(async () => {
     handleLoaderVisibility(true);
-
     const collectionHistory = await getCollectionHistory();
 
     setState((prevState) => ({
@@ -78,7 +69,11 @@ const CollectionHistory = () => {
       isLoading: false,
     }));
     handleLoaderVisibility(false);
-  };
+  }, [handleLoaderVisibility])
+
+  useEffect(() => {
+    fetchCollectionHistory();
+  }, [fetchCollectionHistory]);
 
   const fetchFilteredCollections = async () => {
     const { collections } = await filterCollectionHistory();
@@ -91,7 +86,6 @@ const CollectionHistory = () => {
 
   const fetchBankDetails = async () => {
     const bankDetails = await getBankDetails();
-    console.log(bankDetails);
     setState((prevState) => ({
       ...prevState,
       bankDetails,
@@ -113,11 +107,12 @@ const CollectionHistory = () => {
     "balance after",
     "date",
     "status",
-    "",
+    "action",
   ];
 
   return (
     <Layout pageTitle="Collections History" icon="collection-history">
+      <WebPageTitle title="Collections History | Sarepay Merchant Portal" />
       {state.showCollections ? (
         <TransactionDetails
           selectedItem={selectedItem}
@@ -242,10 +237,10 @@ const CollectionHistory = () => {
                       <td className="text-sm px-5 py-6">
                         {item.reference || "N/A"}
                       </td>
+                      <td className="text-sm px-5 py-6">{item.amount}</td>
                       <td className="text-sm px-5 py-6">
                         {item.processing_fee}
                       </td>
-                      <td className="text-sm px-5 py-6">{item.amount}</td>
                       <td className="text-sm px-5 py-6">
                         {item.balance_before}
                       </td>
@@ -256,7 +251,10 @@ const CollectionHistory = () => {
                       <td className="text-sm px-5 py-6">{item.created_at}</td>
                       <td className="text-sm px-5 py-6">{item.status}</td>
 
-                      <td onClick={() => handleActionClick(item)}>
+                      <td
+                        className="text-sm px-5 py-6"
+                        onClick={() => handleActionClick(item)}
+                      >
                         <IconWrapper
                           src="/images/eye-on-dark.svg"
                           className="cursor-pointer"

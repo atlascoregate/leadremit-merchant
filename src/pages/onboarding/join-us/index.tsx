@@ -7,6 +7,7 @@ import Link from "next/link";
 import Button from "@/components/button";
 import Modal from "@/components/modal";
 import NoSSR from "@/components/noSSR";
+import WebPageTitle from "@/components/WebPageTitle";
 
 const JoinUsPage: React.FC = () => {
   const router = useRouter();
@@ -23,14 +24,14 @@ const JoinUsPage: React.FC = () => {
 
   return (
     <NoSSR>
+      <WebPageTitle title="Join Us | Sarepay Merchant Portal" />
       <div className="flex w-full">
         <Sidebar />
         <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10 h-screen overflow-scroll">
           <div className="flex w-full justify-between">
-            <div className="flex" onClick={navigateBack}>
+            <div className="flex cursor-pointer" onClick={navigateBack}>
               <Image
                 src="/images/black-back-arrow.svg"
-                className="cursor-pointer"
                 width={15}
                 height={5}
                 onClick={() => router.back()}
@@ -40,14 +41,19 @@ const JoinUsPage: React.FC = () => {
             </div>
             <h6 className="font-light text-sm">
               Already have an account?
-              <Link href="/onboarding/sign-in" className="ml-1 font-bold sarepayPrimary">
+              <Link
+                href="/onboarding/sign-in"
+                className="ml-1 font-bold sarepayPrimary"
+              >
                 Sign In
               </Link>
             </h6>
           </div>
           <div className="mt-10">
             <h1 className="font-bold text-2xl">Join Us!</h1>
-            <p className="font-light mt-1">Choose the best account type for you</p>
+            <p className="font-light mt-1">
+              Choose the best account type for you
+            </p>
             <div className="mt-10">
               <BoxComponent
                 imageUrl1="/images/starter.svg"
@@ -84,7 +90,7 @@ const JoinUsPage: React.FC = () => {
                 fifthItem="Constitution/Memorandum of Guidance. "
                 imageUrl2="/images/next-icon.svg"
                 businessType="non-profit"
-                onClick={() => router.push("/onboarding/join-us/ngo")}
+                onClick={() => router.push("/onboarding/join-us/non-profit")}
               />
             </div>
           </div>
@@ -149,9 +155,7 @@ const JoinUsPage: React.FC = () => {
           </div>
           <div className="w-3/4">
             <h3 className="text-lg">Enter Your NIN</h3>
-            <p className="text-sm mt-2">
-              Enter the BVN of the Business Owner.
-            </p>
+            <p className="text-sm mt-2">Enter the BVN of the Business Owner.</p>
             <div className="mt-5">
               <div className="relative mt-2 rounded-md shadow-sm">
                 <input

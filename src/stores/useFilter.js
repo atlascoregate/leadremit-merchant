@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { getCollectionHistory } from "@/services/collections";
 import { getDisbursementHistory } from "@/services/disbursement";
+import { getSubaccountHistory } from "@/services/sub-account";
 import moment from "moment";
 
 const initialDateDate = {
@@ -13,7 +14,8 @@ const initialState = {
     selectionRange: initialDateDate,
     getCollectiontHistoryLoading: false,
     getDisbursementHistoryLoading: false,
-    initiateFilter: false,
+    getSubaccountHistoryLoading: false,
+    // initiateFilter: false,
     showFilter: false
 };
 
@@ -33,18 +35,17 @@ const useFilter = create(
             return { showFilter };
         },
         handleDateChange: (ranges) => {
-            const { initiateFilter } = get();
+            // const { initiateFilter } = get();
             set((state) => ({
                 ...state,
                 selectionRange: ranges.selection,
-                initiateFilter: true
             }));
-            return { selectionRange: ranges.selection, initiateFilter };
+            return { selectionRange: ranges.selection };
         },
         filterCollectionHistory: async () => {
             set((state) => ({
                 ...state,
-                getCollectiontHistoryLoading: true
+                getCollectiontHistoryLoading: true,
             }));
             try {
                 const { selectionRange } = get();
@@ -59,14 +60,14 @@ const useFilter = create(
                 set((state) => ({
                     ...state,
                     getCollectiontHistoryLoading: false,
-                    initiateFilter: false
+                    // initiateFilter: false
                 }));
             }
         },
         filterDisbursementHistory: async () => {
             set((state) => ({
                 ...state,
-                getDisbursementHistoryLoading: true
+                getDisbursementHistoryLoading: true,
             }));
             try {
                 const { selectionRange } = get();
@@ -81,15 +82,39 @@ const useFilter = create(
                 set((state) => ({
                     ...state,
                     getDisbursementHistoryLoading: false,
-                    initiateFilter: false
+                    // initiateFilter: false
                 }));
             }
         },
+        filterSubaccountHistory: async () => {
+            set((state) => ({
+                ...state,
+                getSubaccountHistoryLoading: true,
+            }));
+            try {
+                const { selectionRange } = get();
+                const params = `start_date=${formatDate(selectionRange.startDate)}&end_date=${formatDate(selectionRange.endDate)}`
+                const subaccounts = await getSubaccountHistory(params);
+                set((state) => ({
+                    ...state,
+                    subaccounts,
+                }));
+                return { subaccounts };
+            } finally {
+                set((state) => ({
+                    ...state,
+                    getSubaccountHistoryLoading: false,
+                    // initiateFilter: false
+                }));
+            }
+        },
+
         handleLoaderVisibility: (visibility) => {
             set((state) => ({
                 ...state,
                 getCollectiontHistoryLoading: visibility,
                 getDisbursementHistoryLoading: visibility,
+                getSubaccountHistoryLoading: visibility,
             }));
         },
         handleReset: () => {
@@ -97,7 +122,7 @@ const useFilter = create(
                 ...state,
                 selectionRange: initialDateDate,
                 showFilter: false,
-                initiateFilter: false
+                // initiateFilter: false
             }));
         },
     })

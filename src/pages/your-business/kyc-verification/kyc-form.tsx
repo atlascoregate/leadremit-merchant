@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Layout from "@/components/layout";
 import Image from "next/image";
 import FloatingLabelInput from "@/components/floating-input";
@@ -8,6 +8,7 @@ import { notifyError } from "@/util/utils";
 import { useRouter } from "next/router";
 import useKyc from "@/stores/useKyc";
 import Loader from "@/components/loader";
+import WebPageTitle from "@/components/WebPageTitle";
 
 const KYCForm = () => {
   const router = useRouter();
@@ -25,6 +26,7 @@ const KYCForm = () => {
     nin: "",
     business_description: "",
     director_nin: "",
+    company_business_status: "",
     director_bvn: "",
     document_beneficiary_type: "",
     director_tin: "",
@@ -37,6 +39,7 @@ const KYCForm = () => {
   });
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [isFormValid, setIsFormValid] = useState(false);
 
   const onFileUpload = (file: string, name: string) => {
     setKyc({ ...kyc, [name]: file });
@@ -51,7 +54,7 @@ const KYCForm = () => {
     e.preventDefault();
     setIsLoading(true);
     const formData = new FormData();
-    const starterKeys = [
+    const starterKeys: (keyof typeof kyc)[] = [
       "business_type",
       "id_number",
       "id_type",
@@ -61,8 +64,8 @@ const KYCForm = () => {
       "note",
       "bvn",
       "nin",
-    ] as const;
-    const registeredKeys = [
+    ];
+    const registeredKeys: (keyof typeof kyc)[] = [
       "business_type",
       "document_file",
       "document_beneficiary_file",
@@ -70,6 +73,7 @@ const KYCForm = () => {
       "director_bvn",
       "cac_documents",
       "director_nin",
+      "company_business_status",
       "document_beneficiary_type",
       "director_tin",
       "document_type",
@@ -77,7 +81,7 @@ const KYCForm = () => {
       "cac_2_documents",
       "proof_of_address",
       "note",
-    ] as const;
+    ];
     const keys = kyc.business_type === "starter" ? starterKeys : registeredKeys;
     keys.forEach((key) => {
       formData.append(key, kyc[key]);
@@ -85,7 +89,7 @@ const KYCForm = () => {
     try {
       const response = await createKyc(formData);
       router.push({
-        pathname: "/dashboard/your-business/kyc-verification",
+        pathname: "/your-business/kyc-verification",
       });
     } catch (error) {
       notifyError((error as Error).message);
@@ -94,8 +98,47 @@ const KYCForm = () => {
     }
   };
 
+  useEffect(() => {
+    const checkFormValidity = () => {
+      const starterKeys: (keyof typeof kyc)[] = [
+        "business_type",
+        "id_number",
+        "id_type",
+        "dob",
+        "id_file",
+        "proof_of_address",
+        "note",
+        "bvn",
+        "nin",
+      ];
+      const registeredKeys: (keyof typeof kyc)[] = [
+        "business_type",
+        "document_file",
+        "document_beneficiary_file",
+        "business_description",
+        "director_bvn",
+        "cac_documents",
+        "director_nin",
+        "company_business_status",
+        "document_beneficiary_type",
+        "director_tin",
+        "document_type",
+        "cac_7_documents",
+        "cac_2_documents",
+        "proof_of_address",
+        "note",
+      ];
+      const keys = kyc.business_type === "starter" ? starterKeys : registeredKeys;
+      const isValid = keys.every((key) => kyc[key] !== "");
+      setIsFormValid(isValid);
+    };
+
+    checkFormValidity();
+  }, [kyc]);
+
   return (
     <Layout pageTitle="KYC Verification" icon="kyc">
+      <WebPageTitle title="Submit KYC Document | Sarepay Merchant Portal" />
       <div>
         <div className="p-2 md:px-20 md:py-8 mt-20 md:mt-2">
           <Image
@@ -103,8 +146,8 @@ const KYCForm = () => {
             alt="Back Arrow"
             className="cursor-pointer"
             onClick={() => router.back()}
-            width={60}
-            height={60}
+            width={36}
+            height={36}
             priority
           />
           <form onSubmit={handleSubmit}>
@@ -128,7 +171,7 @@ const KYCForm = () => {
                       label="ID Number"
                       name="id_number"
                       id="id_number"
-                      type="text"
+                      type="number"
                       htmlFor="id_number"
                       value={kyc.id_number}
                       onChange={handleChange}
@@ -171,7 +214,7 @@ const KYCForm = () => {
                     label="BVN"
                     name="bvn"
                     id="bvn"
-                    type="text"
+                    type="number"
                     htmlFor="bvn"
                     value={kyc.bvn}
                     onChange={handleChange}
@@ -180,7 +223,7 @@ const KYCForm = () => {
                     label="NIN"
                     name="nin"
                     id="nin"
-                    type="text"
+                    type="number"
                     htmlFor="nin"
                     value={kyc.nin}
                     onChange={handleChange}
@@ -224,7 +267,7 @@ const KYCForm = () => {
                       label="Director BVN"
                       name="director_bvn"
                       id="director_bvn"
-                      type="text"
+                      type="number"
                       htmlFor="director_bvn"
                       value={kyc.director_bvn}
                       onChange={handleChange}
@@ -235,13 +278,24 @@ const KYCForm = () => {
                       label="Director NIN"
                       name="director_nin"
                       id="director_nin"
-                      type="director_nin"
+                      type="number"
                       htmlFor="director_nin"
                       value={kyc.director_nin}
                       onChange={handleChange}
                     />
                   </div>
-                  <div className="w-full md:w-1/2">
+                  <div className="w-full md:w-1/2 md:pr-2 mb-4 md:mb-0">
+                    <FloatingLabelInput
+                      label="Company Business Status"
+                      name="company_business_status"
+                      id="company_business_status"
+                      type="text"
+                      htmlFor="company_business_status"
+                      value={kyc.company_business_status}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className="w-full md:w-1/2 md:pr-2 mb-4 md:mb-0">
                     <FloatingLabelInput
                       label="Document Beneficiary Type"
                       name="document_beneficiary_type"
@@ -257,13 +311,13 @@ const KYCForm = () => {
                       label="Director TIN"
                       name="director_tin"
                       id="director_tin"
-                      type="text"
+                      type="number"
                       htmlFor="director_tin"
                       value={kyc.director_tin}
                       onChange={handleChange}
                     />
                   </div>
-                  <div className="w-full md:w-1/2">
+                 
                     <FloatingLabelInput
                       label="Document Type"
                       name="document_type"
@@ -273,7 +327,7 @@ const KYCForm = () => {
                       value={kyc.document_type}
                       onChange={handleChange}
                     />
-                  </div>
+              
                   <div className="w-full md:w-1/2 pr-2">
                     <UploadComponent
                       onFileUpload={onFileUpload}
@@ -345,7 +399,7 @@ const KYCForm = () => {
                 <Button
                   text={isLoading ? <Loader /> : "Save"}
                   ariaLabel="Save Button"
-                  disabled={isLoading}
+                  disabled={!isFormValid || isLoading}
                   primary
                 />
               </div>

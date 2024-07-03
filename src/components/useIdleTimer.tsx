@@ -1,54 +1,57 @@
 import { useEffect } from 'react';
-import { getToken, removeCookies } from '@/util/utils';
+import { getToken, handleLogOut } from '@/util/utils';
 
-let inactivityTimer: any;
+let inactivityTimer: NodeJS.Timeout;
 
-const startInactivityTimer = (router: any) => {
-  const isAuthenticated = getToken();
-  if (!isAuthenticated) return;
+const startInactivityTimer = (router: any, tokenExpiryTime: number) => {
+  const token = getToken();
+  if (!token) return;
+
+  const isTokenExpired = checkTokenExpiration(tokenExpiryTime);
+  if (isTokenExpired) {
+    handleLogOut();
+    router.push("/onboarding/sign-in");
+    return;
+  }
 
   inactivityTimer = setTimeout(() => {
-    logoutUser();
-    router.push("/");
-  }, 300000);
+    handleLogOut();
+    router.push("/onboarding/sign-in");
+  }, 60000); // 60 seconds
 };
 
 const resetInactivityTimer = () => {
-  clearTimeout(inactivityTimer);
+  if (inactivityTimer) {
+    clearTimeout(inactivityTimer);
+  }
 };
 
-const handleUserActivity = (router: any) => {
+const handleUserActivity = (router: any, tokenExpiryTime: number) => {
   resetInactivityTimer();
-  startInactivityTimer(router);
+  startInactivityTimer(router, tokenExpiryTime);
 };
 
-const useIdleTimer = (router: any) => {
+const checkTokenExpiration = (tokenExpiryTime: number) => {
+  const currentTime = Date.now() / 1000;
+  return tokenExpiryTime < currentTime;
+};
+
+const useIdleTimer = (router: any, tokenExpiryTime: number) => {
   useEffect(() => {
-    startInactivityTimer(router);
+    startInactivityTimer(router, tokenExpiryTime);
 
     // Add event listeners to detect user activity
-    const handleActivity = () => handleUserActivity(router);
-    window.addEventListener('mousemove', handleActivity);
-    window.addEventListener('keypress', handleActivity);
-    window.addEventListener('touchstart', handleActivity);
+    const handleActivity = () => handleUserActivity(router, tokenExpiryTime);
+
+    // Using a named function for easy cleanup
+    const eventListeners = ['mousemove', 'keypress', 'touchstart'];
+    eventListeners.forEach(event => window.addEventListener(event, handleActivity));
 
     return () => {
       // Clean up event listeners
-      window.removeEventListener('mousemove', handleActivity);
-      window.removeEventListener('keypress', handleActivity);
-      window.removeEventListener('touchstart', handleActivity);
+      eventListeners.forEach(event => window.removeEventListener(event, handleActivity));
     };
-  }, []);
-};
-
-const logoutUser = () => {
-  removeCookies([
-    "token",
-    "expiresIn",
-    "refreshToken",
-    "lastTokenRefreshTime",
-  ]);
-  localStorage.clear();
+  }, [router, tokenExpiryTime]); // Add router and tokenExpiryTime to the dependency array
 };
 
 export default useIdleTimer;

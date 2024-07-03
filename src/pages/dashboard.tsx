@@ -7,8 +7,10 @@ import Card from "@/components/Card";
 import { dashboardAnalytics } from "@/util/constants";
 import { handleDashboardData } from "@/services/transaction";
 import Icon from "@/components/icon";
+import useClickEvent from "@/stores/useClickEvent";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface stateProps {
   isLoading: boolean;
@@ -39,8 +41,8 @@ const Dashboard = () => {
     options[0].value
   );
 
-  const [showBalance, setShowBalance] = useState<boolean>(false);
-  
+  const { isVisible, handleToggle } = useClickEvent();
+
   const [rotation, setRotation] = useState(0);
   const handleRefresh = (e: React.MouseEvent<HTMLSpanElement> | undefined) => {
     e?.stopPropagation();
@@ -61,10 +63,6 @@ const Dashboard = () => {
 
   const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
     setSelectedOption(event.target.value);
-  };
-
-  const toggleWalletBalance = () => {
-    setShowBalance(!showBalance);
   };
 
   useEffect(() => {
@@ -110,6 +108,7 @@ const Dashboard = () => {
 
   return (
     <Layout pageTitle="Dashboard" icon="dashboard">
+      <WebPageTitle title="Dashboard | Sarepay Merchant Portal" />
       <div>
         <div>
           <div className="grid grid-cols-4 items-center gap-44 mb-2">
@@ -118,11 +117,11 @@ const Dashboard = () => {
               <div>
                 <Image
                   src={
-                    showBalance
+                    isVisible
                       ? "/images/eye-close-dark.svg"
                       : "/images/eye-on-dark.svg"
                   }
-                  onClick={toggleWalletBalance}
+                  onClick={handleToggle}
                   className="cursor-pointer"
                   alt="Eye icons"
                   width={28}
@@ -182,7 +181,7 @@ const Dashboard = () => {
 
                   <div>
                     <h1 className="font-medium mt-2 text-xl">
-                      {showBalance ? state.available_balance : "********"}
+                      {isVisible ? state.available_balance : "********"}
                     </h1>
                   </div>
                 </div>
@@ -191,13 +190,13 @@ const Dashboard = () => {
                   <p className="text-xs">
                     Ledger:&nbsp;
                     <span className="font-semibold text-xs">
-                      {showBalance ? state.ledger_balance : "********"}
+                      {isVisible ? state.ledger_balance : "********"}
                     </span>
                   </p>
                   <p className="text-xs">
                     Locked:&nbsp;
                     <span className="font-semibold text-xs">
-                      {showBalance ? state.locked_balance : "********"}
+                      {isVisible ? state.locked_balance : "********"}
                     </span>
                   </p>
                 </div>
@@ -236,7 +235,7 @@ const Dashboard = () => {
 
                     <div className="flex flex-col text-sm">
                       <span className="font-semibold text-grey-400 text-xl">
-                        {showBalance
+                        {isVisible
                           ? item.name.includes("Disbursements")
                             ? state.total_disbursements
                             : state.total_collections
@@ -265,7 +264,7 @@ const Dashboard = () => {
               settlementBalance={state.settlement_balance}
               settlements={state.settlements}
               isLoading={state.isLoading}
-              showBalance={showBalance}
+              showBalance={isVisible}
             />
           </div>
         </div>

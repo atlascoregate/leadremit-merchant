@@ -8,85 +8,114 @@ import { getDisbursementHistory } from "@/services/disbursement";
 import EmptyState from "@/components/EmptyState";
 import Button from "@/components/button";
 import Dropdown from "@/components/Dropdown";
+import TransactionDetails from "@/components/transactionDetails";
 import Filter from "@/components/Filter";
 import useClickEvent from "@/stores/useClickEvent";
 import useFilter from "@/stores/useFilter";
 import TableSkeleton from "@/components/TableSkeleton";
+import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { copyToClipboard } from "@/util/utils";
+import { getBankDetails } from "@/services/user";
+import Icon from "@/components/icon";
+import WebPageTitle from "@/components/WebPageTitle";
 import useDisbursement from "@/stores/useDisbursement";
+import { useRouter } from "next/router";
 
-interface DisbursementProps {
-  disbursementHistory: any[];
+
+interface DisbursementsProps {
+  disbursementsHistory: any[];
   isLoading: boolean;
   showDisbursements: boolean;
 }
 
 const DisbursementHistory = () => {
-  const { selectedItem, handleClick } = useClickEvent();
   const [searchInput, setSearchInput] = useState('');
-  const { getDisbursementHistoryLoading } = useFilter((state) => state);
+  const { selectedItem, handleClick } = useClickEvent();
+  const router = useRouter();
   const {
     searchDisbursementHistory,
   } = useDisbursement();
 
+
   const {
     filterDisbursementHistory,
-    initiateFilter,
     showFilter,
     toggleFilter,
     handleLoaderVisibility,
+    getDisbursementHistoryLoading,
   } = useFilter();
 
-  const [state, setState] = useState<DisbursementProps>({
-    disbursementHistory: [],
+  const [state, setState] = useState<DisbursementsProps>({
+    disbursementsHistory: [],
     isLoading: true,
     showDisbursements: false,
   });
 
+  useEffect(() => {
+    fetchBankDetails();
+  }, []);
+
+  useEffect(() => {
+    fetchDisbursementHistory();
+  }, []);
+
   const fetchDisbursementHistory = async () => {
     handleLoaderVisibility(true);
-    const disbursementHistory = await getDisbursementHistory();
-    setState({ ...state, disbursementHistory, isLoading: false });
+
+    const disbursementsHistory = await getDisbursementHistory();
+
+    setState((prevState) => ({
+      ...prevState,
+      disbursementsHistory,
+      isLoading: false,
+    }));
     handleLoaderVisibility(false);
   };
 
   const fetchFilteredDisbursements = async () => {
     const { disbursements } = await filterDisbursementHistory();
-    setState({ ...state, disbursementHistory: disbursements, isLoading: false });
+    setState((prevState) => ({
+      ...prevState,
+      disbursementsHistory: disbursements,
+      isLoading: false,
+    }));
   };
-  const fetchSearchedDisbursements = async () => {
-    const { disbursements } = await searchDisbursementHistory({ search: searchInput });
-    setState({ ...state, disbursementHistory: disbursements, isLoading: false });
+
+  const fetchBankDetails = async () => {
+    const bankDetails = await getBankDetails();
+    setState((prevState) => ({
+      ...prevState,
+      bankDetails,
+      isLoading: false,
+    }));
   };
+
   const handleActionClick = (item: any) => {
     handleClick(item);
     setState({ ...state, showDisbursements: true });
   };
 
+  const columns = [
+    "s/n",
+    "ref",
+    "amount",
+    "charge",
+    "balance before",
+    "balance after",
+    "date",
+    "status",
+    "action",
+  ];
+
   const handleParamsChange = (event: any) => {
     setSearchInput(event.target.value);
   };
 
-  const columns = [
-    "s/n",
-    "ref",
-    "reference",
-    "processing fee",
-    "amount",
-    "balance before",
-    "current balance",
-    "created at",
-    "status",
-    "",
-  ];
-
-  useEffect(() => {
-    if (initiateFilter) {
-      fetchFilteredDisbursements();
-    } else {
-      fetchDisbursementHistory();
-    }
-  }, [initiateFilter]);
+  const fetchSearchedDisbursements = async () => {
+    const { disbursements } = await searchDisbursementHistory({ search: searchInput });
+    setState({ ...state, disbursementsHistory: disbursements, isLoading: false });
+  };
 
   useEffect(() => {
     if (searchInput) {
@@ -95,24 +124,24 @@ const DisbursementHistory = () => {
       fetchDisbursementHistory();
     }
   }, [searchInput]);
-  
+
+
   return (
-    <Layout
-      pageTitle="Disbursements History"
-      icon="/images/dashboard/disbursement/disbursement-history.svg"
-    >
+    <Layout pageTitle="Disbursements History" icon="disbursement">
+      <WebPageTitle title="Disbursements History | Sarepay Merchant Portal" />
+      <div>
+        <h2 className="text-xl font-semibold">Manage Disbursement History</h2>
+        <p className="text-sm pt-3 pb-5">
+          Manage disbursement accounts within your company
+        </p>
+      </div>
       <div>
         {state.isLoading || getDisbursementHistoryLoading ? (
           <Fragment>
-            <TableSkeleton />
+            <TableSkeleton noHeaders />
           </Fragment>
-        ) : state.disbursementHistory?.length !== 0 ? (
+        ) : state.disbursementsHistory.length !== 0 ? (
           <Fragment>
-              <h2 className="text-xl font-semibold">Manage Disbursement History</h2>
-            <p className="text-sm pt-3 pb-5">
-              Manage disbursement accounts within your company
-            </p>
-
             <Card className="mt-10">
               <div className="flex justify-between pb-5">
                 <div className="relative">
@@ -132,6 +161,7 @@ const DisbursementHistory = () => {
                     className="absolute top-[10px] left-3"
                   />
                 </div>
+
                 <div className="flex gap-3">
                   <Button
                     ariaLabel="Filter button"
@@ -149,7 +179,7 @@ const DisbursementHistory = () => {
                 </div>
               </div>
               <div className="relative flex justify-end -mt-4">
-                <Dropdown onOpen={showFilter}>
+                <Dropdown onOpen={showFilter} onClose={toggleFilter}>
                   <Filter
                     filterCallback={fetchFilteredDisbursements}
                     resetCallback={fetchDisbursementHistory}
@@ -158,19 +188,19 @@ const DisbursementHistory = () => {
               </div>
 
               <Table columns={columns} className="mt-7">
-                {state.disbursementHistory?.map((item: any, index: number) => (
+                {state.disbursementsHistory.map((item: any, index: number) => (
                   <tr
                     key={index}
                     className="border-b last:border-none border-grey-200"
                   >
                     <td className="text-sm px-5 py-6">{index + 1}</td>
                     <td className="text-sm px-5 py-6">
-                      {item.reference || "Nil"}
+                      {item.reference || "N/A"}
                     </td>
+                    <td className="text-sm px-5 py-6">{item.amount}</td>
                     <td className="text-sm px-5 py-6">
                       {item.processing_fee}
                     </td>
-                    <td className="text-sm px-5 py-6">{item.amount}</td>
                     <td className="text-sm px-5 py-6">
                       {item.balance_before}
                     </td>
@@ -180,8 +210,9 @@ const DisbursementHistory = () => {
                     </td>
                     <td className="text-sm px-5 py-6">{item.created_at}</td>
                     <td className="text-sm px-5 py-6">{item.status}</td>
-
-                    <td onClick={() => handleActionClick(item)}>
+                    <td
+                      className="text-sm px-5 py-6"
+                      onClick={() => router.push(`disbursements/${item.id}`)}>
                       <IconWrapper
                         src="/images/eye-on-dark.svg"
                         className="cursor-pointer"
@@ -190,6 +221,7 @@ const DisbursementHistory = () => {
                         height={24}
                       />
                     </td>
+
                   </tr>
                 ))}
               </Table>
@@ -197,7 +229,7 @@ const DisbursementHistory = () => {
           </Fragment>
         ) : (
           <EmptyState
-            title="No Disbursements found"
+            title="No Disbursement found"
             subTitle="We couldn't find any disbursements for this account"
             image="/images/send-envelope.svg"
           />

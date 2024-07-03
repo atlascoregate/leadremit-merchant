@@ -9,6 +9,7 @@ import { useRouter } from "next/router";
 import EmptyState from "@/components/EmptyState";
 import useClickEvent from "@/stores/useClickEvent";
 import TableSkeleton from "@/components/TableSkeleton";
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface VirtualAccountTransactionProps {
   transactions: any[];
@@ -39,6 +40,7 @@ const VirtualAccountTransaction = () => {
 
   return (
     <Layout pageTitle="Virtual Account Transactions" icon="virtual-accounts">
+      <WebPageTitle title="Virtual Account Transactions | Sarepay Merchant Portal" />
       <div className="pt-5">
         {state.isLoading ? (
           <TableSkeleton />

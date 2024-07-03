@@ -14,6 +14,7 @@ const InterBankOtp = () => {
   const [otp, setOTP] = useState("");
   const { verifyDisbursementOtp,disburse,disburse_payload } = useDisbursement();
   const [isLoading, setIsLoading] = useState(false);
+  const userBank = typeof window !== "undefined" ? localStorage?.getItem("user-bank") : "";
 
   const handleChange = async (e: any) => {
     e.preventDefault();
@@ -87,7 +88,7 @@ const InterBankOtp = () => {
               <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-3 gap-4">
                 <div className="p-4">
                    <p className="text-[#8C8C8C] text-sm">Beneficiary Bank</p>
-                  <h6 className="">bbb</h6>
+                  <h6 className="">{userBank}</h6>
                 </div>
 
                 <div className="p-4">

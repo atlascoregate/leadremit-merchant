@@ -22,7 +22,7 @@ const Layout: React.FC<DashboardLayoutProps> = ({
         <Navbar pageTitle={pageTitle} icon={icon} />
         <SideBarMobile setter={setShowSidebar} />
         <Sidebar />
-        <div className="xl:ml-[250px] h-screen overflow-y-scroll pt-24 pb-10 px-5 md:px-7">
+        <div className="xl:ml-[250px] h-screen overflow-y-scroll pt-24 pb-10 px-5 md:px-7 bg-[#fbfbfb]">
           {children}
         </div>
       </div>

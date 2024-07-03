@@ -77,10 +77,12 @@ export async function addSettlementAccount(payload: AddSettlementPayload) {
   }
 }
 
-export async function getSettlementHistory() {
+export async function getSettlementHistory(params?: string) {
   try {
     const response = await api.get(
-      apiEndpoints.transaction.GET_SETTLEMENT_HISTORY
+      `${apiEndpoints.transaction.GET_SETTLEMENT_HISTORY}${
+        params ? `?${params}` : ""
+      }`
     );
     return response.data.settlements;
   } catch (error) {
@@ -122,4 +124,15 @@ export async function populateSettlementCharts() {
     );
     return response.data.settlements;
   } catch (error) {}
+}
+
+export async function EnableOrDisableAccount(id: number, targetStatus: string) {
+  try {
+    const response = await api.put(
+      `${apiEndpoints.transaction.CHANGE_ACCOUNT_STATUS}/${id}/${targetStatus}`
+    );
+    return response;
+  } catch (error) {
+    throw error;
+  }
 }

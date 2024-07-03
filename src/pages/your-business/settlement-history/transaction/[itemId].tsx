@@ -10,6 +10,7 @@ import EmptyState from "@/components/EmptyState";
 import TransactionDetails from "@/components/transactionDetails";
 import useClickEvent from "@/stores/useClickEvent";
 import TableSkeleton from "@/components/TableSkeleton";
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface SettlementTransactionProps {
   transactions: any[];
@@ -66,8 +67,9 @@ const SettlementTransaction = () => {
   return (
     <Layout
       pageTitle="Settlement Transaction"
-      icon="settlement-history"
+      icon="history"
     >
+      <WebPageTitle title="Settlement Transactions | Sarepay Merchant Portal" />
       {state.showCollections ? (
         <TransactionDetails
           selectedItem={state.selectedItem}

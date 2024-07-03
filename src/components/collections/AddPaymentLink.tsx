@@ -10,7 +10,7 @@ import { useState, useEffect } from "react";
 import useClickEvent from "@/stores/useClickEvent";
 import { notifyError, notifySuccess } from "@/util/utils";
 import Loader from "../loader";
-import { getSubAccountHistory } from "@/services/sub-account";
+import { getSubaccountHistory } from "@/services/sub-account";
 import { PaymentLinkPayload } from "@/services/collections";
 
 interface AddPaymentLinkProps {
@@ -49,7 +49,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
     },
     validationSchema: Yup.object().shape({
       title: Yup.string().required("Payment link name is required!"),
-      amount: Yup.string().notRequired(),
+      amount: Yup.string().required("Amount is required!"),
       description: Yup.string().required("Description is required!"),
       redirectUrl: Yup.string().notRequired(),
     }),
@@ -124,7 +124,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
   };
 
   const fetchSubAccounts = async () => {
-    const response = await getSubAccountHistory();
+    const response = await getSubaccountHistory();
     setState({ ...state, subAccounts: response.data.subaccounts });
   };
 
@@ -153,7 +153,6 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
             id="amount"
             type="text"
             htmlFor="amount"
-            tooltip="Leave empty to allow customers enter desired amount"
             formik={formik}
             {...formik.getFieldProps("amount")}
           />

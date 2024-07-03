@@ -26,6 +26,7 @@ import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import Loader from "@/components/loader";
 import Icon from "@/components/icon";
+import WebPageTitle from "@/components/WebPageTitle";
 
 interface paymentLinksProps {
   paymentLinks: any[];
@@ -89,7 +90,7 @@ const PaymentLinks = () => {
 
   const closeDropdown = () => {
     setState({
-      ...state,
+    ...state,
       dropdownIndex: null,
       showFilter: false,
     });
@@ -117,6 +118,7 @@ const PaymentLinks = () => {
 
   return (
     <Layout pageTitle="Payment Links" icon="link">
+      <WebPageTitle title="Payment Links | Sarepay Merchant Portal" />
       {state.isLoading && state.isInitialLoad ? (
         <Fragment>
           <div className="grid grid-cols-3 gap-5 mb-7">
@@ -244,7 +246,7 @@ const PaymentLinks = () => {
 
             <Table columns={columns} className="mt-7">
               {state.paymentLinks.map((item: any, index: number) => {
-                const paymentLink = `https://staging-checkout.sarepay.com/pay/link/${item.reference}`;
+                const paymentLink = `${process.env.NEXT_PUBLIC_CHECKOUT_URL}/pay/${item.uuid}`;
                 return (
                   <tr
                     key={index}
@@ -269,21 +271,12 @@ const PaymentLinks = () => {
                       <Link href={paymentLink} target="_blank">
                         Payment Link
                       </Link>
-                      {/* <span onClick={() => copyToClipboard(paymentLink)}> */}
                       <Icon
                         name="copy"
                         size="15"
                         className="cursor-pointer"
                         onClick={() => copyToClipboard(paymentLink)}
                       />
-                      {/* <Image
-                          src="/images/dashboard/copy.svg"
-                          className="cursor-pointer"
-                          alt="Copy Icon"
-                          width={24}
-                          height={24}
-                        /> */}
-                      {/* </span> */}
                     </td>
                     <td className="text-sm px-5 py-6">{item.created_at}</td>
                     <td

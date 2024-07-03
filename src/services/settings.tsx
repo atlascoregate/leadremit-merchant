@@ -5,7 +5,7 @@ interface AddUser {
   name: string;
   email: string;
   phone: string;
-  role: string;
+  role?: string;
 }
 
 export async function getAPICredentials() {
@@ -26,9 +26,14 @@ export async function getUsers() {
   }
 }
 
-export async function addUser(payload: AddUser) {
+export async function addUser(payload: AddUser, id: number, isUpdate: boolean) {
+  const { ADD_USER, UPDATE_USER } = apiEndpoints.settings;
+  const endpoint = isUpdate
+    ? api.put(`${UPDATE_USER}/${id}`, payload)
+    : api.post(ADD_USER, payload);
+
   try {
-    const response = await api.post(apiEndpoints.settings.ADD_USER, payload);
+    const response = await endpoint;
     return response;
   } catch (error) {
     throw error;
@@ -79,7 +84,7 @@ export async function addRole(payload: { name: string; permissions: any[] }) {
   try {
     const response = await api.post(apiEndpoints.settings.ADD_ROLE, payload);
     return response;
-  } catch(error) {
+  } catch (error) {
     throw error;
   }
 }
@@ -103,3 +108,25 @@ export async function generateEncrytionKey() {
     throw error;
   }
 }
+
+export async function updateProfileImage(image: File) {
+  try {
+    console.log("Sending image to API:", image); // Debugging log
+
+    const formData = new FormData();
+    formData.append("image", image);
+
+    const response = await api.put(apiEndpoints.settings.UPDATE_PROFILE, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+    console.log("API response:", response); // Debugging log
+    return response.data;
+  } catch (error) {
+    console.error("API call error:", error); // Debugging log
+    throw error;
+  }
+}
+
+

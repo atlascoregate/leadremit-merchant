@@ -8,11 +8,13 @@ import { notifyError, notifySuccess } from "@/util/utils";
 import Loader from "@/components/loader";
 import { addUser } from "@/services/settings";
 import { getRoles } from "@/services/settings";
+import useClickEvent from "@/stores/useClickEvent";
 
-interface AddAccountProps {
+interface AddUserProps {
   isModalOpen: boolean;
   closeModal: () => void;
   fetchUsers: () => void;
+  isUpdateUser: boolean;
 }
 
 interface StateProps {
@@ -21,10 +23,19 @@ interface StateProps {
   selectedRole: string;
 }
 
-const AddUser: React.FC<AddAccountProps> = ({
+interface AddUserPayload {
+  name: string;
+  email: string;
+  password: string;
+  phone: string;
+  role?: string;
+}
+
+const AddUser: React.FC<AddUserProps> = ({
   isModalOpen,
   closeModal,
   fetchUsers,
+  isUpdateUser,
 }) => {
   const formik = useFormik({
     initialValues: {
@@ -39,12 +50,14 @@ const AddUser: React.FC<AddAccountProps> = ({
         .email("Invalid email address")
         .required("Email address is required!"),
 
-      password: Yup.string()
-        .required("Password is required!")
-        .matches(
-          /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/,
-          "Password must have at least: 1 upper case, 1 digit, 1 special character and minimum eight characters"
-        ),
+      password: isUpdateUser
+        ? Yup.string().notRequired()
+        : Yup.string()
+            .required("Password is required!")
+            .matches(
+              /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/,
+              "Password must have at least: 1 upper case, 1 digit, 1 special character and minimum eight characters"
+            ),
 
       phone: Yup.string()
         .required("Phone number is required!")
@@ -54,13 +67,28 @@ const AddUser: React.FC<AddAccountProps> = ({
     validateOnMount: true,
 
     onSubmit: async () => {
-      createUser();
+      createAndUpdateUser();
     },
   });
+
+  const { selectedItem } = useClickEvent();
 
   useEffect(() => {
     fetchRoles();
   }, []);
+
+  useEffect(() => {
+    if (isUpdateUser && selectedItem?.id) {
+      formik.setValues({
+        fullName: `${selectedItem.firstname} ${selectedItem.lastname}`,
+        email: selectedItem.email,
+        password: selectedItem.password,
+        phone: selectedItem.phone,
+      });
+    } else {
+      resetState();
+    }
+  }, [isUpdateUser, selectedItem?.id]);
 
   const fetchRoles = async () => {
     try {
@@ -80,20 +108,35 @@ const AddUser: React.FC<AddAccountProps> = ({
     setState({ ...state, selectedRole: value });
   };
 
-  const createUser = async () => {
+  const createAndUpdateUser = async () => {
     const { fullName, email, password, phone } = formik.values;
-    const payload = {
+    const payload: AddUserPayload = {
       name: fullName,
       email: email,
       password: password,
       phone: phone,
-      role: state.selectedRole,
     };
+    if (state.selectedRole) {
+      payload["role"] = state.selectedRole;
+    }
+
+    let updateStatus;
+    let id;
+
+    if (isUpdateUser) {
+      updateStatus = true;
+      id = selectedItem?.id;
+    } else {
+      updateStatus = false;
+      id = "";
+    }
     try {
       setState({ ...state, isLoading: true });
-      const response = await addUser(payload);
+      await addUser(payload, id, updateStatus);
       // @ts-ignore
-      notifySuccess("User created successfully");
+      notifySuccess(
+        `User ${isUpdateUser ? "updated" : "created"} successfully`
+      );
       closeModal();
     } catch (error: any) {
       notifyError(error.message);
@@ -140,6 +183,7 @@ const AddUser: React.FC<AddAccountProps> = ({
             formik={formik}
             maxLength={11}
             {...formik.getFieldProps("phone")}
+            numberOnly
           />
 
           <FloatingLabelInput
@@ -151,20 +195,24 @@ const AddUser: React.FC<AddAccountProps> = ({
             {...formik.getFieldProps("email")}
           />
 
-          <FloatingLabelInput
-            label="Password"
-            id="password"
-            type="password"
-            htmlFor="password"
-            formik={formik}
-            {...formik.getFieldProps("password")}
-          />
+          {!isUpdateUser && (
+            <FloatingLabelInput
+              label="Password"
+              id="password"
+              type="password"
+              htmlFor="password"
+              formik={formik}
+              {...formik.getFieldProps("password")}
+            />
+          )}
 
           <select
             className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
             onChange={handleChange}
           >
-            <option value="Select Type">--Select role--</option>
+            <option value="Select Role">
+              {isUpdateUser ? selectedItem.role : "--Select Role--"}
+            </option>
 
             {state.roles.map((option: any) => (
               <option key={option.id} value={option.id}>
@@ -172,7 +220,6 @@ const AddUser: React.FC<AddAccountProps> = ({
               </option>
             ))}
           </select>
-
           <Button
             className="openSansLight text-white mt-2 text-xs p-2 rounded"
             text={state.isLoading ? <Loader /> : "Submit"}

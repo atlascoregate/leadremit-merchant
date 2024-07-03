@@ -43,12 +43,6 @@ export const notifySuccess = (successMessage: string) => {
   return toast.success(successMessage);
 };
 
-export const removeCookies = (keysToRemove: any[]) => {
-  keysToRemove.forEach((key) => {
-    Cookies.remove(key);
-  });
-};
-
 export const getToken = () => {
   return Cookies.get("accessToken");
 };
@@ -58,7 +52,7 @@ export const handleLogOut = async () => {
     Cookies.remove("accessToken");
     localStorage.clear();
     notifySuccess("Logged Out");
-    window.location.href = "/onboarding/sign-in";
+    location.reload();
   } catch (error) {
     notifyError("Log Out Failed");
   }

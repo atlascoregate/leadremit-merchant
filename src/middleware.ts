@@ -6,9 +6,9 @@ export default function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   if (pathname === "/" && !isAuthenticated) return null;
   if (!isAuthenticated) {
-    return NextResponse.redirect(new URL("/", req.url));
+    return NextResponse.redirect(new URL("/onboarding/sign-in", req.url));
   }
-  if (isAuthenticated && pathname === "/") {
+  if (isAuthenticated && pathname === "/onboarding/sign-in") {
     return NextResponse.redirect(new URL("/dashboard", req.url));
   }
 }

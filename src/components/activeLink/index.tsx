@@ -35,9 +35,7 @@ const ActiveLink = ({ router, href, icon, title }: ActiveLinkProps) => {
         />
         <span className="mt-0.5 font-semi-bold text-sm">{title}</span>
       </Link>
-      {isActive && (
-        <div className="w-[6px] h-10 bg-white rounded-[40px]"></div>
-      )}
+      {isActive && <div className="w-[6px] h-10 bg-white rounded-[40px]"></div>}
     </div>
   );
 };

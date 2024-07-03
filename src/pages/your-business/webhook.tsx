@@ -1,23 +1,112 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import Card from "@/components/Card";
 import Layout from "@/components/layout";
-import Checkbox from "@/components/checkbox";
+import { notifyError } from "@/util/utils";
+import { updateWebhookCredentials, generateWebhookCredentials } from "@/services/webhook";
 import Image from "next/image";
-import ComingSoon from "@/components/coming-soon";
+import { copyToClipboard } from "@/util/utils";
+import Button from "@/components/button";
+import WebPageTitle from "@/components/WebPageTitle";
+
+type UpdateWebhook = {
+  webhook: string,
+  enable_webhook: string,
+};
 
 const Webhook = () => {
-  const [isCheckedPEP, setIsCheckedPEP] = useState<boolean>(false);
-  const [isCheckedConsent, setIsCheckedConsent] = useState<boolean>(false);
+  const [webhook, setWebhook] = useState({
+    webhook: "",
+    enable_webhook: "",
+  });
 
-  const handleCheckboxPEPChange = (checked: boolean) => {
-    setIsCheckedPEP(checked);
+  const handleCheckboxChange = () => {
+    setWebhook((prevWebhook) => ({
+      ...prevWebhook,
+      enable_webhook: prevWebhook?.enable_webhook === "true" ? "false" : "true",
+    }));
   };
 
-  const handleCheckboxConsentChange = (checked: boolean) => {
-    setIsCheckedConsent(checked);
+  const handleChange = (event: any) => {
+    const { value } = event.target;
+    setWebhook((prevWebhook) => ({
+      ...prevWebhook,
+      webhook: value,
+    }));
   };
+
+  useEffect(() => {
+    const fetchWebhook = async () => {
+      try {
+        const response = await generateWebhookCredentials();
+        console.log('Webhook response:', response);
+        setWebhook({
+          webhook: response.data.webhook, 
+          enable_webhook: response.data.enable_webhook 
+        });
+        console.log('Webhook', webhook);
+      } catch (error) {
+        notifyError("Failed to fetch webhook details");
+      }
+    };
+    fetchWebhook();
+  }, []);
+
+  useEffect(() => {
+  }, [webhook]);
+
+  const handleUpdateWebhook = async () => {
+    const payload = {
+      webhook: webhook?.webhook,
+      enable_webhook: webhook?.enable_webhook,
+    };
+    try {
+      const response = await updateWebhookCredentials(payload);
+      updateWebhook(response);
+    } catch (error) {
+      notifyError("Failed to update webhook credentials");
+    }
+  };
+
+  const updateWebhook = (values: any) => {
+    setWebhook((prev) => ({ ...prev, ...values }));
+  };
+
   return (
     <Layout pageTitle="Webhook" icon="webhook">
-      <ComingSoon />
+      <WebPageTitle title="Webhook | Sarepay Merchant Portal" />
+      <div className="p-36">
+        <Card>
+          <div className="mt-5s">
+            <input type="checkbox" id="checkbox" checked={webhook?.enable_webhook === "true"} onChange={handleCheckboxChange} className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+            <label htmlFor="checkbox" className="ml-2 text-gray-700 font-normal">
+            Enable Webhook: {webhook.webhook}
+            </label>
+          </div>
+          <div className="flex items-center rounded-lg mt-5">
+            <span className="bg-[#D3D3D3] sarepayPrimary font-semibold rounded-l-lg px-3 py-2">URL</span>
+            <span className="bg-[#EEEEEE] text-gray-700 font-mono flex-1 px-3 py-2">
+              <input
+                type="text"
+                className="bg-[transparent] border-[0] webhookInput"
+                value={webhook?.webhook}
+                onChange={handleChange}
+                placeholder="Enter webhook URL"
+              />            </span>
+            <span className="bg-[#D3D3D3] p-2 rounded-r-lg cursor-pointer" onClick={() => copyToClipboard("DDD")}>
+              <Image src="/images/dashboard/copy.svg" alt="Copy Icon" width={20} height={20} />
+            </span>
+          </div>
+          <div className="flex justify-end mt-20">
+            <Button
+              text="Set Webhook"
+              ariaLabel="Set Webhook"
+              onClick={handleUpdateWebhook}
+              small
+              primary
+            />
+          </div>
+        </Card>
+      </div>
     </Layout>
   );
 };
