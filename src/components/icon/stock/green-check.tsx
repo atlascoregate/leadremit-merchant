@@ -11,7 +11,7 @@ const SVG = () => {
     >
       <path
         fill-rule="evenodd"
-        clip-rule="evenodd"
+        clipRule="evenodd"
         d="M0.833252 5L2.49992 3.33333L5.83325 6.66667L12.4999 0L14.1666 1.66667L5.83325 10L0.833252 5Z"
         fill="#27AE60"
       />

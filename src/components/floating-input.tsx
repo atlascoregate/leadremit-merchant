@@ -32,7 +32,6 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   formik,
   maxLength,
   tooltip,
-  className,
   numberOnly,
 }) => {
   const errorMessage = formik && name && formik.errors[name];
@@ -57,6 +56,22 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
     }
   };
 
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    formik?.handleChange(e);
+
+    if (name === "amount") {
+      const value = e.target.value.replace(/,/g, "");
+
+      if (value !== "") {
+        const formattedAmount = Number(value).toLocaleString();
+
+        formik?.setFieldValue("amount", formattedAmount);
+      } else {
+        formik?.setFieldValue("amount", "");
+      }
+    }
+  };
+
   return (
     <div className="relative w-full mr-2 pb-6">
       <input
@@ -64,7 +79,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
         type={showPassword && type === "password" ? "text" : type}
         id={id}
         value={value}
-        onChange={onChange}
+        onChange={handleChange}
         onBlur={onBlur}
         onKeyDown={handleNumberInput}
         className={`tracking-body-large w-full h-[60px] px-2 text-sm text-gray-900 bg-transparent rounded-md border-[1px] focus:outline-none focus:border-black peer ${

@@ -6,7 +6,7 @@ import { createVirtualAccount } from "@/services/collections";
 import { getSubaccountHistory } from "@/services/sub-account";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { notifyError, notifySuccess } from "@/util/utils";
+import { notifyError, notifySuccess, removeCommasFromValue } from "@/util/utils";
 import Loader from "../loader";
 
 interface AddAccountProps {
@@ -23,23 +23,6 @@ interface StateProps {
   subAccounts: any[];
   selectedSubAccount: string;
   isLoading: boolean;
-}
-
-interface VirtualAccountPayload {
-  type?: string;
-  first_name?: string;
-  last_name?: string;
-  other_name?: string;
-  phone_number: string;
-  bvn: string;
-  dob?: string;
-  nin: string;
-  business_type: string;
-  virtual_account_type: string;
-  amount?: string;
-  rc_number?: string;
-  business_name?: string;
-  subaccount_id?: string;
 }
 
 const RequestVirtualAccount: React.FC<AddAccountProps> = ({
@@ -217,7 +200,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
       let payloadDecider = {};
 
       if (state.virtualType === "Onetime") {
-        payloadDecider = { virtual_account_type: state.virtualType, amount };
+        payloadDecider = { virtual_account_type: state.virtualType, amount: removeCommasFromValue(amount) };
       } else if (state.accountType === "Personal") {
         payloadDecider = personalAccountPayload;
       } else {
