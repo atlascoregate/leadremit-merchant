@@ -246,7 +246,7 @@ const PaymentLinks = () => {
 
             <Table columns={columns} className="mt-7">
               {state.paymentLinks.map((item: any, index: number) => {
-                const paymentLink = `https://staging-checkout.sarepay.com/pay/${item.uuid}`;
+                const paymentLink = `${process.env.NEXT_PUBLIC_CHECKOUT_URL}/pay/${item.uuid}`;
                 return (
                   <tr
                     key={index}
