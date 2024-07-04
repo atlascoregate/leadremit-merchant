@@ -204,7 +204,7 @@ html, body, #__next {
   bottom: -2px;
   width: 15px;
   height: 1.5px;
-  background-color: #000;
+  background-color:#164988;
   transition: width 0.3s ease-in-out;
 }
 
@@ -230,3 +230,8 @@ html, body, #__next {
 .webhookInput{
   border:none!important;
 }
+
+.modal-special-class{
+  width:700px!important;
+}
+

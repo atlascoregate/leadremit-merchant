@@ -58,7 +58,10 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
         ) : userKyc && userKyc.fields.length !== 0 ? (
           <Card>
             <div className="flex justify-between p-5">
-              <h6 className="secondaryColor font-bold">You Are {userKyc.status}</h6>
+              <h6 className={`text-center font-bold py-3 px-3 ${userKyc.status === "Verified"
+                ? "text-[green]"
+                : "text-danger"
+                }`}>You Are {userKyc.status}</h6>
               <Link href="/your-business/kyc-verification/kyc-form">
                 <Button text="Submit New Document" ariaLabel="Submit New Document" primary medium />
               </Link>
@@ -81,7 +84,10 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
               {userKyc.fields.slice(0, 1).map((item: Field, index: number) => (
                 <p key={index.toString() + item.value}>{item.value}</p>
               ))}
-              <p>{userKyc.status}</p> 
+              <p className={`font-bold ${userKyc.status === "Verified"
+                ? "text-[green]"
+                : "text-danger"
+                }`}>{userKyc.status}</p>
               {userKyc.fields.slice(1, 3).map((item: Field, index: number) => (
                 <p key={index.toString() + item.value}>{item.value}</p>
               ))}
@@ -96,7 +102,10 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                 </div>
                 <div className="grid grid-cols-5 gap-4 p-4">
                   <p>{formatDate(userKyc.created_at)}</p>
-                  <p>{userKyc.status}</p>
+                  <p className={`font-bold ${userKyc.status === "Verified"
+                    ? "text-[green]"
+                    : "text-danger"
+                    }`}>{userKyc.status}</p>
                   <p>
                     {userKyc.fields.find((field: Field) => field.key === 'Note')?.value || "N/A"}
                   </p>

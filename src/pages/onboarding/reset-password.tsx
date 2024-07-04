@@ -1,19 +1,55 @@
-import Input from "@/components/input";
 import Sidebar from "@/components/onboarding/sidebar";
 import Button from "@/components/button";
 import Image from "next/image";
 import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
+import Link from "next/link";
+import * as Yup from "yup";
 import { notifyError, notifySuccess } from "@/util/utils";
-import { Form, Formik } from "formik";
-import * as Yup from 'yup';
+import { useFormik } from "formik";
+import { useState } from "react";
+import FloatingLabelInput from "@/components/floating-input";
+import NoSSR from "@/components/noSSR";
+import Loader from "@/components/loader";
 import WebPageTitle from "@/components/WebPageTitle";
 
 const ResetPasswordPage: React.FC = () => {
   const router = useRouter();
   const { newPassword } = useAuthentication();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const passwordValidation = Yup.string()
+    .required("Password is required!")
+    .matches(/[!@#$%^&*(),.?":{}|<>]/, "Password must contain at least one symbol.")
+    .matches(/\d/, "Password must contain at least one number.")
+    .min(12, "Password must be at least 12 characters long")
+    .matches(/[a-z]/, "Password must contain at least one lowercase letter")
+    .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
+
+  const formik = useFormik({
+    initialValues: {
+      email: "",
+      password: "",
+      password_confirmation: "",
+    },
+    validationSchema: Yup.object().shape({
+      email: Yup.string()
+        .email("Enter a valid email")
+        .required("Email address is required!")
+        .matches(/\.com$/, 'Email must end with .com'),
+      password: passwordValidation,
+      password_confirmation: Yup.string()
+        .oneOf([Yup.ref('password')], 'Passwords must match')
+        .required('Confirm Password is required'),
+    }),
+    validateOnMount: true,
+    onSubmit: async (values) => {
+      handleSubmit(values);
+    },
+  });
 
   const handleSubmit = async (values: any) => {
+    setIsLoading(true);
     const payload = {
       email: values.email,
       password: values.password,
@@ -21,83 +57,84 @@ const ResetPasswordPage: React.FC = () => {
     };
     try {
       const response = await newPassword(payload);
-      notifySuccess(response.message)
+      notifySuccess(response.message);
+      setIsLoading(false);
       router.push({
         pathname: "/onboarding/sign-in",
       });
     } catch (error) {
-      notifyError((error as Error).message)
+      notifyError((error as Error).message);
+    } finally {
+      setIsLoading(false);
     }
   };
 
   return (
     <div className="flex w-full">
-      <WebPageTitle title="Reset Password | Sarepay Merchant Portal" />
+      <WebPageTitle title="Login | Sarepay Merchant Portal" />
       <Sidebar />
-      <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
-        <Formik
-          initialValues={{
-            email: "",
-            password: "",
-            password_confirmation: ""
-          }}
-          validationSchema={Yup.object({
-            email: Yup.string().required(),
-            password: Yup.string().required(),
-            password_confirmation: Yup.string().required(),
-          })}
-          onSubmit={handleSubmit}
-        >
-          {({ values, errors }) => (
-            <Form className="mt-40">
-              <Input
+      <NoSSR>
+        <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-32 lg:py-10">
+          <div className="flex w-full justify-end">
+            <h6 className="font-thin text-sm">
+              Already have an account? <Link href="/onboarding/sign-in" className="font-bold sarepayPrimary underline-animation">Sign In</Link>
+            </h6>
+          </div>
+          <div className="mt-48">
+            <h1 className="font-bold text-2xl">Reset Password</h1>
+            <p className="font-light text-sm mt-2 mb-2">Kindly provide your new password</p>
+            <form onSubmit={formik.handleSubmit} className="mt-10">
+              <FloatingLabelInput
+                label="Email Address"
+                id="email"
                 type="text"
-                placeholder="input your email in here"
-                name="email"
-                label="Email"
-                className="appInput"
+                htmlFor="email"
+                formik={formik}
+                {...formik.getFieldProps("email")}
               />
-              <Input
-                type="password"
-                placeholder="input your password in here"
-                name="password"
+              <FloatingLabelInput
                 label="Password"
-                className="appInput"
-                showpasswordtoggle
-              />
-              <Input
+                id="password"
                 type="password"
-                placeholder="input your password in here"
-                name="password_confirmation"
-                label="Confirm Password"
-                className="appInput"
-                showpasswordtoggle
+                htmlFor="password"
+                formik={formik}
+                {...formik.getFieldProps("password")}
               />
-              <div className="flex justify-center">
+              <FloatingLabelInput
+                label="Confirm Password"
+                id="password_confirmation"
+                type="password"
+                htmlFor="password_confirmation"
+                formik={formik}
+                {...formik.getFieldProps("password_confirmation")}
+              />
+
+              <div className="flex justify-center mt-12">
                 <Button
-                  className="!w-4/5 mt-5"
-                  text="Reset Password"
+                  text={isLoading ? <Loader /> : "Reset Password"}
                   ariaLabel="Reset Password Button"
+                  disabled={isLoading}
                   primary
                 />
               </div>
-            </Form>
-          )}
-        </Formik>
-        <div className="flex justify-center mt-5">
-          <Image
-            src={"/images/lock.svg"}
-            alt={"locked"}
-            width={10}
-            height={24}
-            priority
-          />
-          <span className="ml-3  infoGrey text-xs">Your Info is safely secured</span>
+            </form>
+            <div className="flex justify-center mt-5">
+              <Image
+                src={"/images/lock.svg"}
+                alt={"locked"}
+                width={10}
+                height={24}
+                priority
+              />
+              <span className="ml-3 infoGrey text-xs">
+                Your Info is safely secured
+              </span>
+            </div>
+          </div>
         </div>
-      </div>
+      </NoSSR>
     </div>
   );
 };
 
 export default ResetPasswordPage;
-

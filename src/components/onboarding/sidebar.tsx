@@ -20,7 +20,7 @@ export default function OnboardingSidebar() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % texts.length);
-    }, 5000);
+    }, 10000);
 
     return () => clearInterval(interval);
   }, [texts.length]);

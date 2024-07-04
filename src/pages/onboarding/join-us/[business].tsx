@@ -74,9 +74,13 @@ const RegisterPage: React.FC = () => {
         : "";
 
   const passwordValidation = Yup.string()
-        .required("Password is required!")
-        .matches(/[!@#$%^&*(),.?":{}|<>]/, "Password must contain at least one symbol.")
-        .matches(/\d/, "Password must contain at least one number.");
+    .required("Password is required!")
+    .matches(/[!@#$%^&*(),.?":{}|<>]/, "Password must contain at least one symbol.")
+    .matches(/\d/, "Password must contain at least one number.")
+    .min(12, "Password must be at least 12 characters long")
+    .matches(/[a-z]/, "Password must contain at least one lowercase letter")
+    .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
+
 
   const formik = useFormik({
     initialValues: {
@@ -108,13 +112,13 @@ const RegisterPage: React.FC = () => {
       cac_document: Yup.string(),
       registration_number: Yup.string(),
       email: Yup.string()
-      .email("Enter a valid email")
-      .required("Email address is required!")
-      .matches(/\.com$/, 'Email must end with .com'),
-        password: passwordValidation,
-        password_confirmation: Yup.string()
-          .oneOf([Yup.ref('password')], 'Passwords must match')
-          .required('Confirm Password is required'),
+        .email("Enter a valid email")
+        .required("Email address is required!")
+        .matches(/\.com$/, 'Email must end with .com'),
+      password: passwordValidation,
+      password_confirmation: Yup.string()
+        .oneOf([Yup.ref('password')], 'Passwords must match')
+        .required('Confirm Password is required'),
       business_name: Yup.string().required("Business Name is required!"),
       agree_to_terms: Yup.boolean()
         .oneOf([true], "You must agree to the terms before proceeding")
@@ -143,8 +147,6 @@ const RegisterPage: React.FC = () => {
       await handleStarterSubmit(values);
     }
   };
-
-  console.log(capitalizedBusiness)
 
   const sampleSubmit = async (values: any) => {
     setIsLoading(true);
@@ -189,7 +191,6 @@ const RegisterPage: React.FC = () => {
     });
 
     try {
-      console.log(params.business, "params")
       const response = await signUp(formData);
       setCACModal(false);
       setNINModal(false);
@@ -211,7 +212,7 @@ const RegisterPage: React.FC = () => {
           )} | Sarepay Merchant Portal`}
         />
         <Sidebar />
-        <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10 h-screen overflow-scroll">
+        <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-32 lg:py-10 h-screen overflow-scroll">
           <div className="flex w-full justify-between">
             <div className="flex cursor-pointer" onClick={navigateBack}>
               <Image
@@ -226,7 +227,7 @@ const RegisterPage: React.FC = () => {
             <Link href="/onboarding/sign-in">
               <h6 className="font-light text-sm">
                 Already have an account?
-                <span className="font-bold ml-1 sarepayPrimary">Sign In</span>
+                <span className="font-medium ml-1 sarepayPrimary underline-animation">Sign In</span>
               </h6>
             </Link>
           </div>
@@ -321,7 +322,7 @@ const RegisterPage: React.FC = () => {
               >
                 I consent to the collection and processing of my personal data
                 in line with data regulations as described in the
-                 <span className="ml-1 font-bold sarepayPrimary">
+                <span className="ml-1 font-bold sarepayPrimary">
                   Sarepay Privacy Policy
                 </span>
               </label>
@@ -355,7 +356,7 @@ const RegisterPage: React.FC = () => {
           </div>
         </div>
       </div>
-      <Modal isOpen={ninModal} onClose={() => setNINModal(false)} width="500px">
+      <Modal isOpen={ninModal} onClose={() => setNINModal(false)} width={true}>
         <div className="flex">
           <div className="mr-2">
             <Image
@@ -368,7 +369,7 @@ const RegisterPage: React.FC = () => {
           </div>
           <div>
             <h3 className="font-bold">Enter NIN Number</h3>
-            <p className="mb-5">Enter the BVN of the Business Owner</p>
+            <p className="mb-5">Enter the NIN of the Business Owner</p>
             <div className="mt-10">
               <FloatingLabelInput
                 label="NIN"
@@ -408,7 +409,7 @@ const RegisterPage: React.FC = () => {
           </div>
         </div>
       </Modal>
-      <Modal isOpen={cacModal} onClose={() => setCACModal(false)} width="500px">
+      <Modal isOpen={cacModal} onClose={() => setCACModal(false)} width={true}>
         <div className="flex">
           <div className="mr-5">
             <Image

@@ -66,7 +66,7 @@ const SignInPage: React.FC = () => {
           <div className="flex w-full justify-end">
             <h6 className="font-thin text-sm">
               Don&apos;t have an account?
-              <Link href="/onboarding/join-us" className="sarepayPrimary font-bold ml-1">
+              <Link href="/onboarding/join-us" className="underline-animation sarepayPrimary font-medium ml-1">
                 Sign Up
               </Link>
             </h6>
@@ -91,7 +91,10 @@ const SignInPage: React.FC = () => {
                 formik={formik}
                 {...formik.getFieldProps("password")}
               />
-              <p className="text-sm font-bold text-end cursor-pointer" onClick={() => router.push("/onboarding/forgot-password")}>Forgot Password?</p>
+              <Link href="/onboarding/forgot-password" className="sarepayPrimary text-sm font-medium  flex justify-end">
+                <span className="underline-animation">Forgot Password</span>
+              </Link>
+
               <div className="flex justify-center mt-12">
                 <Button
                   text={isLoading ? <Loader /> : "Sign In"}

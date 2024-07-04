@@ -3,11 +3,11 @@ import { useRouter } from "next/router";
 import Image from "next/image";
 import Card from "@/components/Card";
 import useAuthentication from "@/stores/useAuthentication";
-import { capitalizeFirstLetter } from "@/util/utils";
+import { capitalizeFirstLetter, notifyError } from "@/util/utils";
 import { updateProfileImage } from "@/services/settings";
 
 const ProfileTab = () => {
-  const { business_name, firstname, email, phone } = useAuthentication().user || {};
+  const { business_name, firstname, email, phone,avatar } = useAuthentication().user || {};
   const [updatingImage, setUpdatingImage] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
@@ -18,17 +18,13 @@ const ProfileTab = () => {
 
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    console.log("File selected:", file); // Debugging log
     if (file) {
       setUpdatingImage(true);
-      console.log("Starting image upload..."); // Debugging log
       try {
         const response = await updateProfileImage(file);
-        console.log("Image uploaded successfully:", response); // Debugging log
-        // Handle successful upload, possibly refetch user data
-        router.reload();
+        console.log(response,"upload image response")
       } catch (error) {
-        console.error("Error uploading image:", error);
+        notifyError("Error uploading image");
       } finally {
         setUpdatingImage(false);
       }
@@ -47,6 +43,7 @@ const ProfileTab = () => {
             className="rounded-full"
             priority
           />
+          
           <p
             onClick={handleFileInputClick}
             className={`cursor-pointer text-blue-500 ${updatingImage ? 'opacity-50 pointer-events-none' : ''}`}
