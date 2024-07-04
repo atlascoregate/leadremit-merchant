@@ -43,7 +43,7 @@ const JoinUsPage: React.FC = () => {
               Already have an account?
               <Link
                 href="/onboarding/sign-in"
-                className="ml-1 font-bold sarepayPrimary"
+                className="ml-1 font-medium sarepayPrimary underline-animation"
               >
                 Sign In
               </Link>

@@ -82,11 +82,11 @@ const OtpPage = () => {
     <NoSSR>
       <div className="flex w-full">
         <Sidebar />
-        <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
+        <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-32 lg:py-10">
           <div className="flex w-full justify-end">
             <h6 className="font-thin text-sm">
               Already have an account?
-              <Link href="/onboarding/sign-in" className="ml-1 sarepayPrimary font-bold">
+              <Link href="/onboarding/sign-in" className="ml-1 underline-animation sarepayPrimary font-medium">
                 Sign In
               </Link>
             </h6>
@@ -136,10 +136,10 @@ const OtpPage = () => {
                 className="text-center font-thin cursor-pointer mt-5">
                 Didn&apos;t receive an OTP? &nbsp;
                 <span
-                  className={`font-bold ${isDisabled ? 'cursor-not-allowed opacity-50' : 'sarepayPrimary'}`}
+                  className={`font-medium ${isDisabled ? 'cursor-not-allowed opacity-50' : 'sarepayPrimary underline-animation'}`}
                   onClick={isDisabled ? (e) => e.preventDefault() : resendOtpSubmit}
                 >
-                  {isDisabled ? `RE-SEND` : 'RE-SEND'}
+                  {isDisabled ? `Re-Send` : 'Re-Send'}
                 </span>
               </p>
             </div>

@@ -111,8 +111,6 @@ export async function generateEncrytionKey() {
 
 export async function updateProfileImage(image: File) {
   try {
-    console.log("Sending image to API:", image); // Debugging log
-
     const formData = new FormData();
     formData.append("image", image);
 
@@ -121,10 +119,9 @@ export async function updateProfileImage(image: File) {
         "Content-Type": "multipart/form-data",
       },
     });
-    console.log("API response:", response); // Debugging log
     return response.data;
   } catch (error) {
-    console.error("API call error:", error); // Debugging log
+    console.error("API call error:", error); 
     throw error;
   }
 }

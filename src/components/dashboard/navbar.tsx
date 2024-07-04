@@ -13,7 +13,7 @@ interface ComponentProps {
 }
 
 const Navbar = ({ pageTitle, icon }: ComponentProps) => {
-  const { business_name, firstname } = useAuthentication().user || {};
+  const { business_name, firstname, avatar } = useAuthentication().user || {};
 
   const [state, setState] = useState({
     showProfileMenu: false,
@@ -40,7 +40,7 @@ const Navbar = ({ pageTitle, icon }: ComponentProps) => {
               <Image
                 src="/images/dashboard/avatar.avif"
                 alt="Profile Picture"
-                width={35}
+                width={30}
                 height={35}
                 className="rounded-full"
                 priority

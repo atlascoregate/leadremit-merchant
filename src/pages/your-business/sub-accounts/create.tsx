@@ -10,6 +10,8 @@ import { notifyError, notifySuccess, removeCommasFromValue } from "@/util/utils"
 import useSubAccount from "@/stores/useSubAccount";
 import Loader from "@/components/loader";
 import Card from "@/components/Card";
+import Image from "next/image";
+import { Spinner } from "@/components/Spinner";
 
 interface StateProps {
   merchant_name: string;
@@ -22,9 +24,10 @@ interface StateProps {
   percentage: string;
   note: string;
   accountNumber: string;
+  isLoading: boolean;
 }
 
-const SubAccountForm: React.FC = ({}) => {
+const SubAccountForm: React.FC = ({ }) => {
   const router = useRouter();
   const { postSubAccountAmount } = useSubAccount();
   const [isLoading, setIsLoading] = useState(false);
@@ -71,6 +74,7 @@ const SubAccountForm: React.FC = ({}) => {
     contactEmail: "",
     percentage: "",
     note: "",
+    isLoading: false,
   });
 
   const accountNumber = formik.values.accountNumber;
@@ -111,7 +115,7 @@ const SubAccountForm: React.FC = ({}) => {
       notifySuccess(response.message);
       setIsLoading(false);
       router.push({
-        pathname: "your-business/sub-accounts",
+        pathname: "/your-business/sub-accounts",
       });
     } catch (error) {
       notifyError((error as Error).message);
@@ -125,18 +129,42 @@ const SubAccountForm: React.FC = ({}) => {
       account_number: accountNumber,
     };
     try {
+      setState({ ...state, isLoading: true });
       const accountName = await performNameCheck(payload);
       formik.setFieldValue("accountName", accountName);
     } catch (error: any) {
       notifyError(error.message);
+    } finally {
+      setState({ ...state, isLoading: false });
     }
   };
 
   return (
     <Layout pageTitle="Sub Account" icon="sub-accounts">
-      <div className="flex justify-center">
+      <Image
+        src="/images/arrow-back.svg"
+        className="cursor-pointer"
+        width={36}
+        height={36}
+        onClick={() => router.back()}
+        alt="back icon"
+      />
+      <div className="flex justify-center mt-5">
         <Card extraPadding>
           <form onSubmit={formik.handleSubmit}>
+            <div>
+              <label className="font-bold mb-5">Select Sub Account Mode Type</label>
+              <select
+                className="mt-5 h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+                onChange={(e) => formik.setFieldValue('mode', e.target.value === 'true')}
+                name="mode"
+                value={formik.values.mode ? "true" : "false"}
+              >
+                <option value="">--Select--</option>
+                <option value="true">True</option>
+                <option value="false">False</option>
+              </select>
+            </div>
             <div className="grid grid-cols-2 gap-5">
               <FloatingLabelInput
                 label="Merchant Name"
@@ -147,22 +175,16 @@ const SubAccountForm: React.FC = ({}) => {
                 maxLength={10}
                 {...formik.getFieldProps("merchant_name")}
               />
-
               <FloatingLabelInput
-                label="Sub Account Mode"
-                id="mode"
+                label="Percentage"
+                id="percentage"
                 type="text"
-                htmlFor="mode"
+                htmlFor="percentage"
                 formik={formik}
                 maxLength={10}
-                {...formik.getFieldProps("mode")}
-                onChange={(e) => {
-                  const value = e.target.value.toLowerCase() === "true";
-                  formik.setFieldValue("mode", value);
-                }}
+                {...formik.getFieldProps("percentage")}
               />
             </div>
-
             <FloatingLabelInput
               label="Contact Email"
               id="contactEmail"
@@ -171,19 +193,7 @@ const SubAccountForm: React.FC = ({}) => {
               formik={formik}
               {...formik.getFieldProps("contactEmail")}
             />
-            <FloatingLabelInput
-              label="Percentage"
-              id="percentage"
-              type="text"
-              htmlFor="percentage"
-              formik={formik}
-              maxLength={10}
-              {...formik.getFieldProps("percentage")}
-            />
-            <p>
-              If provided, this email address will get transaction notification
-            </p>
-            <div className="grid grid-cols-2 gap-5 mt-5">
+            <div className="grid grid-cols-2 gap-5">
               <div>
                 <label className="text-sm">Select bank</label>
                 <select
@@ -222,15 +232,24 @@ const SubAccountForm: React.FC = ({}) => {
                 maxLength={10}
                 {...formik.getFieldProps("accountNumber")}
               />
-              <FloatingLabelInput
-                label="Account name"
-                id="accountName"
-                type="text"
-                htmlFor="accountName"
-                formik={formik}
-                {...formik.getFieldProps("accountName")}
-                readOnly
-              />
+              <div className="relative">
+                <FloatingLabelInput
+                  label="Account name"
+                  id="accountName"
+                  type="text"
+                  htmlFor="accountName"
+                  formik={formik}
+                  {...formik.getFieldProps("accountName")}
+                  readOnly
+                />
+                {state.isLoading && (
+                  <div className="absolute left-[90%] top-5">
+                    <span>
+                      <Spinner />
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
             <FloatingLabelInput
               label="Note"
@@ -241,13 +260,13 @@ const SubAccountForm: React.FC = ({}) => {
               maxLength={10}
               {...formik.getFieldProps("note")}
             />
-
             <Button
               className="openSansLight text-white mt-2 text-xs p-2 rounded"
-              text={isLoading ? <Loader /> : "Submit"}
-              ariaLabel="Sign In Button"
-              disabled={isLoading}
-              primary
+              text={isLoading ? <Loader /> : "Create Sub Account"}
+              ariaLabel="Create Sub Account Button"
+              disabled={
+                !formik.isValid || state.isLoading
+              } primary
             />
           </form>
         </Card>
