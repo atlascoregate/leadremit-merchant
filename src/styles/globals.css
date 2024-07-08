@@ -2,13 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
 
 body {
   overflow: auto;
 }
 
-html, body, #__next {
+html,
+body,
+#__next {
   height: 100%;
   margin: 0;
   padding: 0;
@@ -204,7 +206,7 @@ html, body, #__next {
   bottom: -2px;
   width: 15px;
   height: 1.5px;
-  background-color:#164988;
+  background-color: #164988;
   transition: width 0.3s ease-in-out;
 }
 
@@ -227,11 +229,33 @@ html, body, #__next {
   background-position: center;
 }
 
-.webhookInput{
-  border:none!important;
+.webhookInput {
+  border: none !important;
 }
 
-.modal-special-class{
-  width:700px!important;
+.modal-special-class {
+  width: 700px !important;
 }
 
+.landing-page-hover {
+  position: relative;
+}
+
+.landing-page-hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0px;
+  height: 1.5px;
+  background-color: #164988;
+  transition: width 0.3s ease-in-out;
+}
+
+.landing-page-hover:hover::after {
+  width: 100%;
+}
+
+.Roboto-Bold {
+  font-family: "Roboto-Bold", Fallback, sans-serif;
+}
