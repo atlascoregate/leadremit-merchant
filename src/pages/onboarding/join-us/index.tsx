@@ -27,7 +27,7 @@ const JoinUsPage: React.FC = () => {
       <WebPageTitle title="Join Us | Sarepay Merchant Portal" />
       <div className="flex w-full">
         <Sidebar />
-        <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10 h-screen overflow-scroll">
+        <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
           <div className="flex w-full justify-between">
             <div className="flex cursor-pointer" onClick={navigateBack}>
               <Image
@@ -45,7 +45,7 @@ const JoinUsPage: React.FC = () => {
                 href="/onboarding/sign-in"
                 className="ml-1 font-medium sarepayPrimary underline-animation"
               >
-                Login
+                Sign In
               </Link>
             </h6>
           </div>

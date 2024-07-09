@@ -145,7 +145,6 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
             id="paymentLinkName"
             type="text"
             htmlFor="paymentLinkName"
-            tooltip="Payment Link Allows you to create payment links for a customer, Transaction Charge is 4% per transaction"
             formik={formik}
             {...formik.getFieldProps("title")}
           />

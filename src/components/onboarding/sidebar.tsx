@@ -1,20 +1,15 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import Icon from "../icon";
+import Link from "next/link";
 
 export default function OnboardingSidebar() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const backgroundImageUrl = "/images/background.png";
-
-  const styles: React.CSSProperties = {
-    backgroundImage: `url(${backgroundImageUrl})`,
-    backgroundSize: "cover",
-    height: "100vh",
-  };
 
   const texts = [
     "<p>Join our leading-edge payment infrastructure solution designed to simplify and secure your financial transactions.</p>",
     "<p>Begin your journey in just three straightforward steps: <br/> Sign up, integrate seamlessly, and securely process payments. <br/> Join us and enjoy a seamless payment experience.</p>",
-    "<p>Don’t miss out! <br/> Join thousands of satisfied customers who trust Sarepay for their payment collection and disbursement needs. <br/> Sign up now!</p>"
+    "<p>Don’t miss out! <br/> Join thousands of satisfied customers who trust Sarepay for their payment collection and disbursement needs. <br/> Sign up now!</p>",
   ];
 
   useEffect(() => {
@@ -26,15 +21,17 @@ export default function OnboardingSidebar() {
   }, [texts.length]);
 
   return (
-    <div className="w-1/2 p-4 lg:p-20 hidden md:block" style={styles}>
+    <div className="w-1/2 p-4 lg:p-20 hidden md:block bg-sarepay">
       <div className="pb-20">
-        <Image
-          src="/images/sarepay-logo.svg"
-          alt="sarepay-logo"
-          width={110}
-          height={110}
-          priority
-        />
+        <Link href="/">
+          <Image
+            src="/images/sarepay-logo.svg"
+            alt="sarepay-logo"
+            width={127}
+            height={29}
+            priority
+          />
+        </Link>
       </div>
       <div className="pb-20 flex justify-end">
         <Image
@@ -46,17 +43,11 @@ export default function OnboardingSidebar() {
         />
       </div>
       <div className="mb-2">
-        <Image
-          src="/images/quote.svg"
-          alt="quote-image"
-          width={20}
-          height={20}
-          priority
-        />
+        <Icon name="open-quote" color="#fff" />
       </div>
       <div className="carousel">
         <div
-          className="carousel-text text-white mt-5 active"
+          className="carousel-text text-white mt-5 active leading-7 text-sm"
           dangerouslySetInnerHTML={{ __html: texts[currentIndex] }}
         />
       </div>

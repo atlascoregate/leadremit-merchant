@@ -149,8 +149,6 @@ const SubaccountHistory = () => {
     setState({ ...state, selectedOption: value, [e.target.name]: e.target.value });
   };
 
-
-
   const nameCheck = async () => {
     const payload = {
       bank_code: state.selectedOption,
@@ -371,9 +369,9 @@ const SubaccountHistory = () => {
                       <td className="text-sm px-5 py-6">
                         {item.email || "N/A"}
                       </td>
-                      <td>
+                      <td className="text-xs px-5 py-6">
                       <div
-                          className={`text-center rounded-lg py-3 px-3 ${
+                          className={`text-center rounded-lg py-1 px-3 ${
                             item.mode === "Live" 
                               ? "text-[green] bg-[#E9F7EF]"
                               : "text-danger bg-[#e0440326]"

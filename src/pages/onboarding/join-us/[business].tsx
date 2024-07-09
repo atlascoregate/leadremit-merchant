@@ -239,7 +239,7 @@ const RegisterPage: React.FC = () => {
             </Link>
           </div>
           <form onSubmit={formik.handleSubmit} className="mt-10">
-            <h1 className="text-2xl font-bold">
+            <h1 className="text-2xl font-semibold">
               Register {capitalizedBusiness} Account!
             </h1>
             <p className="font-light mt-1 mb-5">
@@ -331,9 +331,9 @@ const RegisterPage: React.FC = () => {
               >
                 I consent to the collection and processing of my personal data
                 in line with data regulations as described in the
-                <span className="ml-1 font-bold sarepayPrimary">
+                <Link href="#" className="ml-1 font-medium text-primary">
                   Sarepay Privacy Policy
-                </span>
+                </Link>
               </label>
             </div>
             {formik.touched.agree_to_terms && formik.errors.agree_to_terms ? (
@@ -377,7 +377,7 @@ const RegisterPage: React.FC = () => {
             />
           </div>
           <div>
-            <h3 className="font-bold">Enter NIN Number</h3>
+            <h3 className="font-bold">Enter NIN</h3>
             <p className="mb-5">Enter the NIN of the Business Owner</p>
             <div className="mt-10">
               <FloatingLabelInput
@@ -411,7 +411,7 @@ const RegisterPage: React.FC = () => {
                     setNINModal(false);
                   }
                 }}
-                disabled={!formik.values.nin}
+                disabled={!formik.values.nin || isLoading}
                 primary
               />
             </div>
