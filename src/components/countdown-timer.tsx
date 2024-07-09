@@ -1,35 +1,37 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 interface CountdownTimerProps {
-    initialSeconds: number;
+  initialSeconds: number;
 }
 
 const CountdownTimer: React.FC<CountdownTimerProps> = ({ initialSeconds }) => {
-    const [seconds, setSeconds] = useState(initialSeconds);
+  const [seconds, setSeconds] = useState(initialSeconds);
 
-    useEffect(() => {
-        if (seconds > 0) {
-            const timerId = setInterval(() => {
-                setSeconds((prevSeconds) => prevSeconds - 1);
-            }, 1000);
+  useEffect(() => {
+    if (seconds > 0) {
+      const timerId = setInterval(() => {
+        setSeconds((prevSeconds) => prevSeconds - 1);
+      }, 1000);
 
-            return () => clearInterval(timerId);
-        }
-    }, [seconds]);
+      return () => clearInterval(timerId);
+    }
+  }, [seconds]);
 
-    const formatTime = (seconds: number): string => {
-        const minutes = Math.floor(seconds / 60);
-        const secs = seconds % 60;
-        return `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-    };
+  const formatTime = (seconds: number): string => {
+    const minutes = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${minutes.toString().padStart(2, "0")}:${secs
+      .toString()
+      .padStart(2, "0")}`;
+  };
 
-    return (
-        <div className="flex flex-col items-center mt-5">
-            <div id="countdown" className="font-bold">
-            You can resend a new code in  {formatTime(seconds)} Secs
-            </div>
-        </div>
-    );
+  return (
+    <div className="flex flex-col items-center mt-5">
+      <p id="countdown" className="text-sm">
+        You can resend a new code in <span className="text-primary text-sm">{formatTime(seconds)} secs</span>
+      </p>
+    </div>
+  );
 };
 
 export default CountdownTimer;
