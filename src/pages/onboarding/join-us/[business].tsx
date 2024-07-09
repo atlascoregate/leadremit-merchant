@@ -70,17 +70,19 @@ const RegisterPage: React.FC = () => {
     typeof params?.business === "string"
       ? capitalizeFirstLetter(params?.business)
       : Array.isArray(params?.business) && params?.business.length > 0
-        ? capitalizeFirstLetter(params?.business[0])
-        : "";
+      ? capitalizeFirstLetter(params?.business[0])
+      : "";
 
   const passwordValidation = Yup.string()
     .required("Password is required!")
-    .matches(/[!@#$%^&*(),.?":{}|<>]/, "Password must contain at least one symbol.")
+    .matches(
+      /[!@#$%^&*(),.?":{}|<>]/,
+      "Password must contain at least one symbol."
+    )
     .matches(/\d/, "Password must contain at least one number.")
     .min(12, "Password must be at least 12 characters long")
     .matches(/[a-z]/, "Password must contain at least one lowercase letter")
-    .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
-
+    .matches(/[A-Z]/, "Password must contain at least one uppercase letter");
 
   const formik = useFormik({
     initialValues: {
@@ -103,22 +105,21 @@ const RegisterPage: React.FC = () => {
       lastname: Yup.string().required("Last Name is required!"),
       phone: Yup.string()
         .required("Phone number is required!")
-        .matches(/^\d{11}$/, 'Phone number must be exactly 11 digits'),
+        .matches(/^\d{11}$/, "Phone number must be exactly 11 digits"),
       bvn: Yup.string()
         .required("BVN is required!")
-        .matches(/^\d{11}$/, 'BVN must be exactly 11 digits'),
-      nin: Yup.string()
-        .matches(/^\d{11}$/, 'NIN must be exactly 11 digits'),
+        .matches(/^\d{11}$/, "BVN must be exactly 11 digits"),
+      nin: Yup.string().matches(/^\d{11}$/, "NIN must be exactly 11 digits"),
       cac_document: Yup.string(),
       registration_number: Yup.string(),
       email: Yup.string()
         .email("Enter a valid email")
         .required("Email address is required!")
-        .matches(/\.com$/, 'Email must end with .com'),
+        .matches(/\.com$/, "Email must end with .com"),
       password: passwordValidation,
       password_confirmation: Yup.string()
-        .oneOf([Yup.ref('password')], 'Passwords must match')
-        .required('Confirm Password is required'),
+        .oneOf([Yup.ref("password")], "Passwords must match")
+        .required("Confirm Password is required"),
       business_name: Yup.string().required("Business Name is required!"),
       agree_to_terms: Yup.boolean()
         .oneOf([true], "You must agree to the terms before proceeding")
@@ -141,7 +142,10 @@ const RegisterPage: React.FC = () => {
   };
 
   const handleSubmit = async (values: any) => {
-    if (capitalizedBusiness === "Registered" || capitalizedBusiness === "Non-profit") {
+    if (
+      capitalizedBusiness === "Registered" ||
+      capitalizedBusiness === "Non-profit"
+    ) {
       await handleRegisteredOrNgoSubmit(values);
     } else {
       await handleStarterSubmit(values);
@@ -182,11 +186,12 @@ const RegisterPage: React.FC = () => {
       "agree_to_terms",
     ];
 
-    const keys = capitalizedBusiness === "Starter" ? starterKeys : registeredKeys;
+    const keys =
+      capitalizedBusiness === "Starter" ? starterKeys : registeredKeys;
     keys.forEach((key) => {
       if (values[key] !== undefined) {
         formData.append(key, values[key] as string | Blob);
-        formData.append('business_type', values.business_type);
+        formData.append("business_type", values.business_type);
       }
     });
 
@@ -227,7 +232,9 @@ const RegisterPage: React.FC = () => {
             <Link href="/onboarding/sign-in">
               <h6 className="font-light text-sm">
                 Already have an account?
-                <span className="font-medium ml-1 sarepayPrimary underline-animation">Sign In</span>
+                <span className="font-medium ml-1 sarepayPrimary underline-animation">
+                  Sign In
+                </span>
               </h6>
             </Link>
           </div>
@@ -272,6 +279,7 @@ const RegisterPage: React.FC = () => {
                 htmlFor="phone"
                 formik={formik}
                 {...formik.getFieldProps("phone")}
+                maxLength={11}
                 numberOnly
               />
             </div>
@@ -281,6 +289,7 @@ const RegisterPage: React.FC = () => {
               type="text"
               htmlFor="bvn"
               formik={formik}
+              maxLength={11}
               {...formik.getFieldProps("bvn")}
               numberOnly
             />
@@ -421,7 +430,9 @@ const RegisterPage: React.FC = () => {
             />
           </div>
           <div>
-            <h3 className="font-bold mb-5">Enter Business Registration Number</h3>
+            <h3 className="font-bold mb-5">
+              Enter Business Registration Number
+            </h3>
             <div>
               <FloatingLabelInput
                 label="Registration Number"

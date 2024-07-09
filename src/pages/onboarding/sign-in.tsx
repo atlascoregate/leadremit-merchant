@@ -72,7 +72,7 @@ const SignInPage: React.FC = () => {
             </h6>
           </div>
           <div className="mt-48">
-            <h1 className="font-bold text-2xl">Sign In</h1>
+            <h1 className="font-semibold text-2xl">Sign In</h1>
             <p className="font-light text-sm mt-2 mb-2">Kindly provide your login details</p>
             <form onSubmit={formik.handleSubmit} className="mt-10">
               <FloatingLabelInput
@@ -104,15 +104,15 @@ const SignInPage: React.FC = () => {
                 />
               </div>
             </form>
-            <div className="flex justify-center mt-5">
+            <div className="flex justify-center gap-1 mt-5">
               <Image
                 src={"/images/lock.svg"}
                 alt={"locked"}
-                width={10}
-                height={24}
+                width={14}
+                height={14}
                 priority
               />
-              <span className="ml-3 infoGrey text-xs">
+              <span className="infoGrey text-xs">
                 Your Info is safely secured
               </span>
             </div>

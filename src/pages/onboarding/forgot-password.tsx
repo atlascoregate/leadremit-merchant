@@ -63,12 +63,12 @@ const ForgotPassword: React.FC = () => {
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-32 lg:py-10">
         <div className="flex w-full justify-end">
           <h6 className="font-thin text-sm">
-            Already have an account? <Link href="/onboarding/sign-in" className="font-bold sarepayPrimary underline-animation">Sign In</Link>
+            Already have an account? <Link href="/onboarding/sign-in" className="font-medium sarepayPrimary underline-animation">Login</Link>
           </h6>
         </div>
         <div className="mt-52">
-          <h1 className="font-bold text-2xl">Relax, we have you covered.</h1>
-          <p className="font-light mt-1 mb-5">
+          <h1 className="font-semibold text-2xl">Relax, we have you covered.</h1>
+          <p className="font-light mt-1 mb-5 text-sm">
             Provide your email address to reset your password.
           </p>
           <form onSubmit={formik.handleSubmit} className="mt-10">
@@ -90,8 +90,8 @@ const ForgotPassword: React.FC = () => {
             </div>
             <div className="mt-10">
               <p className="text-center text-sm font-light">
-                Remember account password?
-                <Link href="/onboarding/sign-in"><span className="sarepayPrimary text-sm font-medium underline-animation"> Login</span></Link>
+                Remember account password?&nbsp;
+                <Link href="/onboarding/sign-in"><span className="sarepayPrimary text-sm font-medium underline-animation">Login</span></Link>
               </p>
             </div>
           </form>
