@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { signIn, signUp, verifyOtp, resendOtp, newPassword, forgotPassword, forgotPasswordOtp,logOut } from "@/services/authentication";
+import { signIn, signUp, verifyOtp, resendOtp, newPassword, forgotPassword, forgotPasswordOtp,logOut,verifyEmail } from "@/services/authentication";
 import { persist } from "zustand/middleware";
 import api from "@/util/api";
 import Cookies from "js-cookie";
@@ -62,6 +62,15 @@ const useAuthentication = create(
         return {
           user: data.user,
           accessToken: data.token, 
+          message
+        };
+      },
+      verifyEmail: async (payload) => {
+        set((state) => ({
+          ...state,
+        }));
+        const { data, message } = await verifyEmail(payload);
+        return { 
           message
         };
       },
