@@ -7,7 +7,6 @@ import Icon from "../icon";
 import { useRouter } from "next/router";
 import { yourBusiness, disbursement, collections } from "@/constants";
 import { useState } from "react";
-import { handleLogOut } from "@/util/utils";
 
 interface StateProps {
   activeSidebar: any[];

@@ -36,20 +36,29 @@ const links = [
 ];
 
 const Header = () => {
-    const router = useRouter();
+  const router = useRouter();
   return (
     <header className="fixed left-0 right-0 top-0 bg-white z-10 flex items-center gap-3 xl:gap-6 justify-around py-3 pt-5 shadow-sm">
-      <Image
-        src="/images/logo-blue.svg"
-        width={169}
-        height={42}
-        alt="Sarepay Logo"
-        priority
-      />
+      <Link href="/">
+        <Image
+          src="/images/logo-blue.svg"
+          width={169}
+          height={42}
+          alt="Sarepay Logo"
+          priority
+        />
+      </Link>
 
       <ul className="hidden md:flex justify-center gap-10">
         {links.map((link) => (
-          <li key={link.id} className={`text-sm font-semibold text-[#1C192D] hover:text-primary ${router.pathname === link.href ? "text-primary underline-animation" : "landing-page-hover"}`}>
+          <li
+            key={link.id}
+            className={`text-sm font-semibold text-[#1C192D] hover:text-primary ${
+              router.pathname === link.href
+                ? "text-primary underline-animation"
+                : "landing-page-hover"
+            }`}
+          >
             <Link href={link.href}>{link.title}</Link>
           </li>
         ))}

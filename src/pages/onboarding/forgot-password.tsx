@@ -7,7 +7,7 @@ import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
 import { notifyError, notifySuccess } from "@/util/utils";
 import { useFormik } from "formik";
-import * as Yup from 'yup';
+import * as Yup from "yup";
 import Loader from "@/components/loader";
 import WebPageTitle from "@/components/WebPageTitle";
 
@@ -15,7 +15,6 @@ const ForgotPassword: React.FC = () => {
   const router = useRouter();
   const { forgotPassword } = useAuthentication();
   const [isLoading, setIsLoading] = useState(false);
-
 
   const formik = useFormik({
     initialValues: {
@@ -38,7 +37,6 @@ const ForgotPassword: React.FC = () => {
     setIsLoading(true);
     const payload = {
       email: values.email,
-
     };
     try {
       const response = await forgotPassword(payload);
@@ -47,7 +45,7 @@ const ForgotPassword: React.FC = () => {
       localStorage.setItem("user-email", values.email);
       router.push({
         pathname: "/onboarding/otp",
-        query: { source: "forgot-password" }
+        query: { source: "forgot-password" },
       });
     } catch (error) {
       notifyError((error as Error).message);
@@ -57,17 +55,25 @@ const ForgotPassword: React.FC = () => {
   };
 
   return (
-    <div className="flex w-full">
+    <div className="flex w-full min-h-screen">
       <WebPageTitle title="Forgot Password | Sarepay Merchant Portal" />
       <Sidebar />
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-32 lg:py-10">
         <div className="flex w-full justify-end">
-          <h6 className="font-thin text-sm">
-            Already have an account? <Link href="/onboarding/sign-in" className="font-medium sarepayPrimary underline-animation">Login</Link>
+          <h6 className="text-sm">
+            Already have an account?{" "}
+            <Link
+              href="/onboarding/sign-in"
+              className="font-medium sarepayPrimary underline-animation"
+            >
+              Sign In
+            </Link>
           </h6>
         </div>
         <div className="mt-52">
-          <h1 className="font-semibold text-2xl">Relax, we have you covered.</h1>
+          <h1 className="font-semibold text-2xl">
+            Relax, we have you covered.
+          </h1>
           <p className="font-light mt-1 mb-5 text-sm">
             Provide your email address to reset your password.
           </p>
@@ -89,9 +95,13 @@ const ForgotPassword: React.FC = () => {
               />
             </div>
             <div className="mt-10">
-              <p className="text-center text-sm font-light">
+              <p className="text-center text-sm">
                 Remember account password?&nbsp;
-                <Link href="/onboarding/sign-in"><span className="sarepayPrimary text-sm font-medium underline-animation">Login</span></Link>
+                <Link href="/onboarding/sign-in">
+                  <span className="sarepayPrimary text-sm font-medium underline-animation">
+                    Sign In
+                  </span>
+                </Link>
               </p>
             </div>
           </form>

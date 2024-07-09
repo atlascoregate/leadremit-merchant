@@ -58,15 +58,15 @@ const SignInPage: React.FC = () => {
   };
 
   return (
-    <div className="flex w-full">
+    <div className="flex w-full min-h-screen">
       <WebPageTitle title="Login | Sarepay Merchant Portal" />
       <Sidebar />
       <NoSSR>
         <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-32 lg:py-10">
           <div className="flex w-full justify-end">
-            <h6 className="font-thin text-sm">
+            <h6 className="text-sm">
               Don&apos;t have an account?
-              <Link href="/onboarding/join-us" className="underline-animation sarepayPrimary font-medium ml-1">
+              <Link href="/onboarding/join-us" className="underline-animation text-primary font-medium ml-1">
                 Sign Up
               </Link>
             </h6>

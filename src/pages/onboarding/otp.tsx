@@ -83,7 +83,7 @@ const OtpPage = () => {
     <div>
       <WebPageTitle title="OTP | Sarepay Merchant Portal" />
       <NoSSR>
-        <div className="flex w-full">
+        <div className="flex w-full min-h-screen">
           <Sidebar />
           <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-32 lg:py-10">
             <div className="flex w-full justify-end">

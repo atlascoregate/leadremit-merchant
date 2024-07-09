@@ -62,7 +62,7 @@ body,
 .bg-sarepay {
   background-image: url("/images/background-pattern.svg");
   background-color: #164988;
-  height: 100vh;
+  min-height: 100vh;
 }
 
 .activeButton {
