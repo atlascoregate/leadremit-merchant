@@ -75,6 +75,15 @@ export async function logout() {
   }
 }
 
+export async function verifyEmail(token: any) {
+  try {
+    const response = await api.get(`/auth/verify/${token}`);
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
+
 
 
 
