@@ -140,21 +140,21 @@ const KYCPage: React.FC = () => {
   return (
     <Layout pageTitle="KYC Verification" icon="kyc">
       <WebPageTitle title="Submit KYC Document | Sarepay Merchant Portal" />
-      <div>
+      <div className="pt-5">
         <Image
           src="/images/arrow-back.svg"
           alt="Back Arrow"
           className="cursor-pointer"
           onClick={() => router.back()}
-          width={50}
-          height={50}
+          width={36}
+          height={36}
           priority
         />
         <div className="flex justify-center">
           <Card extraPadding>
             <form onSubmit={formik.handleSubmit} className="mt-10">
               <div>
-                <label className="font-bold">Select Business Type</label>
+                <label className="font-semibold">Select Business Type</label>
                 <select
                   className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
                   onChange={formik.handleChange}
@@ -366,8 +366,8 @@ const KYCPage: React.FC = () => {
               }
               <div className="flex justify-center mt-12">
                 <Button
-                  text={isLoading ? <Loader /> : "Create KYC"}
-                  ariaLabel="Create KYC Button"
+                  text={isLoading ? <Loader /> : "Submit"}
+                  ariaLabel="Submit Button"
                   disabled={!formik.isValid || isLoading}
                   primary
                 />

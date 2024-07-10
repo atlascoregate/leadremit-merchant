@@ -7,8 +7,9 @@ import { capitalizeFirstLetter, notifyError } from "@/util/utils";
 import { updateProfileImage } from "@/services/settings";
 
 const ProfileTab = () => {
-  const { business_name, firstname, email, phone,avatar } = useAuthentication().user || {};
+  const { business_name, firstname, email, phone, avatar: initialAvatar } = useAuthentication().user || {};
   const [updatingImage, setUpdatingImage] = useState(false);
+  const [avatar, setAvatar] = useState(initialAvatar || "/images/dashboard/avatar.avif");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
@@ -22,7 +23,9 @@ const ProfileTab = () => {
       setUpdatingImage(true);
       try {
         const response = await updateProfileImage(file);
-        console.log(response,"upload image response")
+        if (response?.avatar) {
+          setAvatar(response.avatar);
+        }
       } catch (error) {
         notifyError("Error uploading image");
       } finally {
@@ -34,21 +37,26 @@ const ProfileTab = () => {
   return (
     <Card className="w-[477px] !rounded-xl">
       <div className="flex flex-col space-y-4 p-4">
-        <div>
+        <div className="relative w-[100px] h-[100px]">
           <Image
-            src="/images/dashboard/avatar.avif"
+            src={avatar ? avatar : "/images/dashboard/avatar.avif"}
             alt="Profile Picture"
             width={100}
             height={100}
             className="rounded-full"
             priority
           />
-          
           <p
             onClick={handleFileInputClick}
-            className={`cursor-pointer text-blue-500 ${updatingImage ? 'opacity-50 pointer-events-none' : ''}`}
+            className={`absolute top-0 right-0 mt-1 mr-1 text-black font-bold text-xs px-2 py-1 cursor-pointer rounded ${updatingImage ? 'opacity-50 pointer-events-none' : ''}`}
           >
-            {updatingImage ? 'Updating...' : 'Update'}
+            {updatingImage ? 'Updating...' : <Image
+              src={"/images/dashboard/update-icon.svg"}
+              alt="Update Icon"
+              width={50}
+              height={50}
+              priority
+            />}
           </p>
           <input
             type="file"
