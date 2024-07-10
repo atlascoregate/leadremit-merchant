@@ -191,10 +191,8 @@ const RegisterPage: React.FC = () => {
     keys.forEach((key) => {
       if (values[key] !== undefined) {
         formData.append(key, values[key] as string | Blob);
-        formData.append("business_type", values.business_type);
-      }
-    });
-
+      }});
+        formData.append("business_type", params?.business as string);
     try {
       const response = await signUp(formData);
       setCACModal(false);
