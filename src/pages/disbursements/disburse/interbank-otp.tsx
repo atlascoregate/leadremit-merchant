@@ -8,6 +8,9 @@ import { notifyError, notifySuccess } from "@/util/utils";
 import Button from "@/components/button";
 import Loader from "@/components/loader";
 import Card from "@/components/Card";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+
 
 const InterBankOtp = () => {
   const router = useRouter();
@@ -18,31 +21,37 @@ const InterBankOtp = () => {
   const userBank =
     typeof window !== "undefined" ? localStorage?.getItem("user-bank") : "";
 
-  const handleChange = async (e: any) => {
-    e.preventDefault();
-    setOTP(e.target.value);
-  };
-  const handleSubmit = async (e: any) => {
-    e.preventDefault();
-    setIsLoading(true);
-    if (otp === "") {
-      notifyError("The OTP field is required.");
-    } else {
-      const payload = {
-        otp: otp,
-      };
-      try {
-        const response = await verifyDisbursementOtp(payload);
-        notifySuccess(response.message);
-        setIsLoading(false);
-        router.push({
-          pathname: "/disbursements",
-        });
-      } catch (error) {
-        notifyError((error as Error).message);
-      }
+  const formik = useFormik({
+    initialValues: {
+      otp: "",
+    },
+    validationSchema: Yup.object().shape({
+      otp: Yup.string().required("OTP is required!"),
+    }),
+    validateOnMount: true,
+    onSubmit: async (values) => {
+      handleSubmit(values);
+    },
+  });
+
+  const handleSubmit = async (values: any) => {
+    const payload = {
+      otp: values.otp,
+    };
+    try {
+      const response = await verifyDisbursementOtp(payload);
+      notifySuccess(response.message);
+      setIsLoading(false);
+      router.push({
+        pathname: "/disbursements",
+      });
+    } catch (error) {
+      notifyError((error as Error).message);
+    } finally {
+      setIsLoading(false);
     }
   };
+
   return (
     <Layout
       pageTitle="Disbursement Details"
@@ -65,27 +74,30 @@ const InterBankOtp = () => {
               <h6 className="text-2xl font-semibold">
                 Confirm Interbank Details
               </h6>
-              {/* <p className="mt-5">Send money with ease</p> */}
               <p className="my-5">
                 An OTP has been sent to your mail. Please check and confirm
               </p>
-              <FloatingLabelInput
-                label="OTP"
-                name="otp"
-                id="otp"
-                type="text"
-                htmlFor="otp"
-                value={otp}
-                onChange={handleChange}
-              />
 
-              <Button
-                text={isLoading ? <Loader /> : "Continue"}
-                ariaLabel="Continue Button"
-                disabled={isLoading}
-                primary
-                onClick={handleSubmit}
-              />
+
+              <form onSubmit={formik.handleSubmit} className="mt-10">
+                <FloatingLabelInput
+                  label="OTP"
+                  id="otp"
+                  type="text"
+                  htmlFor="otp"
+                  formik={formik}
+                  {...formik.getFieldProps("otp")}
+                  numberOnly
+                />
+                <div className="flex justify-center mt-12">
+                  <Button
+                    text={isLoading ? <Loader /> : "Continue"}
+                    ariaLabel="Continue Button"
+                    disabled={isLoading}
+                    primary
+                  />
+                </div>
+              </form>
             </div>
 
             <div>

@@ -146,13 +146,12 @@ const KYCPage: React.FC = () => {
           alt="Back Arrow"
           className="cursor-pointer"
           onClick={() => router.back()}
-          width={36}
-          height={36}
+          width={50}
+          height={50}
           priority
         />
         <div className="flex justify-center">
           <Card extraPadding>
-
             <form onSubmit={formik.handleSubmit} className="mt-10">
               <div>
                 <label className="font-bold">Select Business Type</label>
@@ -170,41 +169,64 @@ const KYCPage: React.FC = () => {
               {
                 formik.values.business_type === "starter" ?
                   <div>
-                    <FloatingLabelInput
-                      label="ID Number"
-                      id="id_number"
-                      type="text"
-                      htmlFor="id_number"
-                      formik={formik}
-                      {...formik.getFieldProps("id_number")}
-                      numberOnly
-                    />
-                    <FloatingLabelInput
-                      label="ID Type"
-                      id="id_type"
-                      type="text"
-                      htmlFor="id_type"
-                      formik={formik}
-                      {...formik.getFieldProps("id_type")}
-                      numberOnly
-                    />
-
-                    <FloatingLabelInput
-                      label="ID File"
-                      id="id_file"
-                      type="text"
-                      htmlFor="id_file"
-                      formik={formik}
-                      {...formik.getFieldProps("id_file")}
-                    />
-                    <FloatingLabelInput
-                      label="DOB"
-                      id="dob"
-                      type="date"
-                      htmlFor="dob"
-                      formik={formik}
-                      {...formik.getFieldProps("dob")}
-                    />
+                    <div className="flex">
+                      <FloatingLabelInput
+                        label="ID Number"
+                        id="id_number"
+                        type="text"
+                        htmlFor="id_number"
+                        formik={formik}
+                        {...formik.getFieldProps("id_number")}
+                        numberOnly
+                      />
+                      <select
+                        className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+                        onChange={formik.handleChange}
+                        name="id_type"
+                        value={formik.values.id_type}>
+                        <option value="">--ID Type--</option>
+                        <option value="starter">Driver License</option>
+                        <option value="registered">Government ID</option>
+                      </select>
+                    </div>
+                    <div className="flex">
+                      <FloatingLabelInput
+                        label="ID File"
+                        id="id_file"
+                        type="text"
+                        htmlFor="id_file"
+                        formik={formik}
+                        {...formik.getFieldProps("id_file")}
+                      />
+                      <FloatingLabelInput
+                        label="DOB"
+                        id="dob"
+                        type="date"
+                        htmlFor="dob"
+                        formik={formik}
+                        {...formik.getFieldProps("dob")}
+                      />
+                    </div>
+                    <div className="flex">
+                      <FloatingLabelInput
+                        label="BVN"
+                        id="bvn"
+                        type="text"
+                        htmlFor="bvn"
+                        formik={formik}
+                        {...formik.getFieldProps("bvn")}
+                        numberOnly
+                      />
+                      <FloatingLabelInput
+                        label="NIN"
+                        id="nin"
+                        type="text"
+                        htmlFor="nin"
+                        formik={formik}
+                        {...formik.getFieldProps("nin")}
+                        numberOnly
+                      />
+                    </div>
                     <UploadComponent
                       onFileUpload={onFileUpload}
                       buttonText="Select File"
@@ -220,81 +242,68 @@ const KYCPage: React.FC = () => {
                       formik={formik}
                       {...formik.getFieldProps("note")}
                     />
-                    <FloatingLabelInput
-                      label="BVN"
-                      id="bvn"
-                      type="text"
-                      htmlFor="bvn"
-                      formik={formik}
-                      {...formik.getFieldProps("bvn")}
-                      numberOnly
-                    />
-                    <FloatingLabelInput
-                      label="NIN"
-                      id="nin"
-                      type="text"
-                      htmlFor="nin"
-                      formik={formik}
-                      {...formik.getFieldProps("nin")}
-                      numberOnly
-                    />
+
                   </div> : null
               }
               {
                 formik.values.business_type === "registered" ?
-                  <div> <UploadComponent
-                    onFileUpload={onFileUpload}
-                    buttonText="Select File"
-                    supportedFormats={["JPEG", "PNG", "GIF"]}
-                    name="document_file"
-                    text="Document File"
-                  />
-                    <UploadComponent
-                      onFileUpload={onFileUpload}
-                      buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
-                      name="document_beneficiary_file"
-                      text="Document Beneficiary File"
-                    />
-                    <FloatingLabelInput
-                      label="Business Description"
-                      id="business_description"
-                      type="text"
-                      htmlFor="business_description"
-                      formik={formik}
-                      {...formik.getFieldProps("business_description")}
-                    />
-                    <FloatingLabelInput
-                      label="Director BVN"
-                      id="director_bvn"
-                      type="text"
-                      htmlFor="director_bvn"
-                      formik={formik}
-                      {...formik.getFieldProps("director_bvn")}
-                    />
-                    <UploadComponent
-                      onFileUpload={onFileUpload}
-                      buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
-                      name="cac_documents"
-                      text="CAC Documents"
-                    />
-                    <FloatingLabelInput
-                      label="Director Nin"
-                      id="director_nin"
-                      type="text"
-                      htmlFor="director_nin"
-                      formik={formik}
-                      {...formik.getFieldProps("director_nin")}
-                    />
-                    <FloatingLabelInput
-                      label="Company Business Status"
-                      id="company_business_status"
-                      type="text"
-                      htmlFor="company_business_status"
-                      formik={formik}
-                      {...formik.getFieldProps("company_business_status")}
-                    />
+                  <div>
+                    <div className="flex">
+                      <FloatingLabelInput
+                        label="Business Description"
+                        id="business_description"
+                        type="text"
+                        htmlFor="business_description"
+                        formik={formik}
+                        {...formik.getFieldProps("business_description")}
+                      />
+                      <FloatingLabelInput
+                        label="Director BVN"
+                        id="director_bvn"
+                        type="text"
+                        htmlFor="director_bvn"
+                        formik={formik}
+                        {...formik.getFieldProps("director_bvn")}
+                        numberOnly
+                      />
+                    </div>
+                    <div className="flex">
+                      <FloatingLabelInput
+                        label="Director Nin"
+                        id="director_nin"
+                        type="text"
+                        htmlFor="director_nin"
+                        formik={formik}
+                        {...formik.getFieldProps("director_nin")}
+                        numberOnly
+                      />
+                      <FloatingLabelInput
+                        label="Business Status"
+                        id="company_business_status"
+                        type="text"
+                        htmlFor="company_business_status"
+                        formik={formik}
+                        {...formik.getFieldProps("company_business_status")}
+                      /></div>
+                    <div className="flex">
+                      <FloatingLabelInput
+                        label="Document Type"
+                        id="document_type"
+                        type="text"
+                        htmlFor="document_type"
+                        formik={formik}
+                        {...formik.getFieldProps("document_type")}
+                      />
+                      <FloatingLabelInput
+                        label="Director Tin"
+                        id="director_tin"
+                        type="text"
+                        htmlFor="director_tin"
+                        formik={formik}
+                        {...formik.getFieldProps("director_tin")}
+                        numberOnly
+                      />
+                    </div>
                     <FloatingLabelInput
                       label="Document Beneficiary Type"
                       id="document_beneficiary_type"
@@ -302,22 +311,6 @@ const KYCPage: React.FC = () => {
                       htmlFor="document_beneficiary_type"
                       formik={formik}
                       {...formik.getFieldProps("document_beneficiary_type")}
-                    />
-                    <FloatingLabelInput
-                      label="Director Tin"
-                      id="director_tin"
-                      type="text"
-                      htmlFor="director_tin"
-                      formik={formik}
-                      {...formik.getFieldProps("director_tin")}
-                    />
-                    <FloatingLabelInput
-                      label="Document Type"
-                      id="document_type"
-                      type="text"
-                      htmlFor="document_type"
-                      formik={formik}
-                      {...formik.getFieldProps("document_type")}
                     />
                     <FloatingLabelInput
                       label="Note"
@@ -347,6 +340,27 @@ const KYCPage: React.FC = () => {
                       supportedFormats={["JPEG", "PNG", "GIF"]}
                       name="proof_of_address"
                       text="Proof Of Address"
+                    />
+                    <UploadComponent
+                      onFileUpload={onFileUpload}
+                      buttonText="Select File"
+                      supportedFormats={["JPEG", "PNG", "GIF"]}
+                      name="document_file"
+                      text="Document File"
+                    />
+                    <UploadComponent
+                      onFileUpload={onFileUpload}
+                      buttonText="Select File"
+                      supportedFormats={["JPEG", "PNG", "GIF"]}
+                      name="document_beneficiary_file"
+                      text="Document Beneficiary File"
+                    />
+                    <UploadComponent
+                      onFileUpload={onFileUpload}
+                      buttonText="Select File"
+                      supportedFormats={["JPEG", "PNG", "GIF"]}
+                      name="cac_documents"
+                      text="CAC Documents"
                     />
                   </div> : null
               }
