@@ -151,7 +151,7 @@ const CollectionHistory = () => {
                 <span className="font-semibold text-sm uppercase">Bank:</span>
                 &nbsp;
                 <span className="font-normal text-sm uppercase">
-                  {state.bankDetails.bank_name}
+                  {state.bankDetails?.bank_name}
                 </span>
                 <div className="flex justify-between mt-16">
                   <ul>
@@ -159,7 +159,7 @@ const CollectionHistory = () => {
                       account name:
                     </li>
                     <li className="font-normal text-sm">
-                      {state.bankDetails.account_name}
+                      {state.bankDetails?.account_name}
                     </li>
                   </ul>
 
@@ -168,13 +168,13 @@ const CollectionHistory = () => {
                       account number:
                     </li>
                     <li className="font-normal text-sm flex items-center gap-2">
-                      {state.bankDetails.account_number}
+                      {state.bankDetails?.account_number}
                       <Icon
                         name="copy"
                         size="15"
                         className="cursor-pointer"
                         onClick={() =>
-                          copyToClipboard(state.bankDetails.account_number)
+                          copyToClipboard(state.bankDetails?.account_number)
                         }
                       />
                     </li>
