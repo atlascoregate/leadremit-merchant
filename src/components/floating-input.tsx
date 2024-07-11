@@ -18,6 +18,7 @@ type FloatingLabelInputProps = {
   maxLength?: number | undefined;
   tooltip?: string | undefined;
   numberOnly?: boolean;
+  hasLink?: boolean;
 };
 
 const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
@@ -34,6 +35,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   maxLength,
   tooltip,
   numberOnly,
+  hasLink,
 }) => {
   const errorMessage = formik && name && formik.errors[name];
   const hasError = errorMessage && formik.touched[name];
@@ -46,7 +48,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   };
 
   const handleNumberInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    const key = e.key;
+    const key:string | number = e.key;
     const isCmdOrCtrlV = (e.metaKey || e.ctrlKey) && key === "v";
 
     if (numberOnly && !isCmdOrCtrlV) {
@@ -84,7 +86,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
         onKeyDown={handleNumberInput}
         className={`tracking-body-large w-full h-[60px] text-sm text-gray-900 bg-transparent rounded-md border-[1px] focus:outline-none focus:border-black peer ${
           hasError ? "border-danger" : "border-[#dcdcdc]"
-        } ${name === "amount" ? "px-10" : "px-3"}`}
+        } ${name === "amount" ? "pl-10" : hasLink ? "pl-[66px]" : "px-3"}`}
         readOnly={readOnly}
         maxLength={maxLength}
       />
@@ -109,11 +111,11 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
       )}
       <label
         htmlFor={htmlFor}
-        className={`absolute text-base text-[#49454F] peer-focus:text-black duration-300 z-9 origin-[0] bg-white start-1 hover:cursor-text ${
+        className={`absolute text-base text-[#49454F] peer-focus:text-black duration-300 z-10 origin-[0] bg-white start-1 hover:cursor-text ${
           value
             ? "top-[-0.25rem] scale-50 -translate-y-2"
             : "scale-75 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-[-0.25rem] peer-focus:scale-50 peer-focus:-translate-y-2 top-[18px]"
-        } ${name === "amount" ? "mx-10" : "px-3"}`}
+        } ${name === "amount" ? "ml-10" : hasLink ? "ml-[66px]" : "px-3"}`}
       >
         {label}
       </label>

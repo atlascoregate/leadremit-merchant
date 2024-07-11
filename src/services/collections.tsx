@@ -5,7 +5,7 @@ export interface PaymentLinkPayload {
   title: string;
   amount: string;
   description: string;
-  redirect_url: string;
+  redirect_url?: string;
   account_type: string;
   subaccount_id?: string;
 }

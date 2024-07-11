@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { getSettlementHistory, getSettlementBreakdown } from "@/services/transaction"
 import { persist } from "zustand/middleware";
+import { notifyError } from "@/util/utils";
 
 const initialState = {
     getSettlementHistoryLoading: false,
@@ -22,18 +23,16 @@ const useSettlementHistory = create(persist(
                     settlements,
                 }));
                 return { settlements };
-            } finally {
+            }
+            catch (error) {
+                notifyError(error.message)
+            }
+            finally {
                 set((state) => ({
                     ...state,
                     getSettlementHistoryLoading: false
                 }));
             }
-        },
-        handleClick: (item) => {
-            set((state) => ({
-                ...state,
-                selectedItem: item
-            }));
         },
         getSettlementBreakdown: async (id) => {
             set((state) => ({

@@ -6,7 +6,11 @@ import { createVirtualAccount } from "@/services/collections";
 import { getSubaccountHistory } from "@/services/sub-account";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { notifyError, notifySuccess, removeCommasFromValue } from "@/util/utils";
+import {
+  notifyError,
+  notifySuccess,
+  removeCommasFromValue,
+} from "@/util/utils";
 import Loader from "../loader";
 
 interface AddAccountProps {
@@ -153,7 +157,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
 
   const fetchSubAccounts = async () => {
     const response = await getSubaccountHistory();
-    setState({ ...state, subAccounts: response.data.subaccounts });
+    setState({ ...state, subAccounts: response });
   };
 
   const requestVirtualAccount = async () => {
@@ -200,7 +204,10 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
       let payloadDecider = {};
 
       if (state.virtualType === "Onetime") {
-        payloadDecider = { virtual_account_type: state.virtualType, amount: removeCommasFromValue(amount) };
+        payloadDecider = {
+          virtual_account_type: state.virtualType,
+          amount: removeCommasFromValue(amount),
+        };
       } else if (state.accountType === "Personal") {
         payloadDecider = personalAccountPayload;
       } else {
@@ -366,7 +373,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
                                   --Select sub-account--
                                 </option>
 
-                                {state.subAccounts.map((option: any) => (
+                                {state?.subAccounts?.map((option: any) => (
                                   <option key={option.id} value={option.id}>
                                     {option.merchant_name}
                                   </option>
@@ -441,26 +448,25 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
                               <option value="main">Main</option>
                               <option value="subaccount">Sub-account</option>
                             </select>
-
-                            {state.businessType === "subaccount" && (
-                              <select
-                                className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
-                                onChange={handleChange}
-                                name="selectedSubAccount"
-                                value={state.selectedSubAccount}
-                              >
-                                <option value="Virtual account type">
-                                  --Select sub-account--
-                                </option>
-
-                                {state.subAccounts.map((option: any) => (
-                                  <option key={option.id} value={option.id}>
-                                    {option.merchant_name}
-                                  </option>
-                                ))}
-                              </select>
-                            )}
                           </div>
+                          {state.businessType === "subaccount" && (
+                            <select
+                              className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+                              onChange={handleChange}
+                              name="selectedSubAccount"
+                              value={state.selectedSubAccount}
+                            >
+                              <option value="Virtual account type">
+                                --Select sub-account--
+                              </option>
+
+                              {state?.subAccounts?.map((option: any) => (
+                                <option key={option.id} value={option.id}>
+                                  {option.merchant_name}
+                                </option>
+                              ))}
+                            </select>
+                          )}
                         </Fragment>
                       )}
                     </Fragment>

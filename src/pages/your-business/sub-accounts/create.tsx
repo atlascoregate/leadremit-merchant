@@ -6,7 +6,11 @@ import { getBanks, performNameCheck } from "@/services/bank";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useRouter } from "next/router";
-import { notifyError, notifySuccess, removeCommasFromValue } from "@/util/utils";
+import {
+  notifyError,
+  notifySuccess,
+  removeCommasFromValue,
+} from "@/util/utils";
 import useSubAccount from "@/stores/useSubAccount";
 import Loader from "@/components/loader";
 import Card from "@/components/Card";
@@ -27,7 +31,7 @@ interface StateProps {
   isLoading: boolean;
 }
 
-const SubAccountForm: React.FC = ({ }) => {
+const SubAccountForm: React.FC = ({}) => {
   const router = useRouter();
   const { postSubAccountAmount } = useSubAccount();
   const [isLoading, setIsLoading] = useState(false);
@@ -153,10 +157,14 @@ const SubAccountForm: React.FC = ({ }) => {
         <Card extraPadding>
           <form onSubmit={formik.handleSubmit}>
             <div>
-              <label className="font-bold mb-5">Select Sub Account Mode Type</label>
+              <label className="font-semibold mb-5">
+                Select Sub Account Mode Type
+              </label>
               <select
                 className="mt-5 h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
-                onChange={(e) => formik.setFieldValue('mode', e.target.value === 'true')}
+                onChange={(e) =>
+                  formik.setFieldValue("mode", e.target.value === "true")
+                }
                 name="mode"
                 value={formik.values.mode ? "true" : "false"}
               >
@@ -193,24 +201,36 @@ const SubAccountForm: React.FC = ({ }) => {
               formik={formik}
               {...formik.getFieldProps("contactEmail")}
             />
-            <div className="grid grid-cols-2 gap-5">
-              <div>
-                <label className="text-sm">Select bank</label>
-                <select
-                  className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
-                  onChange={handleChange}
-                >
-                  <option disabled defaultValue="Select bank">
-                    Select bank
+            <div>
+              <label className="text-sm">Select bank</label>
+              <select
+                className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm"
+                onChange={handleChange}
+              >
+                <option disabled defaultValue="Select bank">
+                  Select bank
+                </option>
+                {state.banks.map((bank: any, index) => (
+                  <option key={index} value={bank.code}>
+                    {bank.name}
                   </option>
-                  {state.banks.map((bank: any, index) => (
-                    <option key={index} value={bank.code}>
-                      {bank.name}
-                    </option>
-                  ))}
-                </select>
+                ))}
+              </select>
+            </div>
+
+            <div className="grid grid-cols-2 gap-5 mt-5">
+              <div>
+                <FloatingLabelInput
+                  label="Account number"
+                  id="accountNumber"
+                  type="text"
+                  htmlFor="accountNumber"
+                  formik={formik}
+                  maxLength={10}
+                  {...formik.getFieldProps("accountNumber")}
+                />
               </div>
-              <div className="mt-6">
+              <div>
                 <FloatingLabelInput
                   label="Amount"
                   id="amount"
@@ -222,34 +242,23 @@ const SubAccountForm: React.FC = ({ }) => {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-5">
+            <div className="relative">
               <FloatingLabelInput
-                label="Account number"
-                id="accountNumber"
+                label="Account name"
+                id="accountName"
                 type="text"
-                htmlFor="accountNumber"
+                htmlFor="accountName"
                 formik={formik}
-                maxLength={10}
-                {...formik.getFieldProps("accountNumber")}
+                {...formik.getFieldProps("accountName")}
+                readOnly
               />
-              <div className="relative">
-                <FloatingLabelInput
-                  label="Account name"
-                  id="accountName"
-                  type="text"
-                  htmlFor="accountName"
-                  formik={formik}
-                  {...formik.getFieldProps("accountName")}
-                  readOnly
-                />
-                {state.isLoading && (
-                  <div className="absolute left-[90%] top-5">
-                    <span>
-                      <Spinner />
-                    </span>
-                  </div>
-                )}
-              </div>
+              {state.isLoading && (
+                <div className="absolute left-[90%] top-5">
+                  <span>
+                    <Spinner />
+                  </span>
+                </div>
+              )}
             </div>
             <FloatingLabelInput
               label="Note"
@@ -264,9 +273,8 @@ const SubAccountForm: React.FC = ({ }) => {
               className="openSansLight text-white mt-2 text-xs p-2 rounded"
               text={isLoading ? <Loader /> : "Create Sub Account"}
               ariaLabel="Create Sub Account Button"
-              disabled={
-                !formik.isValid || state.isLoading
-              } primary
+              disabled={!formik.isValid || state.isLoading}
+              primary
             />
           </form>
         </Card>

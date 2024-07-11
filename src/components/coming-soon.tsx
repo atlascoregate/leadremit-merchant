@@ -14,10 +14,9 @@ const ComingSoon = () => {
         />
       </div>
       <div className="text-center">
-        <h1 className=" text-3xl">Coming Soon</h1>
+        <h1 className="font-semibold text-3xl">Coming Soon!</h1>
         <p className="mt-5">
-          Are you Ready to get something new from us. Then subscribe the news
-          latter to get latest updates?
+          This feature is coming to Sarepay soon! Stay tuned and look out for an email when we launch this!
         </p>
       </div>
     </Fragment>

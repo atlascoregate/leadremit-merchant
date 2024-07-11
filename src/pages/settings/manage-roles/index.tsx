@@ -13,6 +13,7 @@ import { getRoles } from "@/services/settings";
 import Link from "next/link";
 import useClickEvent from "@/stores/useClickEvent";
 import WebPageTitle from "@/components/WebPageTitle";
+import { notifyError } from "@/util/utils";
 
 interface StateProps {
   isLoading: boolean;
@@ -36,7 +37,11 @@ const ManageRoles = () => {
     try {
       const roles = await getRoles();
       setState({ ...state, roles, isLoading: false });
-    } catch (error) {}
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      setState({ ...state, isLoading: false });
+    }
   };
 
   const columns = [
