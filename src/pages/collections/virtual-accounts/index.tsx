@@ -12,6 +12,7 @@ import useClickEvent from "@/stores/useClickEvent";
 import { useRouter } from "next/router";
 import TableSkeleton from "@/components/TableSkeleton";
 import WebPageTitle from "@/components/WebPageTitle";
+import { notifyError } from "@/util/utils";
 
 interface AccountProps {
   virtualAccounts: any[];
@@ -32,8 +33,14 @@ const VirtualAccounts = () => {
   }, []);
 
   const fetchVirtualAccounts = async () => {
-    const virtualAccounts = await getVirtualAccounts();
-    setState({ ...state, virtualAccounts, isLoading: false });
+    try {
+      const virtualAccounts = await getVirtualAccounts();
+      setState({ ...state, virtualAccounts, isLoading: false });
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      setState({ ...state, isLoading: false });
+    }
   };
 
   const columns = [

@@ -22,6 +22,8 @@ const SettlementHistory = () => {
   const [showFilter, setShowFilter] = useState(false);
 
   useEffect(() => {
+    console.log(settlements);
+
     getSettlementHistory();
   }, []);
 
@@ -41,7 +43,7 @@ const SettlementHistory = () => {
       <div className="">
         {getSettlementHistoryLoading ? (
           <TableSkeleton />
-        ) : settlements?.length !== 0 ? (
+        ) : settlements?.length !== 0 && settlements != undefined ? (
           <Fragment>
             <h2 className="text-xl font-semibold">Manage Settlement History</h2>
             <p className="text-sm pt-3 pb-5">

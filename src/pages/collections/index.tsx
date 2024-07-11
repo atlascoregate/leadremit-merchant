@@ -15,7 +15,7 @@ import useFilter from "@/stores/useFilter";
 import TableSkeleton from "@/components/TableSkeleton";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { copyToClipboard } from "@/util/utils";
+import { copyToClipboard, notifyError } from "@/util/utils";
 import { getBankDetails } from "@/services/user";
 import Icon from "@/components/icon";
 import WebPageTitle from "@/components/WebPageTitle";
@@ -61,15 +61,25 @@ const CollectionHistory = () => {
 
   const fetchCollectionHistory = useCallback(async () => {
     handleLoaderVisibility(true);
-    const collectionHistory = await getCollectionHistory();
 
-    setState((prevState) => ({
-      ...prevState,
-      collectionHistory,
-      isLoading: false,
-    }));
-    handleLoaderVisibility(false);
-  }, [handleLoaderVisibility])
+    try {
+      const collectionHistory = await getCollectionHistory();
+      setState((prevState) => ({
+        ...prevState,
+        collectionHistory,
+        isLoading: false,
+      }));
+      handleLoaderVisibility(false);
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      handleLoaderVisibility(false);
+      setState((prevState) => ({
+        ...prevState,
+        isLoading: false,
+      }));
+    }
+  }, [handleLoaderVisibility]);
 
   useEffect(() => {
     fetchCollectionHistory();
@@ -85,12 +95,14 @@ const CollectionHistory = () => {
   };
 
   const fetchBankDetails = async () => {
-    const bankDetails = await getBankDetails();
-    setState((prevState) => ({
-      ...prevState,
-      bankDetails,
-      isLoading: false,
-    }));
+    try {
+      const bankDetails = await getBankDetails();
+      setState((prevState) => ({
+        ...prevState,
+        bankDetails,
+        isLoading: false,
+      }));
+    } catch (error) {}
   };
 
   const handleActionClick = (item: any) => {
