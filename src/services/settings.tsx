@@ -113,8 +113,7 @@ export async function updateProfileImage(image: File) {
   try {
     const formData = new FormData();
     formData.append("image", image);
-
-    const response = await api.put(apiEndpoints.settings.UPDATE_PROFILE, formData, {
+    const response = await api.post(apiEndpoints.settings.UPDATE_PROFILE, formData, {
       headers: {
         "Content-Type": "multipart/form-data",
       },

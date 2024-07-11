@@ -38,7 +38,7 @@ const Navbar = ({ pageTitle, icon }: ComponentProps) => {
           <div className="flex gap-5 items-center">
             <Link href="/settings">
               <Image
-                src="/images/dashboard/avatar.avif"
+                src={avatar ? avatar : "/images/dashboard/avatar.avif"}
                 alt="Profile Picture"
                 width={30}
                 height={35}
