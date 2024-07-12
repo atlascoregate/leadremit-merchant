@@ -34,8 +34,8 @@ const OtpPage = () => {
       notifySuccess(response.message);
       setCountdown(30);
       setIsDisabled(true);
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
     } finally {
       setResendOtpLoading(false);
     }
@@ -61,8 +61,8 @@ const OtpPage = () => {
           pathname: "/onboarding/reset-password",
         });
       }
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
     } finally {
       setVerifyOtpLoading(false);
     }

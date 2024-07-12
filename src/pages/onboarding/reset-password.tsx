@@ -62,8 +62,8 @@ const ResetPasswordPage: React.FC = () => {
       router.push({
         pathname: "/onboarding/sign-in",
       });
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
     } finally {
       setIsLoading(false);
     }

@@ -14,8 +14,8 @@ const DisbursementDetails = () => {
     const getDisbursementDetails = async () => {
         try {
             const response = await viewDisbursement(id);
-        } catch (error) {
-            notifyError((error as Error).message)
+        } catch (error: any) {
+            notifyError(error.message);
         }
     };
 

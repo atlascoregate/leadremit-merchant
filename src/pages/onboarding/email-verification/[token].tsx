@@ -12,8 +12,8 @@ const EmailVerificationPage = () => {
     try {
       const response = await verifyEmail(token);
       notifySuccess(response.message);
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
     } finally {
       router.push("/onboarding/sign-in");
     }

@@ -58,8 +58,8 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
         ) : userKyc && userKyc.fields.length !== 0 ? (
           <Card>
             <div className="flex justify-between p-5">
-              <h6 className={`text-center font-bold py-3 px-3 ${userKyc.status === "Verified"
-                ? "text-[green]"
+              <h6 className={`text-center font-bold py-3 px-3 ${userKyc.status === "Approved"
+                ? "sarepayPrimary"
                 : "text-danger"
                 }`}>You Are {userKyc.status}</h6>
               <Link href="/your-business/kyc-verification/kyc-form">
@@ -84,8 +84,8 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
               {userKyc.fields.slice(0, 1).map((item: Field, index: number) => (
                 <p key={index.toString() + item.value}>{item.value}</p>
               ))}
-              <p className={`font-bold ${userKyc.status === "Verified"
-                ? "text-[green]"
+              <p className={`font-bold ${userKyc.status === "Approved"
+                ? "sarepayPrimary"
                 : "text-danger"
                 }`}>{userKyc.status}</p>
               {userKyc.fields.slice(1, 3).map((item: Field, index: number) => (

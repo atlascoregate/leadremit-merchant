@@ -53,7 +53,6 @@ const ManageUsers = () => {
       const users = await getUsers();
       setState({ ...state, users, isLoading: false, isInitialLoad: false });
     } catch (error: any) {
-      console.log(error)
       notifyError(error.message);
     }
     finally {

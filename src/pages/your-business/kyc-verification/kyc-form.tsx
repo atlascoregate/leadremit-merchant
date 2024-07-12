@@ -130,8 +130,8 @@ const KYCPage: React.FC = () => {
       router.push({
         pathname: "/your-business/kyc-verification"
       });
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
     } finally {
       setIsLoading(false);
     }
