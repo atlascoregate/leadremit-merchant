@@ -11,7 +11,6 @@ import { useState } from "react";
 import FloatingLabelInput from "@/components/floating-input";
 import Loader from "@/components/loader";
 import Modal from "@/components/modal";
-import UploadCACFile from "@/components/upload-sample";
 import { useParams } from "next/navigation";
 import WebPageTitle from "@/components/WebPageTitle";
 
@@ -36,10 +35,7 @@ const RegisterPage: React.FC = () => {
   const params = useParams();
   const { signUp } = useAuthentication();
   const [isLoading, setIsLoading] = useState(false);
-  const [cacModal, setCACModal] = useState(false);
-  const [ninModal, setNINModal] = useState(false);
   const [successModal, setSuccessModal] = useState(false);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [register, setRegister] = useState<RegisterType>({
     firstname: "",
     lastname: "",
@@ -58,12 +54,6 @@ const RegisterPage: React.FC = () => {
 
   const navigateBack = () => {
     router.back();
-  };
-
-  const onFileUpload = (file: File, name: string) => {
-    setRegister({ ...register, [name]: file });
-    const fileUrl = URL.createObjectURL(file);
-    setPreviewUrl(fileUrl);
   };
 
   const capitalizedBusiness =
@@ -131,76 +121,26 @@ const RegisterPage: React.FC = () => {
     },
   });
 
-  const handleRegisteredOrNgoSubmit = async (values: any) => {
-    setRegister(values);
-    setNINModal(true);
-  };
-
-  const handleStarterSubmit = async (values: any) => {
-    setRegister(values);
-    setNINModal(true);
-  };
-
   const handleSubmit = async (values: any) => {
-    if (
-      capitalizedBusiness === "Registered" ||
-      capitalizedBusiness === "Non-profit"
-    ) {
-      await handleRegisteredOrNgoSubmit(values);
-    } else {
-      await handleStarterSubmit(values);
-    }
-  };
-
-  const sampleSubmit = async (values: any) => {
     setIsLoading(true);
-    const formData = new FormData();
-
-    const starterKeys: (keyof RegisterType)[] = [
-      "firstname",
-      "lastname",
-      "email",
-      "phone",
-      "bvn",
-      "nin",
-      "password",
-      "password_confirmation",
-      "business_name",
-      "business_type",
-      "agree_to_terms",
-    ];
-
-    const registeredKeys: (keyof RegisterType)[] = [
-      "firstname",
-      "lastname",
-      "email",
-      "phone",
-      "bvn",
-      "nin",
-      "registration_number",
-      "password",
-      "password_confirmation",
-      "business_name",
-      "cac_document",
-      "business_type",
-      "agree_to_terms",
-    ];
-
-    const keys =
-      capitalizedBusiness === "Starter" ? starterKeys : registeredKeys;
-    keys.forEach((key) => {
-      if (values[key] !== undefined) {
-        formData.append(key, values[key] as string | Blob);
-      }});
-        formData.append("business_type", params?.business as string);
+    const payload = {
+      firstname: values.firstname,
+      lastname: values.lastname,
+      email: values.email,
+      phone: values.phone,
+      bvn: values.bvn,
+      password: values.password,
+      password_confirmation:values.password_confirmation,
+      business_name: values.business_name,
+      agree_to_terms: values.agree_to_terms,
+      business_type: params?.business,
+    };
     try {
-      const response = await signUp(formData);
-      setCACModal(false);
-      setNINModal(false);
+      const response = await signUp(payload);
       formik.resetForm();
       setSuccessModal(true);
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
     } finally {
       setIsLoading(false);
     }
@@ -342,7 +282,7 @@ const RegisterPage: React.FC = () => {
             <div className="flex justify-center mt-5">
               <Button
                 className="w-full"
-                text="Sign Up"
+                text={isLoading ? <Loader /> : "Sign Up"}
                 ariaLabel="Sign Up Button"
                 disabled={isLoading}
                 primary
@@ -363,106 +303,6 @@ const RegisterPage: React.FC = () => {
           </div>
         </div>
       </div>
-      <Modal isOpen={ninModal} onClose={() => setNINModal(false)} width={true}>
-        <div className="flex">
-          <div className="mr-2">
-            <Image
-              src="/images/nimc.svg"
-              alt="nimc-image"
-              width={300}
-              height={300}
-              priority
-            />
-          </div>
-          <div>
-            <h3 className="font-bold">Enter NIN</h3>
-            <p className="mb-5">Enter the NIN of the Business Owner</p>
-            <div className="mt-10">
-              <FloatingLabelInput
-                label="NIN"
-                id="nin"
-                type="text"
-                htmlFor="nin"
-                formik={formik}
-                {...formik.getFieldProps("nin")}
-                numberOnly
-              />
-              <Button
-                ariaLabel="Submit"
-                text={isLoading ? <Loader /> : "Submit"}
-                onClick={async () => {
-                  if (
-                    capitalizedBusiness === "Registered" ||
-                    capitalizedBusiness === "Non-profit"
-                  ) {
-                    setRegister({
-                      ...register,
-                      nin: formik.values.nin,
-                    });
-                    setNINModal(false);
-                    setCACModal(true);
-                  } else {
-                    await sampleSubmit({
-                      ...register,
-                      nin: formik.values.nin,
-                    });
-                    setNINModal(false);
-                  }
-                }}
-                disabled={!formik.values.nin || isLoading}
-                primary
-              />
-            </div>
-          </div>
-        </div>
-      </Modal>
-      <Modal isOpen={cacModal} onClose={() => setCACModal(false)} width={true}>
-        <div className="flex">
-          <div className="mr-5">
-            <Image
-              src={previewUrl ? previewUrl : "/images/cac.svg"}
-              alt="cac-image"
-              width={400}
-              height={600}
-              priority
-            />
-          </div>
-          <div>
-            <h3 className="font-bold mb-5">
-              Enter Business Registration Number
-            </h3>
-            <div>
-              <FloatingLabelInput
-                label="Registration Number"
-                id="registration_number"
-                type="text"
-                htmlFor="registration_number"
-                formik={formik}
-                {...formik.getFieldProps("registration_number")}
-              />
-              <UploadCACFile
-                onFileUpload={onFileUpload}
-                buttonText="Select File"
-                supportedFormats={["JPEG", "PNG", "GIF"]}
-                name="cac_document"
-                previewUrl={previewUrl}
-              />
-              <Button
-                ariaLabel="Submit"
-                text={isLoading ? <Loader /> : "Submit"}
-                onClick={async () => {
-                  await sampleSubmit({
-                    ...register,
-                    registration_number: formik.values.registration_number,
-                  });
-                }}
-                primary
-                disabled={!formik.values.registration_number}
-              />
-            </div>
-          </div>
-        </div>
-      </Modal>
       <Modal isOpen={successModal}>
         <div className="w-full flex justify-center">
           <Image

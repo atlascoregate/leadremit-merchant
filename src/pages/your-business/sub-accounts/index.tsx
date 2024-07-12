@@ -139,8 +139,8 @@ const SubaccountHistory = () => {
         setIsModalOpen(false);
         fetchSubaccountHistory();
       }
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
       setIsModalOpen(false);
     }
   };
@@ -182,10 +182,10 @@ const SubaccountHistory = () => {
       setIsUpdateOpen(false);
       fetchSubaccountHistory();
       resetForm();
-    } catch (error) {
+    } catch (error: any) {
+      notifyError(error.message);
       setIsUpdateOpen(false);
       fetchSubaccountHistory();
-      notifyError((error as Error).message);
     }
   };
 

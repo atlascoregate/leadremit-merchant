@@ -18,8 +18,8 @@ const ApiKeysTab = () => {
       try {
         const response = await getAPICredentials();
         setApiCredentials(response);
-      } catch (error) {
-        notifyError((error as Error).message);
+      } catch (error: any) {
+        notifyError(error.message);
       }
     };
     fetchAPICredentials();
@@ -33,8 +33,8 @@ const ApiKeysTab = () => {
     try {
       const response = await generateAccessKey();
       updateApiCredentials(response);
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
     }
   };
 
@@ -42,8 +42,8 @@ const ApiKeysTab = () => {
     try {
       const response = await generateEncrytionKey();
       updateApiCredentials(response);
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
     }
   };
 

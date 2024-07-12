@@ -47,8 +47,8 @@ const ForgotPassword: React.FC = () => {
         pathname: "/onboarding/otp",
         query: { source: "forgot-password" },
       });
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
     } finally {
       setIsLoading(false);
     }

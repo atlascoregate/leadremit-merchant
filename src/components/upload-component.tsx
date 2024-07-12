@@ -44,8 +44,8 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
         const response = await uploadKycFile(formData);
         onFileUpload(response.data.file, name);
         setUploadedFileName(file.name);
-      } catch (error) {
-        notifyError((error as Error).message);
+      } catch (error: any) {
+        notifyError(error.message);
         URL.revokeObjectURL(fileUrl);
         setPreviewUrl(null);
         setUploadedFile(null);

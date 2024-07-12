@@ -121,8 +121,8 @@ const SubAccountForm: React.FC = ({}) => {
       router.push({
         pathname: "/your-business/sub-accounts",
       });
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
       setIsLoading(false);
     }
   };
