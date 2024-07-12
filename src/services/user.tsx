@@ -5,7 +5,7 @@ export async function getBankDetails() {
   try {
     const response = await api.get(apiEndpoints.user.GET_BANK_DETAILS);
     return response.data;
-  } catch (error) {
+  } catch (error: any) {
     throw error;
   }
 }

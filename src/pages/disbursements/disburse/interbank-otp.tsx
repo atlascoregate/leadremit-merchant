@@ -45,8 +45,8 @@ const InterBankOtp = () => {
       router.push({
         pathname: "/disbursements",
       });
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
     } finally {
       setIsLoading(false);
     }

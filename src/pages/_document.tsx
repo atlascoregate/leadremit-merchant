@@ -4,7 +4,7 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head />
-      <link rel="icon" href="/sarepay.png" />
+      <link rel="icon" href="/favicon.ico" />
       <meta
         property="og:title"
         content="Manage your business, create virtual accounts and payment links"
