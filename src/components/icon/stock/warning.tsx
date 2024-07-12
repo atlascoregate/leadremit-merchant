@@ -23,9 +23,9 @@ const SVG = () => {
           y2="39.9495"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#E33B32" />
-          <stop offset="0.54" stop-color="#F76B63" />
-          <stop offset="1" stop-color="#FC9E9A" />
+          <stop stopColor="#E33B32" />
+          <stop offset="0.54" stopColor="#F76B63" />
+          <stop offset="1" stopColor="#FC9E9A" />
         </linearGradient>
       </defs>
     </svg>

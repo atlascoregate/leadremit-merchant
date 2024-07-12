@@ -312,6 +312,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
                               formik={formik}
                               maxLength={11}
                               {...formik.getFieldProps("phoneNumber")}
+                              numberOnly
                             />
                           </div>
 
@@ -324,6 +325,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
                               formik={formik}
                               maxLength={11}
                               {...formik.getFieldProps("nin")}
+                              numberOnly
                             />
 
                             <FloatingLabelInput
@@ -334,6 +336,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
                               formik={formik}
                               maxLength={11}
                               {...formik.getFieldProps("bvn")}
+                              numberOnly
                             />
                           </div>
 
@@ -412,6 +415,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
                               formik={formik}
                               maxLength={11}
                               {...formik.getFieldProps("phoneNumber")}
+                              numberOnly
                             />
 
                             <FloatingLabelInput
@@ -422,6 +426,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
                               formik={formik}
                               maxLength={11}
                               {...formik.getFieldProps("bvn")}
+                              numberOnly
                             />
                           </div>
 
@@ -434,6 +439,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
                               formik={formik}
                               maxLength={11}
                               {...formik.getFieldProps("nin")}
+                              numberOnly
                             />
                             <select
                               className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"

@@ -299,7 +299,7 @@ const SubaccountHistory = () => {
         <div>
           {state.isLoading || getSubaccountHistoryLoading ? (
             <Fragment>
-              <TableSkeleton noHeaders />
+              <TableSkeleton />
             </Fragment>
           ) : state.subaccountsHistory.length !== 0 ? (
             <Fragment>

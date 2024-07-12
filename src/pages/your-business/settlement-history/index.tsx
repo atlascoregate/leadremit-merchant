@@ -22,8 +22,6 @@ const SettlementHistory = () => {
   const [showFilter, setShowFilter] = useState(false);
 
   useEffect(() => {
-    console.log(settlements);
-
     getSettlementHistory();
   }, []);
 
@@ -41,14 +39,14 @@ const SettlementHistory = () => {
     <Layout pageTitle="Settlement History" icon="history">
       <WebPageTitle title="Settlement History | Sarepay Merchant Portal" />
       <div className="">
+        <h2 className="text-xl font-semibold">Manage Settlement History</h2>
+        <p className="text-sm pt-3 pb-5">
+          Manage settlement history within your company{" "}
+        </p>
         {getSettlementHistoryLoading ? (
           <TableSkeleton />
         ) : settlements?.length !== 0 && settlements != undefined ? (
           <Fragment>
-            <h2 className="text-xl font-semibold">Manage Settlement History</h2>
-            <p className="text-sm pt-3 pb-5">
-              Manage settlement history within your company{" "}
-            </p>
             <Card>
               <div className="flex justify-between pb-5">
                 <div className="relative">

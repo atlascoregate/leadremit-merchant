@@ -155,7 +155,7 @@ const CollectionHistory = () => {
                 </div>
               </Card>
 
-              <TableSkeleton noHeaders />
+              <TableSkeleton />
             </Fragment>
           ) : state.collectionHistory.length !== 0 ? (
             <Fragment>

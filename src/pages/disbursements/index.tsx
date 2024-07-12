@@ -138,7 +138,7 @@ const DisbursementHistory = () => {
       <div>
         {state.isLoading || getDisbursementHistoryLoading ? (
           <Fragment>
-            <TableSkeleton noHeaders />
+            <TableSkeleton />
           </Fragment>
         ) : state.disbursementsHistory.length !== 0 ? (
           <Fragment>

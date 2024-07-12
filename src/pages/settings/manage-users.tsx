@@ -53,10 +53,9 @@ const ManageUsers = () => {
       const users = await getUsers();
       setState({ ...state, users, isLoading: false, isInitialLoad: false });
     } catch (error: any) {
-      console.log(error)
+      console.log(error);
       notifyError(error.message);
-    }
-    finally {
+    } finally {
       setState({ ...state, isLoading: false, isInitialLoad: false });
     }
   };
@@ -91,7 +90,10 @@ const ManageUsers = () => {
 
   const handleChangeUserStatus = async () => {
     try {
-      setState({ ...state, isLoading: true });
+      setState((prevState) => ({
+        ...prevState,
+        isLoading: true,
+      }));
       const response = await changeUserStatus(sharedState?.selectedItem?.id);
       closeDisableModal();
 
@@ -102,7 +104,10 @@ const ManageUsers = () => {
       closeDisableModal();
       notifyError(error.message);
     } finally {
-      setState({ ...state, isLoading: false });
+      setState((prevState) => ({
+        ...prevState,
+        isLoading: false,
+      }));
     }
   };
 

@@ -69,22 +69,22 @@ const PaymentLinks = () => {
     try {
       const response = await getPaymentLinks(false);
       const { total_links, active_links, paused_links } = response;
-      setState({
-        ...state,
+
+      setState((prevState) => ({
+        ...prevState,
         paymentLinks: response.payment_links,
         totalLinks: total_links,
         activeLinks: active_links,
         pausedLinks: paused_links,
-        isInitialLoad: false,
-        isLoading: false,
-      });
+      }));
     } catch (error: any) {
       notifyError(error.message);
     } finally {
-      setState({
-        ...state,
+      setState((prevState) => ({
+        ...prevState,
         isLoading: false,
-      });
+        isInitialLoad: false,
+      }));
     }
   };
 
@@ -148,7 +148,7 @@ const PaymentLinks = () => {
             ))}
           </div>
 
-          <TableSkeleton noHeaders />
+          <TableSkeleton />
         </Fragment>
       ) : state.paymentLinks.length === 0 ? (
         <EmptyState
