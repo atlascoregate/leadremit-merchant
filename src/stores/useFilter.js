@@ -3,6 +3,7 @@ import { getCollectionHistory } from "@/services/collections";
 import { getDisbursementHistory } from "@/services/disbursement";
 import { getSubaccountHistory } from "@/services/sub-account";
 import moment from "moment";
+import { getSettlementHistory } from "@/services/transaction";
 
 const initialDateDate = {
     startDate: new Date(),
@@ -15,6 +16,7 @@ const initialState = {
     getCollectiontHistoryLoading: false,
     getDisbursementHistoryLoading: false,
     getSubaccountHistoryLoading: false,
+    getSettlementsHistoryLoading: false,
     // initiateFilter: false,
     showFilter: false
 };
@@ -108,6 +110,27 @@ const useFilter = create(
                 }));
             }
         },
+        filterSettlementsHistory: async () => {
+            set((state) => ({
+                ...state,
+                getSettlementsHistoryLoading: true,
+            }));
+            try {
+                const { selectionRange } = get();
+                const params = `start_date=${formatDate(selectionRange.startDate)}&end_date=${formatDate(selectionRange.endDate)}`
+                const settlements = await getSettlementHistory(params);
+                set((state) => ({
+                    ...state,
+                    settlements,
+                }));
+                return { settlements };
+            } finally {
+                set((state) => ({
+                    ...state,
+                    getSettlementsHistoryLoading: false,
+                }));
+            }
+        },
 
         handleLoaderVisibility: (visibility) => {
             set((state) => ({
@@ -115,6 +138,7 @@ const useFilter = create(
                 getCollectiontHistoryLoading: visibility,
                 getDisbursementHistoryLoading: visibility,
                 getSubaccountHistoryLoading: visibility,
+                getSettlementsHistoryLoading: visibility
             }));
         },
         handleReset: () => {
