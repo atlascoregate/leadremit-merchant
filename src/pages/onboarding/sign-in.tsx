@@ -50,29 +50,29 @@ const SignInPage: React.FC = () => {
         pathname: "/onboarding/otp",
         query: { source: "sign-in" },
       });
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="flex w-full">
+    <div className="flex w-full min-h-screen">
       <WebPageTitle title="Login | Sarepay Merchant Portal" />
       <Sidebar />
       <NoSSR>
         <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-32 lg:py-10">
           <div className="flex w-full justify-end">
-            <h6 className="font-thin text-sm">
+            <h6 className="text-sm">
               Don&apos;t have an account?
-              <Link href="/onboarding/join-us" className="sarepayPrimary font-bold ml-1">
+              <Link href="/onboarding/join-us" className="underline-animation text-primary font-medium ml-1">
                 Sign Up
               </Link>
             </h6>
           </div>
           <div className="mt-48">
-            <h1 className="font-bold text-2xl">Sign In</h1>
+            <h1 className="font-semibold text-2xl">Sign In</h1>
             <p className="font-light text-sm mt-2 mb-2">Kindly provide your login details</p>
             <form onSubmit={formik.handleSubmit} className="mt-10">
               <FloatingLabelInput
@@ -91,7 +91,10 @@ const SignInPage: React.FC = () => {
                 formik={formik}
                 {...formik.getFieldProps("password")}
               />
-              <p className="text-sm font-bold text-end cursor-pointer" onClick={() => router.push("/onboarding/forgot-password")}>Forgot Password?</p>
+              <Link href="/onboarding/forgot-password" className="sarepayPrimary text-sm font-medium  flex justify-end">
+                <span className="underline-animation">Forgot Password</span>
+              </Link>
+
               <div className="flex justify-center mt-12">
                 <Button
                   text={isLoading ? <Loader /> : "Sign In"}
@@ -101,15 +104,15 @@ const SignInPage: React.FC = () => {
                 />
               </div>
             </form>
-            <div className="flex justify-center mt-5">
+            <div className="flex justify-center gap-1 mt-5">
               <Image
                 src={"/images/lock.svg"}
                 alt={"locked"}
-                width={10}
-                height={24}
+                width={14}
+                height={14}
                 priority
               />
-              <span className="ml-3 infoGrey text-xs">
+              <span className="infoGrey text-xs">
                 Your Info is safely secured
               </span>
             </div>

@@ -27,7 +27,7 @@ const JoinUsPage: React.FC = () => {
       <WebPageTitle title="Join Us | Sarepay Merchant Portal" />
       <div className="flex w-full">
         <Sidebar />
-        <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10 h-screen overflow-scroll">
+        <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-20 lg:py-10">
           <div className="flex w-full justify-between">
             <div className="flex cursor-pointer" onClick={navigateBack}>
               <Image
@@ -43,22 +43,22 @@ const JoinUsPage: React.FC = () => {
               Already have an account?
               <Link
                 href="/onboarding/sign-in"
-                className="ml-1 font-bold sarepayPrimary"
+                className="ml-1 font-medium sarepayPrimary underline-animation"
               >
                 Sign In
               </Link>
             </h6>
           </div>
           <div className="mt-10">
-            <h1 className="font-bold text-2xl">Join Us!</h1>
-            <p className="font-light mt-1">
+            <h1 className="font-semibold text-2xl">Join Us!</h1>
+            <p className="font-light mt-1 text-sm">
               Choose the best account type for you
             </p>
             <div className="mt-10">
               <BoxComponent
                 imageUrl1="/images/starter.svg"
                 headerText="Starter Business"
-                descriptionText="For Started Business."
+                descriptionText="For Started Business:"
                 firstItem="A government-issued ID"
                 secondItem="Bank Verification Number (BVN)"
                 thirdItem="Social media handle or website"
@@ -66,10 +66,10 @@ const JoinUsPage: React.FC = () => {
                 businessType="starter"
                 onClick={() => router.push("/onboarding/join-us/starter")}
               />
-              <BoxComponent
+            <BoxComponent
                 imageUrl1="/images/registered.svg"
                 headerText="Registered business account"
-                descriptionText="For registered businesses with corporate account information."
+                descriptionText="For registered businesses with corporate account information:"
                 firstItem="A government-issued ID"
                 secondItem="Bank Verification Number (BVN)"
                 thirdItem="Social media handle or website"
@@ -82,7 +82,7 @@ const JoinUsPage: React.FC = () => {
               <BoxComponent
                 imageUrl1="/images/non-profit.svg"
                 headerText="Non-profit Entites"
-                descriptionText="For charity organisations, NGOs, Churches, Mosques and others."
+                descriptionText="For charity organisations, NGOs, Churches, Mosques and others:"
                 firstItem="A government-issued ID"
                 secondItem="Bank Verification Number (BVN)"
                 thirdItem="Social media handle or website"

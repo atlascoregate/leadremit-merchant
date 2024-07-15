@@ -116,7 +116,7 @@ const SettlementTransaction = () => {
                     />
                   </div>
 
-                  <div className="flex gap-3">
+                  {/* <div className="flex gap-3">
                     <Button
                       ariaLabel="Filter button"
                       text="Filter"
@@ -129,7 +129,7 @@ const SettlementTransaction = () => {
                       className="!w-24 !h-10"
                       plain
                     />
-                  </div>
+                  </div> */}
                 </div>
                 <Table columns={columns} className="mt-7">
                   {state.transactions.map((item: any, index: number) => (

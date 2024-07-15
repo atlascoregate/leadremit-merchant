@@ -1,6 +1,7 @@
 import { ChangeEvent, FocusEvent, useState } from "react";
 import { FormikProps } from "formik";
 import Image from "next/image";
+import Icon from "./icon";
 
 type FloatingLabelInputProps = {
   name: string;
@@ -17,6 +18,7 @@ type FloatingLabelInputProps = {
   maxLength?: number | undefined;
   tooltip?: string | undefined;
   numberOnly?: boolean;
+  hasLink?: boolean;
 };
 
 const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
@@ -32,8 +34,8 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   formik,
   maxLength,
   tooltip,
-  className,
   numberOnly,
+  hasLink,
 }) => {
   const errorMessage = formik && name && formik.errors[name];
   const hasError = errorMessage && formik.touched[name];
@@ -46,13 +48,28 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   };
 
   const handleNumberInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    const key = e.key;
+    const key:string | number = e.key;
     const isCmdOrCtrlV = (e.metaKey || e.ctrlKey) && key === "v";
 
     if (numberOnly && !isCmdOrCtrlV) {
       // Allow only numeric characters (0-9) and backspace
       if (!/^[0-9]$/.test(key) && key !== "Backspace") {
         e.preventDefault();
+      }
+    }
+  };
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    formik?.handleChange(e);
+
+    if (name === "amount") {
+      const value = e.target.value.replace(/,/g, "");
+
+      if (value !== "") {
+        const formattedAmount = Number(value).toLocaleString();
+        formik?.setFieldValue("amount", formattedAmount);
+      } else {
+        formik?.setFieldValue("amount", "");
       }
     }
   };
@@ -64,12 +81,12 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
         type={showPassword && type === "password" ? "text" : type}
         id={id}
         value={value}
-        onChange={onChange}
+        onChange={handleChange}
         onBlur={onBlur}
         onKeyDown={handleNumberInput}
-        className={`tracking-body-large w-full h-[60px] px-2 text-sm text-gray-900 bg-transparent rounded-md border-[1px] focus:outline-none focus:border-black peer ${
+        className={`tracking-body-large w-full h-[60px] text-sm text-gray-900 bg-transparent rounded-md border-[1px] focus:outline-none focus:border-black peer ${
           hasError ? "border-danger" : "border-[#dcdcdc]"
-        }`}
+        } ${name === "amount" ? "pl-10" : hasLink ? "pl-[66px]" : "px-3"}`}
         readOnly={readOnly}
         maxLength={maxLength}
       />
@@ -89,13 +106,16 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
           priority
         />
       )}
+      {name === "amount" && (
+        <Icon name="naira" className="absolute top-6 left-5" />
+      )}
       <label
         htmlFor={htmlFor}
-        className={`absolute text-base text-[#49454F] peer-focus:text-black duration-300 top-2 z-10 origin-[0] bg-white px-2 start-1 hover:cursor-text ${
+        className={`absolute text-base text-[#49454F] peer-focus:text-black duration-300 z-10 origin-[0] bg-white start-1 hover:cursor-text ${
           value
             ? "top-[-0.25rem] scale-50 -translate-y-2"
-            : "scale-75 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-[-0.25rem] peer-focus:scale-50 peer-focus:-translate-y-2"
-        }`}
+            : "scale-75 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-[-0.25rem] peer-focus:scale-50 peer-focus:-translate-y-2 top-[18px]"
+        } ${name === "amount" ? "ml-10" : hasLink ? "ml-[66px]" : "px-3"}`}
       >
         {label}
       </label>

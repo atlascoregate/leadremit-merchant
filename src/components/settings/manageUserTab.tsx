@@ -21,7 +21,7 @@ const ManageUserTab = () => {
       <Link href="/settings/manage-roles">
         <Card className="cursor-pointer">
           <div className="flex items-center gap-5">
-            <Icon name="person" />
+            <Icon name="person" size="32" />
             <div>
               <p className="text-primary !font-bold">Manage Roles </p>
               <p className="w-48 text-[#8C8C8C] pt-2 text-sm">

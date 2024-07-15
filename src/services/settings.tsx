@@ -111,20 +111,16 @@ export async function generateEncrytionKey() {
 
 export async function updateProfileImage(image: File) {
   try {
-    console.log("Sending image to API:", image); // Debugging log
-
     const formData = new FormData();
     formData.append("image", image);
-
-    const response = await api.put(apiEndpoints.settings.UPDATE_PROFILE, formData, {
+    const response = await api.post(apiEndpoints.settings.UPDATE_PROFILE, formData, {
       headers: {
         "Content-Type": "multipart/form-data",
       },
     });
-    console.log("API response:", response); // Debugging log
     return response.data;
   } catch (error) {
-    console.error("API call error:", error); // Debugging log
+    console.error("API call error:", error); 
     throw error;
   }
 }

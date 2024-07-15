@@ -15,7 +15,7 @@ import useFilter from "@/stores/useFilter";
 import TableSkeleton from "@/components/TableSkeleton";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { copyToClipboard } from "@/util/utils";
+import { copyToClipboard, notifyError } from "@/util/utils";
 import { getBankDetails } from "@/services/user";
 import Icon from "@/components/icon";
 import WebPageTitle from "@/components/WebPageTitle";
@@ -61,15 +61,25 @@ const CollectionHistory = () => {
 
   const fetchCollectionHistory = useCallback(async () => {
     handleLoaderVisibility(true);
-    const collectionHistory = await getCollectionHistory();
 
-    setState((prevState) => ({
-      ...prevState,
-      collectionHistory,
-      isLoading: false,
-    }));
-    handleLoaderVisibility(false);
-  }, [handleLoaderVisibility])
+    try {
+      const collectionHistory = await getCollectionHistory();
+      setState((prevState) => ({
+        ...prevState,
+        collectionHistory,
+        isLoading: false,
+      }));
+      handleLoaderVisibility(false);
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      handleLoaderVisibility(false);
+      setState((prevState) => ({
+        ...prevState,
+        isLoading: false,
+      }));
+    }
+  }, [handleLoaderVisibility]);
 
   useEffect(() => {
     fetchCollectionHistory();
@@ -85,12 +95,14 @@ const CollectionHistory = () => {
   };
 
   const fetchBankDetails = async () => {
-    const bankDetails = await getBankDetails();
-    setState((prevState) => ({
-      ...prevState,
-      bankDetails,
-      isLoading: false,
-    }));
+    try {
+      const bankDetails = await getBankDetails();
+      setState((prevState) => ({
+        ...prevState,
+        bankDetails,
+        isLoading: false,
+      }));
+    } catch (error) {}
   };
 
   const handleActionClick = (item: any) => {
@@ -143,7 +155,7 @@ const CollectionHistory = () => {
                 </div>
               </Card>
 
-              <TableSkeleton noHeaders />
+              <TableSkeleton />
             </Fragment>
           ) : state.collectionHistory.length !== 0 ? (
             <Fragment>
@@ -151,7 +163,7 @@ const CollectionHistory = () => {
                 <span className="font-semibold text-sm uppercase">Bank:</span>
                 &nbsp;
                 <span className="font-normal text-sm uppercase">
-                  {state.bankDetails.bank_name}
+                  {state.bankDetails?.bank_name}
                 </span>
                 <div className="flex justify-between mt-16">
                   <ul>
@@ -159,7 +171,7 @@ const CollectionHistory = () => {
                       account name:
                     </li>
                     <li className="font-normal text-sm">
-                      {state.bankDetails.account_name}
+                      {state.bankDetails?.account_name}
                     </li>
                   </ul>
 
@@ -168,13 +180,13 @@ const CollectionHistory = () => {
                       account number:
                     </li>
                     <li className="font-normal text-sm flex items-center gap-2">
-                      {state.bankDetails.account_number}
+                      {state.bankDetails?.account_number}
                       <Icon
                         name="copy"
                         size="15"
                         className="cursor-pointer"
                         onClick={() =>
-                          copyToClipboard(state.bankDetails.account_number)
+                          copyToClipboard(state.bankDetails?.account_number)
                         }
                       />
                     </li>

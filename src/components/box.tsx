@@ -46,7 +46,7 @@ const BoxComponent: React.FC<BoxProps> = ({
   );
 
   return (
-    <div onClick={onClick} className="box-container flex justify-around mt-3 cursor-pointer">
+    <div onClick={onClick} className="box-container flex justify-around items-center mt-3 cursor-pointer">
       <div className="w-1/12 mt-2">
         <Image
           src={imageUrl1}
@@ -57,7 +57,7 @@ const BoxComponent: React.FC<BoxProps> = ({
         />
       </div>
       <div className="w-3/5">
-        <h6 className="font-bold mb-1">{headerText}</h6>
+        <h6 className="font-semibold mb-1">{headerText}</h6>
         <p className="font-light text-sm mb-3">{descriptionText}</p>
         <ul>
           <ListItemWithDot text={firstItem} />

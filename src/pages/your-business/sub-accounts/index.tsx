@@ -24,7 +24,7 @@ import Loader from "@/components/loader";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { notifyError, notifySuccess } from "@/util/utils";
-
+import Link from "next/link";
 
 interface SubaccountsProps {
   subaccountsHistory: any[];
@@ -130,8 +130,8 @@ const SubaccountHistory = () => {
     };
     try {
       if (modalType === "live") {
-        const response = await changeModeToLive(payload);
         setIsModalOpen(false);
+        const response = await changeModeToLive(payload);
         notifySuccess("Website is now live");
         fetchSubaccountHistory();
       } else {
@@ -139,8 +139,8 @@ const SubaccountHistory = () => {
         setIsModalOpen(false);
         fetchSubaccountHistory();
       }
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
       setIsModalOpen(false);
     }
   };
@@ -148,8 +148,6 @@ const SubaccountHistory = () => {
     const { value } = e.target;
     setState({ ...state, selectedOption: value, [e.target.name]: e.target.value });
   };
-
-
 
   const nameCheck = async () => {
     const payload = {
@@ -184,10 +182,10 @@ const SubaccountHistory = () => {
       setIsUpdateOpen(false);
       fetchSubaccountHistory();
       resetForm();
-    } catch (error) {
+    } catch (error: any) {
+      notifyError(error.message);
       setIsUpdateOpen(false);
       fetchSubaccountHistory();
-      notifyError((error as Error).message);
     }
   };
 
@@ -301,12 +299,28 @@ const SubaccountHistory = () => {
         <div>
           {state.isLoading || getSubaccountHistoryLoading ? (
             <Fragment>
-              <TableSkeleton noHeaders />
+              <TableSkeleton />
             </Fragment>
           ) : state.subaccountsHistory.length !== 0 ? (
             <Fragment>
               <Card className="mt-10">
                 <div className="flex justify-between pb-5">
+                  <div className="flex gap-3">
+                    <Button
+                      ariaLabel="Filter button"
+                      text="Filter"
+                      onClick={() => toggleFilter()}
+                      className="!w-24 !h-10"
+                      plain
+                    />
+                    <Button
+                      ariaLabel="Export button"
+                      text="Export"
+                      className="!w-24 !h-10"
+                      plain
+                    />
+                  </div>
+
                   <div className="relative">
                     <input
                       type="text"
@@ -325,21 +339,14 @@ const SubaccountHistory = () => {
                     />
                   </div>
 
-                  <div className="flex gap-3">
+                  <Link href="/your-business/sub-accounts/create">
                     <Button
-                      ariaLabel="Filter button"
-                      text="Filter"
-                      onClick={() => toggleFilter()}
-                      className="!w-24 !h-10"
-                      plain
+                      ariaLabel="Create New Subaccount"
+                      text="Create New Sub Account"
+                      primary
+                      medium
                     />
-                    <Button
-                      ariaLabel="Export button"
-                      text="Export"
-                      className="!w-24 !h-10"
-                      plain
-                    />
-                  </div>
+                  </Link>
                 </div>
                 <div className="relative flex justify-end -mt-4">
                   <Dropdown onOpen={showFilter} onClose={toggleFilter}>
@@ -362,8 +369,16 @@ const SubaccountHistory = () => {
                       <td className="text-sm px-5 py-6">
                         {item.email || "N/A"}
                       </td>
-                      <td className="text-sm px-5 py-6">
-                        {item.mode === 1 ? <p>Live</p> : <p>Not Live</p>}
+                      <td className="text-xs px-5 py-6">
+                      <div
+                          className={`text-center rounded-lg py-1 px-3 ${
+                            item.mode === "Live" 
+                              ? "text-[green] bg-[#E9F7EF]"
+                              : "text-danger bg-[#e0440326]"
+                          }`}
+                        >
+                          {item.mode}
+                        </div>
                       </td>
                       <td className="text-sm px-5 py-6">{item.message || "N/A"}</td>
                       <td className="text-sm px-5 py-6">{item.created_at || "N/A"}</td>
@@ -451,7 +466,7 @@ const SubaccountHistory = () => {
 
             <p className="text-3xl font-bold py-2">Head up!</p>
             <p className="">
-              Are you sure you want to disable this subaccount?
+              Are you sure you want to continue?
             </p>
 
             <div className="flex justify-center items-center gap-3 mt-4">

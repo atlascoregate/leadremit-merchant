@@ -52,7 +52,11 @@ const ManageUsers = () => {
     try {
       const users = await getUsers();
       setState({ ...state, users, isLoading: false, isInitialLoad: false });
-    } catch (error) {}
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      setState({ ...state, isLoading: false, isInitialLoad: false });
+    }
   };
 
   const closeDropdown = () => {
@@ -77,7 +81,7 @@ const ManageUsers = () => {
   const closeModal = () => {
     setIsModalOpen(false);
     setIsUpdateUser(false);
-  } 
+  };
 
   const closeDisableModal = () => {
     sharedState.setShowModal(false);
@@ -85,7 +89,10 @@ const ManageUsers = () => {
 
   const handleChangeUserStatus = async () => {
     try {
-      setState({ ...state, isLoading: true });
+      setState((prevState) => ({
+        ...prevState,
+        isLoading: true,
+      }));
       const response = await changeUserStatus(sharedState?.selectedItem?.id);
       closeDisableModal();
 
@@ -96,7 +103,10 @@ const ManageUsers = () => {
       closeDisableModal();
       notifyError(error.message);
     } finally {
-      setState({ ...state, isLoading: false });
+      setState((prevState) => ({
+        ...prevState,
+        isLoading: false,
+      }));
     }
   };
 
@@ -231,26 +241,21 @@ const ManageUsers = () => {
           </Card>
           <Modal isOpen={sharedState.showModal} onClose={closeDisableModal}>
             <div className="flex justify-center text-center">
-              <div className="flex flex-col">
-                <div className="flex justify-center">
-                  <IconWrapper
-                    src="/images/dashboard/collections/warning.svg"
-                    width={94}
-                    height={106}
-                    alt="Exclamation Icon"
-                  />
+              <div className="flex flex-col items-center">
+                <Icon name="warning" />
+
+                <div className="mt-3">
+                  <p className="text-3xl font-bold py-2">Head up!</p>
+                  <p className="">
+                    Are you sure you want to{" "}
+                    {sharedState?.selectedItem?.status === "Active"
+                      ? "deactivate"
+                      : "activate"}{" "}
+                    this user?
+                  </p>
                 </div>
 
-                <p className="text-3xl font-bold py-2">Head up!</p>
-                <p className="">
-                  Are you sure you want to{" "}
-                  {sharedState?.selectedItem?.status === "Active"
-                    ? "deactivate"
-                    : "activate"}{" "}
-                  this user?
-                </p>
-
-                <div className="flex justify-center items-center gap-3 mt-5">
+                <div className="flex justify-center items-center gap-3 mt-7">
                   <Button
                     text={state.isLoading ? <Loader /> : "Confirm"}
                     ariaLabel="Confirm button"

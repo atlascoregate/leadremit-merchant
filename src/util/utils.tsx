@@ -47,6 +47,10 @@ export const getToken = () => {
   return Cookies.get("accessToken");
 };
 
+export const removeCommasFromValue = (value: string) => {
+  return value?.replace(/,/g, "");
+};
+
 export const handleLogOut = async () => {
   try {
     Cookies.remove("accessToken");

@@ -12,6 +12,7 @@ import useClickEvent from "@/stores/useClickEvent";
 import { useRouter } from "next/router";
 import TableSkeleton from "@/components/TableSkeleton";
 import WebPageTitle from "@/components/WebPageTitle";
+import { notifyError } from "@/util/utils";
 
 interface AccountProps {
   virtualAccounts: any[];
@@ -32,8 +33,20 @@ const VirtualAccounts = () => {
   }, []);
 
   const fetchVirtualAccounts = async () => {
-    const virtualAccounts = await getVirtualAccounts();
-    setState({ ...state, virtualAccounts, isLoading: false });
+    try {
+      const virtualAccounts = await getVirtualAccounts();
+      setState((prevState) => ({
+        ...prevState,
+        virtualAccounts,
+      }));
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      setState((prevState) => ({
+        ...prevState,
+        isLoading: false,
+      }));
+    }
   };
 
   const columns = [
@@ -53,15 +66,14 @@ const VirtualAccounts = () => {
     <Layout pageTitle="Virtual Accounts" icon="virtual-accounts">
       <WebPageTitle title="Virtual Accounts | Sarepay Merchant Portal" />
       <div className="">
+        <h2 className="text-xl font-semibold">Manage Virtual Accounts</h2>
+        <p className="text-sm pt-3 pb-5">
+          Manage virtual accounts within your company{" "}
+        </p>
         {state.isLoading ? (
           <TableSkeleton singleButton />
         ) : state.virtualAccounts.length !== 0 ? (
           <Fragment>
-            <h2 className="text-xl font-semibold">Manage Virtual Accounts</h2>
-            <p className="text-sm pt-3 pb-5">
-              Manage virtual accounts within your company{" "}
-            </p>
-
             <Card>
               <div className="flex justify-between pb-5">
                 <div className="relative">

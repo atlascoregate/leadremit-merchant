@@ -112,17 +112,14 @@ const SettlementAccounts = () => {
     <Layout pageTitle="Settlement Accounts" icon="settlement-accounts">
       <WebPageTitle title="Settlement Accounts | Sarepay Merchant Portal" />
       <div className="">
+        <h2 className="text-xl font-semibold">Manage Settlements Account</h2>
+        <p className="text-sm pt-3 pb-5">
+          Manage settlement accounts within your company{" "}
+        </p>
         {state.isLoading && !state.isChangeStatusModalOpen ? (
           <TableSkeleton singleButton />
         ) : state.accounts.length !== 0 ? (
           <Fragment>
-            <h2 className="text-xl font-semibold">
-              Manage Settlements Account
-            </h2>
-            <p className="text-sm pt-3 pb-5">
-              Manage settlement accounts within your company{" "}
-            </p>
-
             <Card>
               <div className="flex justify-between pb-5">
                 <div className="relative">
@@ -221,24 +218,19 @@ const SettlementAccounts = () => {
           onClose={closeChangeStatusModal}
         >
           <div className="flex justify-center text-center">
-            <div className="flex flex-col">
-              <div className="flex justify-center">
-                <IconWrapper
-                  src="/images/dashboard/collections/warning.svg"
-                  width={94}
-                  height={106}
-                  alt="Exclamation Icon"
-                />
+            <div className="flex flex-col items-center">
+              <Icon name="warning" />
+
+              <div className="mt-3">
+                <p className="text-3xl font-bold py-2">Head up!</p>
+                <p className="">
+                  Are you sure you want to{" "}
+                  {selectedItem?.status === "Active" ? "disable" : "enable"}{" "}
+                  this account?
+                </p>
               </div>
 
-              <p className="text-3xl font-bold py-2">Head up!</p>
-              <p className="">
-                Are you sure you want to{" "}
-                {selectedItem?.status === "Active" ? "disable" : "enable"} this
-                account?
-              </p>
-
-              <div className="flex justify-center items-center gap-3 mt-5">
+              <div className="flex justify-center items-center gap-3 mt-7">
                 <Button
                   text={state.isLoading ? <Loader /> : "Confirm"}
                   ariaLabel="Confirm button"

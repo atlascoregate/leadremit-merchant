@@ -1,6 +1,5 @@
 import { useRouter } from "next/router";
 import Image from "next/image";
-import useSettlementHistory from "@/stores/useSettlementHistory";
 import useClickEvent from "@/stores/useClickEvent";
 
 interface TableProps {

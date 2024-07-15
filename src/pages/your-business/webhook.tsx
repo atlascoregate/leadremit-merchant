@@ -38,14 +38,12 @@ const Webhook = () => {
     const fetchWebhook = async () => {
       try {
         const response = await generateWebhookCredentials();
-        console.log('Webhook response:', response);
         setWebhook({
           webhook: response.data.webhook, 
           enable_webhook: response.data.enable_webhook 
         });
-        console.log('Webhook', webhook);
-      } catch (error) {
-        notifyError("Failed to fetch webhook details");
+      } catch (error: any) {
+        notifyError(error.message);
       }
     };
     fetchWebhook();
@@ -62,8 +60,8 @@ const Webhook = () => {
     try {
       const response = await updateWebhookCredentials(payload);
       updateWebhook(response);
-    } catch (error) {
-      notifyError("Failed to update webhook credentials");
+    } catch (error: any) {
+      notifyError(error.message);
     }
   };
 

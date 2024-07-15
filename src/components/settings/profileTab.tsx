@@ -3,12 +3,13 @@ import { useRouter } from "next/router";
 import Image from "next/image";
 import Card from "@/components/Card";
 import useAuthentication from "@/stores/useAuthentication";
-import { capitalizeFirstLetter } from "@/util/utils";
+import { capitalizeFirstLetter, notifyError } from "@/util/utils";
 import { updateProfileImage } from "@/services/settings";
 
 const ProfileTab = () => {
-  const { business_name, firstname, email, phone } = useAuthentication().user || {};
+  const { business_name, firstname, email, phone, avatar: initialAvatar } = useAuthentication().user || {};
   const [updatingImage, setUpdatingImage] = useState(false);
+  const [avatar, setAvatar] = useState(initialAvatar || "/images/dashboard/avatar.avif");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
@@ -18,17 +19,15 @@ const ProfileTab = () => {
 
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    console.log("File selected:", file); // Debugging log
     if (file) {
       setUpdatingImage(true);
-      console.log("Starting image upload..."); // Debugging log
       try {
         const response = await updateProfileImage(file);
-        console.log("Image uploaded successfully:", response); // Debugging log
-        // Handle successful upload, possibly refetch user data
-        router.reload();
+        if (response?.avatar) {
+          setAvatar(response.avatar);
+        }
       } catch (error) {
-        console.error("Error uploading image:", error);
+        notifyError("Error uploading image");
       } finally {
         setUpdatingImage(false);
       }
@@ -38,9 +37,9 @@ const ProfileTab = () => {
   return (
     <Card className="w-[477px] !rounded-xl">
       <div className="flex flex-col space-y-4 p-4">
-        <div>
+        <div className="relative w-[100px] h-[100px]">
           <Image
-            src="/images/dashboard/avatar.avif"
+            src={avatar ? avatar : "/images/dashboard/avatar.avif"}
             alt="Profile Picture"
             width={100}
             height={100}
@@ -49,9 +48,15 @@ const ProfileTab = () => {
           />
           <p
             onClick={handleFileInputClick}
-            className={`cursor-pointer text-blue-500 ${updatingImage ? 'opacity-50 pointer-events-none' : ''}`}
+            className={`absolute top-0 right-0 mt-1 mr-1 text-black font-bold text-xs px-2 py-1 cursor-pointer rounded ${updatingImage ? 'opacity-50 pointer-events-none' : ''}`}
           >
-            {updatingImage ? 'Updating...' : 'Update'}
+            {updatingImage ? 'Updating...' : <Image
+              src={"/images/dashboard/update-icon.svg"}
+              alt="Update Icon"
+              width={50}
+              height={50}
+              priority
+            />}
           </p>
           <input
             type="file"

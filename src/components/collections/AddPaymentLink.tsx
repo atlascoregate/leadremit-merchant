@@ -8,7 +8,11 @@ import * as Yup from "yup";
 import { addPaymentLink } from "@/services/collections";
 import { useState, useEffect } from "react";
 import useClickEvent from "@/stores/useClickEvent";
-import { notifyError, notifySuccess } from "@/util/utils";
+import {
+  notifyError,
+  notifySuccess,
+  removeCommasFromValue,
+} from "@/util/utils";
 import Loader from "../loader";
 import { getSubaccountHistory } from "@/services/sub-account";
 import { PaymentLinkPayload } from "@/services/collections";
@@ -51,7 +55,12 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
       title: Yup.string().required("Payment link name is required!"),
       amount: Yup.string().required("Amount is required!"),
       description: Yup.string().required("Description is required!"),
-      redirectUrl: Yup.string().notRequired(),
+      redirectUrl: Yup.string()
+        .notRequired()
+        .matches(
+          /((https?):\/\/)?(www.)?[a-z0-9]+(\.[a-z]{2,}){1,3}(#?\/?[a-zA-Z0-9#]+)*\/?(\?[a-zA-Z0-9-_]+=[a-zA-Z0-9-%]+&?)?$/,
+          "Enter a valid redirect URL!"
+        ),
     }),
 
     validateOnMount: true,
@@ -77,16 +86,20 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
     let updateStatus;
     let id;
 
+    const { title, amount, description, redirectUrl } = formik.values;
+
     const payload: PaymentLinkPayload = {
-      title: formik.values.title,
-      amount: formik.values.amount,
-      description: formik.values.description,
-      redirect_url: formik.values.redirectUrl,
+      title,
+      amount: removeCommasFromValue(amount),
+      description,
       account_type: state.businessType,
     };
 
     if (state.selectedSubAccount) {
       payload["subaccount_id"] = state.selectedSubAccount;
+    }
+    if (redirectUrl) {
+      payload["redirect_url"] = `https://${redirectUrl}`
     }
     if (createLink) {
       updateStatus = false;
@@ -125,7 +138,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
 
   const fetchSubAccounts = async () => {
     const response = await getSubaccountHistory();
-    setState({ ...state, subAccounts: response.data.subaccounts });
+    setState({ ...state, subAccounts: response });
   };
 
   const buttonText = createLink ? "Create payment link" : "Update Payment Link";
@@ -143,7 +156,6 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
             id="paymentLinkName"
             type="text"
             htmlFor="paymentLinkName"
-            tooltip="Payment Link Allows you to create payment links for a customer, Transaction Charge is 4% per transaction"
             formik={formik}
             {...formik.getFieldProps("title")}
           />
@@ -166,15 +178,19 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
             {...formik.getFieldProps("description")}
           />
 
-          <FloatingLabelInput
-            label="Redirect URL"
-            id="redirectUrl"
-            type="text"
-            htmlFor="redirectUrl"
-            tooltip="Where to redirect your users after payment"
-            formik={formik}
-            {...formik.getFieldProps("redirectUrl")}
-          />
+          <div className="relative">
+            <FloatingLabelInput
+              label="Redirect URL (e.g yourbusiness.com)"
+              id="redirectUrl"
+              type="text"
+              htmlFor="redirectUrl"
+              tooltip="Where to redirect your users after payment"
+              formik={formik}
+              {...formik.getFieldProps("redirectUrl")}
+              hasLink
+            />
+            <span className="absolute text-sm top-5 left-3">https://</span>
+          </div>
 
           <select
             className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
@@ -182,7 +198,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
             name="businessType"
             value={state.businessType}
           >
-            <option value="Virtual account type">--Business type--</option>
+            <option value="">--Select business type--</option>
 
             <option value="main">Main</option>
             <option value="subaccount">Sub-account</option>
@@ -210,7 +226,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
               text={isLoading ? <Loader /> : buttonText}
               className="w-[400px]"
               ariaLabel="Create payment link"
-              disabled={!formik.isValid || isLoading}
+              disabled={!formik.isValid || isLoading || !state.businessType}
               primary
             />
           </div>

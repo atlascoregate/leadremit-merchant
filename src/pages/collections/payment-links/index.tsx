@@ -27,6 +27,7 @@ import "react-loading-skeleton/dist/skeleton.css";
 import Loader from "@/components/loader";
 import Icon from "@/components/icon";
 import WebPageTitle from "@/components/WebPageTitle";
+import { warning } from "framer-motion";
 
 interface paymentLinksProps {
   paymentLinks: any[];
@@ -68,16 +69,23 @@ const PaymentLinks = () => {
     try {
       const response = await getPaymentLinks(false);
       const { total_links, active_links, paused_links } = response;
-      setState({
-        ...state,
+
+      setState((prevState) => ({
+        ...prevState,
         paymentLinks: response.payment_links,
         totalLinks: total_links,
         activeLinks: active_links,
         pausedLinks: paused_links,
-        isInitialLoad: false,
+      }));
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      setState((prevState) => ({
+        ...prevState,
         isLoading: false,
-      });
-    } catch (error) {}
+        isInitialLoad: false,
+      }));
+    }
   };
 
   const handleDropdownToggle = (index: number | null, selectedItem: any) => {
@@ -90,7 +98,7 @@ const PaymentLinks = () => {
 
   const closeDropdown = () => {
     setState({
-    ...state,
+      ...state,
       dropdownIndex: null,
       showFilter: false,
     });
@@ -140,7 +148,7 @@ const PaymentLinks = () => {
             ))}
           </div>
 
-          <TableSkeleton noHeaders />
+          <TableSkeleton />
         </Fragment>
       ) : state.paymentLinks.length === 0 ? (
         <EmptyState
@@ -358,26 +366,21 @@ const PaymentLinks = () => {
           </Modal>
           <Modal isOpen={sharedState.showModal} onClose={closeDisableModal}>
             <div className="flex justify-center text-center">
-              <div className="flex flex-col">
-                <div className="flex justify-center">
-                  <IconWrapper
-                    src="/images/dashboard/collections/warning.svg"
-                    width={94}
-                    height={106}
-                    alt="Exclamation Icon"
-                  />
+              <div className="flex flex-col items-center">
+                <Icon name="warning" />
+
+                <div className="mt-3">
+                  <p className="text-3xl font-bold py-2">Head up!</p>
+                  <p className="">
+                    Are you sure you want to{" "}
+                    {sharedState?.selectedItem?.status === 1
+                      ? "disable"
+                      : "enable"}{" "}
+                    this payment link?
+                  </p>
                 </div>
 
-                <p className="text-3xl font-bold py-2">Head up!</p>
-                <p className="">
-                  Are you sure you want to{" "}
-                  {sharedState?.selectedItem?.status === 1
-                    ? "disable"
-                    : "enable"}{" "}
-                  this payment link?
-                </p>
-
-                <div className="flex justify-center items-center gap-3 mt-5">
+                <div className="flex justify-center items-center gap-3 mt-7">
                   <Button
                     text={state.isLoading ? <Loader /> : "Confirm"}
                     ariaLabel="Confirm button"

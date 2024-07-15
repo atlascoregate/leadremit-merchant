@@ -18,6 +18,14 @@ const SecurityTab = () => {
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
+  const passwordValidation = Yup.string()
+        .required("Password is required!")
+        .matches(/[!@#$%^&*(),.?":{}|<>]/, "Password must contain at least one symbol.")
+        .matches(/\d/, "Password must contain at least one number.")
+        .min(12, "Password must be at least 12 characters long")
+        .matches(/[a-z]/, "Password must contain at least one lowercase letter")
+        .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
+
   const formik = useFormik({
     initialValues: {
       email: "",
@@ -26,10 +34,13 @@ const SecurityTab = () => {
     },
     validationSchema: Yup.object().shape({
       email: Yup.string()
-        .email("Enter a valid email")
-        .required("Email address is required!"),
-      password: Yup.string().required("Password is required!"),
-      password_confirmation: Yup.string().required("Password confirmation is required!"),
+      .email("Enter a valid email")
+      .required("Email address is required!")
+      .matches(/\.com$/, 'Email must end with .com'),
+        password: passwordValidation,
+        password_confirmation: Yup.string()
+          .oneOf([Yup.ref('password')], 'Passwords must match')
+          .required('Confirm Password is required'),
     }),
     validateOnMount: true,
     onSubmit: async (values) => {
@@ -49,8 +60,8 @@ const SecurityTab = () => {
       notifySuccess(response.message);
       setIsLoading(false);
       closeModal()
-    } catch (error) {
-      notifyError((error as Error).message);
+    } catch (error: any) {
+      notifyError(error.message);
     } finally {
       setIsLoading(false);
     }
@@ -73,7 +84,7 @@ const SecurityTab = () => {
         </div>
       </Card>
       <Modal isOpen={isModalOpen} onClose={closeModal}>
-        <div className="p-6">
+        <div>
           <h6 className="font-bold text-2xl">Change Password</h6>
           <p className="mt-5 font-thin">Reduce your risk of exposure by changing your password.</p>
           <form onSubmit={formik.handleSubmit} className="my-auto mt-10">

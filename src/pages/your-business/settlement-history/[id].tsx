@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, Fragment } from "react";
+import React, { useEffect, Fragment, useState } from "react";
 import Layout from "@/components/layout";
 import Table from "@/components/table";
 import Image from "next/image";
@@ -8,27 +8,46 @@ import Button from "@/components/button";
 import Card from "@/components/Card";
 import { useRouter } from "next/router";
 import EmptyState from "@/components/EmptyState";
-import useSettlementHistory from "@/stores/useSettlementHistory";
 import useClickEvent from "@/stores/useClickEvent";
 import TableSkeleton from "@/components/TableSkeleton";
 import WebPageTitle from "@/components/WebPageTitle";
+import { getSettlementBreakdown } from "@/services/transaction";
+import { notifyError } from "@/util/utils";
 
 const SettlementBreakdown = () => {
   const router = useRouter();
 
-  const { id } = router.query;
+  const [state, setState] = useState({
+    isLoading: true,
+    settlementRefs: [],
+  });
 
-  const {
-    getSettlementBreakdown,
-    settlementRefs,
-    getSettlementBreakdownLoading,
-  } = useSettlementHistory();
+  const { id } = router.query;
 
   const { handleClick } = useClickEvent();
 
+  const fetchSettlementBreakdown = async (
+    id: string | string[] | undefined
+  ) => {
+    try {
+      const settlementRefs = await getSettlementBreakdown(id);
+      setState((prevState) => ({
+        ...prevState,
+        settlementRefs,
+      }));
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      setState((prevState) => ({
+        ...prevState,
+        isLoading: false,
+      }));
+    }
+  };
+
   useEffect(() => {
     if (id) {
-      getSettlementBreakdown(id);
+      fetchSettlementBreakdown(id);
     }
   }, [id]);
 
@@ -48,25 +67,26 @@ const SettlementBreakdown = () => {
   return (
     <Layout pageTitle="Settlement Breakdown" icon="history">
       <WebPageTitle title="Settlement Breakdown | Sarepay Merchant Portal" />
-      {getSettlementBreakdownLoading ? (
-        <TableSkeleton />
-      ) : settlementRefs?.length !== 0 ? (
+      <Image
+        src="/images/arrow-back.svg"
+        className="cursor-pointer pb-5"
+        width={36}
+        height={36}
+        onClick={() => router.back()}
+        alt="back icon"
+      />
+      {state.isLoading ? (
         <Fragment>
-          <Image
-            src="/images/arrow-back.svg"
-            className="cursor-pointer"
-            width={36}
-            height={36}
-            onClick={() => router.back()}
-            alt="back icon"
-          />
           <h2 className="text-xl pt-5 font-semibold">
             Manage Settlement Breakdown
           </h2>
           <p className="text-sm pt-3 pb-5">
             Manage settlement breakdown within your company
           </p>
-
+          <TableSkeleton />
+        </Fragment>
+      ) : state.settlementRefs?.length !== 0 ? (
+        <Fragment>
           <Card>
             <div className="flex justify-between pb-5">
               <div className="relative">
@@ -87,7 +107,7 @@ const SettlementBreakdown = () => {
                 />
               </div>
 
-              <div className="flex gap-3">
+              {/* <div className="flex gap-3">
                 <Button
                   ariaLabel="Filter button"
                   text="Filter"
@@ -100,10 +120,10 @@ const SettlementBreakdown = () => {
                   className="!w-24 !h-10"
                   plain
                 />
-              </div>
+              </div> */}
             </div>
             <Table columns={columns} className="mt-7">
-              {settlementRefs?.map((item: any, index: number) => (
+              {state.settlementRefs?.map((item: any, index: number) => (
                 <tr
                   key={index}
                   className="border-b last:border-none border-grey-200"
