@@ -5,17 +5,9 @@ import "react-loading-skeleton/dist/skeleton.css";
 
 const TableSkeleton: React.FC<{
   singleButton?: boolean;
-  noHeaders?: boolean;
-}> = ({ singleButton, noHeaders }) => {
+}> = ({ singleButton }) => {
   return (
     <Fragment>
-      {!noHeaders && (
-        <Fragment>
-          <Skeleton width={100} className="h-2.5" />
-          <Skeleton className="mb-5 mt-5 h-2.5" width={300} />
-        </Fragment>
-      )}
-
       <Card>
         <div className="flex justify-between pb-5">
           <div>

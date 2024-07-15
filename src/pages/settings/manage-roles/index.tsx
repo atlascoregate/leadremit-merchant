@@ -36,11 +36,14 @@ const ManageRoles = () => {
   const fetchRoles = async () => {
     try {
       const roles = await getRoles();
-      setState({ ...state, roles, isLoading: false });
+      setState({ ...state, roles });
     } catch (error: any) {
       notifyError(error.message);
     } finally {
-      setState({ ...state, isLoading: false });
+      setState((prevState) => ({
+        ...prevState,
+        isLoading: false,
+      }));
     }
   };
 
@@ -136,7 +139,7 @@ const ManageRoles = () => {
                   >
                     <Link
                       href={`/settings/manage-roles/${item.id}`}
-                      className="underline-animation border-black"
+                      className="underline-animation text-primary"
                     >
                       {" "}
                       View permissions

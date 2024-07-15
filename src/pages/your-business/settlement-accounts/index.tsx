@@ -112,17 +112,14 @@ const SettlementAccounts = () => {
     <Layout pageTitle="Settlement Accounts" icon="settlement-accounts">
       <WebPageTitle title="Settlement Accounts | Sarepay Merchant Portal" />
       <div className="">
+        <h2 className="text-xl font-semibold">Manage Settlements Account</h2>
+        <p className="text-sm pt-3 pb-5">
+          Manage settlement accounts within your company{" "}
+        </p>
         {state.isLoading && !state.isChangeStatusModalOpen ? (
           <TableSkeleton singleButton />
         ) : state.accounts.length !== 0 ? (
           <Fragment>
-            <h2 className="text-xl font-semibold">
-              Manage Settlements Account
-            </h2>
-            <p className="text-sm pt-3 pb-5">
-              Manage settlement accounts within your company{" "}
-            </p>
-
             <Card>
               <div className="flex justify-between pb-5">
                 <div className="relative">

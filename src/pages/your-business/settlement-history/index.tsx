@@ -7,24 +7,67 @@ import Card from "@/components/Card";
 import Dropdown from "@/components/Dropdown";
 import Filter from "@/components/Filter";
 import EmptyState from "@/components/EmptyState";
-import useSettlementHistory from "@/stores/useSettlementHistory";
 import TableSkeleton from "@/components/TableSkeleton";
 import useClickEvent from "@/stores/useClickEvent";
 import { useRouter } from "next/router";
 import WebPageTitle from "@/components/WebPageTitle";
+import useFilter from "@/stores/useFilter";
+import { getSettlementHistory } from "@/services/transaction";
+import { notifyError } from "@/util/utils";
+
+interface StateProps {
+  isLoading: boolean;
+  settlements: any[];
+}
 
 const SettlementHistory = () => {
-  const { getSettlementHistoryLoading, getSettlementHistory, settlements } =
-    useSettlementHistory();
+  const {
+    filterSettlementsHistory,
+    showFilter,
+    toggleFilter,
+    getSettlementsHistoryLoading,
+    handleLoaderVisibility,
+  } = useFilter();
+
   const { handleClick } = useClickEvent();
   const router = useRouter();
 
-  const [showFilter, setShowFilter] = useState(false);
+  const [state, setState] = useState<StateProps>({
+    isLoading: true,
+    settlements: [],
+  });
+
+  const fetchSettlementHistory = async () => {
+    try {
+      const settlements = await getSettlementHistory();
+
+      setState((prevState: any) => ({
+        ...prevState,
+        settlements,
+        isLoading: false,
+      }));
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      setState((prevState) => ({
+        ...prevState,
+        isLoading: false,
+      }));
+    }
+  };
+
+  const fetchFilteredSettlements = async () => {
+    const { settlements } = await filterSettlementsHistory();
+    setState((prevState) => ({
+      ...prevState,
+      settlements,
+      isLoading: false,
+    }));
+    handleLoaderVisibility(false);
+  };
 
   useEffect(() => {
-    console.log(settlements);
-
-    getSettlementHistory();
+    fetchSettlementHistory();
   }, []);
 
   const columns = [
@@ -41,14 +84,14 @@ const SettlementHistory = () => {
     <Layout pageTitle="Settlement History" icon="history">
       <WebPageTitle title="Settlement History | Sarepay Merchant Portal" />
       <div className="">
-        {getSettlementHistoryLoading ? (
+        <h2 className="text-xl font-semibold">Manage Settlement History</h2>
+        <p className="text-sm pt-3 pb-5">
+          Manage settlement history within your company{" "}
+        </p>
+        {state.isLoading || getSettlementsHistoryLoading ? (
           <TableSkeleton />
-        ) : settlements?.length !== 0 && settlements != undefined ? (
+        ) : state.settlements?.length !== 0 ? (
           <Fragment>
-            <h2 className="text-xl font-semibold">Manage Settlement History</h2>
-            <p className="text-sm pt-3 pb-5">
-              Manage settlement history within your company{" "}
-            </p>
             <Card>
               <div className="flex justify-between pb-5">
                 <div className="relative">
@@ -73,7 +116,7 @@ const SettlementHistory = () => {
                   <Button
                     ariaLabel="Filter button"
                     text="Filter"
-                    onClick={() => setShowFilter(!showFilter)}
+                    onClick={() => toggleFilter()}
                     className="!w-24 !h-10"
                     plain
                   />
@@ -86,17 +129,17 @@ const SettlementHistory = () => {
                 </div>
               </div>
 
-              {/* <div className="flex justify-end">
+              <div className="flex justify-end">
                 <Dropdown onOpen={showFilter} onClose={toggleFilter}>
                   <Filter
                     filterCallback={fetchFilteredSettlements}
-                    resetCallback={getSettlementHistory}
+                    resetCallback={fetchSettlementHistory}
                   />
                 </Dropdown>
-              </div> */}
+              </div>
 
               <Table columns={columns} className="mt-7">
-                {settlements?.map((item: any, index: number) => (
+                {state.settlements?.map((item: any, index: number) => (
                   <tr
                     key={item.id}
                     className="border-b last:border-none border-grey-200"
