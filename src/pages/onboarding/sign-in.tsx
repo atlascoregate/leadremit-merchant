@@ -12,6 +12,8 @@ import FloatingLabelInput from "@/components/floating-input";
 import NoSSR from "@/components/noSSR";
 import Loader from "@/components/loader";
 import WebPageTitle from "@/components/WebPageTitle";
+import { MultiStepAnimation } from "@/animations";
+import { motion } from "framer-motion";
 
 const SignInPage: React.FC = () => {
   const router = useRouter();
@@ -71,52 +73,59 @@ const SignInPage: React.FC = () => {
               </Link>
             </h6>
           </div>
-          <div className="mt-48">
-            <h1 className="font-semibold text-2xl">Sign In</h1>
-            <p className="font-light text-sm mt-2 mb-2">Kindly provide your login details</p>
-            <form onSubmit={formik.handleSubmit} className="mt-10">
-              <FloatingLabelInput
-                label="Email Address"
-                id="email"
-                type="text"
-                htmlFor="email"
-                formik={formik}
-                {...formik.getFieldProps("email")}
-              />
-              <FloatingLabelInput
-                label="Password"
-                id="password"
-                type="password"
-                htmlFor="password"
-                formik={formik}
-                {...formik.getFieldProps("password")}
-              />
-              <Link href="/onboarding/forgot-password" className="sarepayPrimary text-sm font-medium  flex justify-end">
-                <span className="underline-animation">Forgot Password</span>
-              </Link>
-
-              <div className="flex justify-center mt-12">
-                <Button
-                  text={isLoading ? <Loader /> : "Sign In"}
-                  ariaLabel="Sign In Button"
-                  disabled={isLoading}
-                  primary
+          <motion.div
+            className="mt-52"
+            variants={MultiStepAnimation}
+            initial="hidden"
+            animate="visible"
+          >
+            <div>
+              <h1 className="font-semibold text-2xl">Sign In</h1>
+              <p className="font-light text-sm mt-2 mb-2">Kindly provide your login details</p>
+              <form onSubmit={formik.handleSubmit} className="mt-10">
+                <FloatingLabelInput
+                  label="Email Address"
+                  id="email"
+                  type="text"
+                  htmlFor="email"
+                  formik={formik}
+                  {...formik.getFieldProps("email")}
                 />
+                <FloatingLabelInput
+                  label="Password"
+                  id="password"
+                  type="password"
+                  htmlFor="password"
+                  formik={formik}
+                  {...formik.getFieldProps("password")}
+                />
+                <Link href="/onboarding/forgot-password" className="sarepayPrimary text-sm font-medium  flex justify-end">
+                  <span className="underline-animation">Forgot Password</span>
+                </Link>
+
+                <div className="flex justify-center mt-12">
+                  <Button
+                    text={isLoading ? <Loader /> : "Sign In"}
+                    ariaLabel="Sign In Button"
+                    disabled={isLoading}
+                    primary
+                  />
+                </div>
+              </form>
+              <div className="flex justify-center gap-1 mt-5">
+                <Image
+                  src={"/images/lock.svg"}
+                  alt={"locked"}
+                  width={14}
+                  height={14}
+                  priority
+                />
+                <span className="infoGrey text-xs">
+                  Your Info is safely secured
+                </span>
               </div>
-            </form>
-            <div className="flex justify-center gap-1 mt-5">
-              <Image
-                src={"/images/lock.svg"}
-                alt={"locked"}
-                width={14}
-                height={14}
-                priority
-              />
-              <span className="infoGrey text-xs">
-                Your Info is safely secured
-              </span>
             </div>
-          </div>
+          </motion.div>
         </div>
       </NoSSR>
     </div>
