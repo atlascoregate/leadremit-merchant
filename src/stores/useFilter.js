@@ -51,7 +51,7 @@ const useFilter = create(
             }));
             try {
                 const { selectionRange } = get();
-                const params = `start_date=${formatDate(selectionRange.startDate)}&end_date=${formatDate(selectionRange.endDate)}`
+                const params = {start_date:formatDate(selectionRange.startDate),end_date:formatDate(selectionRange.endDate)}
                 const collections = await getCollectionHistory(params);
                 set((state) => ({
                     ...state,
@@ -73,7 +73,7 @@ const useFilter = create(
             }));
             try {
                 const { selectionRange } = get();
-                const params = `start_date=${formatDate(selectionRange.startDate)}&end_date=${formatDate(selectionRange.endDate)}`
+                const params = {start_date:formatDate(selectionRange.startDate),end_date:formatDate(selectionRange.endDate)}
                 const disbursements = await getDisbursementHistory(params);
                 set((state) => ({
                     ...state,
@@ -95,7 +95,7 @@ const useFilter = create(
             }));
             try {
                 const { selectionRange } = get();
-                const params = `start_date=${formatDate(selectionRange.startDate)}&end_date=${formatDate(selectionRange.endDate)}`
+                const params = {start_date:formatDate(selectionRange.startDate),end_date:formatDate(selectionRange.endDate)}
                 const subaccounts = await getSubaccountHistory(params);
                 set((state) => ({
                     ...state,

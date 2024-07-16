@@ -5,9 +5,8 @@ import { apiEndpoints } from "@/util/endpoints";
 export async function getSubaccountHistory(params?: string) {
   try {
     const response = await api.get(
-      `${apiEndpoints.subaccount.GET_SUBACCOUNT_HISTORY}${
-        params ? `?${params}` : ""
-      }`
+      `${apiEndpoints.subaccount.GET_SUBACCOUNT_HISTORY}`,
+      {params}
     );
     return response.data.subaccounts;
   } catch (error) {

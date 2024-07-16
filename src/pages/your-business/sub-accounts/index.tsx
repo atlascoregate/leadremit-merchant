@@ -271,6 +271,16 @@ const SubaccountHistory = () => {
     setState({ ...state, subaccountsHistory: subaccounts, isLoading: false });
   };
 
+  const fetchExportSubaccounts = async () => {
+    try {
+      setState({ ...state, isLoading: true });
+      const { subaccounts } = await searchSubaccountHistory({ export: true });
+      setState({ ...state, subaccountsHistory: subaccounts, isLoading: false });
+    } catch (error) {
+      setState({ ...state, isLoading: false });
+    }
+  };
+
   useEffect(() => {
     if (searchInput) {
       fetchSearchedSubaccounts();
@@ -317,6 +327,7 @@ const SubaccountHistory = () => {
                       ariaLabel="Export button"
                       text="Export"
                       className="!w-24 !h-10"
+                      onClick={fetchExportSubaccounts}
                       plain
                     />
                   </div>

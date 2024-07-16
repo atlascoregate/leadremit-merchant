@@ -117,6 +117,16 @@ const DisbursementHistory = () => {
     setState({ ...state, disbursementsHistory: disbursements, isLoading: false });
   };
 
+  const fetchExportDisbursements = async () => {
+    try {
+      setState({ ...state, isLoading: true });
+      const { disbursements } = await searchDisbursementHistory({ export: true });
+      setState({ ...state, disbursementsHistory: disbursements, isLoading: false });
+    } catch (error) {
+      setState({ ...state, isLoading: false });
+    }
+  };
+
   useEffect(() => {
     if (searchInput) {
       fetchSearchedDisbursements();
@@ -174,6 +184,7 @@ const DisbursementHistory = () => {
                     ariaLabel="Export button"
                     text="Export"
                     className="!w-24 !h-10"
+                    onClick={fetchExportDisbursements}
                     plain
                   />
                 </div>
@@ -211,8 +222,8 @@ const DisbursementHistory = () => {
                     <td className="text-sm px-5 py-6">{item.created_at}</td>
                     <td className="text-sm px-5 py-6">
                       <div className={`text-center rounded-lg py-3 px-3 ${item.status === "Successful"
-                          ? "text-[green] bg-[#E9F7EF]"
-                          : "text-danger bg-[#e0440326]"
+                        ? "text-[green] bg-[#E9F7EF]"
+                        : "text-danger bg-[#e0440326]"
                         }`}>
                         {item.status}
                       </div>
