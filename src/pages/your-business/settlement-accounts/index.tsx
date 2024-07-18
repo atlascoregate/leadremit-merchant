@@ -165,7 +165,6 @@ const SettlementAccounts = () => {
                       <td className="text-xs px-5 py-6">
                         <div
                           className={`text-center rounded-lg py-1 px-3 ${
-                            item.status === "Successful" ||
                             item.status === "Active"
                               ? "text-success bg-[#E9F7EF]"
                               : "text-danger bg-[#e0440326]"
@@ -222,7 +221,7 @@ const SettlementAccounts = () => {
               <Icon name="warning" />
 
               <div className="mt-3">
-                <p className="text-3xl font-bold py-2">Head up!</p>
+                <p className="text-3xl font-semibold py-2">Head up!</p>
                 <p className="">
                   Are you sure you want to{" "}
                   {selectedItem?.status === "Active" ? "disable" : "enable"}{" "}
