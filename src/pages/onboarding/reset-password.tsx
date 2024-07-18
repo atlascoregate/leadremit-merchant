@@ -12,6 +12,8 @@ import FloatingLabelInput from "@/components/floating-input";
 import NoSSR from "@/components/noSSR";
 import Loader from "@/components/loader";
 import WebPageTitle from "@/components/WebPageTitle";
+import { motion } from "framer-motion";
+import { MultiStepAnimation } from "@/animations";
 
 const ResetPasswordPage: React.FC = () => {
   const router = useRouter();
@@ -80,7 +82,13 @@ const ResetPasswordPage: React.FC = () => {
               Already have an account? <Link href="/onboarding/sign-in" className="font-bold sarepayPrimary underline-animation">Sign In</Link>
             </h6>
           </div>
-          <div className="mt-48">
+          <motion.div
+            className="mt-48"
+            variants={MultiStepAnimation}
+            initial="hidden"
+            animate="visible"
+          >
+          <div>
             <h1 className="font-bold text-2xl">Reset Password</h1>
             <p className="font-light text-sm mt-2 mb-2">Kindly provide your new password</p>
             <form onSubmit={formik.handleSubmit} className="mt-10">
@@ -131,6 +139,7 @@ const ResetPasswordPage: React.FC = () => {
               </span>
             </div>
           </div>
+          </motion.div>
         </div>
       </NoSSR>
     </div>

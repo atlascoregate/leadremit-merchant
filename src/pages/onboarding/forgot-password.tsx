@@ -10,6 +10,8 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import Loader from "@/components/loader";
 import WebPageTitle from "@/components/WebPageTitle";
+import { motion } from "framer-motion";
+import { MultiStepAnimation } from "@/animations";
 
 const ForgotPassword: React.FC = () => {
   const router = useRouter();
@@ -70,42 +72,49 @@ const ForgotPassword: React.FC = () => {
             </Link>
           </h6>
         </div>
-        <div className="mt-52">
-          <h1 className="font-semibold text-2xl">
-            Relax, we have you covered.
-          </h1>
-          <p className="font-light mt-1 mb-5 text-sm">
-            Provide your email address to reset your password.
-          </p>
-          <form onSubmit={formik.handleSubmit} className="mt-10">
-            <FloatingLabelInput
-              label="Email"
-              id="email"
-              type="text"
-              htmlFor="email"
-              formik={formik}
-              {...formik.getFieldProps("email")}
-            />
-            <div className="flex justify-center">
-              <Button
-                text={isLoading ? <Loader /> : "Send Password Reset Email"}
-                ariaLabel="Reset Password Button"
-                disabled={isLoading}
-                primary
+        <motion.div
+          className="mt-52"
+          variants={MultiStepAnimation}
+          initial="hidden"
+          animate="visible"
+        >
+          <div>
+            <h1 className="font-semibold text-2xl">
+              Relax, we have you covered.
+            </h1>
+            <p className="font-light mt-1 mb-5 text-sm">
+              Provide your email address to reset your password.
+            </p>
+            <form onSubmit={formik.handleSubmit} className="mt-10">
+              <FloatingLabelInput
+                label="Email"
+                id="email"
+                type="text"
+                htmlFor="email"
+                formik={formik}
+                {...formik.getFieldProps("email")}
               />
-            </div>
-            <div className="mt-10">
-              <p className="text-center text-sm">
-                Remember account password?&nbsp;
-                <Link href="/onboarding/sign-in">
-                  <span className="sarepayPrimary text-sm font-medium underline-animation">
-                    Sign In
-                  </span>
-                </Link>
-              </p>
-            </div>
-          </form>
-        </div>
+              <div className="flex justify-center">
+                <Button
+                  text={isLoading ? <Loader /> : "Send Password Reset Email"}
+                  ariaLabel="Reset Password Button"
+                  disabled={isLoading}
+                  primary
+                />
+              </div>
+              <div className="mt-10">
+                <p className="text-center text-sm">
+                  Remember account password?&nbsp;
+                  <Link href="/onboarding/sign-in">
+                    <span className="sarepayPrimary text-sm font-medium underline-animation">
+                      Sign In
+                    </span>
+                  </Link>
+                </p>
+              </div>
+            </form>
+          </div>
+        </motion.div>
       </div>
     </div>
   );
