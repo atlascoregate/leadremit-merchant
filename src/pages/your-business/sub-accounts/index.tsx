@@ -162,8 +162,6 @@ const SubaccountHistory = () => {
     }
   };
 
-
-
   const updateSubaccount = async (resetForm: () => void) => {
     setIsLoading(true);
     const payload = {
@@ -202,15 +200,10 @@ const SubaccountHistory = () => {
     setIsUpdateOpen(true);
   };
 
-
-
   useEffect(() => {
     fetchBankDetails();
   }, []);
 
-  useEffect(() => {
-    fetchSubaccountHistory();
-  }, []);
 
   const fetchSubaccountHistory = async () => {
     handleLoaderVisibility(true);

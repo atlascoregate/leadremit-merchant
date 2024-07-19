@@ -41,14 +41,13 @@ const ProfileTab = () => {
           <Image
             src={avatar ? avatar : "/images/dashboard/avatar.avif"}
             alt="Profile Picture"
-            width={100}
-            height={100}
-            className="rounded-full"
+            width={90}
+            height={90}
             priority
           />
           <p
             onClick={handleFileInputClick}
-            className={`absolute top-0 right-0 mt-1 mr-1 text-black font-bold text-xs px-2 py-1 cursor-pointer rounded ${updatingImage ? 'opacity-50 pointer-events-none' : ''}`}
+            className={`absolute bottom-0 right-0 mt-1 mr-1 text-black font-bold text-xs px-2 py-1 cursor-pointer rounded ${updatingImage ? 'opacity-50 pointer-events-none' : ''}`}
           >
             {updatingImage ? 'Updating...' : <Image
               src={"/images/dashboard/update-icon.svg"}

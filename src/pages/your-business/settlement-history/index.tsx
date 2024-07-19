@@ -28,6 +28,7 @@ const SettlementHistory = () => {
     getSettlementsHistoryLoading,
     handleLoaderVisibility,
   } = useFilter();
+  const [searchInput, setSearchInput] = useState('');
 
   const { handleClick } = useClickEvent();
   const router = useRouter();
@@ -40,7 +41,6 @@ const SettlementHistory = () => {
   const fetchSettlementHistory = async () => {
     try {
       const settlements = await getSettlementHistory();
-
       setState((prevState: any) => ({
         ...prevState,
         settlements,
@@ -66,10 +66,6 @@ const SettlementHistory = () => {
     handleLoaderVisibility(false);
   };
 
-  useEffect(() => {
-    fetchSettlementHistory();
-  }, []);
-
   const columns = [
     "s/n",
     "amount",
@@ -79,6 +75,26 @@ const SettlementHistory = () => {
     "approval status",
     "action",
   ];
+
+  const handleParamsChange = (event: any) => {
+    setSearchInput(event.target.value);
+  };
+
+  const fetchSearchedSettlementHistory = async () => {
+    const settlements = await getSettlementHistory({ search: searchInput });
+    setState((prevState: any) => ({
+      ...prevState,
+      settlements,
+      isLoading: false,
+    }));  };
+
+    useEffect(() => {
+      if (searchInput) {
+        fetchSearchedSettlementHistory();
+      } else {
+        fetchSettlementHistory();
+      }
+    }, [searchInput]);
 
   return (
     <Layout pageTitle="Settlement History" icon="history">
@@ -101,6 +117,7 @@ const SettlementHistory = () => {
                     name="searchInput"
                     placeholder="Search by status"
                     className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
+                    onChange={handleParamsChange}
                   />
 
                   <Image
