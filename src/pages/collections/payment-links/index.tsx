@@ -370,7 +370,7 @@ const PaymentLinks = () => {
                 <Icon name="warning" />
 
                 <div className="mt-3">
-                  <p className="text-3xl font-bold py-2">Head up!</p>
+                  <p className="text-3xl font-semibold py-2">Head up!</p>
                   <p className="">
                     Are you sure you want to{" "}
                     {sharedState?.selectedItem?.status === 1

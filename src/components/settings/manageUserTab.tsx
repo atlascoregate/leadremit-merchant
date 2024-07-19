@@ -4,20 +4,6 @@ import Link from "next/link";
 const ManageUserTab = () => {
   return (
     <div className="flex items-center gap-5">
-      <Link href="/settings/manage-users">
-        <Card className="cursor-pointer">
-          <div className="flex items-center gap-5">
-            <Icon name="user" size="32" />
-            <div>
-              <p className="text-primary font-semibold">Manage Users </p>
-              <p className="w-48 text-[#8C8C8C] pt-2 text-sm">
-                Manage users within your company{" "}
-              </p>
-            </div>
-          </div>
-        </Card>
-      </Link>
-
       <Link href="/settings/manage-roles">
         <Card className="cursor-pointer">
           <div className="flex items-center gap-5">
@@ -26,6 +12,20 @@ const ManageUserTab = () => {
               <p className="text-primary !font-bold">Manage Roles </p>
               <p className="w-48 text-[#8C8C8C] pt-2 text-sm">
                 Manage user roles within your company{" "}
+              </p>
+            </div>
+          </div>
+        </Card>
+      </Link>
+
+      <Link href="/settings/manage-users">
+        <Card className="cursor-pointer">
+          <div className="flex items-center gap-5">
+            <Icon name="user" size="32" />
+            <div>
+              <p className="text-primary font-semibold">Manage Users </p>
+              <p className="w-48 text-[#8C8C8C] pt-2 text-sm">
+                Manage users within your company{" "}
               </p>
             </div>
           </div>

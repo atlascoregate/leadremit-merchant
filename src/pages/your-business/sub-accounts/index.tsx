@@ -468,7 +468,7 @@ const SubaccountHistory = () => {
               />
             </div>
 
-            <p className="text-3xl font-bold py-2">Head up!</p>
+            <p className="text-3xl font-semibold py-2">Head up!</p>
             <p className="">
               Are you sure you want to continue?
             </p>

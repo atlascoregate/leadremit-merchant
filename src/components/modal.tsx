@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 
 type ModalProps = {
   isOpen: boolean;
@@ -14,7 +15,15 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, width }) => {
     <Fragment>
       <div className="overlay fixed top-0 left-0 z-10 w-full h-full"></div>
       <div className="fixed inset-0 z-50 overflow-auto flex">
-        <div className={`relative p-8 bg-white w-[549px] m-auto flex-col flex rounded-xl ${width ? 'modal-special-class' : ''}`}>
+        <motion.div
+          initial={{ scale: 0.6 }}
+          animate={{ scale: 1 }}
+          exit={{ scale: 0 }}
+          transition={{ duration: 0.3 }}
+          className={`relative p-8 bg-white w-[549px] m-auto flex-col flex rounded-xl ${
+            width ? "modal-special-class" : ""
+          }`}
+        >
           {onClose ? (
             <button
               className="absolute top-0 right-0 m-4 text-gray-600 hover:text-gray-800"
@@ -30,7 +39,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, width }) => {
             </button>
           ) : null}
           <div className="p-4">{children}</div>
-        </div>
+        </motion.div>
       </div>
     </Fragment>
   );

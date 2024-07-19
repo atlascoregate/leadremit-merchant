@@ -280,7 +280,17 @@ const CollectionHistory = () => {
                         {item.current_balance}
                       </td>
                       <td className="text-sm px-5 py-6">{item.created_at}</td>
-                      <td className="text-sm px-5 py-6">{item.status}</td>
+                      <td className="text-xs px-5 py-6">
+                        <div
+                          className={`text-center rounded-lg py-1 px-3 ${
+                            item.status === "Successful"
+                              ? "text-success bg-[#E9F7EF]"
+                              : "text-danger bg-[#e0440326]"
+                          }`}
+                        >
+                          {item.status}
+                        </div>
+                      </td>
 
                       <td
                         className="text-sm px-5 py-6"

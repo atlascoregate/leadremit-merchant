@@ -51,11 +51,18 @@ const ManageUsers = () => {
   const fetchUsers = async () => {
     try {
       const users = await getUsers();
-      setState({ ...state, users, isLoading: false, isInitialLoad: false });
+      setState((prevState) => ({
+        ...prevState,
+        users,
+      }));
     } catch (error: any) {
       notifyError(error.message);
     } finally {
-      setState({ ...state, isLoading: false, isInitialLoad: false });
+      setState((prevState) => ({
+        ...prevState,
+        isLoading: false,
+        isInitialLoad: false,
+      }));
     }
   };
 
@@ -64,14 +71,18 @@ const ManageUsers = () => {
       ...state,
       dropdownIndex: null,
     });
+    setState((prevState) => ({
+      ...prevState,
+      dropdownIndex: null,
+    }));
     setIsUpdateUser(false);
   };
 
   const handleDropdownToggle = (index: number | null, selectedItem: any) => {
-    setState({
-      ...state,
+    setState((prevState) => ({
+      ...prevState,
       dropdownIndex: state.dropdownIndex === index ? null : index,
-    });
+    }));
     handleClick(selectedItem, true);
     setIsUpdateUser(true);
   };
@@ -128,21 +139,20 @@ const ManageUsers = () => {
   return (
     <Layout pageTitle="Manage Users" icon="user">
       <WebPageTitle title="Manage Users | Sarepay Merchant Portal" />
+      <Image
+        src="/images/arrow-back.svg"
+        className="cursor-pointer pb-5"
+        width={36}
+        height={36}
+        onClick={() => router.back()}
+        alt="back icon"
+      />
+      <h2 className="text-xl font-semibold">Manage users</h2>
+      <p className="text-sm pt-3 pb-5">Manage users within your company</p>
       {state.isLoading && state.isInitialLoad ? (
         <TableSkeleton singleButton />
       ) : state.users?.length !== 0 ? (
         <Fragment>
-          <Image
-            src="/images/arrow-back.svg"
-            className="cursor-pointer pb-5"
-            width={36}
-            height={36}
-            onClick={() => router.back()}
-            alt="back icon"
-          />
-          <h2 className="text-xl pt-5 font-semibold">Manage users</h2>
-          <p className="text-sm pt-3 pb-5">Manage users within your company</p>
-
           <Card>
             <div className="pb-5">
               <Button
@@ -245,7 +255,7 @@ const ManageUsers = () => {
                 <Icon name="warning" />
 
                 <div className="mt-3">
-                  <p className="text-3xl font-bold py-2">Head up!</p>
+                  <p className="text-3xl font-semibold py-2">Head up!</p>
                   <p className="">
                     Are you sure you want to{" "}
                     {sharedState?.selectedItem?.status === "Active"
@@ -278,14 +288,6 @@ const ManageUsers = () => {
         </Fragment>
       ) : (
         <Fragment>
-          <Image
-            src="/images/arrow-back.svg"
-            className="cursor-pointer pb-5"
-            width={36}
-            height={36}
-            onClick={() => router.back()}
-            alt="back icon"
-          />
           <EmptyState
             title="No Users Found"
             subTitle="We couldn't find any users created for this account"
