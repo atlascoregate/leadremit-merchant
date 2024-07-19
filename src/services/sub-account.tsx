@@ -2,7 +2,7 @@ import api from "@/util/api";
 import env from "@/config/env";
 import { apiEndpoints } from "@/util/endpoints";
 
-export async function getSubaccountHistory(params?: string) {
+export async function getSubaccountHistory(params?: object) {
   try {
     const response = await api.get(
       `${apiEndpoints.subaccount.GET_SUBACCOUNT_HISTORY}`,

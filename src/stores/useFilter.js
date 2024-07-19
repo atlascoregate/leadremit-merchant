@@ -117,7 +117,7 @@ const useFilter = create(
             }));
             try {
                 const { selectionRange } = get();
-                const params = `start_date=${formatDate(selectionRange.startDate)}&end_date=${formatDate(selectionRange.endDate)}`
+                const params = {start_date:formatDate(selectionRange.startDate),end_date:formatDate(selectionRange.endDate)}
                 const settlements = await getSettlementHistory(params);
                 set((state) => ({
                     ...state,

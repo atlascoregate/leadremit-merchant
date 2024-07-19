@@ -63,7 +63,7 @@ const ForgotPassword: React.FC = () => {
       <div className="w-full lg:w-1/2 md:w-1/2 p-4 lg:p-32 lg:py-10">
         <div className="flex w-full justify-end">
           <h6 className="text-sm">
-            Already have an account?{" "}
+            Already have an account?
             <Link
               href="/onboarding/sign-in"
               className="font-medium sarepayPrimary underline-animation"
