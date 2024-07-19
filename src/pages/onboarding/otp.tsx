@@ -169,7 +169,7 @@ const OtpPage = () => {
                       )}
                     </span>
                   </p>
-                )}{" "}
+                )}
               </div>
             </motion.div>
           </div>

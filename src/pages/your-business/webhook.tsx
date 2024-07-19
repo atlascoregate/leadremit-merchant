@@ -43,7 +43,7 @@ const Webhook = () => {
           enable_webhook: response.data.enable_webhook 
         });
       } catch (error: any) {
-        notifyError(error.message);
+        // notifyError(error.message);
       }
     };
     fetchWebhook();

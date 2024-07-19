@@ -35,6 +35,7 @@ interface CollectionsProps {
 
 const CollectionHistory = () => {
   const { selectedItem, handleClick } = useClickEvent();
+  const [searchInput, setSearchInput] = useState('');
 
   const {
     filterCollectionHistory,
@@ -81,10 +82,6 @@ const CollectionHistory = () => {
     }
   }, [handleLoaderVisibility]);
 
-  useEffect(() => {
-    fetchCollectionHistory();
-  }, [fetchCollectionHistory]);
-
   const fetchFilteredCollections = async () => {
     const { collections } = await filterCollectionHistory();
     setState((prevState) => ({
@@ -109,6 +106,27 @@ const CollectionHistory = () => {
     handleClick(item);
     setState({ ...state, showCollections: true });
   };
+
+  const handleParamsChange = (event: any) => {
+    setSearchInput(event.target.value);
+  };
+
+  const fetchSearchedCollections = async () => {
+    const { collections } = await getCollectionHistory({ search: searchInput });
+    setState((prevState) => ({
+      ...prevState,
+      collectionHistory: collections,
+      isLoading: false,
+    }));
+  };
+
+  useEffect(() => {
+    if (searchInput) {
+      fetchSearchedCollections();
+    } else {
+      fetchCollectionHistory();
+    }
+  }, [searchInput]);
 
   const columns = [
     "s/n",
@@ -157,7 +175,7 @@ const CollectionHistory = () => {
 
               <TableSkeleton />
             </Fragment>
-          ) : state.collectionHistory.length !== 0 ? (
+          ) : state?.collectionHistory?.length !== 0 ? (
             <Fragment>
               <Card className="w-[477px] !rounded-xl">
                 <span className="font-semibold text-sm uppercase">Bank:</span>
@@ -202,6 +220,7 @@ const CollectionHistory = () => {
                       id="searchInput"
                       name="searchInput"
                       placeholder="Search by status"
+                      onChange={handleParamsChange}
                       className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                     />
 
@@ -240,7 +259,7 @@ const CollectionHistory = () => {
                 </div>
 
                 <Table columns={columns} className="mt-7">
-                  {state.collectionHistory.map((item: any, index: number) => (
+                  {state?.collectionHistory?.map((item: any, index: number) => (
                     <tr
                       key={index}
                       className="border-b last:border-none border-grey-200"
