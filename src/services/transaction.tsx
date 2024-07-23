@@ -84,7 +84,7 @@ export async function getSettlementHistory(params?: object) {
       `${apiEndpoints.transaction.GET_SETTLEMENT_HISTORY}`,
       {params}
     );
-    return response.data.settlements;
+    return response.data;
   } catch (error) {
     throw error;
   }

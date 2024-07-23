@@ -8,7 +8,7 @@ export async function getSubaccountHistory(params?: object) {
       `${apiEndpoints.subaccount.GET_SUBACCOUNT_HISTORY}`,
       {params}
     );
-    return response.data.subaccounts;
+    return response.data;
   } catch (error) {
     throw error;
   }

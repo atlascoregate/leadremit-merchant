@@ -16,7 +16,7 @@ export async function getCollectionHistory(params?: object) {
       `${apiEndpoints.collections.GET_COLLECTION_HISTORY}`,
       {params}
     );
-    return response.data.collections;
+    return response.data;
   } catch (error) {
     throw error;
   }

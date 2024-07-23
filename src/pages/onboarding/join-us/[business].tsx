@@ -148,6 +148,12 @@ const RegisterPage: React.FC = () => {
     }
   };
 
+  const handleClick = (e: any) => {
+    e.preventDefault();
+    window.open('/privacy-policy', '_blank');
+  };
+
+
   return (
     <>
       <div className="flex w-full">
@@ -277,8 +283,10 @@ const RegisterPage: React.FC = () => {
                 >
                   I consent to the collection and processing of my personal data
                   in line with data regulations as described in the
-                  <Link href="#" className="ml-1 font-medium text-primary">
-                    Sarepay Privacy Policy
+                  <Link href="/privacy-policy" passHref>
+                    <span onClick={handleClick} className="ml-1 font-medium text-primary cursor-pointer">
+                      Sarepay Privacy Policy
+                    </span>
                   </Link>
                 </label>
               </div>
