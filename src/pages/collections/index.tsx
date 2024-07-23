@@ -4,7 +4,6 @@ import Table from "@/components/table";
 import Image from "next/image";
 import IconWrapper from "@/components/IconWrapper";
 import Card from "@/components/Card";
-import { getCollectionHistory } from "@/services/collections";
 import EmptyState from "@/components/EmptyState";
 import Button from "@/components/button";
 import Dropdown from "@/components/Dropdown";
@@ -19,6 +18,8 @@ import { copyToClipboard, notifyError } from "@/util/utils";
 import { getBankDetails } from "@/services/user";
 import Icon from "@/components/icon";
 import WebPageTitle from "@/components/WebPageTitle";
+import useCollectionHistory from "@/stores/useCollectionHistory";
+import Pagination from "@/components/pagination";
 
 interface BankDetails {
   bank_name: string;
@@ -36,13 +37,18 @@ interface CollectionsProps {
 const CollectionHistory = () => {
   const { selectedItem, handleClick } = useClickEvent();
   const [searchInput, setSearchInput] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
 
   const {
-    filterCollectionHistory,
+    fetchCollectionHistory,
+    collections,
+    pagination,
+    getCollectionHistoryLoading,
+  } = useCollectionHistory();
+
+  const {
     showFilter,
     toggleFilter,
-    handleLoaderVisibility,
-    getCollectiontHistoryLoading,
   } = useFilter();
 
   const [state, setState] = useState<CollectionsProps>({
@@ -60,37 +66,6 @@ const CollectionHistory = () => {
     fetchBankDetails();
   }, []);
 
-  const fetchCollectionHistory = useCallback(async () => {
-    handleLoaderVisibility(true);
-
-    try {
-      const collectionHistory = await getCollectionHistory();
-      setState((prevState) => ({
-        ...prevState,
-        collectionHistory,
-        isLoading: false,
-      }));
-      handleLoaderVisibility(false);
-    } catch (error: any) {
-      notifyError(error.message);
-    } finally {
-      handleLoaderVisibility(false);
-      setState((prevState) => ({
-        ...prevState,
-        isLoading: false,
-      }));
-    }
-  }, [handleLoaderVisibility]);
-
-  const fetchFilteredCollections = async () => {
-    const { collections } = await filterCollectionHistory();
-    setState((prevState) => ({
-      ...prevState,
-      collectionHistory: collections,
-      isLoading: false,
-    }));
-  };
-
   const fetchBankDetails = async () => {
     try {
       const bankDetails = await getBankDetails();
@@ -99,7 +74,7 @@ const CollectionHistory = () => {
         bankDetails,
         isLoading: false,
       }));
-    } catch (error) {}
+    } catch (error) { }
   };
 
   const handleActionClick = (item: any) => {
@@ -107,26 +82,6 @@ const CollectionHistory = () => {
     setState({ ...state, showCollections: true });
   };
 
-  const handleParamsChange = (event: any) => {
-    setSearchInput(event.target.value);
-  };
-
-  const fetchSearchedCollections = async () => {
-    const { collections } = await getCollectionHistory({ search: searchInput });
-    setState((prevState) => ({
-      ...prevState,
-      collectionHistory: collections,
-      isLoading: false,
-    }));
-  };
-
-  useEffect(() => {
-    if (searchInput) {
-      fetchSearchedCollections();
-    } else {
-      fetchCollectionHistory();
-    }
-  }, [searchInput]);
 
   const columns = [
     "s/n",
@@ -140,6 +95,23 @@ const CollectionHistory = () => {
     "action",
   ];
 
+  const handleParamsChange = (event: any) => {
+    setSearchInput(event.target.value);
+  };
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  const totalPages = pagination?.last_page;
+
+  useEffect(() => {
+    fetchCollectionHistory({
+      page: currentPage,
+      ...(searchInput ? { search: searchInput } : {})
+    });
+  }, [searchInput, currentPage]);
+
   return (
     <Layout pageTitle="Collections History" icon="collection-history">
       <WebPageTitle title="Collections History | Sarepay Merchant Portal" />
@@ -152,7 +124,7 @@ const CollectionHistory = () => {
         />
       ) : (
         <div>
-          {state.isLoading || getCollectiontHistoryLoading ? (
+          {getCollectionHistoryLoading ? (
             <Fragment>
               <Card className="w-[477px] mb-7">
                 <div className="flex justify-start items-center">
@@ -175,7 +147,7 @@ const CollectionHistory = () => {
 
               <TableSkeleton />
             </Fragment>
-          ) : state?.collectionHistory?.length !== 0 ? (
+          ) : collections?.length !== 0 ? (
             <Fragment>
               <Card className="w-[477px] !rounded-xl">
                 <span className="font-semibold text-sm uppercase">Bank:</span>
@@ -252,14 +224,14 @@ const CollectionHistory = () => {
                 <div className="relative flex justify-end -mt-4">
                   <Dropdown onOpen={showFilter} onClose={toggleFilter}>
                     <Filter
-                      filterCallback={fetchFilteredCollections}
+                      filterCallback={fetchCollectionHistory}
                       resetCallback={fetchCollectionHistory}
                     />
                   </Dropdown>
                 </div>
 
                 <Table columns={columns} className="mt-7">
-                  {state?.collectionHistory?.map((item: any, index: number) => (
+                  {collections.map((item: any, index: number) => (
                     <tr
                       key={index}
                       className="border-b last:border-none border-grey-200"
@@ -308,6 +280,11 @@ const CollectionHistory = () => {
                   ))}
                 </Table>
               </Card>
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
             </Fragment>
           ) : (
             <EmptyState

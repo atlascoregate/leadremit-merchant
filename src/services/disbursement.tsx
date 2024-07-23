@@ -11,7 +11,7 @@ export async function getDisbursementHistory(params?: object) {
       `${apiEndpoints.disbursements.GET_DISBURSEMENT_HISTORY}`,
       {params}
     );
-    return response.data.disbursements;
+    return response.data;
   } catch (error) {
     throw error;
   }

@@ -4,27 +4,59 @@ import {
     updateSubAccountAmount,
     getSubaccountHistory,
 } from "@/services/sub-account";
+import moment from "moment";
+
+const initialDateDate = {
+    startDate: new Date(),
+    endDate: new Date(),
+    key: "selection",
+}
 
 const initialState = {
-    getSubAccountHistoryLoading: false,
+    getSubaccountHistoryLoading: false,
     postSubAccountAmountLoading: false,
     updateSubAccountAmountLoading: false,
     deactivateSubAccountLoading: false,
+    subaccounts: [],
+    pagination: {
+        "count": 0,
+        "total": 0,
+        "per_page": 0,
+        "current_page": 1,
+        "last_page": 1,
+    },
+    selectionRange: initialDateDate,
+    showFilter: false
 };
+
+const formatDate = (date) => {
+    return moment(date).format("YYYY-MM-DD");
+}
 
 const useSubAccount = create(
     (set, get) => ({
         ...initialState,
-        searchSubaccountHistory: async (searchParams) => {
+        fetchSubaccountHistory: async (searchParams) => {
             set((state) => ({
                 ...state,
                 getSubaccountHistoryLoading: true
             }));
             try {
-                const subaccounts = await getSubaccountHistory(searchParams);
+                let params;
+                if (searchParams) {
+                    params = searchParams;
+                } else {
+                    const { selectionRange } = get();
+                    params = {
+                        start_date: formatDate(selectionRange.startDate),
+                        end_date: formatDate(selectionRange.endDate),
+                    };
+                }
+                const { subaccounts, pagination } = await getSubaccountHistory(params);
                 set((state) => ({
                     ...state,
                     subaccounts,
+                    pagination,
                 }));
                 return { subaccounts };
             } finally {
@@ -68,12 +100,9 @@ const useSubAccount = create(
             }));
             try {
                 const { data, message } = await updateSubAccountAmount(payload);
-
-
                 set((state) => ({
                     ...state,
                     message,
-
                 }));
                 return {
                     message

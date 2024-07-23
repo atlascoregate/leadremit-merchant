@@ -6,13 +6,13 @@ import Image from "next/image";
 import Icon from "@/components/icon";
 import Testimonials from "@/components/Testimonials";
 import { partners } from ".";
-const Developers = () => {
+
+const AboutUs = () => {
   return (
     <>
       <WebPageTitle title="Developers | Sarepay Merchant Portal" />
       <div className="Poppins-Regular">
         <Header />
-
         <section className="bg-[#F5F8FA] pt-36 py-16 flex justify-center">
           <div className="text-center">
             <h1 className="text-5xl font-semibold leading-[60px] w-[800px]">
@@ -30,7 +30,6 @@ const Developers = () => {
             </Link>
           </div>
         </section>
-
         <section className="flex items-start justify-center gap-14 py-20 px-14 xl:px-4">
           <div>
             <Image
@@ -40,7 +39,6 @@ const Developers = () => {
               alt="About Us"
             />
           </div>
-
           <div className="flex flex-col gap-5 pt-5 w-[500px]">
             <h2 className="text-3xl Poppins-Semibold leading-[40px]">
               Supporting Small Businesses to Scale the Ladder
@@ -60,7 +58,6 @@ const Developers = () => {
             </p>
           </div>
         </section>
-
         <section className="flex justify-between items-center px-28 my-20">
           <div className="w-[608px]">
             <h2 className="text-3xl Poppins-Semibold text-[#141516]">
@@ -71,7 +68,6 @@ const Developers = () => {
               are some of the companies who have recommended our services{" "}
             </p>
           </div>
-
           <div className="grid grid-cols-3 gap-10">
             {partners.map((partner) => (
               <Image
@@ -84,13 +80,11 @@ const Developers = () => {
             ))}
           </div>
         </section>
-
         <Testimonials />
-
         <Footer />
       </div>
     </>
   );
 };
 
-export default Developers;
+export default AboutUs;
