@@ -39,7 +39,7 @@ const Page404 = () => {
                                 height={20}
                                 priority
                             />
-                            <span>Go Home</span>
+                            <span className="">Go Home</span>
                         </div>
                     </div>
                 </section>

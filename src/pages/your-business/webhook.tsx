@@ -39,8 +39,8 @@ const Webhook = () => {
       try {
         const response = await generateWebhookCredentials();
         setWebhook({
-          webhook: response.data.webhook, 
-          enable_webhook: response.data.enable_webhook 
+          webhook: response.data.webhook,
+          enable_webhook: response.data.enable_webhook
         });
       } catch (error: any) {
         // notifyError(error.message);
@@ -77,7 +77,7 @@ const Webhook = () => {
           <div className="mt-5s">
             <input type="checkbox" id="checkbox" checked={webhook?.enable_webhook === "true"} onChange={handleCheckboxChange} className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
             <label htmlFor="checkbox" className="ml-2 text-gray-700 font-normal">
-            Enable Webhook: {webhook.webhook}
+              Enable Webhook
             </label>
           </div>
           <div className="flex items-center rounded-lg mt-5">
@@ -85,11 +85,12 @@ const Webhook = () => {
             <span className="bg-[#EEEEEE] text-gray-700 font-mono flex-1 px-3 py-2">
               <input
                 type="text"
-                className="bg-[transparent] border-[0] webhookInput"
+                className="bg-transparent border-none webhookInput w-full"
                 value={webhook?.webhook}
                 onChange={handleChange}
                 placeholder="Enter webhook URL"
-              />            </span>
+              />
+            </span>
             <span className="bg-[#D3D3D3] p-2 rounded-r-lg cursor-pointer" onClick={() => copyToClipboard("DDD")}>
               <Image src="/images/dashboard/copy.svg" alt="Copy Icon" width={20} height={20} />
             </span>

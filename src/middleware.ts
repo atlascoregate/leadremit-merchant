@@ -13,6 +13,6 @@ export default function middleware(req: NextRequest) {
   }
 }
 export const config = {
-  matcher: ["/((?!api|onboarding|developers|security|about|privacy-policy|404|static|.*\\..*|_next).*)"],
+  matcher: ["/((?!api|onboarding|developers|security|about|privacy-policy|404|contact|static|.*\\..*|_next).*)"],
 };
 
