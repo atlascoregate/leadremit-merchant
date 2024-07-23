@@ -59,21 +59,20 @@ const ManageRoles = () => {
   return (
     <Layout pageTitle="Manage Roles" icon="person">
       <WebPageTitle title="Manage Roles | Sarepay Merchant Portal" />
+      <Image
+        src="/images/arrow-back.svg"
+        className="cursor-pointer"
+        width={36}
+        height={36}
+        onClick={() => router.back()}
+        alt="back icon"
+      />
+      <h2 className="text-xl pt-5 font-semibold">Manage roles</h2>
+      <p className="text-sm pt-3 pb-5">Manage roles within your company</p>
       {state.isLoading ? (
         <TableSkeleton />
       ) : state.roles?.length !== 0 ? (
         <Fragment>
-          <Image
-            src="/images/arrow-back.svg"
-            className="cursor-pointer"
-            width={36}
-            height={36}
-            onClick={() => router.back()}
-            alt="back icon"
-          />
-          <h2 className="text-xl pt-5 font-semibold">Manage roles</h2>
-          <p className="text-sm pt-3 pb-5">Manage roles within your company</p>
-
           <Card>
             <div className="flex justify-between pb-5">
               <div className="flex gap-3">
@@ -152,14 +151,6 @@ const ManageRoles = () => {
         </Fragment>
       ) : (
         <Fragment>
-          <Image
-            src="/images/arrow-back.svg"
-            className="cursor-pointer"
-            width={36}
-            height={36}
-            onClick={() => router.back()}
-            alt="back icon"
-          />
           <EmptyState
             title="No Roles Created"
             subTitle="We couldn't find any roles created on this account"

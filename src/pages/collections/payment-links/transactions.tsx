@@ -63,6 +63,22 @@ const PaymentLinkTransactions = () => {
     <Layout pageTitle="Payment Link Transactions" icon="link">
       <WebPageTitle title="Payment Link Transactions | Sarepay Merchant Portal" />
       <div className="mt-5">
+        <Image
+          src="/images/arrow-back.svg"
+          className="cursor-pointer"
+          width={36}
+          height={36}
+          onClick={() => router.back()}
+          alt="back icon"
+        />
+        <div className="mt-5">
+          <h2 className="text-xl font-semibold">
+            Manage Payment Link Transactions
+          </h2>
+          <p className="text-sm pt-3 pb-5">
+            Manage payment link transactions within your company{" "}
+          </p>
+        </div>
         {state.isLoading ? (
           <TableSkeleton />
         ) : formattedData.length === 0 ? (
@@ -92,23 +108,6 @@ const PaymentLinkTransactions = () => {
           </Fragment>
         ) : (
           <Fragment>
-            <Image
-              src="/images/arrow-back.svg"
-              className="cursor-pointer"
-              width={36}
-              height={36}
-              onClick={() => router.back()}
-              alt="back icon"
-            />
-            <div className="mt-5">
-              <h2 className="text-xl font-semibold">
-                Manage Payment Link Transactions
-              </h2>
-              <p className="text-sm pt-3 pb-5">
-                Manage payment link transactions within your company{" "}
-              </p>
-            </div>
-
             <Card>
               <div className="flex justify-between pb-5">
                 <div className="relative">

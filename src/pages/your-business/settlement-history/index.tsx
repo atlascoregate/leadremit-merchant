@@ -1,4 +1,4 @@
-import React, { useEffect, Fragment, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import Layout from "@/components/layout";
 import Table from "@/components/table";
 import Image from "next/image";
@@ -12,63 +12,33 @@ import useClickEvent from "@/stores/useClickEvent";
 import { useRouter } from "next/router";
 import WebPageTitle from "@/components/WebPageTitle";
 import useFilter from "@/stores/useFilter";
-import { getSettlementHistory } from "@/services/transaction";
-import { notifyError } from "@/util/utils";
+import useSettlementHistory from "@/stores/useSettlementHistory";
+import Pagination from "@/components/pagination";
 
 interface StateProps {
   isLoading: boolean;
-  settlements: any[];
 }
 
 const SettlementHistory = () => {
   const {
-    filterSettlementsHistory,
+    fetchSettlementsHistory,
+    settlements,
+    pagination,
+    getSettlementHistoryLoading,
+  } = useSettlementHistory();
+
+  const {
     showFilter,
     toggleFilter,
-    getSettlementsHistoryLoading,
-    handleLoaderVisibility,
   } = useFilter();
-
+  const [searchInput, setSearchInput] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
   const { handleClick } = useClickEvent();
   const router = useRouter();
 
   const [state, setState] = useState<StateProps>({
     isLoading: true,
-    settlements: [],
   });
-
-  const fetchSettlementHistory = async () => {
-    try {
-      const settlements = await getSettlementHistory();
-
-      setState((prevState: any) => ({
-        ...prevState,
-        settlements,
-        isLoading: false,
-      }));
-    } catch (error: any) {
-      notifyError(error.message);
-    } finally {
-      setState((prevState) => ({
-        ...prevState,
-        isLoading: false,
-      }));
-    }
-  };
-
-  const fetchFilteredSettlements = async () => {
-    const { settlements } = await filterSettlementsHistory();
-    setState((prevState) => ({
-      ...prevState,
-      settlements,
-      isLoading: false,
-    }));
-    handleLoaderVisibility(false);
-  };
-
-  useEffect(() => {
-    fetchSettlementHistory();
-  }, []);
 
   const columns = [
     "s/n",
@@ -80,17 +50,35 @@ const SettlementHistory = () => {
     "action",
   ];
 
+  const handleParamsChange = (event: any) => {
+    setSearchInput(event.target.value);
+  };
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  const totalPages = pagination?.last_page;
+
+  useEffect(() => {
+    fetchSettlementsHistory({
+      page: currentPage,
+      ...(searchInput ? { search: searchInput } : {})
+    });
+  }, [searchInput, currentPage]);
+
+
   return (
     <Layout pageTitle="Settlement History" icon="history">
       <WebPageTitle title="Settlement History | Sarepay Merchant Portal" />
       <div className="">
         <h2 className="text-xl font-semibold">Manage Settlement History</h2>
         <p className="text-sm pt-3 pb-5">
-          Manage settlement history within your company{" "}
+          Manage settlement history within your company
         </p>
-        {state.isLoading || getSettlementsHistoryLoading ? (
+        {getSettlementHistoryLoading ? (
           <TableSkeleton />
-        ) : state.settlements?.length !== 0 ? (
+        ) : settlements?.length !== 0 ? (
           <Fragment>
             <Card>
               <div className="flex justify-between pb-5">
@@ -101,6 +89,7 @@ const SettlementHistory = () => {
                     name="searchInput"
                     placeholder="Search by status"
                     className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
+                    onChange={handleParamsChange}
                   />
 
                   <Image
@@ -132,14 +121,14 @@ const SettlementHistory = () => {
               <div className="flex justify-end">
                 <Dropdown onOpen={showFilter} onClose={toggleFilter}>
                   <Filter
-                    filterCallback={fetchFilteredSettlements}
-                    resetCallback={fetchSettlementHistory}
+                    filterCallback={fetchSettlementsHistory}
+                    resetCallback={fetchSettlementsHistory}
                   />
                 </Dropdown>
               </div>
 
               <Table columns={columns} className="mt-7">
-                {state.settlements?.map((item: any, index: number) => (
+                {settlements?.map((item: any, index: number) => (
                   <tr
                     key={item.id}
                     className="border-b last:border-none border-grey-200"
@@ -149,11 +138,10 @@ const SettlementHistory = () => {
                     <td className="text-sm px-5 py-6">{item.created_at}</td>
                     <td className="text-xs px-5 py-6">
                       <div
-                        className={`text-center rounded-lg py-1 px-3 ${
-                          item.settlement_status === "Approved"
+                        className={`text-center rounded-lg py-1 px-3 ${item.settlement_status === "Approved"
                             ? "text-success bg-[#E9F7EF]"
                             : "text-danger bg-[#e0440326]"
-                        }`}
+                          }`}
                       >
                         {item.settlement_status}
                       </div>
@@ -163,11 +151,10 @@ const SettlementHistory = () => {
                     </td>
                     <td className="text-xs px-5 py-6">
                       <div
-                        className={`text-center rounded-lg py-1 px-3 ${
-                          item.approval_status === "Approved"
+                        className={`text-center rounded-lg py-1 px-3 ${item.approval_status === "Approved"
                             ? "text-success bg-[#E9F7EF]"
                             : "text-danger bg-[#e0440326]"
-                        }`}
+                          }`}
                       >
                         {item.approval_status}
                       </div>
@@ -194,6 +181,11 @@ const SettlementHistory = () => {
                 ))}
               </Table>
             </Card>
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
           </Fragment>
         ) : (
           <EmptyState

@@ -21,16 +21,16 @@ interface AccountProps {
 
 const VirtualAccounts = () => {
   const { handleClick } = useClickEvent();
+  const [searchInput, setSearchInput] = useState('');
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
   const router = useRouter();
 
   const [state, setState] = useState<AccountProps>({
     virtualAccounts: [],
     isLoading: true,
   });
-
-  useEffect(() => {
-    fetchVirtualAccounts();
-  }, []);
 
   const fetchVirtualAccounts = async () => {
     try {
@@ -49,6 +49,10 @@ const VirtualAccounts = () => {
     }
   };
 
+  const handleParamsChange = (event: any) => {
+    setSearchInput(event.target.value);
+  };
+
   const columns = [
     "s/n",
     "account name",
@@ -58,9 +62,22 @@ const VirtualAccounts = () => {
     "action",
   ];
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
+  const fetchSearchedVirtualAccounts = async () => {
+    const { collections } = await getVirtualAccounts({ search: searchInput });
+    setState((prevState) => ({
+      ...prevState,
+      collectionHistory: collections,
+      isLoading: false,
+    }));
+  };
+
+  useEffect(() => {
+    if (searchInput) {
+      fetchSearchedVirtualAccounts();
+    } else {
+      fetchVirtualAccounts();
+    }
+  }, [searchInput]);
 
   return (
     <Layout pageTitle="Virtual Accounts" icon="virtual-accounts">
@@ -81,6 +98,7 @@ const VirtualAccounts = () => {
                     type="text"
                     id="searchInput"
                     name="searchInput"
+                    onChange={handleParamsChange}
                     placeholder="Search users by name, email or date"
                     className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                   />

@@ -13,6 +13,8 @@ import Loader from "@/components/loader";
 import Modal from "@/components/modal";
 import { useParams } from "next/navigation";
 import WebPageTitle from "@/components/WebPageTitle";
+import { MultiStepAnimation } from "@/animations";
+import { motion } from "framer-motion";
 
 type RegisterType = {
   firstname: string;
@@ -60,8 +62,8 @@ const RegisterPage: React.FC = () => {
     typeof params?.business === "string"
       ? capitalizeFirstLetter(params?.business)
       : Array.isArray(params?.business) && params?.business.length > 0
-      ? capitalizeFirstLetter(params?.business[0])
-      : "";
+        ? capitalizeFirstLetter(params?.business[0])
+        : "";
 
   const passwordValidation = Yup.string()
     .required("Password is required!")
@@ -130,7 +132,7 @@ const RegisterPage: React.FC = () => {
       phone: values.phone,
       bvn: values.bvn,
       password: values.password,
-      password_confirmation:values.password_confirmation,
+      password_confirmation: values.password_confirmation,
       business_name: values.business_name,
       agree_to_terms: values.agree_to_terms,
       business_type: params?.business,
@@ -145,6 +147,12 @@ const RegisterPage: React.FC = () => {
       setIsLoading(false);
     }
   };
+
+  const handleClick = (e: any) => {
+    e.preventDefault();
+    window.open('/privacy-policy', '_blank');
+  };
+
 
   return (
     <>
@@ -176,131 +184,141 @@ const RegisterPage: React.FC = () => {
               </h6>
             </Link>
           </div>
-          <form onSubmit={formik.handleSubmit} className="mt-10">
-            <h1 className="text-2xl font-semibold">
-              Register {capitalizedBusiness} Account!
-            </h1>
-            <p className="font-light mt-1 mb-5">
-              For the purpose of industry regulation, your details are required.
-            </p>
-            <div className="grid grid-cols-2 gap-5 mt-10">
+          <motion.div
+            className="mt-10"
+            variants={MultiStepAnimation}
+            initial="hidden"
+            animate="visible"
+          >
+            <form onSubmit={formik.handleSubmit}>
+              <h1 className="text-2xl font-semibold">
+                Register {capitalizedBusiness} Account!
+              </h1>
+              <p className="font-light mt-1 mb-5">
+                For the purpose of industry regulation, your details are required.
+              </p>
+              <div className="grid grid-cols-2 gap-5 mt-10">
+                <FloatingLabelInput
+                  label="First Name"
+                  id="firstname"
+                  type="text"
+                  htmlFor="firstname"
+                  formik={formik}
+                  {...formik.getFieldProps("firstname")}
+                />
+                <FloatingLabelInput
+                  label="Last Name"
+                  id="lastname"
+                  type="text"
+                  htmlFor="lastname"
+                  formik={formik}
+                  {...formik.getFieldProps("lastname")}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-5">
+                <FloatingLabelInput
+                  label="Business Name"
+                  id="business_name"
+                  type="text"
+                  htmlFor="business_name"
+                  formik={formik}
+                  {...formik.getFieldProps("business_name")}
+                />
+                <FloatingLabelInput
+                  label="Phone"
+                  id="phone"
+                  type="text"
+                  htmlFor="phone"
+                  formik={formik}
+                  {...formik.getFieldProps("phone")}
+                  maxLength={11}
+                  numberOnly
+                />
+              </div>
               <FloatingLabelInput
-                label="First Name"
-                id="firstname"
+                label="BVN"
+                id="bvn"
                 type="text"
-                htmlFor="firstname"
+                htmlFor="bvn"
                 formik={formik}
-                {...formik.getFieldProps("firstname")}
-              />
-              <FloatingLabelInput
-                label="Last Name"
-                id="lastname"
-                type="text"
-                htmlFor="lastname"
-                formik={formik}
-                {...formik.getFieldProps("lastname")}
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-5">
-              <FloatingLabelInput
-                label="Business Name"
-                id="business_name"
-                type="text"
-                htmlFor="business_name"
-                formik={formik}
-                {...formik.getFieldProps("business_name")}
-              />
-              <FloatingLabelInput
-                label="Phone"
-                id="phone"
-                type="text"
-                htmlFor="phone"
-                formik={formik}
-                {...formik.getFieldProps("phone")}
                 maxLength={11}
+                {...formik.getFieldProps("bvn")}
                 numberOnly
               />
-            </div>
-            <FloatingLabelInput
-              label="BVN"
-              id="bvn"
-              type="text"
-              htmlFor="bvn"
-              formik={formik}
-              maxLength={11}
-              {...formik.getFieldProps("bvn")}
-              numberOnly
-            />
-            <FloatingLabelInput
-              label="Email Address"
-              id="email"
-              type="text"
-              htmlFor="email"
-              formik={formik}
-              {...formik.getFieldProps("email")}
-            />
-            <FloatingLabelInput
-              label="Password"
-              id="password"
-              type="password"
-              htmlFor="password"
-              formik={formik}
-              {...formik.getFieldProps("password")}
-            />
-            <FloatingLabelInput
-              label="Password Confirmation"
-              id="password_confirmation"
-              type="password"
-              htmlFor="password_confirmation"
-              formik={formik}
-              {...formik.getFieldProps("password_confirmation")}
-            />
-            <div className="flex items-center">
-              <input
-                id="agree_to_terms"
-                type="checkbox"
-                className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
-                checked={formik.values.agree_to_terms}
-                onChange={formik.handleChange}
+              <FloatingLabelInput
+                label="Email Address"
+                id="email"
+                type="text"
+                htmlFor="email"
+                formik={formik}
+                {...formik.getFieldProps("email")}
               />
-              <label
-                htmlFor="agree_to_terms"
-                className="ml-2 block text-sm text-gray-900"
-              >
-                I consent to the collection and processing of my personal data
-                in line with data regulations as described in the
-                <Link href="#" className="ml-1 font-medium text-primary">
-                  Sarepay Privacy Policy
-                </Link>
-              </label>
-            </div>
-            {formik.touched.agree_to_terms && formik.errors.agree_to_terms ? (
-              <div className="text-danger inline-block text-xs font-medium pt-1">
-                {formik.errors.agree_to_terms}
+              <FloatingLabelInput
+                label="Password"
+                id="password"
+                type="password"
+                htmlFor="password"
+                formik={formik}
+                {...formik.getFieldProps("password")}
+              />
+              <FloatingLabelInput
+                label="Password Confirmation"
+                id="password_confirmation"
+                type="password"
+                htmlFor="password_confirmation"
+                formik={formik}
+                {...formik.getFieldProps("password_confirmation")}
+              />
+              <div className="flex items-center">
+                <input
+                  id="agree_to_terms"
+                  type="checkbox"
+                  className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
+                  checked={formik.values.agree_to_terms}
+                  onChange={formik.handleChange}
+                />
+                <label
+                  htmlFor="agree_to_terms"
+                  className="ml-2 block text-sm text-gray-900"
+                >
+                  I consent to the collection and processing of my personal data
+                  in line with data regulations as described in the
+                  <Link href="/privacy-policy" passHref>
+                    <span onClick={handleClick} className="ml-1 font-medium text-primary cursor-pointer">
+                      Sarepay Privacy Policy
+                    </span>
+                  </Link>
+                </label>
               </div>
-            ) : null}
-            <div className="flex justify-center mt-5">
-              <Button
-                className="w-full"
-                text={isLoading ? <Loader /> : "Sign Up"}
-                ariaLabel="Sign Up Button"
-                disabled={isLoading}
-                primary
-              />
-            </div>
-          </form>
-          <div className="flex justify-center mt-5">
-            <Image
-              src={"/images/lock.svg"}
-              alt={"locked"}
-              width={10}
-              height={24}
-              priority
-            />
-            <span className="ml-3 infoGrey text-xs">
-              Your Info is safely secured
-            </span>
-          </div>
+              {formik.touched.agree_to_terms && formik.errors.agree_to_terms ? (
+                <div className="text-danger inline-block text-xs font-medium pt-1">
+                  {formik.errors.agree_to_terms}
+                </div>
+              ) : null}
+              <div className="flex justify-center mt-5">
+                <Button
+                  className="w-full"
+                  text={isLoading ? <Loader /> : "Sign Up"}
+                  ariaLabel="Sign Up Button"
+                  disabled={isLoading}
+                  primary
+                />
+              </div>
+
+              <div className="flex justify-center mt-5">
+                <Image
+                  src={"/images/lock.svg"}
+                  alt={"locked"}
+                  width={10}
+                  height={24}
+                  priority
+                />
+                <span className="ml-3 infoGrey text-xs">
+                  Your Info is safely secured
+                </span>
+              </div>
+            </form>
+          </motion.div>
         </div>
       </div>
       <Modal isOpen={successModal}>

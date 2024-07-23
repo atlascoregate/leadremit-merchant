@@ -4,97 +4,57 @@ import Table from "@/components/table";
 import Image from "next/image";
 import IconWrapper from "@/components/IconWrapper";
 import Card from "@/components/Card";
-import { getDisbursementHistory } from "@/services/disbursement";
 import EmptyState from "@/components/EmptyState";
 import Button from "@/components/button";
 import Dropdown from "@/components/Dropdown";
-import TransactionDetails from "@/components/transactionDetails";
 import Filter from "@/components/Filter";
-import useClickEvent from "@/stores/useClickEvent";
 import useFilter from "@/stores/useFilter";
 import TableSkeleton from "@/components/TableSkeleton";
-import Skeleton from "react-loading-skeleton";
-import "react-loading-skeleton/dist/skeleton.css";
-import { copyToClipboard } from "@/util/utils";
 import { getBankDetails } from "@/services/user";
-import Icon from "@/components/icon";
 import WebPageTitle from "@/components/WebPageTitle";
 import useDisbursement from "@/stores/useDisbursement";
 import { useRouter } from "next/router";
-
-
+import Pagination from "@/components/pagination";
+import "react-loading-skeleton/dist/skeleton.css";
+interface Disbursement {
+  reference: string;
+  amount: number;
+  processing_fee: number;
+  balance_before: number;
+  current_balance: number;
+  created_at: string;
+  status: string;
+  id: string;
+}
 interface DisbursementsProps {
-  disbursementsHistory: any[];
+  disbursementsHistory: {
+    disbursements: Disbursement[];
+  };
   isLoading: boolean;
   showDisbursements: boolean;
 }
 
 const DisbursementHistory = () => {
-  const [searchInput, setSearchInput] = useState('');
-  const { selectedItem, handleClick } = useClickEvent();
   const router = useRouter();
-  const {
-    searchDisbursementHistory,
-  } = useDisbursement();
-
-
-  const {
-    filterDisbursementHistory,
-    showFilter,
-    toggleFilter,
-    handleLoaderVisibility,
-    getDisbursementHistoryLoading,
-  } = useFilter();
-
+  const [searchInput, setSearchInput] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
   const [state, setState] = useState<DisbursementsProps>({
-    disbursementsHistory: [],
+    disbursementsHistory: { disbursements: [] },
     isLoading: true,
     showDisbursements: false,
   });
 
-  useEffect(() => {
-    fetchBankDetails();
-  }, []);
+  const {
+    fetchDisbursementHistory,
+    disbursements,
+    pagination,
+    getDisbursementHistoryLoading,
+  } = useDisbursement();
 
-  useEffect(() => {
-    fetchDisbursementHistory();
-  }, []);
-
-  const fetchDisbursementHistory = async () => {
-    handleLoaderVisibility(true);
-
-    const disbursementsHistory = await getDisbursementHistory();
-
-    setState((prevState) => ({
-      ...prevState,
-      disbursementsHistory,
-      isLoading: false,
-    }));
-    handleLoaderVisibility(false);
-  };
-
-  const fetchFilteredDisbursements = async () => {
-    const { disbursements } = await filterDisbursementHistory();
-    setState((prevState) => ({
-      ...prevState,
-      disbursementsHistory: disbursements,
-      isLoading: false,
-    }));
-  };
-
-  const fetchBankDetails = async () => {
-    const bankDetails = await getBankDetails();
-    setState((prevState) => ({
-      ...prevState,
-      bankDetails,
-      isLoading: false,
-    }));
-  };
-
-  const handleActionClick = (item: any) => {
-    handleClick(item);
-    setState({ ...state, showDisbursements: true });
-  };
+  const {
+    showFilter,
+    toggleFilter,
+  } = useFilter();
 
   const columns = [
     "s/n",
@@ -108,23 +68,36 @@ const DisbursementHistory = () => {
     "action",
   ];
 
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  const totalPages = pagination.last_page;
+
+  const fetchBankDetails = async () => {
+    const bankDetails = await getBankDetails();
+    setState((prevState) => ({
+      ...prevState,
+      bankDetails,
+      isLoading: false,
+    }));
+  };
+
   const handleParamsChange = (event: any) => {
     setSearchInput(event.target.value);
   };
 
-  const fetchSearchedDisbursements = async () => {
-    const { disbursements } = await searchDisbursementHistory({ search: searchInput });
-    setState({ ...state, disbursementsHistory: disbursements, isLoading: false });
-  };
+  useEffect(() => {
+    fetchBankDetails();
+  }, []);
 
   useEffect(() => {
-    if (searchInput) {
-      fetchSearchedDisbursements();
-    } else {
-      fetchDisbursementHistory();
-    }
-  }, [searchInput]);
-
+    fetchDisbursementHistory({
+      page: currentPage,
+      ...(searchInput ? {search: searchInput} : {})
+    });
+    
+  }, [searchInput,currentPage]);
 
   return (
     <Layout pageTitle="Disbursements History" icon="disbursement">
@@ -136,11 +109,11 @@ const DisbursementHistory = () => {
         </p>
       </div>
       <div>
-        {state.isLoading || getDisbursementHistoryLoading ? (
+        {getDisbursementHistoryLoading ? (
           <Fragment>
             <TableSkeleton />
           </Fragment>
-        ) : state.disbursementsHistory.length !== 0 ? (
+        ) : disbursements.length !== 0 ? (
           <Fragment>
             <Card className="mt-10">
               <div className="flex justify-between pb-5">
@@ -181,14 +154,13 @@ const DisbursementHistory = () => {
               <div className="relative flex justify-end -mt-4">
                 <Dropdown onOpen={showFilter} onClose={toggleFilter}>
                   <Filter
-                    filterCallback={fetchFilteredDisbursements}
+                    filterCallback={fetchDisbursementHistory}
                     resetCallback={fetchDisbursementHistory}
                   />
                 </Dropdown>
               </div>
-
               <Table columns={columns} className="mt-7">
-                {state.disbursementsHistory.map((item: any, index: number) => (
+                {disbursements.map((item: any, index: number) => (
                   <tr
                     key={index}
                     className="border-b last:border-none border-grey-200"
@@ -211,8 +183,8 @@ const DisbursementHistory = () => {
                     <td className="text-sm px-5 py-6">{item.created_at}</td>
                     <td className="text-sm px-5 py-6">
                       <div className={`text-center rounded-lg py-3 px-3 ${item.status === "Successful"
-                          ? "text-[green] bg-[#E9F7EF]"
-                          : "text-danger bg-[#e0440326]"
+                        ? "text-[green] bg-[#E9F7EF]"
+                        : "text-danger bg-[#e0440326]"
                         }`}>
                         {item.status}
                       </div>
@@ -233,6 +205,11 @@ const DisbursementHistory = () => {
                 ))}
               </Table>
             </Card>
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
           </Fragment>
         ) : (
           <EmptyState

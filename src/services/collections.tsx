@@ -10,14 +10,13 @@ export interface PaymentLinkPayload {
   subaccount_id?: string;
 }
 
-export async function getCollectionHistory(params?: string) {
+export async function getCollectionHistory(params?: object) {
   try {
     const response = await api.get(
-      `${apiEndpoints.collections.GET_COLLECTION_HISTORY}${
-        params ? `?${params}` : ""
-      }`
+      `${apiEndpoints.collections.GET_COLLECTION_HISTORY}`,
+      {params}
     );
-    return response.data.collections;
+    return response.data;
   } catch (error) {
     throw error;
   }
@@ -67,10 +66,11 @@ export async function disablePaymentLink(id: string) {
   }
 }
 
-export async function getVirtualAccounts() {
+export async function getVirtualAccounts(params?: object) {
   try {
     const response = await api.get(
-      apiEndpoints.collections.GET_VIRTUAL_ACCOUNTS
+      `${apiEndpoints.collections.GET_VIRTUAL_ACCOUNTS}`,
+      {params}
     );
     return response.data.virtual_accounts;
   } catch (error) {

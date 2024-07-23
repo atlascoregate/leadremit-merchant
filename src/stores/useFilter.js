@@ -1,8 +1,7 @@
+import moment from "moment";
 import { create } from "zustand";
 import { getCollectionHistory } from "@/services/collections";
-import { getDisbursementHistory } from "@/services/disbursement";
 import { getSubaccountHistory } from "@/services/sub-account";
-import moment from "moment";
 import { getSettlementHistory } from "@/services/transaction";
 
 const initialDateDate = {
@@ -51,7 +50,7 @@ const useFilter = create(
             }));
             try {
                 const { selectionRange } = get();
-                const params = `start_date=${formatDate(selectionRange.startDate)}&end_date=${formatDate(selectionRange.endDate)}`
+                const params = { start_date: formatDate(selectionRange.startDate), end_date: formatDate(selectionRange.endDate) }
                 const collections = await getCollectionHistory(params);
                 set((state) => ({
                     ...state,
@@ -66,28 +65,6 @@ const useFilter = create(
                 }));
             }
         },
-        filterDisbursementHistory: async () => {
-            set((state) => ({
-                ...state,
-                getDisbursementHistoryLoading: true,
-            }));
-            try {
-                const { selectionRange } = get();
-                const params = `start_date=${formatDate(selectionRange.startDate)}&end_date=${formatDate(selectionRange.endDate)}`
-                const disbursements = await getDisbursementHistory(params);
-                set((state) => ({
-                    ...state,
-                    disbursements,
-                }));
-                return { disbursements };
-            } finally {
-                set((state) => ({
-                    ...state,
-                    getDisbursementHistoryLoading: false,
-                    // initiateFilter: false
-                }));
-            }
-        },
         filterSubaccountHistory: async () => {
             set((state) => ({
                 ...state,
@@ -95,7 +72,7 @@ const useFilter = create(
             }));
             try {
                 const { selectionRange } = get();
-                const params = `start_date=${formatDate(selectionRange.startDate)}&end_date=${formatDate(selectionRange.endDate)}`
+                const params = { start_date: formatDate(selectionRange.startDate), end_date: formatDate(selectionRange.endDate) }
                 const subaccounts = await getSubaccountHistory(params);
                 set((state) => ({
                     ...state,
@@ -117,7 +94,7 @@ const useFilter = create(
             }));
             try {
                 const { selectionRange } = get();
-                const params = `start_date=${formatDate(selectionRange.startDate)}&end_date=${formatDate(selectionRange.endDate)}`
+                const params = { start_date: formatDate(selectionRange.startDate), end_date: formatDate(selectionRange.endDate) }
                 const settlements = await getSettlementHistory(params);
                 set((state) => ({
                     ...state,
@@ -131,7 +108,6 @@ const useFilter = create(
                 }));
             }
         },
-
         handleLoaderVisibility: (visibility) => {
             set((state) => ({
                 ...state,
@@ -154,3 +130,5 @@ const useFilter = create(
 
 
 export default useFilter;
+
+

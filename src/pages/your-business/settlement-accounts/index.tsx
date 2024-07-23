@@ -4,18 +4,18 @@ import Table from "@/components/table";
 import Image from "next/image";
 import Button from "@/components/button";
 import Card from "@/components/Card";
-import { getSettlementAccounts } from "@/services/transaction";
+import { getSettlementAccounts, getSettlementHistory } from "@/services/transaction";
 import AddSettlementAccount from "./add-account";
 import EmptyState from "@/components/EmptyState";
 import TableSkeleton from "@/components/TableSkeleton";
 import useClickEvent from "@/stores/useClickEvent";
-import IconWrapper from "@/components/IconWrapper";
 import Modal from "@/components/modal";
 import Loader from "@/components/loader";
 import { EnableOrDisableAccount } from "@/services/transaction";
 import { notifyError, notifySuccess } from "@/util/utils";
 import Icon from "@/components/icon";
 import WebPageTitle from "@/components/WebPageTitle";
+import useFilter from "@/stores/useFilter";
 
 interface AccountProps {
   accounts: any[];
@@ -24,6 +24,7 @@ interface AccountProps {
   isChangeStatusModalOpen: boolean;
 }
 const SettlementAccounts = () => {
+  const [searchInput, setSearchInput] = useState('');
   const [state, setState] = useState<AccountProps>({
     accounts: [],
     isLoading: true,
@@ -32,10 +33,6 @@ const SettlementAccounts = () => {
   });
 
   const { handleClick, selectedItem } = useClickEvent();
-
-  useEffect(() => {
-    fetchSettlementAccounts();
-  }, []);
 
   const fetchSettlementAccounts = async () => {
     const accounts = await getSettlementAccounts();
@@ -108,6 +105,27 @@ const SettlementAccounts = () => {
   const enableClass = "border border-success text-success";
   const disableClass = "border border-danger text-danger";
 
+  const handleParamsChange = (event: any) => {
+    setSearchInput(event.target.value);
+  };
+
+  const fetchSearchedSettlementAccounts = async () => {
+    const accounts = await getSettlementAccounts({ search: searchInput });
+    setState((prevState) => ({
+      ...prevState,
+      accounts,
+      isLoading: false,
+    }));
+  };
+
+  useEffect(() => {
+    if (searchInput) {
+      fetchSearchedSettlementAccounts();
+    } else {
+      fetchSettlementAccounts();
+    }
+  }, [searchInput]);
+
   return (
     <Layout pageTitle="Settlement Accounts" icon="settlement-accounts">
       <WebPageTitle title="Settlement Accounts | Sarepay Merchant Portal" />
@@ -123,13 +141,14 @@ const SettlementAccounts = () => {
             <Card>
               <div className="flex justify-between pb-5">
                 <div className="relative">
-                  <input
-                    type="text"
-                    id="searchInput"
-                    name="searchInput"
-                    placeholder="Search users by name, email or date"
-                    className="border-0 h-[40px] w-[392px] bg-[#F5F8FA] outline-none text-sm px-12 rounded-md"
-                  />
+                <input
+                      type="text"
+                      id="searchInput"
+                      name="searchInput"
+                      placeholder="Search by status"
+                      onChange={handleParamsChange}
+                      className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
+                    />
 
                   <Image
                     src="/images/search.svg"
@@ -165,7 +184,6 @@ const SettlementAccounts = () => {
                       <td className="text-xs px-5 py-6">
                         <div
                           className={`text-center rounded-lg py-1 px-3 ${
-                            item.status === "Successful" ||
                             item.status === "Active"
                               ? "text-success bg-[#E9F7EF]"
                               : "text-danger bg-[#e0440326]"
@@ -222,7 +240,7 @@ const SettlementAccounts = () => {
               <Icon name="warning" />
 
               <div className="mt-3">
-                <p className="text-3xl font-bold py-2">Head up!</p>
+                <p className="text-3xl font-semibold py-2">Head up!</p>
                 <p className="">
                   Are you sure you want to{" "}
                   {selectedItem?.status === "Active" ? "disable" : "enable"}{" "}

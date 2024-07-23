@@ -31,7 +31,7 @@ interface StateProps {
   isLoading: boolean;
 }
 
-const SubAccountForm: React.FC = ({}) => {
+const SubAccountForm: React.FC = () => {
   const router = useRouter();
   const { postSubAccountAmount } = useSubAccount();
   const [isLoading, setIsLoading] = useState(false);

@@ -25,6 +25,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { notifyError, notifySuccess } from "@/util/utils";
 import Link from "next/link";
+import Pagination from "@/components/pagination";
 
 interface SubaccountsProps {
   subaccountsHistory: any[];
@@ -61,18 +62,18 @@ const SubaccountHistory = () => {
   const closeUpdateModal = () => setIsUpdateOpen(false);
   const closeModal = () => setIsModalOpen(false);
   const { updateSubAccountAmount } = useSubaccount();
+  const [currentPage, setCurrentPage] = useState(1);
 
   const {
-    searchSubaccountHistory,
+    fetchSubaccountHistory,
+    subaccounts,
+    pagination,
+    getSubaccountHistoryLoading,
   } = useSubaccount();
 
-
   const {
-    filterSubaccountHistory,
     showFilter,
     toggleFilter,
-    handleLoaderVisibility,
-    getSubaccountHistoryLoading,
   } = useFilter();
 
   const formik = useFormik({
@@ -103,7 +104,6 @@ const SubaccountHistory = () => {
       updateSubaccount(resetForm);
     },
   });
-
 
   const [state, setState] = useState<SubaccountsProps>({
     subaccountsHistory: [],
@@ -162,8 +162,6 @@ const SubaccountHistory = () => {
     }
   };
 
-
-
   const updateSubaccount = async (resetForm: () => void) => {
     setIsLoading(true);
     const payload = {
@@ -189,7 +187,6 @@ const SubaccountHistory = () => {
     }
   };
 
-
   const changeModal = async (id: any, type: string) => {
     setModalType(type);
     setActiveId(id);
@@ -202,26 +199,9 @@ const SubaccountHistory = () => {
     setIsUpdateOpen(true);
   };
 
-
-
   useEffect(() => {
     fetchBankDetails();
   }, []);
-
-  useEffect(() => {
-    fetchSubaccountHistory();
-  }, []);
-
-  const fetchSubaccountHistory = async () => {
-    handleLoaderVisibility(true);
-    const subaccountsHistory = await getSubaccountHistory();
-    setState((prevState) => ({
-      ...prevState,
-      subaccountsHistory,
-      isLoading: false,
-    }));
-    handleLoaderVisibility(false);
-  };
 
   const handleDropdownToggle = (index: number | null, selectedItem: any) => {
     setState({
@@ -239,15 +219,6 @@ const SubaccountHistory = () => {
     });
   };
 
-  const fetchFilteredSubaccounts = async () => {
-    const { subaccounts } = await filterSubaccountHistory();
-    setState((prevState) => ({
-      ...prevState,
-      subaccountsHistory: subaccounts,
-      isLoading: false,
-    }));
-  };
-
   const fetchBankDetails = async () => {
     const bankDetails = await getBankDetails();
     setState((prevState) => ({
@@ -257,27 +228,22 @@ const SubaccountHistory = () => {
     }));
   };
 
-  const handleActionClick = (item: any) => {
-    handleClick(item);
-    setState({ ...state, showSubaccounts: true });
-  };
-
   const handleParamsChange = (event: any) => {
     setSearchInput(event.target.value);
   };
 
-  const fetchSearchedSubaccounts = async () => {
-    const { subaccounts } = await searchSubaccountHistory({ search: searchInput });
-    setState({ ...state, subaccountsHistory: subaccounts, isLoading: false });
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
   };
 
+  const totalPages = pagination?.last_page;
+
   useEffect(() => {
-    if (searchInput) {
-      fetchSearchedSubaccounts();
-    } else {
-      fetchSubaccountHistory();
-    }
-  }, [searchInput]);
+    fetchSubaccountHistory({
+      page: currentPage,
+      ...(searchInput ? {search: searchInput} : {})
+    });
+  }, [searchInput,currentPage]);
 
 
   useEffect(() => {
@@ -297,11 +263,11 @@ const SubaccountHistory = () => {
           </p>
         </div>
         <div>
-          {state.isLoading || getSubaccountHistoryLoading ? (
+          {getSubaccountHistoryLoading ? (
             <Fragment>
               <TableSkeleton />
             </Fragment>
-          ) : state.subaccountsHistory.length !== 0 ? (
+          ) : subaccounts?.length !== 0 ? (
             <Fragment>
               <Card className="mt-10">
                 <div className="flex justify-between pb-5">
@@ -338,7 +304,6 @@ const SubaccountHistory = () => {
                       className="absolute top-[10px] left-3"
                     />
                   </div>
-
                   <Link href="/your-business/sub-accounts/create">
                     <Button
                       ariaLabel="Create New Subaccount"
@@ -351,14 +316,13 @@ const SubaccountHistory = () => {
                 <div className="relative flex justify-end -mt-4">
                   <Dropdown onOpen={showFilter} onClose={toggleFilter}>
                     <Filter
-                      filterCallback={fetchFilteredSubaccounts}
+                      filterCallback={fetchSubaccountHistory}
                       resetCallback={fetchSubaccountHistory}
                     />
                   </Dropdown>
                 </div>
-
                 <Table columns={columns} className="mt-7">
-                  {state.subaccountsHistory.map((item: any, index: number) => (
+                  {subaccounts?.map((item: any, index: number) => (
                     <tr
                       key={index}
                       className="border-b last:border-none border-grey-200"
@@ -442,6 +406,11 @@ const SubaccountHistory = () => {
                   ))}
                 </Table>
               </Card>
+              <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
             </Fragment>
           ) : (
             <EmptyState
@@ -463,12 +432,10 @@ const SubaccountHistory = () => {
                 alt="Delete Icon"
               />
             </div>
-
             <p className="text-3xl font-bold py-2">Head up!</p>
             <p className="">
               Are you sure you want to continue?
             </p>
-
             <div className="flex justify-center items-center gap-3 mt-4">
               <Button
                 text="Confirm"

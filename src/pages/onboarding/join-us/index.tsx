@@ -8,6 +8,8 @@ import Button from "@/components/button";
 import Modal from "@/components/modal";
 import NoSSR from "@/components/noSSR";
 import WebPageTitle from "@/components/WebPageTitle";
+import { MultiStepAnimation } from "@/animations";
+import { motion } from "framer-motion";
 
 const JoinUsPage: React.FC = () => {
   const router = useRouter();
@@ -49,7 +51,13 @@ const JoinUsPage: React.FC = () => {
               </Link>
             </h6>
           </div>
-          <div className="mt-10">
+          <motion.div
+            className="mt-10"
+            variants={MultiStepAnimation}
+            initial="hidden"
+            animate="visible"
+          >
+          <div>
             <h1 className="font-semibold text-2xl">Join Us!</h1>
             <p className="font-light mt-1 text-sm">
               Choose the best account type for you
@@ -94,6 +102,7 @@ const JoinUsPage: React.FC = () => {
               />
             </div>
           </div>
+          </motion.div>
         </div>
       </div>
       <Modal isOpen={isModalOpen} onClose={closeModal}>

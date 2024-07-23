@@ -5,14 +5,13 @@ import { apiEndpoints } from "@/util/endpoints";
 
 const { baseUrl } = env;
 
-export async function getDisbursementHistory(params?: string) {
+export async function getDisbursementHistory(params?: object) {
   try {
     const response = await api.get(
-      `${apiEndpoints.disbursements.GET_DISBURSEMENT_HISTORY}${
-        params ? `?${params}` : ""
-      }`
+      `${apiEndpoints.disbursements.GET_DISBURSEMENT_HISTORY}`,
+      {params}
     );
-    return response.data.disbursements;
+    return response.data;
   } catch (error) {
     throw error;
   }
