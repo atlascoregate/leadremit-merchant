@@ -9,7 +9,7 @@ import { updateProfileImage } from "@/services/settings";
 const ProfileTab = () => {
   const { business_name, firstname, email, phone, avatar: initialAvatar } = useAuthentication().user || {};
   const [updatingImage, setUpdatingImage] = useState(false);
-  const [avatar, setAvatar] = useState(initialAvatar || "/images/dashboard/avatar.avif");
+  const [avatar, setAvatar] = useState(initialAvatar || "/images/dashboard/avatar.svg");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
@@ -39,7 +39,7 @@ const ProfileTab = () => {
       <div className="flex flex-col space-y-4 p-4">
         <div className="relative w-[100px] h-[100px]">
           <Image
-            src={avatar ? avatar : "/images/dashboard/avatar.avif"}
+            src={avatar ? avatar : "/images/dashboard/avatar.svg"}
             alt="Profile Picture"
             width={90}
             height={90}

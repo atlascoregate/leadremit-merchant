@@ -192,7 +192,7 @@ const RegisterPage: React.FC = () => {
           >
             <form onSubmit={formik.handleSubmit}>
               <h1 className="text-2xl font-semibold">
-                Register {capitalizedBusiness} Account!
+                Create {capitalizedBusiness} Business Account!
               </h1>
               <p className="font-light mt-1 mb-5">
                 For the purpose of industry regulation, your details are required.
@@ -333,7 +333,7 @@ const RegisterPage: React.FC = () => {
         </div>
         <h6 className="text-center font-bold mt-5 text-2xl">Success</h6>
         <p className=" mt-5 text-center">
-          A Verification Email as been sent your email <br />
+        A Verification Link Has Been Sent To Your Email. <br />
           <span className="sarepayPrimary">{register?.email}</span>
         </p>
         <div className="mt-5">
