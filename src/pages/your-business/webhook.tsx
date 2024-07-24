@@ -7,6 +7,7 @@ import Image from "next/image";
 import { copyToClipboard } from "@/util/utils";
 import Button from "@/components/button";
 import WebPageTitle from "@/components/WebPageTitle";
+import Loader from "@/components/loader";
 
 type UpdateWebhook = {
   webhook: string,
@@ -14,6 +15,7 @@ type UpdateWebhook = {
 };
 
 const Webhook = () => {
+  const [isLoading, setIsLoading] = useState(false);
   const [webhook, setWebhook] = useState({
     webhook: "",
     enable_webhook: "",
@@ -53,6 +55,7 @@ const Webhook = () => {
   }, [webhook]);
 
   const handleUpdateWebhook = async () => {
+    setIsLoading(true);
     const payload = {
       webhook: webhook?.webhook,
       enable_webhook: webhook?.enable_webhook,
@@ -60,7 +63,9 @@ const Webhook = () => {
     try {
       const response = await updateWebhookCredentials(payload);
       updateWebhook(response);
+      setIsLoading(false);
     } catch (error: any) {
+      setIsLoading(false);
       notifyError(error.message);
     }
   };
@@ -85,7 +90,7 @@ const Webhook = () => {
             <span className="bg-[#EEEEEE] text-gray-700 font-mono flex-1 px-3 py-2">
               <input
                 type="text"
-                className="bg-transparent border-none webhookInput w-full"
+                className="bg-[#EEEEEE] border-none webhookInput w-full"
                 value={webhook?.webhook}
                 onChange={handleChange}
                 placeholder="Enter webhook URL"
@@ -97,9 +102,10 @@ const Webhook = () => {
           </div>
           <div className="flex justify-end mt-20">
             <Button
-              text="Set Webhook"
+              text={isLoading ? <Loader /> : "Set Webhook"}
               ariaLabel="Set Webhook"
               onClick={handleUpdateWebhook}
+              disabled={isLoading}
               small
               primary
             />
