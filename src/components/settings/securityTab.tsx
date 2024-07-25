@@ -112,7 +112,7 @@ const SecurityTab = () => {
               formik={formik}
               {...formik.getFieldProps("password_confirmation")}
             />
-            <span className="font-thin">Tips: Using a passphrase of random words (like: S3nd c@sh dear) is secure and easy to remember</span>
+            <span className="font-thin">Tips: Using a passphrase of random words (like: S3ndc@shdear) is secure and easy to remember</span>
             <div className="flex justify-center mt-5">
               <Button
                 className="w-full"

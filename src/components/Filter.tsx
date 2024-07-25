@@ -5,8 +5,8 @@ import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 
 interface FilterProps {
-  filterCallback: () => void;
-  resetCallback: () => void;
+  filterCallback: Function;
+  resetCallback: Function;
 }
 
 const Filter: React.FC<FilterProps> = ({ filterCallback, resetCallback }) => {
