@@ -36,7 +36,7 @@ const Footer = () => {
               <li>Documentation</li>
             </Link>
 
-            <Link href="#">
+            <Link href="/developers">
               <li>Integrations</li>
             </Link>
           </ul>
@@ -70,9 +70,6 @@ const Footer = () => {
         <div>
           <ul className="text-white text-sm list-none leading-10 p-0 m-0">
             <li className="Poppins-Semibold pb-2">Legal</li>
-            {/* <Link href="/terms-of-use">
-              <li>Terms of Use</li>
-            </Link> */}
             <Link href="/privacy-policy">
               <li>Privacy Policy</li>
             </Link>

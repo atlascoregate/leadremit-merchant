@@ -256,10 +256,6 @@ body,
   width: 100%;
 }
 
-.Roboto-Bold {
-  font-family: "Roboto-Bold", Fallback, sans-serif;
-}
-
 input[type="date"]::-webkit-datetime-edit-text,
 input[type="date"]::-webkit-datetime-edit-month-field,
 input[type="date"]::-webkit-datetime-edit-day-field,

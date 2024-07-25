@@ -226,7 +226,7 @@ const ManageUsers = () => {
                             </span>
                           </li>
                           <li
-                            className="flex items-center gap-2 hover:text-primary py-5"
+                            className="flex items-center gap-2 hover:text-primary pt-5"
                             onClick={openModal}
                           >
                             <IconWrapper
@@ -236,10 +236,6 @@ const ManageUsers = () => {
                               alt="Edit icon"
                             />
                             <span>Edit</span>
-                          </li>
-                          <li className="flex items-center gap-2 hover:text-primary">
-                            <Icon name="delete" color="#EB5757" />
-                            <span>Delete</span>
                           </li>
                         </ul>
                       </Dropdown>

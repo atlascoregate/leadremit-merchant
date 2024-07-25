@@ -290,7 +290,7 @@ const CollectionHistory = () => {
             <EmptyState
               title="No Collections found"
               subTitle="We couldn't find any collections for this account"
-              image="/images/send-envelope.svg"
+              image="/images/collections.svg"
             />
           )}
         </div>

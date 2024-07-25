@@ -24,7 +24,7 @@ interface AddPaymentLinkProps {
 }
 
 interface PaymentLinkState {
-  businessType: string;
+  accountType: string;
   selectedSubAccount: string;
   subAccounts: any[];
 }
@@ -39,7 +39,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
 
   const [isLoading, setIsLoading] = useState(false);
   const [state, setState] = useState<PaymentLinkState>({
-    businessType: "",
+    accountType: "",
     selectedSubAccount: "",
     subAccounts: [],
   });
@@ -92,7 +92,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
       title,
       amount: removeCommasFromValue(amount),
       description,
-      account_type: state.businessType,
+      account_type: state.accountType,
     };
 
     if (state.selectedSubAccount) {
@@ -126,10 +126,10 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
   };
 
   useEffect(() => {
-    if (state.businessType === "subaccount") {
+    if (state.accountType === "subaccount") {
       fetchSubAccounts();
     }
-  }, [state.businessType]);
+  }, [state.accountType]);
 
   const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
     const { value } = e.target;
@@ -195,16 +195,16 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
           <select
             className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
             onChange={handleChange}
-            name="businessType"
-            value={state.businessType}
+            name="accountType"
+            value={state?.accountType}
           >
-            <option value="">--Select business type--</option>
+            <option value="">--Select account type--</option>
 
             <option value="main">Main</option>
             <option value="subaccount">Sub-account</option>
           </select>
 
-          {state.businessType === "subaccount" && (
+          {state?.accountType === "subaccount" && (
             <select
               className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
               onChange={handleChange}
@@ -213,7 +213,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
             >
               <option value="">--Select sub-account--</option>
 
-              {state.subAccounts.map((option: any) => (
+              {state?.subAccounts?.map((option: any) => (
                 <option key={option.id} value={option.id}>
                   {option.merchant_name}
                 </option>
@@ -226,7 +226,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
               text={isLoading ? <Loader /> : buttonText}
               className="w-[400px]"
               ariaLabel="Create payment link"
-              disabled={!formik.isValid || isLoading || !state.businessType}
+              disabled={!formik.isValid || isLoading || !state?.accountType}
               primary
             />
           </div>
