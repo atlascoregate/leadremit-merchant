@@ -256,17 +256,6 @@ body,
   width: 100%;
 }
 
-input[type="date"]::-webkit-datetime-edit-text,
-input[type="date"]::-webkit-datetime-edit-month-field,
-input[type="date"]::-webkit-datetime-edit-day-field,
-input[type="date"]::-webkit-datetime-edit-year-field {
-    color: transparent; 
-}
-
-input[type="date"]:focus::-webkit-datetime-edit-text,
-input[type="date"]:focus::-webkit-datetime-edit-month-field,
-input[type="date"]:focus::-webkit-datetime-edit-day-field,
-input[type="date"]:focus::-webkit-datetime-edit-year-field {
-  color: black; 
-  background-color: transparent;
+.Roboto-Bold {
+  font-family: "Roboto-Bold", Fallback, sans-serif;
 }

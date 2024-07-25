@@ -37,6 +37,7 @@ interface DisbursementsProps {
 const DisbursementHistory = () => {
   const router = useRouter();
   const [searchInput, setSearchInput] = useState('');
+  const [filter, setFilter] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
   const [state, setState] = useState<DisbursementsProps>({
     disbursementsHistory: { disbursements: [] },
@@ -54,6 +55,7 @@ const DisbursementHistory = () => {
   const {
     showFilter,
     toggleFilter,
+    selectionRange,
   } = useFilter();
 
   const columns = [
@@ -155,7 +157,7 @@ const DisbursementHistory = () => {
                 <Dropdown onOpen={showFilter} onClose={toggleFilter}>
                   <Filter
                     filterCallback={fetchDisbursementHistory}
-                    resetCallback={fetchDisbursementHistory}
+                    resetCallback={setFilter}
                   />
                 </Dropdown>
               </div>
