@@ -71,7 +71,7 @@ export default function Home() {
         <section className="pt-[190px] pb-36">
           <div className="flex justify-center flex-col xl:flex-row text-center xl:text-left items-center gap-5">
             <div className="w-[576px]">
-              <h1 className="text-5xl font-semibold leading-[60px] w-[533px] text-[#212121]">
+              <h1 className="text-5xl Poppins-Semibold leading-[60px] w-[533px] text-[#212121]">
                 Payments made easy with Sarepay
               </h1>
               <p className="text-base font-normal pt-2 md:pt-7 leading-7 w-full md:w-[574px]">

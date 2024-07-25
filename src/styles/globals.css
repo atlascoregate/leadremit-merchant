@@ -255,7 +255,3 @@ body,
 .landing-page-hover:hover::after {
   width: 100%;
 }
-
-.Roboto-Bold {
-  font-family: "Roboto-Bold", Fallback, sans-serif;
-}
