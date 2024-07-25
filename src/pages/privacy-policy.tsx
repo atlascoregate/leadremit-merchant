@@ -1,10 +1,8 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import WebPageTitle from "@/components/WebPageTitle";
-import Image from "next/image";
 import Testimonials from "@/components/Testimonials";
 import Link from "next/link";
-import { partners } from ".";
 
 const PrivacyPolicy = () => {
   return (

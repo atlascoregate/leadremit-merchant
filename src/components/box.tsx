@@ -8,9 +8,8 @@ interface BoxProps {
   descriptionText: string;
   firstItem: string;
   secondItem: string;
-  thirdItem: string;
+  thirdItem?: string;
   fourthItem?: string;
-  fifthItem?: string;
   businessType?: string;
   onClick?: () => void;
 }
@@ -24,8 +23,6 @@ const BoxComponent: React.FC<BoxProps> = ({
   secondItem,
   thirdItem,
   fourthItem,
-  fifthItem,
-  businessType,
   onClick
 }) => {
   interface ListItemWithDotProps {
@@ -62,9 +59,8 @@ const BoxComponent: React.FC<BoxProps> = ({
         <ul>
           <ListItemWithDot text={firstItem} />
           <ListItemWithDot text={secondItem} />
-          <ListItemWithDot text={thirdItem} />
+          {thirdItem && <ListItemWithDot text={thirdItem} />}
           {fourthItem && <ListItemWithDot text={fourthItem} />}
-          {fifthItem && <ListItemWithDot text={fifthItem} />}
         </ul>
       </div>
       <div className="w-1/12 mt-2">

@@ -5,15 +5,15 @@ import Image from "next/image";
 import Testimonials from "@/components/Testimonials";
 import { partners } from ".";
 
-const TermsOfUse = () => {
+const Blog = () => {
     return (
         <>
-            <WebPageTitle title="Terms Of Use | Sarepay Merchant Portal" />
+            <WebPageTitle title="Blog | Sarepay Merchant Portal" />
             <div className="Poppins-Regular">
                 <Header />
                 <section className="bg-[#F5F8FA] pt-36 py-16 flex justify-center">
                     <div className="text-center">
-                        <h1 className="text-5xl font-semibold leading-[60px] w-[800px]">Terms Of Use</h1>
+                        <h1 className="text-5xl font-semibold leading-[60px] w-[800px]">Blog</h1>
                     </div>
                 </section>
                 <section className="flex items-start justify-center gap-14 py-20 px-14 xl:px-4">
@@ -38,4 +38,4 @@ const TermsOfUse = () => {
     );
 };
 
-export default TermsOfUse;
+export default Blog;

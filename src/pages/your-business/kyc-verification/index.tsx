@@ -61,9 +61,9 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
               <h6 className={`text-center font-bold py-3 px-3 ${userKyc.status === "Approved"
                 ? "sarepayPrimary"
                 : "text-danger"
-                }`}>You Are {userKyc.status}</h6>
+                }`}>KYC Status: {userKyc.status}</h6>
               <Link href="/your-business/kyc-verification/kyc-form">
-                <Button text="Submit New Document" ariaLabel="Submit New Document" primary medium />
+                <Button text="Submit New Document" ariaLabel="Submit New Document" disabled={userKyc.status !== 'Rejected'} primary medium/>
               </Link>
             </div>
             <div className="grid grid-cols-5 bg-[#F5F8FA] p-2">

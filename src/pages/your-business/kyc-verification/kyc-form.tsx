@@ -25,15 +25,12 @@ const KYCPage: React.FC = () => {
     dob: Yup.string().required("Date Of Birth is required!"),
     id_file: Yup.string().required("ID File is required!"),
     proof_of_address: Yup.string().required("Proof Of Address is required!"),
-    note: Yup.string().required("Note is required!"),
-    bvn: Yup.string().required("BVN is required!"),
     nin: Yup.string().required("NIN is required!"),
   });
 
   const registeredSchema = Yup.object().shape({
     business_type: Yup.string().required("Business Type is required!"),
     proof_of_address: Yup.string().required("Proof Of Address is required!"),
-    note: Yup.string().required("Note is required!"),
     business_description: Yup.string().required("Business Description is required!"),
     director_nin: Yup.string().required("Director NIN is required!"),
     company_business_status: Yup.string().required("Company Business Status is required!"),
@@ -170,6 +167,18 @@ const KYCPage: React.FC = () => {
                 formik.values.business_type === "starter" ?
                   <div>
                     <div className="flex">
+                      <select
+                        className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5 mr-2"
+                        onChange={formik.handleChange}
+                        name="id_type"
+                        value={formik.values.id_type}>
+                        <option value="">--ID Type--</option>
+                        <option value="starter">Driver License</option>
+                        <option value="registered">International Passport</option>
+                        <option value="registered">Permanent Voters Card</option>
+                        <option value="registered">National ID</option>
+
+                      </select>
                       <FloatingLabelInput
                         label="ID Number"
                         id="id_number"
@@ -179,24 +188,16 @@ const KYCPage: React.FC = () => {
                         {...formik.getFieldProps("id_number")}
                         numberOnly
                       />
-                      <select
-                        className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
-                        onChange={formik.handleChange}
-                        name="id_type"
-                        value={formik.values.id_type}>
-                        <option value="">--ID Type--</option>
-                        <option value="starter">Driver License</option>
-                        <option value="registered">Government ID</option>
-                      </select>
                     </div>
                     <div className="flex">
                       <FloatingLabelInput
-                        label="ID File"
-                        id="id_file"
+                        label="NIN"
+                        id="nin"
                         type="text"
-                        htmlFor="id_file"
+                        htmlFor="nin"
                         formik={formik}
-                        {...formik.getFieldProps("id_file")}
+                        {...formik.getFieldProps("nin")}
+                        numberOnly
                       />
                       <FloatingLabelInput
                         label="DOB"
@@ -207,30 +208,17 @@ const KYCPage: React.FC = () => {
                         {...formik.getFieldProps("dob")}
                       />
                     </div>
-                    <div className="flex">
-                      <FloatingLabelInput
-                        label="BVN"
-                        id="bvn"
-                        type="text"
-                        htmlFor="bvn"
-                        formik={formik}
-                        {...formik.getFieldProps("bvn")}
-                        numberOnly
-                      />
-                      <FloatingLabelInput
-                        label="NIN"
-                        id="nin"
-                        type="text"
-                        htmlFor="nin"
-                        formik={formik}
-                        {...formik.getFieldProps("nin")}
-                        numberOnly
-                      />
-                    </div>
                     <UploadComponent
                       onFileUpload={onFileUpload}
                       buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
+                      
+                      name="id_file"
+                      text="Upload ID FILE"
+                    />
+                    <UploadComponent
+                      onFileUpload={onFileUpload}
+                      buttonText="Select File"
+                      
                       name="proof_of_address"
                       text="Proof of Address (e.g Utility Bill)"
                     />
@@ -323,42 +311,42 @@ const KYCPage: React.FC = () => {
                     <UploadComponent
                       onFileUpload={onFileUpload}
                       buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
+                      
                       name="cac_7_documents"
                       text="CAC 7 Documents"
                     />
                     <UploadComponent
                       onFileUpload={onFileUpload}
                       buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
+                      
                       name="cac_2_documents"
                       text="CAC 2 Ddocuments"
                     />
                     <UploadComponent
                       onFileUpload={onFileUpload}
                       buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
+                      
                       name="proof_of_address"
                       text="Proof Of Address"
                     />
                     <UploadComponent
                       onFileUpload={onFileUpload}
                       buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
+                      
                       name="document_file"
                       text="Document File"
                     />
                     <UploadComponent
                       onFileUpload={onFileUpload}
                       buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
+                      
                       name="document_beneficiary_file"
                       text="Document Beneficiary File"
                     />
                     <UploadComponent
                       onFileUpload={onFileUpload}
                       buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
+                      
                       name="cac_documents"
                       text="CAC Documents"
                     />
