@@ -7,7 +7,6 @@ import { Spinner } from "./Spinner";
 interface UploadComponentProps {
   onFileUpload: (file: string, name: string) => void;
   buttonText?: string;
-  supportedFormats?: string[];
   name: string;
   text: string;
 }
@@ -15,7 +14,6 @@ interface UploadComponentProps {
 const UploadComponent: React.FC<UploadComponentProps> = ({
   onFileUpload,
   buttonText = "Browse",
-  supportedFormats = ["image/jpeg", "image/jpg", "image/png", "application/pdf"],
   name,
   text,
 }) => {
@@ -32,6 +30,19 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
   const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files && event.target.files[0];
     if (file) {
+      const validFormats = ["image/jpeg", "image/jpg", "image/png", "application/pdf"];
+      const maxSize = 3 * 1024 * 1024; // 3MB
+
+      if (!validFormats.includes(file.type)) {
+        notifyError("Unsupported file format. Please upload a JPG, PNG, or PDF file.");
+        return;
+      }
+
+      if (file.size > maxSize) {
+        notifyError("File size exceeds 3MB. Please upload a smaller file.");
+        return;
+      }
+
       const formData = new FormData();
       formData.append("file", file);
       formData.append("folder", "kyc_documents");
@@ -85,7 +96,7 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
               <span className="text-red-600">*</span>
             </h6>
             <p className="text-xs uploadP mt-1">
-              JPG, PNG or PDF, file size no more than 10MB
+              JPG, PNG or PDF, file size no more than 3MB
             </p>
           </div>
         </div>
@@ -102,7 +113,7 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
             ref={fileInputRef}
             name={name}
             onChange={handleFileChange}
-            accept={supportedFormats.join(", ")}
+            accept=".jpeg, .jpg, .png, .pdf"
             className="hidden"
           />
         </div>
