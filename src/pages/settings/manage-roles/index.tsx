@@ -74,8 +74,8 @@ const ManageRoles = () => {
       ) : state.roles?.length !== 0 ? (
         <Fragment>
           <Card>
-            <div className="flex justify-between pb-5">
-              <div className="flex gap-3">
+            <div className="pb-5">
+              {/* <div className="flex gap-3">
                 <Button
                   ariaLabel="Filter button"
                   text="Filter"
@@ -106,7 +106,7 @@ const ManageRoles = () => {
                   alt="Search Icon"
                   className="absolute top-[10px] left-3"
                 />
-              </div>
+              </div> */}
 
               <Link href="/settings/add-role">
                 <Button

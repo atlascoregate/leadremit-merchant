@@ -37,6 +37,7 @@ interface DisbursementsProps {
 const DisbursementHistory = () => {
   const router = useRouter();
   const [searchInput, setSearchInput] = useState('');
+  const [filter, setFilter] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
   const [state, setState] = useState<DisbursementsProps>({
     disbursementsHistory: { disbursements: [] },
@@ -54,6 +55,7 @@ const DisbursementHistory = () => {
   const {
     showFilter,
     toggleFilter,
+    selectionRange,
   } = useFilter();
 
   const columns = [
@@ -72,8 +74,8 @@ const DisbursementHistory = () => {
     setCurrentPage(page);
   };
 
-  const totalPages = pagination.last_page;
-
+  const totalPages = pagination?.total;
+  const lastPage = pagination?.last_page;
   const fetchBankDetails = async () => {
     const bankDetails = await getBankDetails();
     setState((prevState) => ({
@@ -155,7 +157,7 @@ const DisbursementHistory = () => {
                 <Dropdown onOpen={showFilter} onClose={toggleFilter}>
                   <Filter
                     filterCallback={fetchDisbursementHistory}
-                    resetCallback={fetchDisbursementHistory}
+                    resetCallback={setFilter}
                   />
                 </Dropdown>
               </div>
@@ -204,19 +206,29 @@ const DisbursementHistory = () => {
                   </tr>
                 ))}
               </Table>
+              <Pagination
+                  lastPage={lastPage}
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  onPageChange={handlePageChange}
+                />
             </Card>
-            <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              onPageChange={handlePageChange}
-            />
           </Fragment>
         ) : (
+
           <EmptyState
-            title="No Disbursement found"
-            subTitle="We couldn't find any disbursements for this account"
-            image="/images/send-envelope.svg"
+          title="No Disbursement Found"
+          subTitle="We couldn't find any Disbursement for this account"
+          image="/images/dashboard/disbursement/disbursement-empty-state.svg"
+        >
+          <Button
+            text="Create Disbursement"
+            ariaLabel="Create Disbursement button"
+            className="!w-[191px] !h-[48px]"
+            onClick={() => router.push(`/disbursements/disburse`)}
+            primary
           />
+        </EmptyState>
         )}
       </div>
     </Layout>

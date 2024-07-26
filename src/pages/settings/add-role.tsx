@@ -36,8 +36,23 @@ const AddRole = () => {
 
     validateOnMount: true,
 
-    onSubmit: async () => {
-      createRole();
+    onSubmit: async (values, { setSubmitting }) => {
+      const payload = {
+        name: values.roleName,
+        permissions: selectedIds,
+      };
+      try {
+        setState({ ...state, isLoading: true });
+        await addRole(payload);
+        // @ts-ignore
+        notifySuccess("Role created successfully");
+        router.back();
+      } catch (error: any) {
+        notifyError(error.message);
+      } finally {
+        setState({ ...state, isLoading: false });
+        setSubmitting(false);
+      }
     },
   });
 
@@ -77,24 +92,6 @@ const AddRole = () => {
     });
   };
 
-  const createRole = async () => {
-    const payload = {
-      name: formik.values.roleName,
-      permissions: selectedIds,
-    };
-    try {
-      setState({ ...state, isLoading: true });
-      const response = await addRole(payload);
-      // @ts-ignore
-      notifySuccess("Role created successfully");
-      router.back();
-    } catch (error: any) {
-      notifyError(error.message);
-    } finally {
-      setState({ ...state, isLoading: false });
-    }
-  };
-
   return (
     <Layout pageTitle="Add Role" icon="person">
       <WebPageTitle title="Add Role | Sarepay Merchant Portal" />
@@ -120,18 +117,16 @@ const AddRole = () => {
             </div>
           ) : (
             <form onSubmit={formik.handleSubmit}>
-              <div className="mx-auto w-1/4 my-5">
-                <FloatingLabelInput
-                  label="Role Name"
-                  id="roleName"
-                  type="text"
-                  htmlFor="roleName"
-                  formik={formik}
-                  {...formik.getFieldProps("roleName")}
-                />
-              </div>
+              <FloatingLabelInput
+                label="Role Name"
+                id="roleName"
+                type="text"
+                htmlFor="roleName"
+                formik={formik}
+                {...formik.getFieldProps("roleName")}
+              />
 
-              <div className="border border-solid border-primary rounded-xl">
+              <div className="border border-solid border-primary rounded-xl mt-5">
                 <h2 className="bg-primary text-white font-semibold p-5 text-center rounded-t-lg">
                   What this role can access
                 </h2>
@@ -179,7 +174,7 @@ const AddRole = () => {
                   className="!w-2/5"
                   text={state.isLoading ? <Loader /> : "Create Role"}
                   ariaLabel="Create role button"
-                  disabled={state.isLoading}
+                  disabled={state.isLoading || !formik.isValid}
                   primary
                 />
               </div>

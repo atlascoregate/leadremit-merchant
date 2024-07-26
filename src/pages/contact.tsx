@@ -16,9 +16,9 @@ const Contact = () => {
               Get in Touch with Us
             </h1>
             <p className="pt-5 w-[577px] py-3 leading-7">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-              enim ad minim veniam.
+              At SarePay, we value your questions and feedback. Whether you need
+              assistance, have a query, or want to learn more about our
+              services, our team is ready to
             </p>
           </div>
         </section>
@@ -31,7 +31,7 @@ const Contact = () => {
                 <input
                   type="text"
                   placeholder="Enter your first name"
-                  className="rounded-lg bg-white border-none outline-none p-4"
+                  className="rounded-md bg-white border-none outline-none p-4"
                 />
 
                 <label className="text-white text-sm pt-6 pb-1">
@@ -40,7 +40,7 @@ const Contact = () => {
                 <input
                   type="text"
                   placeholder="Enter your last name"
-                  className="rounded-lg bg-white border-none outline-none p-4"
+                  className="rounded-md bg-white border-none outline-none p-4"
                 />
 
                 <label className="text-white text-sm pt-6 pb-1">
@@ -49,20 +49,19 @@ const Contact = () => {
                 <input
                   type="email"
                   placeholder="Enter your email"
-                  className="rounded-lg bg-white border-none outline-none p-4"
+                  className="rounded-md bg-white border-none outline-none p-4"
                 />
 
                 <label className="text-white text-sm pt-6 pb-1">
                   Your Message
                 </label>
                 <textarea
-                  name="w3review"
                   rows={4}
                   cols={50}
-                  className="rounded-lg outline-none border-none p-4"
+                  className="rounded-md outline-none border-none p-4"
                   placeholder="Enter your message here..."
                 ></textarea>
-                <button className="border border-white hover:bg-white font-semibold hover:text-primary h-[48px] mt-9 text-white rounded-lg text-sm cursor-pointer px-10">
+                <button className="border border-white hover:bg-white font-semibold hover:text-primary h-[48px] mt-9 text-white rounded-md text-sm cursor-pointer px-10">
                   Send Message
                 </button>
               </form>
@@ -70,10 +69,10 @@ const Contact = () => {
             <div className="">
               <h1 className="text-5xl Poppins-Semibold">Contact Us</h1>
               <p className="w-[597px] pt-7 text-[#808080]">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-                enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                nisi ut aliquip ex ea.
+                SarePay&apos;s sales and support teams are always ready to
+                answer your questions, discuss our products and platforms, and
+                provide assistance. Send us a message we will get back to you as
+                soon as possible.
               </p>
               <ul className="pt-7 leading-7">
                 <li className="flex items-center gap-5">

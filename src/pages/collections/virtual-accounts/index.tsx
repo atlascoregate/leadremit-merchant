@@ -37,7 +37,7 @@ const VirtualAccounts = () => {
       const virtualAccounts = await getVirtualAccounts();
       setState((prevState) => ({
         ...prevState,
-        virtualAccounts,
+        virtualAccounts: [],
       }));
     } catch (error: any) {
       notifyError(error.message);
@@ -159,7 +159,7 @@ const VirtualAccounts = () => {
           <EmptyState
             title="No Virtual Accounts found"
             subTitle="We couldn't find any virtual accounts"
-            image="/images/send-envelope.svg"
+            image="/images/virtual-acc-empty.svg"
           >
             <Button
               text="Request an account"

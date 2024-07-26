@@ -5,13 +5,9 @@ import {
     viewDisbursement,
     getDisbursementHistory
 } from "@/services/disbursement";
+import useFilter from "./useFilter";
 import moment from "moment";
 
-const initialDateDate = {
-    startDate: new Date(),
-    endDate: new Date(),
-    key: "selection",
-}
 
 const initialState = {
     postDisbursementAmountLoading: false,
@@ -25,8 +21,6 @@ const initialState = {
         "current_page": 1,
         "last_page": 1,
     },
-    selectionRange: initialDateDate,
-    showFilter: false
 };
 
 const formatDate = (date) => {
@@ -87,7 +81,7 @@ const useDisbursement = create(
             }));
             try {
                 let params;
-                const { selectionRange } = get();
+                const { selectionRange } = useFilter.getState();
                 if (searchParams) {
                     params = searchParams;
                 } else if (selectionRange && selectionRange.startDate && selectionRange.endDate) {

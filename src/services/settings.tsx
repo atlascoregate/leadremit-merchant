@@ -2,7 +2,8 @@ import api from "@/util/api";
 import { apiEndpoints } from "@/util/endpoints";
 
 interface AddUser {
-  name: string;
+  firstname: string;
+  lastname: string;
   email: string;
   phone: string;
   role?: string;

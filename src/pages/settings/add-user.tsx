@@ -24,7 +24,8 @@ interface StateProps {
 }
 
 interface AddUserPayload {
-  name: string;
+  firstname: string;
+  lastname: string;
   email: string;
   password: string;
   phone: string;
@@ -39,13 +40,15 @@ const AddUser: React.FC<AddUserProps> = ({
 }) => {
   const formik = useFormik({
     initialValues: {
-      fullName: "",
+      firstname: "",
+      lastname: "",
       email: "",
       password: "",
       phone: "",
     },
     validationSchema: Yup.object().shape({
-      fullName: Yup.string().required("Full name is required!"),
+      firstname: Yup.string().required("First name is required!"),
+      lastname: Yup.string().required("Last name is required!"),
       email: Yup.string()
         .email("Invalid email address")
         .required("Email address is required!"),
@@ -80,7 +83,8 @@ const AddUser: React.FC<AddUserProps> = ({
   useEffect(() => {
     if (isUpdateUser && selectedItem?.id) {
       formik.setValues({
-        fullName: `${selectedItem.firstname} ${selectedItem.lastname}`,
+        firstname: `${selectedItem.firstname}`,
+        lastname: `${selectedItem.lastname}`,
         email: selectedItem.email,
         password: selectedItem.password,
         phone: selectedItem.phone,
@@ -109,12 +113,13 @@ const AddUser: React.FC<AddUserProps> = ({
   };
 
   const createAndUpdateUser = async () => {
-    const { fullName, email, password, phone } = formik.values;
+    const { firstname, lastname, email, password, phone } = formik.values;
     const payload: AddUserPayload = {
-      name: fullName,
-      email: email,
-      password: password,
-      phone: phone,
+      firstname,
+      lastname,
+      email,
+      password,
+      phone,
     };
     if (state.selectedRole) {
       payload["role"] = state.selectedRole;
@@ -155,7 +160,8 @@ const AddUser: React.FC<AddUserProps> = ({
       selectedRole: "",
     });
     formik.setValues({
-      fullName: "",
+      firstname: "",
+      lastname: "",
       email: "",
       password: "",
       phone: "",
@@ -166,14 +172,24 @@ const AddUser: React.FC<AddUserProps> = ({
     <Modal isOpen={isModalOpen} onClose={closeModal}>
       <div className="mt-5">
         <form onSubmit={formik.handleSubmit}>
-          <FloatingLabelInput
-            label="Full name"
-            id="fullName"
-            type="text"
-            htmlFor="fullName"
-            formik={formik}
-            {...formik.getFieldProps("fullName")}
-          />
+          <div className="grid grid-cols-2 gap-3">
+            <FloatingLabelInput
+              label="First name"
+              id="firstname"
+              type="text"
+              htmlFor="firstname"
+              formik={formik}
+              {...formik.getFieldProps("firstname")}
+            />
+            <FloatingLabelInput
+              label="Last name"
+              id="lastname"
+              type="text"
+              htmlFor="lastname"
+              formik={formik}
+              {...formik.getFieldProps("lastname")}
+            />
+          </div>
 
           <FloatingLabelInput
             label="Phone Number"

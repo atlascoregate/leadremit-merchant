@@ -236,8 +236,9 @@ const SubaccountHistory = () => {
     setCurrentPage(page);
   };
 
-  const totalPages = pagination?.last_page;
-
+  const totalPages = pagination?.total;
+  const lastPage = pagination?.last_page;
+  
   useEffect(() => {
     fetchSubaccountHistory({
       page: currentPage,
@@ -405,19 +406,28 @@ const SubaccountHistory = () => {
                     </tr>
                   ))}
                 </Table>
+                <Pagination
+                  lastPage={lastPage}
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  onPageChange={handlePageChange}
+                />
               </Card>
-              <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              onPageChange={handlePageChange}
-            />
             </Fragment>
           ) : (
             <EmptyState
-              title="No subaccounts found"
-              subTitle="We couldn't find any subaccounts for this account"
-              image="/images/send-envelope.svg"
+            title="No Sub Account found"
+            subTitle="We couldn't find any Sub Account"
+            image="/images/dashboard/your-business/subaccount-empty.svg"
+          >
+            <Button
+              text="Add Subaccount"
+              ariaLabel="Add Subaccount button"
+              className="!w-[191px] !h-[48px]"
+              onClick={() => router.push(`/your-business/sub-accounts/create`)}
+              primary
             />
+          </EmptyState>
           )}
         </div>
       </Layout>

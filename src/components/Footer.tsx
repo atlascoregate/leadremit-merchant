@@ -17,7 +17,6 @@ const Footer = () => {
               blurDataURL={"/images/sarepay-logo.svg"}
             />
           </Link>
-
           <p className="text-sm md:w-[339px] font-semibold leading-6 mt-5">
             SarePay redefines your business by enabling you to make and accept
             fast, seamless payments. Experience efficient and secure
@@ -27,7 +26,6 @@ const Footer = () => {
             </Link>
           </p>
         </div>
-
         <div>
           <ul className="text-sm list-none leading-10 p-0 m-0">
             <li className="Poppins-Semibold pb-2">Developers</li>
@@ -38,46 +36,40 @@ const Footer = () => {
               <li>Documentation</li>
             </Link>
 
-            <Link href="#">
+            <Link href="/developers">
               <li>Integrations</li>
             </Link>
           </ul>
         </div>
-
         <div>
           <ul className="text-sm list-none leading-10 p-0 m-0">
             <li className="Poppins-Semibold pb-2">Support</li>
             <Link href="/faq">
               <li>FAQ</li>
             </Link>
-            <Link href="#">
+            <Link href="/contact">
               <li>Contact Us</li>
             </Link>
           </ul>
         </div>
-
         <div>
           <ul className="text-white text-sm list-none leading-10 p-0 m-0">
             <li className="Poppins-Semibold pb-2">Information</li>
             <Link href="/about">
               <li>About</li>
             </Link>
-            <Link href="#">
+            <Link href="/blog">
               <li>Blog</li>
             </Link>
 
-            <Link href="#">
+            <Link href="/careers">
               <li>Careers</li>
             </Link>
           </ul>
         </div>
-
         <div>
           <ul className="text-white text-sm list-none leading-10 p-0 m-0">
             <li className="Poppins-Semibold pb-2">Legal</li>
-            {/* <Link href="/terms-of-use">
-              <li>Terms of Use</li>
-            </Link> */}
             <Link href="/privacy-policy">
               <li>Privacy Policy</li>
             </Link>
@@ -88,13 +80,11 @@ const Footer = () => {
           </ul>
         </div>
       </div>
-
       <div className="px-10 py-6">
         <div className="flex justify-between border-t-2 border-white pt-6">
           <p className="text-sm text-white font-semibold">
             &copy; {new Date().getFullYear()} SarePay. All Rights Reserved
           </p>
-
           <div>
             <Link href="#top">
               <div className="flex items-center gap-2">

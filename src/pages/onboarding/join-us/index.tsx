@@ -69,7 +69,6 @@ const JoinUsPage: React.FC = () => {
                 descriptionText="For Started Business:"
                 firstItem="A government-issued ID"
                 secondItem="Bank Verification Number (BVN)"
-                thirdItem="Social media handle or website"
                 imageUrl2="/images/next-icon.svg"
                 businessType="starter"
                 onClick={() => router.push("/onboarding/join-us/starter")}
@@ -80,8 +79,7 @@ const JoinUsPage: React.FC = () => {
                 descriptionText="For registered businesses with corporate account information:"
                 firstItem="A government-issued ID"
                 secondItem="Bank Verification Number (BVN)"
-                thirdItem="Social media handle or website"
-                fourthItem="Business Registration Number"
+                thirdItem="Business Registration Number"
                 imageUrl2="/images/next-icon.svg"
                 businessType="registered"
                 onClick={() => router.push("/onboarding/join-us/registered")}
@@ -93,9 +91,8 @@ const JoinUsPage: React.FC = () => {
                 descriptionText="For charity organisations, NGOs, Churches, Mosques and others:"
                 firstItem="A government-issued ID"
                 secondItem="Bank Verification Number (BVN)"
-                thirdItem="Social media handle or website"
-                fourthItem="CAC documents"
-                fifthItem="Constitution/Memorandum of Guidance. "
+                thirdItem="CAC documents"
+                fourthItem="Constitution/Memorandum of Guidance. "
                 imageUrl2="/images/next-icon.svg"
                 businessType="non-profit"
                 onClick={() => router.push("/onboarding/join-us/non-profit")}

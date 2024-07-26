@@ -13,6 +13,28 @@ import Image from "next/image";
 import UploadComponent from "@/components/upload-component";
 import Card from "@/components/Card";
 
+interface FormValues {
+  business_type: string;
+  id_number: string;
+  id_type: string;
+  dob: string;
+  id_file: string;
+  proof_of_address: string;
+  note: string;
+  bvn: string;
+  nin: string;
+  business_description: string;
+  director_nin: string;
+  company_business_status: string;
+  director_bvn: string;
+  document_beneficiary_type: string;
+  director_tin: string;
+  document_type: string;
+  cac_documents: string;
+  document_beneficiary_file: string;
+  document_file: string;
+}
+
 const KYCPage: React.FC = () => {
   const router = useRouter();
   const { createKyc } = useKyc();
@@ -20,30 +42,25 @@ const KYCPage: React.FC = () => {
 
   const starterSchema = Yup.object().shape({
     business_type: Yup.string().required("Business Type is required!"),
-    id_number: Yup.string().required("ID Number is required!"),
+    id_number: Yup.string().required("Identification Number is required!"),
     id_type: Yup.string().required("ID Type is required!"),
     dob: Yup.string().required("Date Of Birth is required!"),
     id_file: Yup.string().required("ID File is required!"),
     proof_of_address: Yup.string().required("Proof Of Address is required!"),
-    note: Yup.string().required("Note is required!"),
-    bvn: Yup.string().required("BVN is required!"),
     nin: Yup.string().required("NIN is required!"),
   });
 
   const registeredSchema = Yup.object().shape({
     business_type: Yup.string().required("Business Type is required!"),
     proof_of_address: Yup.string().required("Proof Of Address is required!"),
-    note: Yup.string().required("Note is required!"),
     business_description: Yup.string().required("Business Description is required!"),
-    director_nin: Yup.string().required("Director NIN is required!"),
+    director_nin: Yup.string().required("NIN (of the same directors) is required!"),
     company_business_status: Yup.string().required("Company Business Status is required!"),
-    director_bvn: Yup.string().required("Director BVN is required!"),
+    director_bvn: Yup.string().required("BVN (of one of the directors) is required!"),
     document_beneficiary_type: Yup.string().required("Document Beneficiary Type is required!"),
     director_tin: Yup.string().required("Director TIN is required!"),
     document_type: Yup.string().required("Document Type is required!"),
     cac_documents: Yup.string().required("CAC Documents are required!"),
-    cac_7_documents: Yup.string().required("CAC 7 Documents are required!"),
-    cac_2_documents: Yup.string().required("CAC 2 Documents are required!"),
     document_beneficiary_file: Yup.string().required("Document Beneficiary File is required!"),
     document_file: Yup.string().required("Document File is required!"),
   });
@@ -54,7 +71,7 @@ const KYCPage: React.FC = () => {
   });
 
 
-  const formik = useFormik({
+  const formik = useFormik<FormValues>({
     initialValues: {
       business_type: "",
       id_number: "",
@@ -73,8 +90,6 @@ const KYCPage: React.FC = () => {
       director_tin: "",
       document_type: "",
       cac_documents: "",
-      cac_7_documents: "",
-      cac_2_documents: "",
       document_beneficiary_file: "",
       document_file: "",
     },
@@ -115,8 +130,6 @@ const KYCPage: React.FC = () => {
         director_tin: values.director_tin,
         document_type: values.document_type,
         cac_documents: values.cac_documents,
-        cac_7_documents: values.cac_7_documents,
-        cac_2_documents: values.cac_2_documents,
         document_beneficiary_file: values.document_beneficiary_file,
         document_file: values.document_file,
         proof_of_address: values.proof_of_address,
@@ -124,6 +137,7 @@ const KYCPage: React.FC = () => {
       };
     }
     try {
+      console.log(payload, "payload")
       const response = await createKyc(payload);
       notifySuccess(response.message);
       setIsLoading(false);
@@ -161,7 +175,7 @@ const KYCPage: React.FC = () => {
                   name="business_type"
                   value={formik.values.business_type}
                 >
-                  <option value="">--Select--</option>
+                  <option value="">Business Type</option>
                   <option value="starter">Starter</option>
                   <option value="registered">Registered</option>
                 </select>
@@ -170,8 +184,20 @@ const KYCPage: React.FC = () => {
                 formik.values.business_type === "starter" ?
                   <div>
                     <div className="flex">
+                      <select
+                        className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5 mr-2"
+                        onChange={formik.handleChange}
+                        name="id_type"
+                        value={formik.values.id_type}>
+                        <option value="">Select ID Type</option>
+                        <option value="Driver License">Driver License</option>
+                        <option value="International Passport">International Passport</option>
+                        <option value="Permanent Voters Card">Permanent Voters Card</option>
+                        <option value="National ID">National ID</option>
+
+                      </select>
                       <FloatingLabelInput
-                        label="ID Number"
+                        label="Identification Number"
                         id="id_number"
                         type="text"
                         htmlFor="id_number"
@@ -179,24 +205,22 @@ const KYCPage: React.FC = () => {
                         {...formik.getFieldProps("id_number")}
                         numberOnly
                       />
-                      <select
-                        className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
-                        onChange={formik.handleChange}
-                        name="id_type"
-                        value={formik.values.id_type}>
-                        <option value="">--ID Type--</option>
-                        <option value="starter">Driver License</option>
-                        <option value="registered">Government ID</option>
-                      </select>
                     </div>
+                    <UploadComponent
+                      onFileUpload={onFileUpload}
+                      buttonText="Select File"
+                      name="id_file"
+                      text="Upload ID FILE"
+                    />
                     <div className="flex">
                       <FloatingLabelInput
-                        label="ID File"
-                        id="id_file"
+                        label="NIN"
+                        id="nin"
                         type="text"
-                        htmlFor="id_file"
+                        htmlFor="nin"
                         formik={formik}
-                        {...formik.getFieldProps("id_file")}
+                        {...formik.getFieldProps("nin")}
+                        numberOnly
                       />
                       <FloatingLabelInput
                         label="DOB"
@@ -207,30 +231,9 @@ const KYCPage: React.FC = () => {
                         {...formik.getFieldProps("dob")}
                       />
                     </div>
-                    <div className="flex">
-                      <FloatingLabelInput
-                        label="BVN"
-                        id="bvn"
-                        type="text"
-                        htmlFor="bvn"
-                        formik={formik}
-                        {...formik.getFieldProps("bvn")}
-                        numberOnly
-                      />
-                      <FloatingLabelInput
-                        label="NIN"
-                        id="nin"
-                        type="text"
-                        htmlFor="nin"
-                        formik={formik}
-                        {...formik.getFieldProps("nin")}
-                        numberOnly
-                      />
-                    </div>
                     <UploadComponent
                       onFileUpload={onFileUpload}
                       buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
                       name="proof_of_address"
                       text="Proof of Address (e.g Utility Bill)"
                     />
@@ -242,75 +245,97 @@ const KYCPage: React.FC = () => {
                       formik={formik}
                       {...formik.getFieldProps("note")}
                     />
-
                   </div> : null
               }
               {
                 formik.values.business_type === "registered" ?
                   <div>
-                    <div className="flex">
-                      <FloatingLabelInput
-                        label="Business Description"
-                        id="business_description"
-                        type="text"
-                        htmlFor="business_description"
-                        formik={formik}
-                        {...formik.getFieldProps("business_description")}
-                      />
-                      <FloatingLabelInput
-                        label="Director BVN"
-                        id="director_bvn"
-                        type="text"
-                        htmlFor="director_bvn"
-                        formik={formik}
-                        {...formik.getFieldProps("director_bvn")}
-                        numberOnly
-                      />
-                    </div>
-                    <div className="flex">
-                      <FloatingLabelInput
-                        label="Director Nin"
-                        id="director_nin"
-                        type="text"
-                        htmlFor="director_nin"
-                        formik={formik}
-                        {...formik.getFieldProps("director_nin")}
-                        numberOnly
-                      />
-                      <FloatingLabelInput
-                        label="Business Status"
-                        id="company_business_status"
-                        type="text"
-                        htmlFor="company_business_status"
-                        formik={formik}
-                        {...formik.getFieldProps("company_business_status")}
-                      /></div>
-                    <div className="flex">
-                      <FloatingLabelInput
-                        label="Document Type"
-                        id="document_type"
-                        type="text"
-                        htmlFor="document_type"
-                        formik={formik}
-                        {...formik.getFieldProps("document_type")}
-                      />
-                      <FloatingLabelInput
-                        label="Director Tin"
-                        id="director_tin"
-                        type="text"
-                        htmlFor="director_tin"
-                        formik={formik}
-                        {...formik.getFieldProps("director_tin")}
-                        numberOnly
-                      />
-                    </div>
                     <FloatingLabelInput
-                      label="Document Beneficiary Type"
-                      id="document_beneficiary_type"
+                      label="BVN (of one of the directors)"
+                      id="director_bvn"
                       type="text"
-                      htmlFor="document_beneficiary_type"
+                      htmlFor="director_bvn"
                       formik={formik}
-                      {...formik.getFieldProps("document_beneficiary_type")}
+                      {...formik.getFieldProps("director_bvn")}
+                      numberOnly
+                    />
+                    <FloatingLabelInput
+                      label="NIN (of the same directors)"
+                      id="director_nin"
+                      type="text"
+                      htmlFor="director_nin"
+                      formik={formik}
+                      {...formik.getFieldProps("director_nin")}
+                      numberOnly
+                    />
+                    <select
+                      className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5 mr-2"
+                      onChange={formik.handleChange}
+                      name="document_type"
+                      value={formik.values.document_type}>
+                      <option value="">Select Document Type</option>
+                      <option value="Driver License">Driver License</option>
+                      <option value="International Passport">International Passport</option>
+                      <option value="Permanent Voters Card">Permanent Voters Card</option>
+                      <option value="National ID">National ID</option>
+                    </select>
+                    <UploadComponent
+                      onFileUpload={onFileUpload}
+                      buttonText="Select File"
+                      name="document_file"
+                      text="Document Upload(of the same director)"
+                    />
+                    <select
+                      className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5 mr-2"
+                      onChange={formik.handleChange}
+                      name="document_beneficiary_type"
+                      value={formik.values.document_beneficiary_type}>
+                      <option value="">Select Document Type(Ultimate Beneficial Owner)</option>
+                      <option value="Driver License">Driver License</option>
+                      <option value="International Passport">International Passport</option>
+                      <option value="Permanent Voters Card">Permanent Voters Card</option>
+                      <option value="National ID">National ID</option>
+                    </select>
+                    <UploadComponent
+                      onFileUpload={onFileUpload}
+                      buttonText="Select File"
+                      name="document_beneficiary_file"
+                      text="Document Upload(Ultimate Beneficial Owner)"
+                    />
+                    <FloatingLabelInput
+                      label="Tax Identification Number"
+                      id="director_tin"
+                      type="text"
+                      htmlFor="director_tin"
+                      formik={formik}
+                      {...formik.getFieldProps("director_tin")}
+                      numberOnly
+                    />
+                    <UploadComponent
+                      onFileUpload={onFileUpload}
+                      buttonText="Select File"
+                      name="proof_of_address"
+                      text="Proof Of Business Address(e.g Utility Bill)"
+                    />
+                    <UploadComponent
+                      onFileUpload={onFileUpload}
+                      buttonText="Select File"
+                      name="cac_documents"
+                      text="CAC Document"
+                    />
+                    <UploadComponent
+                      onFileUpload={onFileUpload}
+                      buttonText="Select File"
+                      name="company_business_status"
+                      text="Status Of Company"
+                    />
+                    <FloatingLabelInput
+                      label="Business Description"
+                      id="business_description"
+                      type="text"
+                      htmlFor="business_description"
+                      formik={formik}
+                      {...formik.getFieldProps("business_description")}
                     />
                     <FloatingLabelInput
                       label="Note"
@@ -319,48 +344,6 @@ const KYCPage: React.FC = () => {
                       htmlFor="note"
                       formik={formik}
                       {...formik.getFieldProps("note")}
-                    />
-                    <UploadComponent
-                      onFileUpload={onFileUpload}
-                      buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
-                      name="cac_7_documents"
-                      text="CAC 7 Documents"
-                    />
-                    <UploadComponent
-                      onFileUpload={onFileUpload}
-                      buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
-                      name="cac_2_documents"
-                      text="CAC 2 Ddocuments"
-                    />
-                    <UploadComponent
-                      onFileUpload={onFileUpload}
-                      buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
-                      name="proof_of_address"
-                      text="Proof Of Address"
-                    />
-                    <UploadComponent
-                      onFileUpload={onFileUpload}
-                      buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
-                      name="document_file"
-                      text="Document File"
-                    />
-                    <UploadComponent
-                      onFileUpload={onFileUpload}
-                      buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
-                      name="document_beneficiary_file"
-                      text="Document Beneficiary File"
-                    />
-                    <UploadComponent
-                      onFileUpload={onFileUpload}
-                      buttonText="Select File"
-                      supportedFormats={["JPEG", "PNG", "GIF"]}
-                      name="cac_documents"
-                      text="CAC Documents"
                     />
                   </div> : null
               }

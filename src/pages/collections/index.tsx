@@ -103,7 +103,9 @@ const CollectionHistory = () => {
     setCurrentPage(page);
   };
 
-  const totalPages = pagination?.last_page;
+  const totalPages = pagination?.total;
+  const lastPage = pagination?.last_page;
+
 
   useEffect(() => {
     fetchCollectionHistory({
@@ -254,11 +256,10 @@ const CollectionHistory = () => {
                       <td className="text-sm px-5 py-6">{item.created_at}</td>
                       <td className="text-xs px-5 py-6">
                         <div
-                          className={`text-center rounded-lg py-1 px-3 ${
-                            item.status === "Successful"
+                          className={`text-center rounded-lg py-1 px-3 ${item.status === "Successful"
                               ? "text-success bg-[#E9F7EF]"
                               : "text-danger bg-[#e0440326]"
-                          }`}
+                            }`}
                         >
                           {item.status}
                         </div>
@@ -279,18 +280,19 @@ const CollectionHistory = () => {
                     </tr>
                   ))}
                 </Table>
+                <Pagination
+                  lastPage={lastPage}
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  onPageChange={handlePageChange}
+                />
               </Card>
-              <Pagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                onPageChange={handlePageChange}
-              />
             </Fragment>
           ) : (
             <EmptyState
               title="No Collections found"
               subTitle="We couldn't find any collections for this account"
-              image="/images/send-envelope.svg"
+              image="/images/collections.svg"
             />
           )}
         </div>

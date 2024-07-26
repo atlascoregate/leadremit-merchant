@@ -59,6 +59,7 @@ const Sidebar = () => {
   useLayoutEffect(() => {
     renderSidebarMenu();
   }, []);
+
   return (
     <Fragment>
       <aside className="hidden xl:flex flex-col fixed h-screen overflow-y-scroll overflow-x-hidden bg-sarepay pl-3 pt-2 w-[250px] ease-in-out duration-500 top-0 z-9">
@@ -97,7 +98,6 @@ const Sidebar = () => {
                 <ul>
                   {state.activeSidebar.map((item, idx) => {
                     const { href, icon, title } = item;
-
                     return (
                       <li key={idx} className="mb-7 font-medium">
                         <ActiveLink href={href} icon={icon} title={title} />
