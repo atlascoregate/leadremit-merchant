@@ -50,6 +50,15 @@ export async function getRoles() {
   }
 }
 
+export async function deleteRole(id: number) {
+  try {
+    const response = await api.delete(`${apiEndpoints.settings.DELETE_ROLE}/${id}`);
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
+
 export async function getPermissions() {
   try {
     const response = await api.get(apiEndpoints.settings.GET_PERMISSIONS);
@@ -89,6 +98,16 @@ export async function addRole(payload: { name: string; permissions: any[] }) {
     throw error;
   }
 }
+
+export async function updateRole(payload: { id: number, name: string; permissions: any[] }) {
+  try {
+    const response = await api.put(apiEndpoints.settings.UPDATE_ROLE, payload);
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
+
 
 export async function generateAccessKey() {
   try {

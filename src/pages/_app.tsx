@@ -2,9 +2,10 @@ import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import { Toaster } from "sonner";
 import SharedState from "@/context/sharedState";
-import { useRouter } from "next/router";
-import useIdleTimer from "@/components/useIdleTimer";
 import { Inter } from "next/font/google";
+import { useEffect, useRef, MutableRefObject } from "react";
+import { handleLogOut } from "@/util/utils";
+import { getToken } from "@/util/utils";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -13,8 +14,42 @@ const inter = Inter({
 });
 
 export default function App({ Component, pageProps }: AppProps) {
-  const router = useRouter();
-  // useIdleTimer(router);
+  const logoutTimer: MutableRefObject<any> = useRef(null);
+
+  const startLogoutTimer = () => {
+
+    const isAuthenticated = getToken();
+    if (!isAuthenticated) return;
+
+    if (logoutTimer.current) clearTimeout(logoutTimer.current);
+    logoutTimer.current = setTimeout(() => {
+      handleLogOut();
+    }, 300000); // 5 minutes
+  };
+
+  useEffect(() => {
+    // startLogoutTimer();
+
+    const handleUserActivity = () => {
+      startLogoutTimer();
+    };
+
+    // Set up event listeners for user activity
+    window.addEventListener("mousemove", handleUserActivity);
+    window.addEventListener("keydown", handleUserActivity);
+    window.addEventListener("scroll", handleUserActivity);
+    window.addEventListener("click", handleUserActivity);
+
+    return () => {
+      if (logoutTimer.current) clearTimeout(logoutTimer.current);
+      // Clean up event listeners
+      window.removeEventListener("mousemove", handleUserActivity);
+      window.removeEventListener("keydown", handleUserActivity);
+      window.removeEventListener("scroll", handleUserActivity);
+      window.removeEventListener("click", handleUserActivity);
+    };
+  }, []);
+
   return (
     <SharedState>
       <main className={`${inter.variable} font-sans`}>

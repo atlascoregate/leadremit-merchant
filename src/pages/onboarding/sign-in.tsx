@@ -68,7 +68,10 @@ const SignInPage: React.FC = () => {
           <div className="flex w-full justify-end">
             <h6 className="text-sm">
               Don&apos;t have an account?
-              <Link href="/onboarding/join-us" className="underline-animation text-primary font-medium ml-1">
+              <Link
+                href="/onboarding/join-us"
+                className="underline-animation text-primary font-medium ml-1"
+              >
                 Sign Up
               </Link>
             </h6>
@@ -81,7 +84,9 @@ const SignInPage: React.FC = () => {
           >
             <div>
               <h1 className="font-semibold text-2xl">Sign In</h1>
-              <p className="font-light text-sm mt-2 mb-2">Kindly provide your login details</p>
+              <p className="font-light text-sm mt-2 mb-2">
+                Kindly provide your login details
+              </p>
               <form onSubmit={formik.handleSubmit} className="mt-10">
                 <FloatingLabelInput
                   label="Email Address"
@@ -99,7 +104,10 @@ const SignInPage: React.FC = () => {
                   formik={formik}
                   {...formik.getFieldProps("password")}
                 />
-                <Link href="/onboarding/forgot-password" className="sarepayPrimary text-sm font-medium  flex justify-end">
+                <Link
+                  href="/onboarding/forgot-password"
+                  className="sarepayPrimary text-sm font-medium  flex justify-end"
+                >
                   <span className="underline-animation">Forgot Password</span>
                 </Link>
 

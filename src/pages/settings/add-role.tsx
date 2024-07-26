@@ -36,7 +36,7 @@ const AddRole = () => {
 
     validateOnMount: true,
 
-    onSubmit: async (values, { setSubmitting }) => {
+    onSubmit: async (values) => {
       const payload = {
         name: values.roleName,
         permissions: selectedIds,
@@ -51,7 +51,6 @@ const AddRole = () => {
         notifyError(error.message);
       } finally {
         setState({ ...state, isLoading: false });
-        setSubmitting(false);
       }
     },
   });
