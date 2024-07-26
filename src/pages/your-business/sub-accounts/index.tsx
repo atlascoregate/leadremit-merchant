@@ -236,8 +236,9 @@ const SubaccountHistory = () => {
     setCurrentPage(page);
   };
 
-  const totalPages = pagination?.last_page;
-
+  const totalPages = pagination?.total;
+  const lastPage = pagination?.last_page;
+  
   useEffect(() => {
     fetchSubaccountHistory({
       page: currentPage,
@@ -405,12 +406,13 @@ const SubaccountHistory = () => {
                     </tr>
                   ))}
                 </Table>
+                <Pagination
+                  lastPage={lastPage}
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  onPageChange={handlePageChange}
+                />
               </Card>
-              <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              onPageChange={handlePageChange}
-            />
             </Fragment>
           ) : (
             <EmptyState

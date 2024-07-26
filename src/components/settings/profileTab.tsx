@@ -35,7 +35,7 @@ const ProfileTab = () => {
   };
 
   return (
-    <Card className="w-[477px] !rounded-xl">
+    <Card className="w-[600px] !rounded-xl">
       <div className="flex flex-col space-y-4 p-4">
         <div className="relative w-[100px] h-[100px]">
           <Image
