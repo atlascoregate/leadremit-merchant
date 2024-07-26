@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, Fragment, useState } from "react";
+import React, { useEffect, Fragment, useState, useContext } from "react";
 import Layout from "@/components/layout";
 import Table from "@/components/table";
 import Image from "next/image";
@@ -13,20 +13,32 @@ import { getRoles } from "@/services/settings";
 import Link from "next/link";
 import useClickEvent from "@/stores/useClickEvent";
 import WebPageTitle from "@/components/WebPageTitle";
-import { notifyError } from "@/util/utils";
+import { notifyError, notifySuccess } from "@/util/utils";
+import Modal from "@/components/modal";
+import IconWrapper from "@/components/IconWrapper";
+import Dropdown from "@/components/Dropdown";
+import Icon from "@/components/icon";
+import Loader from "@/components/loader";
+import { SharedStateContext } from "@/context/sharedState";
+import { deleteRole } from "@/services/settings";
 
 interface StateProps {
   isLoading: boolean;
+  isInitialLoad: boolean;
   roles: any[];
+  dropdownIndex: null | number;
 }
 
 const ManageRoles = () => {
   const router = useRouter();
+  const { handleModalClick, sharedState } = useContext(SharedStateContext)!;
   const { handleClick } = useClickEvent();
 
   const [state, setState] = useState<StateProps>({
     isLoading: true,
+    isInitialLoad: true,
     roles: [],
+    dropdownIndex: null,
   });
 
   useEffect(() => {
@@ -43,7 +55,49 @@ const ManageRoles = () => {
       setState((prevState) => ({
         ...prevState,
         isLoading: false,
+        isInitialLoad: false,
       }));
+    }
+  };
+
+  const handleDropdownToggle = (index: number | null, selectedItem: any) => {
+    setState({
+      ...state,
+      dropdownIndex: state.dropdownIndex === index ? null : index,
+    });
+    handleClick(selectedItem, true);
+  };
+
+  const closeDropdown = () => {
+    setState({
+      ...state,
+      dropdownIndex: null,
+    });
+  };
+
+  const closeModal = () => {
+    sharedState.setShowModal(false);
+  };
+
+  const handleDeleteRole = async () => {
+    setState((prevState) => ({
+      ...prevState,
+      isLoading: true,
+    }));
+    try {
+      const response = await deleteRole(sharedState.selectedItem.id);
+      console.log(response);
+      //@ts-ignore
+      notifySuccess("Role deleted successfully");
+      fetchRoles();
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      setState((prevState) => ({
+        ...prevState,
+        isLoading: false,
+      }));
+      closeModal();
     }
   };
 
@@ -69,53 +123,19 @@ const ManageRoles = () => {
       />
       <h2 className="text-xl pt-5 font-semibold">Manage roles</h2>
       <p className="text-sm pt-3 pb-5">Manage roles within your company</p>
-      {state.isLoading ? (
+      {state.isLoading && state.isInitialLoad ? (
         <TableSkeleton />
       ) : state.roles?.length !== 0 ? (
         <Fragment>
           <Card>
             <div className="pb-5">
-              {/* <div className="flex gap-3">
-                <Button
-                  ariaLabel="Filter button"
-                  text="Filter"
-                  className="!w-24 !h-10"
-                  plain
-                />
-                <Button
-                  ariaLabel="Export button"
-                  text="Export"
-                  className="!w-24 !h-10"
-                  plain
-                />
-              </div>
-
-              <div className="relative">
-                <input
-                  type="text"
-                  id="searchInput"
-                  name="searchInput"
-                  placeholder="Search by status"
-                  className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
-                />
-
-                <Image
-                  src="/images/search.svg"
-                  width={20}
-                  height={20}
-                  alt="Search Icon"
-                  className="absolute top-[10px] left-3"
-                />
-              </div> */}
-
-              <Link href="/settings/add-role">
-                <Button
-                  ariaLabel="Create Role"
-                  text="Create New Role"
-                  primary
-                  medium
-                />
-              </Link>
+              <Button
+                ariaLabel="Create Role"
+                text="Create New Role"
+                onClick={() => router.push("/settings/add-role")}
+                primary
+                medium
+              />
             </div>
             <Table columns={columns} className="mt-7">
               {state.roles?.map((item: any, index: number) => (
@@ -132,22 +152,101 @@ const ManageRoles = () => {
                   </td>
                   <td
                     className="text-sm px-5 py-6"
-                    onClick={() => {
-                      handleClick(item);
-                    }}
+                    onClick={() => handleDropdownToggle(index, item)}
                   >
-                    <Link
-                      href={`/settings/manage-roles/${item.id}`}
-                      className="underline-animation text-primary"
-                    >
-                      {" "}
-                      View permissions
-                    </Link>
+                    <Image
+                      src="/images/dashboard/collections/more.svg"
+                      className="cursor-pointer"
+                      alt="More Icon"
+                      width={4}
+                      height={16}
+                    />
+
+                    <div className="flex justify-end relative">
+                      <Dropdown
+                        onOpen={state.dropdownIndex === index}
+                        onClose={closeDropdown}
+                      >
+                        <ul className="list-none p-0">
+                          <li>
+                            <Link
+                              href={`/settings/manage-roles/${item.id}`}
+                              className="flex items-center gap-2 pb-5 hover:text-primary"
+                            >
+                              <IconWrapper
+                                src="/images/dashboard/collections/transaction.svg"
+                                width={14}
+                                height={14}
+                                alt="Transaction icon"
+                              />
+                              <span>View permissions</span>
+                            </Link>
+                          </li>
+                          <li
+                            className="flex items-center gap-2 pb-5 hover:text-primary"
+                            onClick={() => handleModalClick(item, true)}
+                          >
+                            <Icon name="delete" color="#EB5757" />
+                            <span>delete</span>
+                          </li>
+
+                          <Link href="/settings/update-role">
+                            <li
+                              className="flex items-center gap-2 hover:text-primary"
+                              // onClick={handleClick()}
+                            >
+                              <IconWrapper
+                                src="/images/dashboard/collections/edit.svg"
+                                width={14}
+                                height={14}
+                                alt="Edit icon"
+                              />
+                              <span>Edit</span>
+                            </li>
+                          </Link>
+                        </ul>
+                      </Dropdown>
+                    </div>
                   </td>
                 </tr>
               ))}
             </Table>
           </Card>
+          <Modal isOpen={sharedState.showModal} onClose={closeModal}>
+            <div className="flex justify-center text-center">
+              <div className="flex flex-col items-center">
+                <Icon name="warning" />
+
+                <div className="mt-3">
+                  <p className="text-3xl font-semibold py-2">Head up!</p>
+                  <p className="">
+                    Are you sure you want to delete this role?{" "}
+                    <span className="font-semibold">
+                      ({sharedState?.selectedItem?.name})
+                    </span>
+                  </p>
+                </div>
+
+                <div className="flex justify-center items-center gap-3 mt-7">
+                  <Button
+                    text={state.isLoading ? <Loader /> : "Confirm"}
+                    ariaLabel="Confirm button"
+                    onClick={handleDeleteRole}
+                    disabled={state.isLoading}
+                    primary
+                    small
+                  />
+                  <Button
+                    text="Cancel"
+                    ariaLabel="Cancel button"
+                    onClick={closeModal}
+                    plain
+                    small
+                  />
+                </div>
+              </div>
+            </div>
+          </Modal>
         </Fragment>
       ) : (
         <Fragment>

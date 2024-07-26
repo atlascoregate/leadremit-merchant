@@ -19,21 +19,21 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPage
 
   return (
     <div className="flex justify-end items-center gap-2 mt-4">
-      <div className='sarepayPrimary font-bold ml-2'>
+      <div className='sarepayPrimary font-medium ml-2'>
        <span className='mr-2'> {currentPage} - {lastPage}</span>
-        OF {totalPages} Pages
+        of {totalPages} pages
       </div>
       <button
         onClick={() => handlePageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className={`p-1 text-[#164988] ${currentPage === 1 ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}  transition-colors duration-150`}
+        className={`p-1 text-primary ${currentPage === 1 ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}  transition-colors duration-150`}
       >
         &lt;
       </button>
       <button
         onClick={() => handlePageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className={`p-1 text-[#164988] ${currentPage === totalPages ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'} transition-colors duration-150`}
+        className={`p-1 text-primary ${currentPage === totalPages ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'} transition-colors duration-150`}
       >
         &gt;
       </button>

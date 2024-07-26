@@ -27,7 +27,6 @@ import "react-loading-skeleton/dist/skeleton.css";
 import Loader from "@/components/loader";
 import Icon from "@/components/icon";
 import WebPageTitle from "@/components/WebPageTitle";
-import { warning } from "framer-motion";
 
 interface paymentLinksProps {
   paymentLinks: any[];
