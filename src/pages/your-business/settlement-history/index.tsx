@@ -58,7 +58,8 @@ const SettlementHistory = () => {
     setCurrentPage(page);
   };
 
-  const totalPages = pagination?.last_page;
+  const totalPages = pagination?.total;
+  const lastPage = pagination?.last_page;
 
   useEffect(() => {
     fetchSettlementsHistory({
@@ -180,12 +181,13 @@ const SettlementHistory = () => {
                   </tr>
                 ))}
               </Table>
+              <Pagination
+                  lastPage={lastPage}
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  onPageChange={handlePageChange}
+                />
             </Card>
-            <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              onPageChange={handlePageChange}
-            />
           </Fragment>
         ) : (
           <EmptyState

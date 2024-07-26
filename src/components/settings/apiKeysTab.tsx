@@ -4,12 +4,17 @@ import { copyToClipboard, notifyError } from "@/util/utils";
 import Image from "next/image";
 import { getAPICredentials, generateAccessKey, generateEncrytionKey } from "@/services/settings";
 import KeyDisplay from "../key-display";
+import Loader from "../loader";
+import Button from "../button";
 
 const ApiKeysTab = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [keyLoading, setKeyLoading] = useState(false);
+  const [encryptionLoading, setEncryptionLoading] = useState(false);
   const [apiCredentials, setApiCredentials] = useState({
     public_key: "",
     secret_key: "",
-    encryption_secret: "",
+    encryption_key: "",
     encryption_iv: "",
   });
 
@@ -18,6 +23,7 @@ const ApiKeysTab = () => {
       try {
         const response = await getAPICredentials();
         setApiCredentials(response);
+        setIsLoading(true)
       } catch (error: any) {
         notifyError(error.message);
       }
@@ -26,24 +32,31 @@ const ApiKeysTab = () => {
   }, []);
 
   const updateApiCredentials = (values: any) => {
+    console.log(values)
     setApiCredentials((prev) => ({ ...prev, ...values }));
   };
 
   const handleGenerateNewKeys = async () => {
+    setKeyLoading(true)
     try {
       const response = await generateAccessKey();
       updateApiCredentials(response);
+      setKeyLoading(false)
     } catch (error: any) {
       notifyError(error.message);
+      setKeyLoading(false)
     }
   };
 
   const handleGenerateNewEncryptionKey = async () => {
+    setEncryptionLoading(true)
     try {
       const response = await generateEncrytionKey();
       updateApiCredentials(response);
+      setEncryptionLoading(false)
     } catch (error: any) {
       notifyError(error.message);
+      setEncryptionLoading(false)
     }
   };
 
@@ -52,21 +65,62 @@ const ApiKeysTab = () => {
       <Card>
         <h2 className="font-bold text-2xl mt-2">API Keys</h2>
         <div className="mt-12">
-          <div>
-            <KeyDisplay label="PUBLIC KEY" value={apiCredentials.public_key} />
-            <KeyDisplay label="SECRET KEY" value={apiCredentials.secret_key} />
-            <div onClick={handleGenerateNewKeys} className="flex justify-end w-full mt-2">
-              <p className="w-15 p-2 rounded bg-[#DAEAFF] sarepayPrimary">Generate New Keys</p>
+          {
+            isLoading ? <><div>
+              <KeyDisplay label="PUBLIC KEY" value={apiCredentials.public_key} />
+              <KeyDisplay label="SECRET KEY" value={apiCredentials.secret_key} />
+              <div className="flex justify-end mt-5">
+                <Button
+                  text={keyLoading ? <Loader /> : "Generate New Keys"}
+                  className="w-[30%]"
+                  ariaLabel="Generate New Keys button"
+                  onClick={handleGenerateNewKeys}
+                  disabled={keyLoading}
+                  primary
+                  medium
+                />
+              </div>
             </div>
-          </div>
-
-          <div className="mt-10">
-            <KeyDisplay label="ENCRYPTION KEY" value={apiCredentials.encryption_secret} />
-            <KeyDisplay label="IV" value={apiCredentials.encryption_iv} />
-            <div onClick={handleGenerateNewEncryptionKey} className="flex justify-end w-full mt-2">
-              <p className="w-15 p-2 rounded bg-[#DAEAFF] sarepayPrimary">Generate New Encryption Keys </p>
+              <div className="mt-10">
+                <KeyDisplay label="ENCRYPTION KEY" value={apiCredentials.encryption_key} />
+                <KeyDisplay label="IV" value={apiCredentials.encryption_iv} />
+                <div className="flex justify-end mt-5">
+                  <Button
+                    text={encryptionLoading ? <Loader /> : "Generate New Encryption Keys"}
+                    ariaLabel="Generate New Encryption Keys button"
+                    className="w-[30%]"
+                    onClick={handleGenerateNewEncryptionKey}
+                    disabled={encryptionLoading}
+                    primary
+                    medium
+                  />
+                </div>
+              </div> </> : <div className="flex justify-center items-center">
+              <div>
+                <svg
+                  className={`animate-spin w-20 text-[#164988]`}
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  />
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
+                </svg>
+                <p className="text-primary font-medium mt-5">Generating API Keys...</p>
+              </div>
             </div>
-          </div>
+          }
         </div>
       </Card>
     </div>

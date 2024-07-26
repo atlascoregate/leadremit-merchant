@@ -36,7 +36,6 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
 }) => {
   const router = useRouter();
   const { selectedItem } = useClickEvent();
-
   const [isLoading, setIsLoading] = useState(false);
   const [state, setState] = useState<PaymentLinkState>({
     accountType: "",
