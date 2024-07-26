@@ -83,8 +83,8 @@ const AddUser: React.FC<AddUserProps> = ({
   useEffect(() => {
     if (isUpdateUser && selectedItem?.id) {
       formik.setValues({
-        firstname: `${selectedItem.firstname}`,
-        lastname: `${selectedItem.lastname}`,
+        firstname: selectedItem.firstname,
+        lastname: selectedItem.lastname,
         email: selectedItem.email,
         password: selectedItem.password,
         phone: selectedItem.phone,

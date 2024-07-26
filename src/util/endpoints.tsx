@@ -40,6 +40,7 @@ export const apiEndpoints = {
   settings: {
     GET_API_CREDENTIALS: "/api-credentials",
     GET_ROLES: "/merchant/roles",
+    DELETE_ROLE: "/merchant/roles",
     GET_USERS: "/merchant/users",
     ADD_USER: "/merchant/users/store",
     UPDATE_USER: "merchant/users/update",
@@ -47,6 +48,7 @@ export const apiEndpoints = {
     CHANGE_USER_STATUS: "/merchant/users/status",
     GET_ROLE_PERMISSIONS: "/merchant/roles",
     ADD_ROLE: "/merchant/roles/create",
+    UPDATE_ROLE: "/merchant/roles/update",
     GENERATE_ACCESS_KEY: "/api-credentials/rotate-access-keys",
     GENERATE_ENCRYPTION_KEY: "/api-credentials/rotate-encryption-keys",
     UPDATE_PROFILE: "/merchant/profile/update",
