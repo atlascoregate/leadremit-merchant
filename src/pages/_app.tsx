@@ -6,7 +6,6 @@ import { Inter } from "next/font/google";
 import { useEffect, useRef, MutableRefObject } from "react";
 import { handleLogOut } from "@/util/utils";
 import { getToken } from "@/util/utils";
-// import useOpenReplay from "@/hooks/useOpenReplay";
 import dynamic from "next/dynamic";
 
 const OpenReplayClient = dynamic(
@@ -21,8 +20,6 @@ const inter = Inter({
 });
 
 export default function App({ Component, pageProps }: AppProps) {
-  // useOpenReplay();
-
   const logoutTimer: MutableRefObject<any> = useRef(null);
 
   const startLogoutTimer = () => {
