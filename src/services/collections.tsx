@@ -72,7 +72,7 @@ export async function getVirtualAccounts(params?: object) {
       `${apiEndpoints.collections.GET_VIRTUAL_ACCOUNTS}`,
       {params}
     );
-    return response.data.virtual_accounts;
+    return response.data;
   } catch (error) {
     throw error;
   }

@@ -20,6 +20,7 @@ import Icon from "@/components/icon";
 import WebPageTitle from "@/components/WebPageTitle";
 import useCollectionHistory from "@/stores/useCollectionHistory";
 import Pagination from "@/components/pagination";
+import { getCollectionHistory } from "@/services/collections";
 
 interface BankDetails {
   bank_name: string;
@@ -38,7 +39,10 @@ const CollectionHistory = () => {
   const { selectedItem, handleClick } = useClickEvent();
   const [searchInput, setSearchInput] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
-
+  const [filter, setFilter] = useState({
+    startDate:null,
+    endDate:null,
+  });
   const {
     fetchCollectionHistory,
     collections,
@@ -99,6 +103,14 @@ const CollectionHistory = () => {
     setSearchInput(event.target.value);
   };
 
+  const handleExport = async () => {
+    try {
+      const response = await getCollectionHistory({export:true});
+    } catch (error: any) {
+      notifyError(error.message); 
+    }
+  };
+
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
   };
@@ -106,13 +118,15 @@ const CollectionHistory = () => {
   const totalPages = pagination?.total;
   const lastPage = pagination?.last_page;
 
-
   useEffect(() => {
     fetchCollectionHistory({
       page: currentPage,
-      ...(searchInput ? { search: searchInput } : {})
+      ...(searchInput ? {search: searchInput} : {}),
+      ...(filter.startDate ? {startDate: filter.startDate,endDate:filter.endDate} : {}),
     });
-  }, [searchInput, currentPage]);
+    
+  }, [searchInput,currentPage,filter.endDate,filter.startDate]);
+
 
   return (
     <Layout pageTitle="Collections History" icon="collection-history">
@@ -187,53 +201,51 @@ const CollectionHistory = () => {
               </Card>
 
               <Card className="mt-10">
-                <div className="flex justify-between pb-5">
-                  <div className="relative">
-                    <input
-                      type="text"
-                      id="searchInput"
-                      name="searchInput"
-                      placeholder="Search by status"
-                      onChange={handleParamsChange}
-                      className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
-                    />
-
-                    <Image
-                      src="/images/search.svg"
-                      width={20}
-                      height={20}
-                      alt="Search Icon"
-                      className="absolute top-[10px] left-3"
-                    />
-                  </div>
-
-                  <div className="flex gap-3">
-                    <Button
-                      ariaLabel="Filter button"
-                      text="Filter"
-                      onClick={() => toggleFilter()}
-                      className="!w-24 !h-10"
-                      plain
-                    />
-                    <Button
-                      ariaLabel="Export button"
-                      text="Export"
-                      className="!w-24 !h-10"
-                      plain
-                    />
-                  </div>
-                </div>
-                <div className="relative flex justify-end -mt-4">
-                  <Dropdown onOpen={showFilter} onClose={toggleFilter}>
-                    <Filter
-                      filterCallback={fetchCollectionHistory}
-                      resetCallback={fetchCollectionHistory}
-                    />
-                  </Dropdown>
+              <div className="flex justify-between pb-5">
+                <div className="relative">
+                  <input
+                    type="text"
+                    id="searchInput"
+                    name="searchInput"
+                    placeholder="Search by status"
+                    onChange={handleParamsChange}
+                    className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
+                  />
+                  <Image
+                    src="/images/search.svg"
+                    width={20}
+                    height={20}
+                    alt="Search Icon"
+                    className="absolute top-[10px] left-3"
+                  />
                 </div>
 
+                <div className="flex gap-3">
+                  <Button
+                    ariaLabel="Filter button"
+                    text="Filter"
+                    onClick={() => toggleFilter()}
+                    className="!w-24 !h-10"
+                    plain
+                  />
+                  <Button
+                    ariaLabel="Export button"
+                    text="Export"
+                    className="!w-24 !h-10"
+                    onClick={handleExport}
+                    plain
+                  />
+                </div>
+              </div>
+              <div className="relative flex justify-end -mt-4">
+                <Dropdown onOpen={showFilter} onClose={toggleFilter}>
+                  <Filter
+                    filterCallback={setFilter}
+                  />
+                </Dropdown>
+              </div>
                 <Table columns={columns} className="mt-7">
-                  {collections.map((item: any, index: number) => (
+                  {collections?.map((item: any, index: number) => (
                     <tr
                       key={index}
                       className="border-b last:border-none border-grey-200"

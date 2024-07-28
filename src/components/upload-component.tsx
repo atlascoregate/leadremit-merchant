@@ -45,7 +45,7 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
 
       const formData = new FormData();
       formData.append("file", file);
-      formData.append("folder", "kyc_documents");
+      formData.append("folder", "kyc");
       const fileUrl = URL.createObjectURL(file);
       setPreviewUrl(fileUrl);
       setUploadedFile(file);

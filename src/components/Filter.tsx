@@ -6,21 +6,20 @@ import "react-date-range/dist/theme/default.css";
 
 interface FilterProps {
   filterCallback: Function;
-  resetCallback: Function;
 }
 
-const Filter: React.FC<FilterProps> = ({ filterCallback, resetCallback }) => {
+const Filter: React.FC<FilterProps> = ({ filterCallback}) => {
   const { handleDateChange, selectionRange, toggleFilter, handleReset } =
     useFilter();
 
   const handleFilter = async () => {
     toggleFilter();
-    await filterCallback();
+    await filterCallback(selectionRange);
   };
 
   const resetFilter = () => {
     handleReset();
-    resetCallback();
+    filterCallback({});
   };
 
   return (
@@ -46,7 +45,7 @@ const Filter: React.FC<FilterProps> = ({ filterCallback, resetCallback }) => {
         <Button
           text="Filter"
           ariaLabel="Filter"
-          onClick={() => handleFilter()}
+          onClick={handleFilter}
           small
           primary
         />

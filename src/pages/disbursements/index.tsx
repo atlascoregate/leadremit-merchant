@@ -16,6 +16,8 @@ import useDisbursement from "@/stores/useDisbursement";
 import { useRouter } from "next/router";
 import Pagination from "@/components/pagination";
 import "react-loading-skeleton/dist/skeleton.css";
+import { getDisbursementHistory } from "@/services/disbursement";
+import { notifyError, notifySuccess } from "@/util/utils";
 interface Disbursement {
   reference: string;
   amount: number;
@@ -37,7 +39,10 @@ interface DisbursementsProps {
 const DisbursementHistory = () => {
   const router = useRouter();
   const [searchInput, setSearchInput] = useState('');
-  const [filter, setFilter] = useState({});
+  const [filter, setFilter] = useState({
+    startDate:null,
+    endDate:null,
+  });
   const [currentPage, setCurrentPage] = useState(1);
   const [state, setState] = useState<DisbursementsProps>({
     disbursementsHistory: { disbursements: [] },
@@ -55,7 +60,6 @@ const DisbursementHistory = () => {
   const {
     showFilter,
     toggleFilter,
-    selectionRange,
   } = useFilter();
 
   const columns = [
@@ -89,6 +93,14 @@ const DisbursementHistory = () => {
     setSearchInput(event.target.value);
   };
 
+  const handleExport = async () => {
+    try {
+      const response = await getDisbursementHistory({export:true});
+    } catch (error: any) {
+      notifyError(error.message); 
+    }
+  };
+
   useEffect(() => {
     fetchBankDetails();
   }, []);
@@ -96,10 +108,11 @@ const DisbursementHistory = () => {
   useEffect(() => {
     fetchDisbursementHistory({
       page: currentPage,
-      ...(searchInput ? {search: searchInput} : {})
+      ...(searchInput ? {search: searchInput} : {}),
+      ...(filter.startDate ? {startDate: filter.startDate,endDate:filter.endDate} : {}),
     });
     
-  }, [searchInput,currentPage]);
+  }, [searchInput,currentPage,filter.endDate,filter.startDate]);
 
   return (
     <Layout pageTitle="Disbursements History" icon="disbursement">
@@ -149,6 +162,7 @@ const DisbursementHistory = () => {
                     ariaLabel="Export button"
                     text="Export"
                     className="!w-24 !h-10"
+                    onClick={handleExport}
                     plain
                   />
                 </div>
@@ -156,8 +170,7 @@ const DisbursementHistory = () => {
               <div className="relative flex justify-end -mt-4">
                 <Dropdown onOpen={showFilter} onClose={toggleFilter}>
                   <Filter
-                    filterCallback={fetchDisbursementHistory}
-                    resetCallback={setFilter}
+                    filterCallback={setFilter}
                   />
                 </Dropdown>
               </div>
