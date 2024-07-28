@@ -13,7 +13,7 @@ const Table: React.FC<TableProps> = ({
 }) => {
 
   return (
-    <div className="overflow-x-scroll">
+    <div className="overflow-x-scroll h-screen">
       <table className={`table w-full whitespace-nowrap ${className}`}>
         <thead>
           <tr className="text-white sarepayGrey text-sm uppercase">

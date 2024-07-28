@@ -20,7 +20,7 @@ const inter = Inter({
 });
 
 export default function App({ Component, pageProps }: AppProps) {
-  const logoutTimer: MutableRefObject<any> = useRef(null);
+  const logoutTimer:any = useRef(null);
 
   const startLogoutTimer = () => {
     const isAuthenticated = getToken();
