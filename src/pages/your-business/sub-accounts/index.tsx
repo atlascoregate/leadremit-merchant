@@ -271,8 +271,8 @@ const SubaccountHistory = () => {
           ) : subaccounts?.length !== 0 ? (
             <Fragment>
               <Card className="mt-10">
-                <div className="flex justify-between pb-5">
-                  <div className="flex gap-3">
+                <div className="flex justify-end pb-5">
+                  {/* <div className="flex gap-3">
                     <Button
                       ariaLabel="Filter button"
                       text="Filter"
@@ -304,7 +304,7 @@ const SubaccountHistory = () => {
                       alt="Search Icon"
                       className="absolute top-[10px] left-3"
                     />
-                  </div>
+                  </div> */}
                   <Link href="/your-business/sub-accounts/create">
                     <Button
                       ariaLabel="Create New Subaccount"
@@ -318,7 +318,6 @@ const SubaccountHistory = () => {
                   <Dropdown onOpen={showFilter} onClose={toggleFilter}>
                     <Filter
                       filterCallback={fetchSubaccountHistory}
-                      resetCallback={fetchSubaccountHistory}
                     />
                   </Dropdown>
                 </div>

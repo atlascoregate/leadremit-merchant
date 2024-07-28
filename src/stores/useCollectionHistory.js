@@ -1,17 +1,14 @@
 import { create } from "zustand";
 import {
-    getCollectionHistory
+    getCollectionHistory,
+    getVirtualAccounts
 } from "@/services/collections";
 import moment from "moment";
 
-const initialDateDate = {
-    startDate: new Date(),
-    endDate: new Date(),
-    key: "selection",
-}
-
 const initialState = {
     getCollectionHistoryLoading: false,
+    getVirtualAccountsHistoryLoading: false,
+    virtual_accounts:[],
     collections: [],
     pagination: {
         "count": 0,
@@ -20,7 +17,6 @@ const initialState = {
         "current_page": 1,
         "last_page": 1,
     },
-    selectionRange: initialDateDate,
     showFilter: false
 };
 
@@ -37,14 +33,12 @@ const useCollectionHistory = create(
                 getCollectionHistoryLoading: true
             }));
             try {
-                let params;
-                if (searchParams) {
-                    params = searchParams;
-                } else {
-                    const { selectionRange } = get();
-                    params = {
-                        start_date: formatDate(selectionRange.startDate),
-                        end_date: formatDate(selectionRange.endDate),
+                let params = searchParams;
+                if (searchParams.startDate && searchParams.endDate) {
+                    params = { 
+                        ...params,
+                        start_date: formatDate(searchParams.startDate),
+                        end_date: formatDate(searchParams.endDate),
                     };
                 }
                 const { collections, pagination } = await getCollectionHistory(params);
@@ -53,13 +47,39 @@ const useCollectionHistory = create(
                     collections,
                     pagination,
                 }));
-                return { 
-                    collections
-                 };
+                return { collections };
             } finally {
                 set((state) => ({
                     ...state,
                     getCollectionHistoryLoading: false,
+                }));
+            }
+        },
+        fetchVirtualAccounts: async (searchParams) => {
+            set((state) => ({
+                ...state,
+                getVirtualAccountsHistoryLoading: true
+            }));
+            try {
+                let params = searchParams;
+                if (searchParams.startDate && searchParams.endDate) {
+                    params = { 
+                        ...params,
+                        start_date: formatDate(searchParams.startDate),
+                        end_date: formatDate(searchParams.endDate),
+                    };
+                }
+                const { virtual_accounts, pagination } = await getVirtualAccounts(params);
+                set((state) => ({
+                    ...state,
+                    virtual_accounts,
+                    pagination,
+                }));
+                return { virtual_accounts };
+            } finally {
+                set((state) => ({
+                    ...state,
+                    getVirtualAccountsHistoryLoading: false,
                 }));
             }
         },

@@ -139,8 +139,8 @@ const SettlementAccounts = () => {
         ) : state.accounts.length !== 0 ? (
           <Fragment>
             <Card>
-              <div className="flex justify-between pb-5">
-                <div className="relative">
+              <div className="flex justify-end pb-5">
+                {/* <div className="relative">
                 <input
                       type="text"
                       id="searchInput"
@@ -157,7 +157,7 @@ const SettlementAccounts = () => {
                     alt="Search Icon"
                     className="absolute top-[10px] left-3"
                   />
-                </div>
+                </div> */}
 
                 <Button
                   ariaLabel="settlement button"

@@ -22,6 +22,7 @@ const DisbursementDetails = () => {
   useEffect(() => {
     getDisbursementDetails();
   }, []);
+  
   return (
     <Layout pageTitle="Disbursement Details" icon="disbursement">
       <WebPageTitle title="Disbursement Breakdown | Sarepay Merchant Portal" />

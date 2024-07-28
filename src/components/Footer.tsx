@@ -17,7 +17,7 @@ const Footer = () => {
               blurDataURL={"/images/sarepay-logo.svg"}
             />
           </Link>
-          <p className="text-sm md:w-[339px] font-semibold leading-6 mt-5">
+          <p className="text-sm md:w-[339px] font-medium leading-6 mt-5">
             SarePay redefines your business by enabling you to make and accept
             fast, seamless payments. Experience efficient and secure
             transactions that elevate your business operations.{" "}
@@ -82,14 +82,14 @@ const Footer = () => {
       </div>
       <div className="px-10 py-6">
         <div className="flex justify-between border-t-2 border-white pt-6">
-          <p className="text-sm text-white font-semibold">
+          <p className="text-sm text-white font-medium">
             &copy; {new Date().getFullYear()} SarePay. All Rights Reserved
           </p>
           <div>
             <Link href="#top">
               <div className="flex items-center gap-2">
                 <Icon name="caret-top" className="flex" />
-                <p className="text-sm text-white font-semibold">Back to Top</p>
+                <p className="text-sm text-white font-medium">Back to Top</p>
               </div>
             </Link>
           </div>

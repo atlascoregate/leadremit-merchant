@@ -41,7 +41,6 @@ const useFilter = create(
                 ...state,
                 selectionRange: ranges.selection,
             }));
-            console.log(ranges.selection,"selectionrange")
             return { selectionRange: ranges.selection };
         },
         filterCollectionHistory: async () => {

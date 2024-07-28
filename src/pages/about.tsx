@@ -68,7 +68,7 @@ const AboutUs = () => {
               are some of the companies who have recommended our services{" "}
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-10">
+          <div className="grid grid-cols-3">
             {partners.map((partner) => (
               <Image
                 key={partner.id}
