@@ -86,7 +86,6 @@ const ManageRoles = () => {
     }));
     try {
       const response = await deleteRole(sharedState.selectedItem.id);
-      console.log(response);
       //@ts-ignore
       notifySuccess("Role deleted successfully");
       fetchRoles();

@@ -54,9 +54,9 @@ const KYCPage: React.FC = () => {
     business_type: Yup.string().required("Business Type is required!"),
     proof_of_address: Yup.string().required("Proof Of Address is required!"),
     business_description: Yup.string().required("Business Description is required!"),
-    director_nin: Yup.string().required("NIN (of the same directors) is required!"),
+    director_nin: Yup.string().required("NIN (of the same director) is required!"),
     company_business_status: Yup.string().required("Company Business Status is required!"),
-    director_bvn: Yup.string().required("BVN (of one of the directors) is required!"),
+    director_bvn: Yup.string().required("BVN (of one of the director) is required!"),
     document_beneficiary_type: Yup.string().required("Document Beneficiary Type is required!"),
     director_tin: Yup.string().required("Director TIN is required!"),
     document_type: Yup.string().required("Document Type is required!"),
@@ -137,7 +137,6 @@ const KYCPage: React.FC = () => {
       };
     }
     try {
-      console.log(payload, "payload")
       const response = await createKyc(payload);
       notifySuccess(response.message);
       setIsLoading(false);
@@ -251,7 +250,7 @@ const KYCPage: React.FC = () => {
                 formik.values.business_type === "registered" ?
                   <div>
                     <FloatingLabelInput
-                      label="BVN (of one of the directors)"
+                      label="BVN (of one of the director)"
                       id="director_bvn"
                       type="text"
                       htmlFor="director_bvn"
@@ -260,7 +259,7 @@ const KYCPage: React.FC = () => {
                       numberOnly
                     />
                     <FloatingLabelInput
-                      label="NIN (of the same directors)"
+                      label="NIN (of the same director)"
                       id="director_nin"
                       type="text"
                       htmlFor="director_nin"

@@ -10,14 +10,14 @@ import WebPageTitle from "@/components/WebPageTitle";
 import Loader from "@/components/loader";
 
 type UpdateWebhook = {
-  webhook: string,
+  webhook_url: string,
   enable_webhook: string,
 };
 
 const Webhook = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [webhook, setWebhook] = useState({
-    webhook: "",
+    webhook_url: "",
     enable_webhook: "",
   });
 
@@ -40,12 +40,9 @@ const Webhook = () => {
     const fetchWebhook = async () => {
       try {
         const response = await generateWebhookCredentials();
-        setWebhook({
-          webhook: response.data.webhook,
-          enable_webhook: response.data.enable_webhook
-        });
+        updateWebhook(response);
       } catch (error: any) {
-        // notifyError(error.message);
+        notifyError(error.message);
       }
     };
     fetchWebhook();
@@ -57,7 +54,7 @@ const Webhook = () => {
   const handleUpdateWebhook = async () => {
     setIsLoading(true);
     const payload = {
-      webhook: webhook?.webhook,
+      webhook: webhook?.webhook_url,
       enable_webhook: webhook?.enable_webhook,
     };
     try {
@@ -91,7 +88,7 @@ const Webhook = () => {
               <input
                 type="text"
                 className="bg-[#EEEEEE] border-none webhookInput w-full"
-                value={webhook?.webhook}
+                value={webhook?.webhook_url}
                 onChange={handleChange}
                 placeholder="Enter webhook URL"
               />

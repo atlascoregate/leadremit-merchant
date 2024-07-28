@@ -202,7 +202,7 @@ const PaymentLinks = () => {
           <Card className="mt-10">
             <div className="flex justify-between pb-5">
               <div className="flex gap-3">
-                <Button
+                {/* <Button
                   ariaLabel="Filter button"
                   text="Filter"
                   className="!w-24 !h-10"
@@ -210,7 +210,7 @@ const PaymentLinks = () => {
                     setState({ ...state, showFilter: !state.showFilter })
                   }
                   plain
-                />
+                /> */}
                 <Button
                   ariaLabel="Export button"
                   text="Export"
@@ -219,7 +219,7 @@ const PaymentLinks = () => {
                 />
               </div>
 
-              <div className="relative">
+              {/* <div className="relative">
                 <input
                   type="text"
                   id="searchInput"
@@ -235,7 +235,7 @@ const PaymentLinks = () => {
                   alt="Search Icon"
                   className="absolute top-[10px] left-3"
                 />
-              </div>
+              </div> */}
 
               <Link href="/collections/payment-links/create">
                 <Button
