@@ -88,8 +88,8 @@ const SettlementBreakdown = () => {
       ) : state.settlementRefs?.length !== 0 ? (
         <Fragment>
           <Card>
-            <div className="flex justify-between pb-5">
-              <div className="relative">
+            <div className="flex justify-end pb-5">
+              {/* <div className="relative">
                 <input
                   type="text"
                   id="searchInput"
@@ -105,9 +105,9 @@ const SettlementBreakdown = () => {
                   alt="Search Icon"
                   className="absolute top-[10px] left-3"
                 />
-              </div>
+              </div> */}
 
-              {/* <div className="flex gap-3">
+              <div className="flex gap-3">
                 <Button
                   ariaLabel="Filter button"
                   text="Filter"
@@ -120,7 +120,7 @@ const SettlementBreakdown = () => {
                   className="!w-24 !h-10"
                   plain
                 />
-              </div> */}
+              </div>
             </div>
             <Table columns={columns} className="mt-7">
               {state.settlementRefs?.map((item: any, index: number) => (

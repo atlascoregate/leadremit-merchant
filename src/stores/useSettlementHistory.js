@@ -4,11 +4,6 @@ import {
 } from "@/services/transaction";
 import moment from "moment";
 
-const initialDateDate = {
-    startDate: new Date(),
-    endDate: new Date(),
-    key: "selection",
-}
 
 const initialState = {
     getSettlementHistoryLoading: false,
@@ -20,7 +15,6 @@ const initialState = {
         "current_page": 1,
         "last_page": 1,
     },
-    selectionRange: initialDateDate,
     showFilter: false
 };
 
@@ -37,14 +31,12 @@ const useSettlementHistory = create(
                 getSettlementHistoryLoading: true
             }));
             try {
-                let params;
-                if (searchParams) {
-                    params = searchParams;
-                } else {
-                    const { selectionRange } = get();
-                    params = {
-                        start_date: formatDate(selectionRange.startDate),
-                        end_date: formatDate(selectionRange.endDate),
+                let params = searchParams;
+                if (searchParams.startDate && searchParams.endDate) {
+                    params = { 
+                        ...params,
+                        start_date: formatDate(searchParams.startDate),
+                        end_date: formatDate(searchParams.endDate),
                     };
                 }
                 const { settlements, pagination } = await getSettlementHistory(params);
@@ -53,9 +45,7 @@ const useSettlementHistory = create(
                     settlements,
                     pagination,
                 }));
-                return { 
-                    settlements
-                 };
+                return { settlements };
             } finally {
                 set((state) => ({
                     ...state,

@@ -32,7 +32,6 @@ const ApiKeysTab = () => {
   }, []);
 
   const updateApiCredentials = (values: any) => {
-    console.log(values)
     setApiCredentials((prev) => ({ ...prev, ...values }));
   };
 

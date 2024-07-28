@@ -5,9 +5,7 @@ import {
     viewDisbursement,
     getDisbursementHistory
 } from "@/services/disbursement";
-import useFilter from "./useFilter";
 import moment from "moment";
-
 
 const initialState = {
     postDisbursementAmountLoading: false,
@@ -80,18 +78,13 @@ const useDisbursement = create(
                 getDisbursementHistoryLoading: true
             }));
             try {
-                let params;
-                const { selectionRange } = useFilter.getState();
-                if (searchParams) {
-                    params = searchParams;
-                } else if (selectionRange && selectionRange.startDate && selectionRange.endDate) {
-                    params = {
-                        start_date: formatDate(selectionRange.startDate),
-                        end_date: formatDate(selectionRange.endDate),
+                let params = searchParams;
+                if (searchParams.startDate && searchParams.endDate) {
+                    params = { 
+                        ...params,
+                        start_date: formatDate(searchParams.startDate),
+                        end_date: formatDate(searchParams.endDate),
                     };
-                } else {
-                    console.error("selectionRange is not properly initialized.");
-                    return;
                 }
                 const { disbursements, pagination } = await getDisbursementHistory(params);
                 set((state) => ({
@@ -106,7 +99,7 @@ const useDisbursement = create(
                     getDisbursementHistoryLoading: false,
                 }));
             }
-        },        
+        },
     }),
 );
 

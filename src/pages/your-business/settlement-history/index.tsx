@@ -14,6 +14,8 @@ import WebPageTitle from "@/components/WebPageTitle";
 import useFilter from "@/stores/useFilter";
 import useSettlementHistory from "@/stores/useSettlementHistory";
 import Pagination from "@/components/pagination";
+import { notifyError } from "@/util/utils";
+import { getSettlementHistory } from "@/services/transaction";
 
 interface StateProps {
   isLoading: boolean;
@@ -33,6 +35,10 @@ const SettlementHistory = () => {
   } = useFilter();
   const [searchInput, setSearchInput] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
+  const [filter, setFilter] = useState({
+    startDate:null,
+    endDate:null,
+  });
   const { handleClick } = useClickEvent();
   const router = useRouter();
 
@@ -54,6 +60,15 @@ const SettlementHistory = () => {
     setSearchInput(event.target.value);
   };
 
+  const handleExport = async () => {
+    try {
+      const response = await getSettlementHistory({export:true});
+      console.log(response,"export")
+    } catch (error: any) {
+      notifyError(error.message); 
+    }
+  };
+
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
   };
@@ -64,9 +79,11 @@ const SettlementHistory = () => {
   useEffect(() => {
     fetchSettlementsHistory({
       page: currentPage,
-      ...(searchInput ? { search: searchInput } : {})
+      ...(searchInput ? {search: searchInput} : {}),
+      ...(filter.startDate ? {startDate: filter.startDate,endDate:filter.endDate} : {}),
     });
-  }, [searchInput, currentPage]);
+    
+  }, [searchInput,currentPage,filter.endDate,filter.startDate]);
 
 
   return (
@@ -82,8 +99,8 @@ const SettlementHistory = () => {
         ) : settlements?.length !== 0 ? (
           <Fragment>
             <Card>
-              <div className="flex justify-between pb-5">
-                <div className="relative">
+              <div className="flex justify-end pb-5">
+                {/* <div className="relative">
                   <input
                     type="text"
                     id="searchInput"
@@ -100,10 +117,10 @@ const SettlementHistory = () => {
                     alt="Search Icon"
                     className="absolute top-[10px] left-3"
                   />
-                </div>
+                </div> */}
 
                 <div className="flex gap-3">
-                  <Button
+                <Button
                     ariaLabel="Filter button"
                     text="Filter"
                     onClick={() => toggleFilter()}
@@ -114,6 +131,7 @@ const SettlementHistory = () => {
                     ariaLabel="Export button"
                     text="Export"
                     className="!w-24 !h-10"
+                    onClick={handleExport}
                     plain
                   />
                 </div>
@@ -123,7 +141,6 @@ const SettlementHistory = () => {
                 <Dropdown onOpen={showFilter} onClose={toggleFilter}>
                   <Filter
                     filterCallback={fetchSettlementsHistory}
-                    resetCallback={fetchSettlementsHistory}
                   />
                 </Dropdown>
               </div>

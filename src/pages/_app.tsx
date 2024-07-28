@@ -28,8 +28,6 @@ export default function App({ Component, pageProps }: AppProps) {
   };
 
   useEffect(() => {
-    // startLogoutTimer();
-
     const handleUserActivity = () => {
       startLogoutTimer();
     };
