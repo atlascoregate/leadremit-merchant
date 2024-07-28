@@ -6,6 +6,12 @@ import { Inter } from "next/font/google";
 import { useEffect, useRef, MutableRefObject } from "react";
 import { handleLogOut } from "@/util/utils";
 import { getToken } from "@/util/utils";
+import dynamic from "next/dynamic";
+
+const OpenReplayClient = dynamic(
+  () => import("@/components/OpenReplayClient"),
+  { ssr: false }
+);
 
 const inter = Inter({
   subsets: ["latin"],
@@ -14,10 +20,9 @@ const inter = Inter({
 });
 
 export default function App({ Component, pageProps }: AppProps) {
-  const logoutTimer: MutableRefObject<any> = useRef(null);
+  const logoutTimer:any = useRef(null);
 
   const startLogoutTimer = () => {
-
     const isAuthenticated = getToken();
     if (!isAuthenticated) return;
 
@@ -28,6 +33,8 @@ export default function App({ Component, pageProps }: AppProps) {
   };
 
   useEffect(() => {
+    startLogoutTimer();
+
     const handleUserActivity = () => {
       startLogoutTimer();
     };
@@ -56,6 +63,7 @@ export default function App({ Component, pageProps }: AppProps) {
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=1"
         />
+        <OpenReplayClient />
         <Component {...pageProps} />
       </main>
     </SharedState>

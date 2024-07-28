@@ -107,7 +107,7 @@ const Security = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-10">
+          <div className="grid grid-cols-3">
             {partners.map((partner) => (
               <Image
                 key={partner.id}

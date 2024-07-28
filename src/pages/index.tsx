@@ -55,9 +55,9 @@ export const partners = [
   {
     id: 3,
     src: "/images/vfd.svg",
-    width: 120,
-    height: 42,
-    alt: "Paddy cover logo",
+    width: 180,
+    height: 50,
+    alt: "VFD logo",
   },
 ];
 
@@ -68,11 +68,11 @@ export default function Home() {
       <div className="Poppins-Regular">
         <Header />
 
-        <section className="pt-[190px] pb-36">
+        <section className="pt-[160px] xl:pt-[190px] pb-36">
           <div className="flex justify-center flex-col xl:flex-row text-center xl:text-left items-center gap-5">
             <div className="w-[576px]">
               <h1 className="text-5xl Poppins-Semibold leading-[60px] w-[533px] text-[#212121]">
-                Payments made easy with Sarepay
+                Seamless and <span className="text-primary">Reliable</span> Transactions for Your Business
               </h1>
               <p className="text-base font-normal pt-2 md:pt-7 leading-7 w-full md:w-[574px]">
                 Simplify your financial transactions with Sarepay, your trusted
@@ -86,9 +86,9 @@ export default function Home() {
                 </button>
               </Link>
 
-              <div className="mt-12 mb-7 xl:mb-0">
+              <div className="mt-12 mb-7 flex flex-col xl:block items-center xl:mb-0">
                 <p className="font-black">Trusted by Companies and Partners</p>
-                <div className="flex items-center gap-10 mt-5">
+                <div className="flex items-center gap-8 mt-5">
                   {partners.map((partner) => (
                     <Image
                       key={partner.id}
@@ -137,7 +137,6 @@ export default function Home() {
             width={475}
             height={495}
             alt="Stacked cards"
-            priority
           />
 
           <div className="w-[486px]">
@@ -160,16 +159,17 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="flex justify-center items-start bg-[#F5F8FA] py-8">
+        <section className="flex justify-center items-center gap-10 bg-[#F5F8FA] py-8">
           <Image
             src="/images/landing-image2.svg"
             alt="Landing page image"
-            width={608}
-            height={556}
+            width={668}
+            height={573}
+            priority
           />
 
           <div className="w-[486px] pr-5 xl:pr-0">
-            <p className="text-4xl font-semibold leading-[50px]">
+            <p className="text-3xl xl:text-4xl font-semibold leading-[40px] xl:leading-[50px]">
               Reach more customers with easier, seamless payment solutions.
             </p>
 
