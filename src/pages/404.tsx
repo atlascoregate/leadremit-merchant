@@ -1,7 +1,6 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import WebPageTitle from "@/components/WebPageTitle";
-import Testimonials from "@/components/Testimonials";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -38,7 +37,6 @@ const Page404 = () => {
                         </div>
                     </div>
                 </section>
-                <Testimonials />
                 <Footer />
             </div>
         </>
