@@ -71,8 +71,8 @@ const Sidebar = () => {
                   src="/images/sarepay-logo.svg"
                   alt="SarePayLogo"
                   className="mt-3"
-                  width={120}
-                  height={120}
+                  width={127}
+                  height={29}
                   priority
                 />
               </Link>

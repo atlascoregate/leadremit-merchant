@@ -4,7 +4,7 @@ import Icon from "./icon";
 const Footer = () => {
   return (
     <footer className="bg-[url('/images/features-bg.svg')] bg-cover bg-no-repeat text-white">
-      <div className="flex justify-center xl:justify-around py-16 gap-5 xl:px-[161px]">
+      <div className="flex flex-wrap justify-start xl:justify-around py-16 gap-10 xl:gap-5 px-10 xl:px-[161px]">
         <div>
           <Link href="/dashboard">
             <Image
@@ -57,9 +57,6 @@ const Footer = () => {
             <li className="Poppins-Semibold pb-2">Information</li>
             <Link href="/about">
               <li>About</li>
-            </Link>
-            <Link href="/blog">
-              <li>Blog</li>
             </Link>
 
             <Link href="/careers">

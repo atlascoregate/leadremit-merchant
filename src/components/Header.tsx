@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import Icon from "./icon";
+import { useState } from "react";
 
 const links = [
   {
@@ -37,19 +39,34 @@ const links = [
 
 const Header = () => {
   const router = useRouter();
-  return (
-    <header className="fixed left-0 right-0 top-0 bg-white z-10 flex items-center gap-3 xl:gap-6 justify-around py-3 pt-5 shadow-sm">
-      <Link href="/">
-        <Image
-          src="/images/logo-blue.svg"
-          width={169}
-          height={42}
-          alt="Sarepay Logo"
-          priority
-        />
-      </Link>
 
-      <ul className="hidden md:flex justify-center gap-10">
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <header className="fixed left-0 right-0 top-0 bg-white z-10 xl:flex items-center gap-3 xl:gap-6 justify-between xl:justify-around py-3 pt-5 px-4 xl:px-0 shadow-sm">
+      <div className="flex justify-between items-center">
+        <Link href="/">
+          <Image
+            src="/images/logo-blue.svg"
+            width={169}
+            height={42}
+            alt="Sarepay Logo"
+            priority
+          />
+        </Link>
+
+        <Icon
+          name={isOpen ? "close" : "hamburger"}
+          className="cursor-pointer xl:hidden"
+          onClick={() => setIsOpen(!isOpen)}
+        />
+      </div>
+
+      <ul
+        className={`md:flex justify-center gap-10 ${
+          isOpen ? "flex flex-col pt-7" : "hidden"
+        }`}
+      >
         {links.map((link) => (
           <li
             key={link.id}
@@ -64,7 +81,11 @@ const Header = () => {
         ))}
       </ul>
 
-      <div className="hidden md:flex items-center gap-3">
+      <div
+        className={`flex items-center gap-3 ${
+          isOpen ? "pt-10" : "hidden xl:block"
+        }`}
+      >
         <Link href="/onboarding/sign-in">
           <button className="border border-primary h-[40px] text-primary hover:bg-primary hover:text-white rounded-lg text-sm cursor-pointer px-7">
             Login
