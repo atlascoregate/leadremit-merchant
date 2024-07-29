@@ -60,3 +60,8 @@ export const handleLogOut = async () => {
     notifyError("Log Out Failed");
   }
 };
+
+export const truncateText = (text:any, length = 20) => {
+  if (!text) return "N/A";
+  return text.length > length ? text.substring(0, length) + '...' : text;
+};
