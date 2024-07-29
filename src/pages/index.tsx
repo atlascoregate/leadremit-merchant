@@ -1,3 +1,5 @@
+"use client";
+import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/icon";
@@ -5,6 +7,8 @@ import WebPageTitle from "@/components/WebPageTitle";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Testimonials from "@/components/Testimonials";
+
+// const { initTracker, startTracking } = useContext(TrackerContext);
 
 const features = [
   {
@@ -62,17 +66,22 @@ export const partners = [
 ];
 
 export default function Home() {
+  // useEffect(() => {
+  //   initTracker();
+  //   startTracking();
+  // }, []);
   return (
     <>
       <WebPageTitle title="Sarepay Business Portal | Sarepay Merchant Portal" />
       <div className="Poppins-Regular">
         <Header />
 
-        <section className="pt-[160px] xl:pt-[190px] pb-36">
+        <section className="pt-[140px] md:pt-[160px] xl:pt-[190px] pb-36">
           <div className="flex justify-center flex-col xl:flex-row text-center xl:text-left items-center gap-5">
-            <div className="w-[576px]">
-              <h1 className="text-5xl Poppins-Semibold leading-[60px] w-[533px] text-[#212121]">
-                Seamless and <span className="text-primary">Reliable</span> Transactions for Your Business
+            <div className="w-full xl:w-[576px]">
+              <h1 className="text-3xl xl:text-5xl Poppins-Semibold leading-[45px] xl:leading-[60px] w-full xl:w-[533px] text-[#212121]">
+                Seamless and <span className="text-primary">Reliable</span>{" "}
+                Transactions for Your Business
               </h1>
               <p className="text-base font-normal pt-2 md:pt-7 leading-7 w-full md:w-[574px]">
                 Simplify your financial transactions with Sarepay, your trusted
@@ -88,7 +97,7 @@ export default function Home() {
 
               <div className="mt-12 mb-7 flex flex-col xl:block items-center xl:mb-0">
                 <p className="font-black">Trusted by Companies and Partners</p>
-                <div className="flex items-center gap-8 mt-5">
+                <div className="flex items-center justify-center md:justify-start flex-wrap gap-8 mt-5">
                   {partners.map((partner) => (
                     <Image
                       key={partner.id}
@@ -102,13 +111,13 @@ export default function Home() {
               </div>
             </div>
 
-            <div>
+            <div className="hidden md:block">
               <Icon name="landing-image1" />
             </div>
           </div>
         </section>
 
-        <section className="grid grid-cols-2 xl:grid-cols-4 gap-5 items-center text-white bg-[url('/images/features-bg.svg')] bg-cover bg-no-repeat px-10">
+        <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-center text-white bg-[url('/images/features-bg.svg')] bg-cover bg-no-repeat px-10">
           {features.map((feature) => (
             <div
               key={feature.id}
@@ -127,7 +136,7 @@ export default function Home() {
         </section>
 
         <section
-          className="flex justify-center items-start gap-24 pt-32 pb-28 px-10 xl:px-0"
+          className="flex flex-col md:flex-row justify-center items-start gap-24 pt-32 pb-28 px-10 xl:px-0"
           style={{
             backgroundImage: "linear-gradient(to right, white 80%, #D7E3FF)",
           }}
@@ -139,8 +148,8 @@ export default function Home() {
             alt="Stacked cards"
           />
 
-          <div className="w-[486px]">
-            <p className="text-4xl font-semibold leading-[50px]">
+          <div className="w-full xl:w-[486px]">
+            <p className="text-3xl xl:text-4xl font-semibold leading-[50px]">
               Integrate your Payment Software in a matter of minutes.
             </p>
 
@@ -159,7 +168,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="flex justify-center items-center gap-10 bg-[#F5F8FA] py-8">
+        <section className="flex flex-col xl:flex-row justify-center items-center gap-10 bg-[#F5F8FA] py-8">
           <Image
             src="/images/landing-image2.svg"
             alt="Landing page image"
@@ -168,8 +177,8 @@ export default function Home() {
             priority
           />
 
-          <div className="w-[486px] pr-5 xl:pr-0">
-            <p className="text-3xl xl:text-4xl font-semibold leading-[40px] xl:leading-[50px]">
+          <div className="w-full xl:w-[486px] p-5 xl:pr-0">
+            <p className="text-2xl xl:text-4xl font-semibold leading-[40px] xl:leading-[50px]">
               Reach more customers with easier, seamless payment solutions.
             </p>
 
@@ -186,9 +195,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="flex items-center justify-center gap-16 py-20 px-14 xl:px-0">
-          <div className="w-[491px]">
-            <p className="text-4xl font-semibold leading-[50px]">
+        <section className="flex flex-col xl:flex-row items-center justify-center gap-16 py-20 px-14 xl:px-0">
+          <div className="w-full xl:w-[491px]">
+            <p className="text-2xl xl:text-4xl font-semibold leading-[40px] xl:leading-[50px]">
               Best way to receive money locally
             </p>
             <p className="pt-5 leading-7">
@@ -212,7 +221,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex items-center flex-col justify-center gap-10 w-[486px]">
+          <div className="flex items-center flex-col justify-center gap-10 xl:w-[486px]">
             <div>
               <Icon name="people" />
               <p className="Poppins-Semibold pt-5">Reliable Customer Support</p>
@@ -236,9 +245,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="flex items-center justify-center gap-14 py-20 px-14 xl:px-4">
-          <div className="w-[571px]">
-            <p className="text-4xl font-semibold leading-[50px]">
+        <section className="flex flex-col xl:flex-row items-center justify-center gap-14 py-20 px-14 xl:px-4">
+          <div className="w-full xl:w-[571px]">
+            <p className="text-2xl xl:text-4xl font-semibold leading-[40px] xl:leading-[50px]">
               Sarepay provides the best value for you
             </p>
             <p className="py-5 leading-7">
@@ -254,10 +263,10 @@ export default function Home() {
             />
           </div>
 
-          <div className="flex flex-col items-center justify-center gap-5 w-[487px]">
-            <div className="flex items-start gap-5">
+          <div className="flex flex-col items-center justify-center gap-5 xl:w-[487px]">
+            <div className="xl:flex items-start gap-5">
               <Icon name="star" />
-              <div>
+              <div className="pt-5 xl:pt-0">
                 <p className="Poppins-Semibold">Excellent Transaction Rates</p>
                 <p className="font-medium leading-7 pt-5">
                   Enjoy exceptional transaction rates with Sarepay. Our
@@ -268,9 +277,9 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="flex items-start gap-5 py-5">
+            <div className="xl:flex items-start gap-5 py-5">
               <Icon name="security" />
-              <div>
+              <div className="pt-5 xl:pt-0">
                 <p className="Poppins-Semibold">
                   Payments can be made securely
                 </p>
@@ -283,9 +292,9 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="flex items-start gap-5">
+            <div className="xl:flex items-start gap-5">
               <Icon name="partnership" />
-              <div>
+              <div className="pt-5 xl:pt-0">
                 <p className="Poppins-Semibold">Strategic Partnership</p>
                 <p className="text-sm font-medium leading-7">
                   At Sarepay, we prioritize customer satisfaction through
@@ -296,7 +305,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <Testimonials />
+        {/* <Testimonials /> */}
 
         <Footer />
       </div>

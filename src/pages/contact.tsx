@@ -94,13 +94,6 @@ const Contact = () => {
                     </a>
                   </div>
                 </li>
-                <li className="flex items-center gap-5">
-                  <Icon name="phone" />
-                  <div>
-                    <h6 className="text-2xl font-semibold">Call Center</h6>
-                    <p className="text-[#808080]">+234 903 848 3773</p>
-                  </div>
-                </li>
               </ul>
             </div>
           </div>

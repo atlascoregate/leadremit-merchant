@@ -109,7 +109,7 @@ const Security = () => {
             </p>
           </div>
 
-          <div className=" flex flex-wrap gap-8 justify-center items-center">
+          <div className="flex items-center gap-10">
             {partners.map((partner) => (
               <Image
                 key={partner.id}
