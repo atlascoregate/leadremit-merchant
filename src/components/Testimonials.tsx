@@ -38,14 +38,14 @@ const testimonials = [
 ];
 const Testimonials = () => {
   return (
-    <section className="testimonials-section pt-20 pb-28">
-      <div className="w-[649px] mx-auto">
-        <p className="font-semibold text-4xl text-center flex justify-center leading-[50px]">
-        Testimonials from Satisfied SarePay Users
+    <section className="testimonials-section flex flex-col pt-20 pb-28">
+      <div className="w-full md:w-[649px] mx-auto">
+        <p className="font-semibold text-2xl md:text-4xl text-center flex justify-center md:leading-[50px]">
+          Testimonials from Satisfied SarePay Users
         </p>
       </div>
 
-      <div className="grid grid-cols-3 items-center gap-5 px-16 xl:px-36 pt-14">
+      <div className="grid md:grid-cols-3  items-center gap-5 px-16 xl:px-36 pt-14">
         {testimonials.map((testimonial) => (
           <div
             key={testimonial.id}
