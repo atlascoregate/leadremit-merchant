@@ -2,9 +2,11 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import Icon from "../icon";
 import Link from "next/link";
+import env from "@/config/env";
 
 export default function OnboardingSidebar() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { publicUrl } = env;
 
   const texts = [
     "<p>Join our leading-edge payment infrastructure solution designed to simplify and secure your financial transactions.</p>",
@@ -23,8 +25,8 @@ export default function OnboardingSidebar() {
   return (
     <div className="w-1/2 p-4 lg:p-20 hidden md:block bg-sarepay">
       <div className="pb-20">
-        <Link href="/">
-          <Image
+      <Link href={`${publicUrl}/`}>
+      <Image
             src="/images/sarepay-logo.svg"
             alt="sarepay-logo"
             width={127}
