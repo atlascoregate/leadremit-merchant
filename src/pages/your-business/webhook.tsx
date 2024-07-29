@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from "react";
 import Card from "@/components/Card";
 import Layout from "@/components/layout";
-import { notifyError } from "@/util/utils";
+import { notifyError, notifySuccess } from "@/util/utils";
 import { updateWebhookCredentials, generateWebhookCredentials } from "@/services/webhook";
 import Image from "next/image";
 import { copyToClipboard } from "@/util/utils";
 import Button from "@/components/button";
 import WebPageTitle from "@/components/WebPageTitle";
 import Loader from "@/components/loader";
+import CardSkeleton from "@/components/card-skeleton";
 
 type UpdateWebhook = {
   webhook_url: string,
@@ -16,6 +17,7 @@ type UpdateWebhook = {
 
 const Webhook = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const [webhookLoading, setWebhookLoading] = useState(false);
   const [webhook, setWebhook] = useState({
     webhook_url: "",
     enable_webhook: "",
@@ -32,17 +34,20 @@ const Webhook = () => {
     const { value } = event.target;
     setWebhook((prevWebhook) => ({
       ...prevWebhook,
-      webhook: value,
+      webhook_url: value,
     }));
   };
 
   useEffect(() => {
     const fetchWebhook = async () => {
+      setWebhookLoading(true)
       try {
         const response = await generateWebhookCredentials();
         updateWebhook(response);
+        setWebhookLoading(false)
       } catch (error: any) {
         notifyError(error.message);
+        setWebhookLoading(false)
       }
     };
     fetchWebhook();
@@ -52,13 +57,18 @@ const Webhook = () => {
   }, [webhook]);
 
   const handleUpdateWebhook = async () => {
+    if (webhook.enable_webhook !== "true") {
+      notifyError("Webhook is not enabled.");
+      return;
+    }
     setIsLoading(true);
     const payload = {
-      webhook: webhook?.webhook_url,
+      webhook_url: webhook?.webhook_url,
       enable_webhook: webhook?.enable_webhook,
     };
     try {
       const response = await updateWebhookCredentials(payload);
+      notifySuccess("Webhook details updated")
       updateWebhook(response);
       setIsLoading(false);
     } catch (error: any) {
@@ -75,39 +85,41 @@ const Webhook = () => {
     <Layout pageTitle="Webhook" icon="webhook">
       <WebPageTitle title="Webhook | Sarepay Merchant Portal" />
       <div className="p-36">
-        <Card>
-          <div className="mt-5s">
-            <input type="checkbox" id="checkbox" checked={webhook?.enable_webhook === "true"} onChange={handleCheckboxChange} className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
-            <label htmlFor="checkbox" className="ml-2 text-gray-700 font-normal">
-              Enable Webhook
-            </label>
-          </div>
-          <div className="flex items-center rounded-lg mt-5">
-            <span className="bg-[#D3D3D3] sarepayPrimary font-semibold rounded-l-lg px-3 py-2">URL</span>
-            <span className="bg-[#EEEEEE] text-gray-700 font-mono flex-1 px-3 py-2">
-              <input
-                type="text"
-                className="bg-[#EEEEEE] border-none webhookInput w-full"
-                value={webhook?.webhook_url}
-                onChange={handleChange}
-                placeholder="Enter webhook URL"
-              />
-            </span>
-            <span className="bg-[#D3D3D3] p-2 rounded-r-lg cursor-pointer" onClick={() => copyToClipboard("DDD")}>
-              <Image src="/images/dashboard/copy.svg" alt="Copy Icon" width={20} height={20} />
-            </span>
-          </div>
-          <div className="flex justify-end mt-20">
-            <Button
-              text={isLoading ? <Loader /> : "Set Webhook"}
-              ariaLabel="Set Webhook"
-              onClick={handleUpdateWebhook}
-              disabled={isLoading}
-              small
-              primary
-            />
-          </div>
-        </Card>
+          {
+            webhookLoading ? <CardSkeleton/> : <Card>
+              <div className="mt-5s">
+                <input type="checkbox" id="checkbox" checked={webhook?.enable_webhook === "true"} onChange={handleCheckboxChange} className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+                <label htmlFor="checkbox" className="ml-2 text-gray-700 font-normal">
+                  Enable Webhook
+                </label>
+              </div>
+              <div className="flex items-center rounded-lg mt-5">
+                <span className="bg-[#D3D3D3] sarepayPrimary font-semibold rounded-l-lg px-3 py-2">URL</span>
+                <span className="bg-[#EEEEEE] text-gray-700 font-mono flex-1 px-3 py-2">
+                  <input
+                    type="text"
+                    className="bg-[#EEEEEE] border-none webhookInput w-full"
+                    value={webhook?.webhook_url}
+                    onChange={handleChange}
+                    placeholder="Enter webhook URL"
+                  />
+                </span>
+                <span className="bg-[#D3D3D3] p-2 rounded-r-lg cursor-pointer" onClick={() => copyToClipboard("DDD")}>
+                  <Image src="/images/dashboard/copy.svg" alt="Copy Icon" width={20} height={20} />
+                </span>
+              </div>
+              <div className="flex justify-end mt-20">
+                <Button
+                  text={isLoading ? <Loader /> : "Set Webhook"}
+                  ariaLabel="Set Webhook"
+                  onClick={handleUpdateWebhook}
+                  disabled={isLoading}
+                  small
+                  primary
+                />
+              </div>
+            </Card>
+          }
       </div>
     </Layout>
   );

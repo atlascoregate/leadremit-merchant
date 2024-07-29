@@ -26,26 +26,33 @@ const useKyc = create(
           ...state,
           message,
         }));
-        return {message };
+        return { message };
       },
       getKyc: async () => {
         set((state) => ({
           ...state,
-          getKycLoading: true,
+          getKycLoading: true
         }));
-        const { data } = await getKyc();
-        set((state) => ({
-          ...state,
-          userKyc: data[0][0],
-        }));
-        return { userKyc: data[0][0]};
+        try {
+          const { data } = await getKyc();
+          set((state) => ({
+            ...state,
+            userKyc: data[0][0],
+          }));
+          return { userKyc: data[0][0] };
+        } finally {
+          set((state) => ({
+            ...state,
+            getKycLoading: false,
+          }));
+        }
       },
       setKycLoading: async (value) => {
         set((state) => ({
-            ...state,
-            getKycLoading: value
-        })); 
-    },
+          ...state,
+          getKycLoading: value
+        }));
+      },
       getKycMethods: async (payload) => {
         set((state) => ({
           ...state,
@@ -54,7 +61,7 @@ const useKyc = create(
         const { data, message } = await getKycMethods(payload);
         set((state) => ({
           ...state,
-         
+
         }));
         return {
         };

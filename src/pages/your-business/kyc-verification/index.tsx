@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import Layout from "@/components/layout";
 import Button from "@/components/button";
 import Link from "next/link";
@@ -9,6 +9,9 @@ import EmptyState from "@/components/EmptyState";
 import Image from "next/image";
 import moment from "moment";
 import WebPageTitle from "@/components/WebPageTitle";
+import Card from "@/components/Card";
+
+import CardSkeleton from "@/components/card-skeleton";
 
 interface BusinessProps {
   title: string;
@@ -31,11 +34,6 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
   const [show, setShow] = useState(false);
   const router = useRouter();
   const columns = ["", "Business Type", "Status", "Compliance Comment", "Submitted Date"];
-
-  const Card: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    return <div className="bg-white rounded-md shadow-md">{children}</div>;
-  };
-
   const getField = (key: any) => userKyc?.fields?.find((field: Field) => field.key.trim() === key)?.value || "N/A";
   const directorsDocument = getField('Directors Document');
   const cacDocument = getField('CAC Document');
@@ -62,8 +60,10 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
     <Layout pageTitle="KYC Verification" icon="kyc">
       <WebPageTitle title="KYC | Sarepay Merchant Portal" />
       <div>
-        {getKycLoading.isLoading ? (
-          <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-white opacity-75 z-50"></div>
+        {getKycLoading ? (
+          <Fragment>
+           <CardSkeleton/>
+          </Fragment>
         ) : userKyc && userKyc.fields.length !== 0 ? (
           <Card>
             <div className="flex justify-between p-5">
@@ -118,7 +118,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         <p>
                           {idFile !== "N/A" ? (
                             <Link href={idFile} passHref legacyBehavior>
-                             <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
+                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
                                 View Document
                               </a>
                             </Link>
@@ -141,7 +141,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         <p>{getField('Date Of Birth')}</p>
                         <p>
                           {proofOfAddress !== "N/A" ? (
-                            <Link href={proofOfAddress}  passHref legacyBehavior>
+                            <Link href={proofOfAddress} passHref legacyBehavior>
                               <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
                                 View Document
                               </a>
@@ -172,7 +172,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         <p>
                           {directorsDocument !== "N/A" ? (
                             <Link href={directorsDocument} passHref legacyBehavior>
-                             <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
+                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
                                 View Document
                               </a>
                             </Link>
@@ -197,7 +197,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         <p>
                           {beneficiaryDocument !== "N/A" ? (
                             <Link href={beneficiaryDocument} passHref legacyBehavior>
-                             <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
+                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
                                 View Document
                               </a>
                             </Link>
@@ -220,7 +220,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         <p>
                           {cacDocument !== "N/A" ? (
                             <Link href={cacDocument} passHref legacyBehavior>
-                             <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
+                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
                                 View Document
                               </a>
                             </Link>
@@ -231,7 +231,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         <p>
                           {statusOfCompany !== "N/A" ? (
                             <Link href={statusOfCompany} passHref legacyBehavior>
-                             <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
+                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
                                 View Document
                               </a>
                             </Link>
