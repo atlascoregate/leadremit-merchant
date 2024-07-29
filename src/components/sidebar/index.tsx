@@ -7,6 +7,7 @@ import Icon from "../icon";
 import { useRouter } from "next/router";
 import { yourBusiness, disbursement, collections } from "@/constants";
 import { useState } from "react";
+import env from "@/config/env";
 
 interface StateProps {
   activeSidebar: any[];
@@ -66,13 +67,13 @@ const Sidebar = () => {
         {
           <ul className="flex flex-col list-none px-0">
             <li className="mb-3.5 font-semibold">
-              <Link href="/dashboard">
-                <Image
+            <Link href="/dashboard">
+            <Image
                   src="/images/sarepay-logo.svg"
                   alt="SarePayLogo"
                   className="mt-3"
-                  width={120}
-                  height={120}
+                  width={127}
+                  height={29}
                   priority
                 />
               </Link>

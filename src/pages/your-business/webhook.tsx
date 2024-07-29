@@ -104,7 +104,7 @@ const Webhook = () => {
                     placeholder="Enter webhook URL"
                   />
                 </span>
-                <span className="bg-[#D3D3D3] p-2 rounded-r-lg cursor-pointer" onClick={() => copyToClipboard("DDD")}>
+                <span className="bg-[#D3D3D3] p-2 rounded-r-lg cursor-pointer" onClick={() => copyToClipboard(webhook.webhook_url)}>
                   <Image src="/images/dashboard/copy.svg" alt="Copy Icon" width={20} height={20} />
                 </span>
               </div>
