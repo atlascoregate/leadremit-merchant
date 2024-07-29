@@ -51,7 +51,7 @@ const FAQ = () => {
                     </div>
                 </section>
                 <div className="mx-20 my-20">
-                    <section className="flex justify-between">
+                    {/* <section className="flex justify-between">
                         <div className="relative w-[90%]">
                             <input
                                 type="text"
@@ -75,7 +75,7 @@ const FAQ = () => {
                             small
                             primary
                         />
-                    </section>
+                    </section> */}
                     <section className="mt-5">
                         <h1 className="text-4xl mt-10 font-semibold leading-[60px] w-[800px]">Topic</h1>
                         <div className="flex justify-between mt-10">
