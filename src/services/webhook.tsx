@@ -17,7 +17,7 @@ export async function generateWebhookCredentials() {
     }
 }
 
-export async function updateWebhookCredentials(payload: UpdateWebhook) {
+export async function updateWebhookCredentials(payload:any) {
     try {
         const response = await api.post(apiEndpoints.webhooks.UPDATE_WEBHOOK, payload);
         return response;

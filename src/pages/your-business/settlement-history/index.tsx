@@ -63,7 +63,6 @@ const SettlementHistory = () => {
   const handleExport = async () => {
     try {
       const response = await getSettlementHistory({export:true});
-      console.log(response,"export")
     } catch (error: any) {
       notifyError(error.message); 
     }
