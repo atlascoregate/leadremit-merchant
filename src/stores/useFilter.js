@@ -13,7 +13,6 @@ const initialDateDate = {
 const initialState = {
     selectionRange: initialDateDate,
     getCollectiontHistoryLoading: false,
-    getDisbursementHistoryLoading: false,
     getSubaccountHistoryLoading: false,
     getSettlementsHistoryLoading: false,
     // initiateFilter: false,
@@ -112,7 +111,6 @@ const useFilter = create(
             set((state) => ({
                 ...state,
                 getCollectiontHistoryLoading: visibility,
-                getDisbursementHistoryLoading: visibility,
                 getSubaccountHistoryLoading: visibility,
                 getSettlementsHistoryLoading: visibility
             }));

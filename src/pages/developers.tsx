@@ -11,10 +11,9 @@ const Developers = () => {
       <WebPageTitle title="Developers | Sarepay Merchant Portal" />
       <div className="Poppins-Regular">
         <Header />
-
         <section className="bg-[#F5F8FA] pt-36 py-16 flex justify-center">
           <div className="text-center">
-            <h1 className="text-5xl font-semibold leading-[60px] w-[999px]">
+            <h1 className="text-3xl md:text-5xl font-semibold md:leading-[60px] w-full md:w-[999px]">
               A complete API suite to build amazing payments experiences
             </h1>
             <p className="pt-5">
@@ -29,7 +28,7 @@ const Developers = () => {
           </div>
         </section>
 
-        <section className="flex items-start justify-center gap-14 py-20 px-14 xl:px-4">
+        <section className="flex flex-col md:flex-row items-start justify-center gap-14 py-20 px-14 xl:px-4">
           <div>
             <Image
               src="/images/api.svg"
@@ -39,8 +38,8 @@ const Developers = () => {
             />
           </div>
 
-          <div className="flex flex-col gap-5 pt-5 w-[487px]">
-            <h2 className="text-3xl Poppins-Semibold leading-[40px]">
+          <div className="flex flex-col gap-5 pt-5 w-full md:w-[487px]">
+            <h2 className="text-3xl Poppins-Semibold leading-[40px] text-center md:text-left">
               Build custom payments experiences with well- documented APIs
             </h2>
             <p className="text-sm font-medium leading-7">
@@ -52,7 +51,7 @@ const Developers = () => {
           </div>
         </section>
 
-        <section className="bg-primary flex items-center justify-around py-10">
+        <section className="bg-primary flex flex-col md:flex-row items-center justify-around py-10 px-3">
           <div className="text-white">
             <p>Try Sarepay Now!</p>
             <p className="text-xl Poppins-Semibold mt-2">
@@ -67,7 +66,6 @@ const Developers = () => {
           </Link>
         </section>
         <Testimonials />
-
         <Footer />
       </div>
     </>

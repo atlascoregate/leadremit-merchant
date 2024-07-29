@@ -2,7 +2,7 @@ import api from "../util/api";
 import { apiEndpoints } from "../util/endpoints";
 
 interface UpdateWebhook {
-    webhook: string;
+    webhook_url: string;
     enable_webhook: string;
 }
 
@@ -17,7 +17,7 @@ export async function generateWebhookCredentials() {
     }
 }
 
-export async function updateWebhookCredentials(payload: UpdateWebhook) {
+export async function updateWebhookCredentials(payload:UpdateWebhook) {
     try {
         const response = await api.post(apiEndpoints.webhooks.UPDATE_WEBHOOK, payload);
         return response;

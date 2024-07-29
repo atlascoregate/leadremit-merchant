@@ -15,10 +15,10 @@ const AboutUs = () => {
         <Header />
         <section className="bg-[#F5F8FA] pt-36 py-16 flex justify-center">
           <div className="text-center">
-            <h1 className="text-5xl font-semibold leading-[60px] w-[800px]">
+            <h1 className="text-3xl md:text-5xl font-semibold md:leading-[60px] w-full md:w-[800px]">
               Use SarePay for unified payments
             </h1>
-            <p className="pt-5 w-[797px] py-3 leading-7">
+            <p className="pt-5 w-full md:w-[797px] py-3 leading-7">
               Our payment collection solution coupled with bank partnerships is
               personalized to provide your business with the most efficient
               payment solution
@@ -30,7 +30,7 @@ const AboutUs = () => {
             </Link>
           </div>
         </section>
-        <section className="flex items-start justify-center gap-14 py-20 px-14 xl:px-4">
+        <section className="flex flex-col md:flex-row items-start justify-center gap-14 py-20 px-14 xl:px-4">
           <div>
             <Image
               src="/images/about-img.svg"
@@ -39,8 +39,8 @@ const AboutUs = () => {
               alt="About Us"
             />
           </div>
-          <div className="flex flex-col gap-5 pt-5 w-[500px]">
-            <h2 className="text-3xl Poppins-Semibold leading-[40px]">
+          <div className="flex flex-col gap-5 pt-5 w-full md:w-[500px]">
+            <h2 className="text-3xl Poppins-Semibold md:leading-[40px] text-center md:text-left">
               Supporting Small Businesses to Scale the Ladder
             </h2>
             <p className="text-sm font-medium text-[#1C192D] leading-7">
@@ -58,17 +58,17 @@ const AboutUs = () => {
             </p>
           </div>
         </section>
-        <section className="flex justify-between items-center px-28 my-20">
-          <div className="w-[608px]">
-            <h2 className="text-3xl Poppins-Semibold text-[#141516]">
+        <section className="flex flex-col md:flex-row gap-8 justify-between items-center py-8 px-8 md:px-28 md:py-20">
+          <div className=" w-full md:w-[608px]">
+            <h2 className="text-3xl text-center md:text-left Poppins-Semibold text-[#141516]">
               Trusted by Companies and Partners
             </h2>
-            <p className="text-[#141516] pt-3">
+            <p className="text-[#141516] text-center md:text-left pt-3">
               We are trusted by SMEs and freelancers across the continent Here
               are some of the companies who have recommended our services{" "}
             </p>
           </div>
-          <div className="grid grid-cols-3">
+          <div className="flex flex-col md:flex-row items-center gap-10">
             {partners.map((partner) => (
               <Image
                 key={partner.id}

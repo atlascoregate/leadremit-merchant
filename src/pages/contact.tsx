@@ -12,10 +12,10 @@ const Contact = () => {
 
         <section className="bg-[#F5F8FA] pt-36 py-16 flex justify-center">
           <div className="flex flex-col items-center text-center">
-            <h1 className="text-5xl font-semibold leading-[60px] w-[703px]">
+            <h1 className="text-3xl md:text-5xl font-semibold md:leading-[60px] w-full md:w-[703px]">
               Get in Touch with Us
             </h1>
-            <p className="pt-5 w-[577px] py-3 leading-7">
+            <p className="pt-5 md:w-[577px] py-3 md:leading-7">
               At SarePay, we value your questions and feedback. Whether you need
               assistance, have a query, or want to learn more about our
               services, our team is ready to
@@ -23,9 +23,9 @@ const Contact = () => {
           </div>
         </section>
 
-        <section className="flex justify-between items-center px-28 my-20">
-          <div className="flex items-center gap-10">
-            <div className="bg-primary px-20 py-14 rounded-lg w-[579px]">
+        <section className="flex justify-between items-center px-4 py-4 md:px-28 md:my-20">
+          <div className="flex flex-col md:flex-row items-center gap-10">
+            <div className="bg-primary px-4 py-4 md:px-20 md:py-14 rounded-lg w-[350px] md:w-[579px]">
               <form className="flex flex-col">
                 <label className="text-white text-sm pb-1">First Name</label>
                 <input
@@ -68,7 +68,7 @@ const Contact = () => {
             </div>
             <div className="">
               <h1 className="text-5xl Poppins-Semibold">Contact Us</h1>
-              <p className="w-[597px] pt-7 text-[#808080]">
+              <p className="w-full md:w-[597px] pt-7 text-[#808080]">
                 SarePay&apos;s sales and support teams are always ready to
                 answer your questions, discuss our products and platforms, and
                 provide assistance. Send us a message we will get back to you as
@@ -98,7 +98,6 @@ const Contact = () => {
             </div>
           </div>
         </section>
-
         <Footer />
       </div>
     </>
