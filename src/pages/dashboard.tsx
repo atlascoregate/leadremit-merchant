@@ -11,11 +11,11 @@ import useClickEvent from "@/stores/useClickEvent";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import WebPageTitle from "@/components/WebPageTitle";
-import Tracker from "@openreplay/tracker";
+// import Tracker from "@openreplay/tracker";
 
-const tracker = new Tracker({
-  projectKey: "spQK1KfrcqwFBNnY6T3g",
-});
+// const tracker = new Tracker({
+//   projectKey: "spQK1KfrcqwFBNnY6T3g",
+// });
 
 interface stateProps {
   isLoading: boolean;
