@@ -43,7 +43,7 @@ const columns = [
   "s/n",
   "merchant name",
   "merchant key",
-  "notify email",
+  "notification email",
   "mode",
   "message",
   "created at",
@@ -255,10 +255,10 @@ const SubaccountHistory = () => {
 
   return (
     <>
-      <Layout pageTitle="Subaccounts History" icon="SUBACCOUNT">
-        <WebPageTitle title="Subaccounts History | Sarepay Merchant Portal" />
+      <Layout pageTitle="Subaccounts" icon="SUBACCOUNT">
+        <WebPageTitle title="Subaccounts| Sarepay Merchant Portal" />
         <div>
-          <h2 className="text-xl font-semibold">Manage Subaccount History</h2>
+          <h2 className="text-xl font-semibold">Manage Subaccount</h2>
           <p className="text-sm pt-3 pb-5">
             Manage Subaccounts Within Your Company
           </p>
