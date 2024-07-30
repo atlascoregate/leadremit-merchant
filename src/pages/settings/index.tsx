@@ -46,7 +46,7 @@ const Settings = () => {
       <WebPageTitle title="Settings | Sarepay Merchant Portal" />
       <div className="px-32 mt-16">
         <h2 className="text-3xl font-semibold">Settings</h2>
-        <p className="font-normal pt-1">Manage your preferences</p>
+        <p className="font-normal pt-1">Manage Your Profile</p>
 
         <div className="flex items-center gap-10 mt-7 border-b border-solid border-grey-200 cursor-pointer">
           {tabs.map((tab) => (

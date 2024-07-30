@@ -17,6 +17,8 @@ const SecurityTab = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
+  const userEmail =
+  typeof window !== "undefined" ? localStorage?.getItem("user-email") : "";
 
   const passwordValidation = Yup.string()
         .required("Password is required!")
@@ -28,15 +30,10 @@ const SecurityTab = () => {
 
   const formik = useFormik({
     initialValues: {
-      email: "",
       password: "",
       password_confirmation: "",
     },
     validationSchema: Yup.object().shape({
-      email: Yup.string()
-      .email("Enter a valid email")
-      .required("Email address is required!")
-      .matches(/\.com$/, 'Email must end with .com'),
         password: passwordValidation,
         password_confirmation: Yup.string()
           .oneOf([Yup.ref('password')], 'Passwords must match')
@@ -51,7 +48,7 @@ const SecurityTab = () => {
   const handleSubmit = async (values: any) => {
     setIsLoading(true);
     const payload = {
-      email: values.email,
+      email: userEmail,
       password: values.password,
       password_confirmation: values.password_confirmation
     };
@@ -71,7 +68,7 @@ const SecurityTab = () => {
     <div>
       <Card className="w-[477px] !rounded-xl p-6">
         <h6 className="font-bold">Password</h6>
-        <p className="font-thin mt-3">We’ll send instruction to your email to change your password</p>
+        <p className="font-thin mt-3">We’ll send instruction to your email address <span className="sarepayPrimary font-bold">{userEmail}</span> to change your password</p>
         <div className="mt-5">  
           <Button
           text="Change Password"
@@ -89,14 +86,6 @@ const SecurityTab = () => {
           <p className="mt-5 font-thin">Reduce your risk of exposure by changing your password.</p>
           <form onSubmit={formik.handleSubmit} className="my-auto mt-10">
             <FloatingLabelInput
-              label="Email Address"
-              id="email"
-              type="text"
-              htmlFor="email"
-              formik={formik}
-              {...formik.getFieldProps("email")}
-            />
-            <FloatingLabelInput
               label="Password"
               id="password"
               type="password"
@@ -112,7 +101,7 @@ const SecurityTab = () => {
               formik={formik}
               {...formik.getFieldProps("password_confirmation")}
             />
-            <span className="font-thin">Tips: Using a passphrase of random words (like: S3ndc@shdear) is secure and easy to remember</span>
+            <span className="font-thin">Tip: Using a passphrase of random words (like: S3ndc@shdear) is secure and easy to remember</span>
             <div className="flex justify-center mt-5">
               <Button
                 className="w-full"

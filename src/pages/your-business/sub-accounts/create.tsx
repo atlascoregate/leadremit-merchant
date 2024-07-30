@@ -145,23 +145,25 @@ const SubAccountForm: React.FC = () => {
 
   return (
     <Layout pageTitle="Sub Account" icon="sub-accounts">
-      <Image
-        src="/images/arrow-back.svg"
-        className="cursor-pointer"
-        width={36}
-        height={36}
-        onClick={() => router.back()}
-        alt="back icon"
-      />
-      <div className="flex justify-center mt-5">
+      <div className="flex justify-between items-center p-4 sm:p-6 lg:p-12">
+        <Image
+          src="/images/arrow-back.svg"
+          className="cursor-pointer"
+          width={36}
+          height={36}
+          onClick={() => router.back()}
+          alt="back icon"
+        />
+      </div>
+      <div className="flex justify-center mt-4 sm:mt-6 lg:mt-10">
         <Card extraPadding>
-          <form onSubmit={formik.handleSubmit}>
+          <form onSubmit={formik.handleSubmit} className="space-y-4">
             <div>
-              <label className="font-semibold mb-5">
+              <label className="font-semibold mb-2 block text-sm sm:text-base">
                 Select Sub Account Mode Type
               </label>
               <select
-                className="mt-5 h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+                className="mt-2 h-[45px] sm:h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm sm:text-base mb-4"
                 onChange={(e) =>
                   formik.setFieldValue("mode", e.target.value === "true")
                 }
@@ -173,7 +175,7 @@ const SubAccountForm: React.FC = () => {
                 <option value="false">False</option>
               </select>
             </div>
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
               <FloatingLabelInput
                 label="Merchant Name"
                 id="merchant_name"
@@ -202,9 +204,9 @@ const SubAccountForm: React.FC = () => {
               {...formik.getFieldProps("contactEmail")}
             />
             <div>
-              <label className="text-sm">Select bank</label>
+              <label className="text-sm block mb-2">Select bank</label>
               <select
-                className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm"
+                className="h-[45px] sm:h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm sm:text-base"
                 onChange={handleChange}
               >
                 <option disabled defaultValue="Select bank">
@@ -218,7 +220,7 @@ const SubAccountForm: React.FC = () => {
               </select>
             </div>
 
-            <div className="grid grid-cols-2 gap-5 mt-5">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 mt-4">
               <div>
                 <FloatingLabelInput
                   label="Account number"
@@ -242,7 +244,7 @@ const SubAccountForm: React.FC = () => {
                 />
               </div>
             </div>
-            <div className="relative">
+            <div className="relative mt-4">
               <FloatingLabelInput
                 label="Account name"
                 id="accountName"
@@ -253,7 +255,7 @@ const SubAccountForm: React.FC = () => {
                 readOnly
               />
               {state.isLoading && (
-                <div className="absolute left-[90%] top-5">
+                <div className="absolute right-2 top-5">
                   <span>
                     <Spinner />
                   </span>
@@ -270,7 +272,7 @@ const SubAccountForm: React.FC = () => {
               {...formik.getFieldProps("note")}
             />
             <Button
-              className="openSansLight text-white mt-2 text-xs p-2 rounded"
+              className="text-white mt-4 text-xs sm:text-sm p-2 sm:p-3 rounded"
               text={isLoading ? <Loader /> : "Create Sub Account"}
               ariaLabel="Create Sub Account Button"
               disabled={!formik.isValid || state.isLoading}
