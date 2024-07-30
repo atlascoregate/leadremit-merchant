@@ -14,7 +14,7 @@ import WebPageTitle from "@/components/WebPageTitle";
 import useFilter from "@/stores/useFilter";
 import useSettlementHistory from "@/stores/useSettlementHistory";
 import Pagination from "@/components/pagination";
-import { notifyError } from "@/util/utils";
+import { downloadFile, notifyError } from "@/util/utils";
 import { getSettlementHistory } from "@/services/transaction";
 
 interface StateProps {
@@ -63,6 +63,7 @@ const SettlementHistory = () => {
   const handleExport = async () => {
     try {
       const response = await getSettlementHistory({export:true});
+      downloadFile(response.export_link);
     } catch (error: any) {
       notifyError(error.message); 
     }
