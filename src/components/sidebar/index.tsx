@@ -7,14 +7,17 @@ import Icon from "../icon";
 import { useRouter } from "next/router";
 import { yourBusiness, disbursement, collections } from "@/constants";
 import { useState } from "react";
-import env from "@/config/env";
+
+interface ComponentProps {
+  showSidebar: boolean;
+}
 
 interface StateProps {
   activeSidebar: any[];
   subLinksTitle: string;
 }
 
-const Sidebar = () => {
+const Sidebar = ({ showSidebar }: ComponentProps) => {
   const [state, setState] = useState<StateProps>({
     activeSidebar: sidebarLinks,
     subLinksTitle: "",
@@ -63,12 +66,16 @@ const Sidebar = () => {
 
   return (
     <Fragment>
-      <aside className="hidden xl:flex flex-col fixed h-screen overflow-y-scroll overflow-x-hidden bg-sarepay pl-3 pt-2 w-[250px] ease-in-out duration-500 top-0 z-9">
+      <aside
+        className={`xl:flex flex-col fixed h-screen overflow-y-scroll overflow-x-hidden bg-sarepay pl-3 pt-2 w-[250px] ease-in-out duration-500 top-0 z-9 ${
+          showSidebar ? "flex" : "hidden"
+        }`}
+      >
         {
           <ul className="flex flex-col list-none px-0">
             <li className="mb-3.5 font-semibold">
-            <Link href="/dashboard">
-            <Image
+              <Link href="/dashboard">
+                <Image
                   src="/images/sarepay-logo.svg"
                   alt="SarePayLogo"
                   className="mt-3"

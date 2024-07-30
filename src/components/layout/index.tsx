@@ -1,6 +1,5 @@
 import React, { useState, ReactNode } from "react";
 import Navbar from "../dashboard/navbar";
-import SideBarMobile from "../dashboard/sidebar-mobile";
 import Sidebar from "../sidebar";
 import NoSSR from "../noSSR";
 
@@ -19,9 +18,13 @@ const Layout: React.FC<DashboardLayoutProps> = ({
   return (
     <NoSSR>
       <div className="min-h-screen">
-        <Navbar pageTitle={pageTitle} icon={icon} />
-        <SideBarMobile setter={setShowSidebar} />
-        <Sidebar />
+        <Navbar
+          pageTitle={pageTitle}
+          icon={icon}
+          showSidebar={showSidebar}
+          setShowSidebar={setShowSidebar}
+        />
+        <Sidebar showSidebar={showSidebar} />
         <div className="xl:ml-[250px] h-screen overflow-y-scroll pt-24 pb-10 px-5 md:px-7 bg-[#fbfbfb]">
           {children}
         </div>

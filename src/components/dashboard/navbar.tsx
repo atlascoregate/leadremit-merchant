@@ -10,9 +10,16 @@ import { handleLogOut } from "@/util/utils";
 interface ComponentProps {
   pageTitle: string;
   icon: string;
+  showSidebar: boolean;
+  setShowSidebar: (visibility: boolean) => void;
 }
 
-const Navbar = ({ pageTitle, icon }: ComponentProps) => {
+const Navbar = ({
+  pageTitle,
+  icon,
+  showSidebar,
+  setShowSidebar,
+}: ComponentProps) => {
   const { business_name, firstname, avatar } = useAuthentication().user || {};
 
   const [state, setState] = useState({
@@ -28,7 +35,7 @@ const Navbar = ({ pageTitle, icon }: ComponentProps) => {
 
   return (
     <header className="fixed md:right-0 xl:left-[250px] z-10 bg-white w-full xl:w-auto">
-      <div className="h-auto flex px-6 py-3 items-center justify-between">
+      <div className="h-auto flex px-6 py-4 md:py-3 items-center justify-between">
         <div className="flex items-center gap-3">
           <Icon name={icon} color="#164988" size="20" />
           <div className="text-lg text-primary font-semibold">{pageTitle}</div>
@@ -36,7 +43,7 @@ const Navbar = ({ pageTitle, icon }: ComponentProps) => {
 
         <div className="flex items-center cursor-pointer">
           <div className="flex gap-5 items-center">
-            <Link href="/settings">
+            <Link href="/settings" className="hidden md:block">
               <Image
                 src={avatar ? avatar : "/images/dashboard/avatar.svg"}
                 alt="Profile Picture"
@@ -47,8 +54,14 @@ const Navbar = ({ pageTitle, icon }: ComponentProps) => {
               />
             </Link>
 
+            <Icon
+              name={showSidebar ? "close-menu" : "hamburger"}
+              className="md:hidden"
+              onClick={() => setShowSidebar(!showSidebar)}
+            />
+
             <div
-              className="flex items-center gap-5"
+              className="hidden md:flex items-center gap-5"
               onClick={() =>
                 setState({ ...state, showProfileMenu: !state.showProfileMenu })
               }
