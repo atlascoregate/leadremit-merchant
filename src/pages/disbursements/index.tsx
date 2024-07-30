@@ -17,7 +17,7 @@ import { useRouter } from "next/router";
 import Pagination from "@/components/pagination";
 import "react-loading-skeleton/dist/skeleton.css";
 import { getDisbursementHistory } from "@/services/disbursement";
-import { notifyError, notifySuccess } from "@/util/utils";
+import { downloadFile, notifyError, notifySuccess } from "@/util/utils";
 interface Disbursement {
   reference: string;
   amount: number;
@@ -96,6 +96,7 @@ const DisbursementHistory = () => {
   const handleExport = async () => {
     try {
       const response = await getDisbursementHistory({export:true});
+      downloadFile(response.export_link);
     } catch (error: any) {
       notifyError(error.message); 
     }

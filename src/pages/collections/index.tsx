@@ -14,7 +14,7 @@ import useFilter from "@/stores/useFilter";
 import TableSkeleton from "@/components/TableSkeleton";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { copyToClipboard, notifyError } from "@/util/utils";
+import { copyToClipboard, downloadFile, notifyError } from "@/util/utils";
 import { getBankDetails } from "@/services/user";
 import Icon from "@/components/icon";
 import WebPageTitle from "@/components/WebPageTitle";
@@ -106,6 +106,7 @@ const CollectionHistory = () => {
   const handleExport = async () => {
     try {
       const response = await getCollectionHistory({export:true});
+      downloadFile(response.export_link);
     } catch (error: any) {
       notifyError(error.message); 
     }

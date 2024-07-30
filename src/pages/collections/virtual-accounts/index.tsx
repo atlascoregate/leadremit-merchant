@@ -12,7 +12,7 @@ import useClickEvent from "@/stores/useClickEvent";
 import { useRouter } from "next/router";
 import TableSkeleton from "@/components/TableSkeleton";
 import WebPageTitle from "@/components/WebPageTitle";
-import { notifyError } from "@/util/utils";
+import { downloadFile, notifyError } from "@/util/utils";
 import Dropdown from "@/components/Dropdown";
 import Filter from "@/components/Filter";
 import useFilter from "@/stores/useFilter";
@@ -87,9 +87,10 @@ const VirtualAccounts = () => {
 
   const handleExport = async () => {
     try {
-      const response = await getVirtualAccounts({ export: true });
+      const response = await getVirtualAccounts({export:true});
+      downloadFile(response.export_link);
     } catch (error: any) {
-      notifyError(error.message);
+      notifyError(error.message); 
     }
   };
 
