@@ -16,9 +16,19 @@ import useSettlementHistory from "@/stores/useSettlementHistory";
 import Pagination from "@/components/pagination";
 import { downloadFile, notifyError } from "@/util/utils";
 import { getSettlementHistory } from "@/services/transaction";
+import { getBankDetails } from "@/services/user";
+import Icon from "@/components/icon";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
+import { copyToClipboard } from "@/util/utils";
 
 interface StateProps {
   isLoading: boolean;
+  bankDetails: {
+    bank_name: string;
+    account_name: string;
+    account_number: string;
+  };
 }
 
 const SettlementHistory = () => {
@@ -29,21 +39,23 @@ const SettlementHistory = () => {
     getSettlementHistoryLoading,
   } = useSettlementHistory();
 
-  const {
-    showFilter,
-    toggleFilter,
-  } = useFilter();
-  const [searchInput, setSearchInput] = useState('');
+  const { showFilter, toggleFilter } = useFilter();
+  const [searchInput, setSearchInput] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [filter, setFilter] = useState({
-    startDate:null,
-    endDate:null,
+    startDate: null,
+    endDate: null,
   });
   const { handleClick } = useClickEvent();
   const router = useRouter();
 
   const [state, setState] = useState<StateProps>({
     isLoading: true,
+    bankDetails: {
+      bank_name: "",
+      account_name: "",
+      account_number: "",
+    },
   });
 
   const columns = [
@@ -62,15 +74,30 @@ const SettlementHistory = () => {
 
   const handleExport = async () => {
     try {
-      const response = await getSettlementHistory({export:true});
+      const response = await getSettlementHistory({ export: true });
       downloadFile(response.export_link);
     } catch (error: any) {
-      notifyError(error.message); 
+      notifyError(error.message);
     }
   };
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
+  };
+
+  useEffect(() => {
+    fetchBankDetails();
+  }, []);
+
+  const fetchBankDetails = async () => {
+    try {
+      const bankDetails = await getBankDetails();
+      setState((prevState) => ({
+        ...prevState,
+        bankDetails,
+        isLoading: false,
+      }));
+    } catch (error) {}
   };
 
   const totalPages = pagination?.total;
@@ -79,25 +106,75 @@ const SettlementHistory = () => {
   useEffect(() => {
     fetchSettlementsHistory({
       page: currentPage,
-      ...(searchInput ? {search: searchInput} : {}),
-      ...(filter.startDate ? {startDate: filter.startDate,endDate:filter.endDate} : {}),
+      ...(searchInput ? { search: searchInput } : {}),
+      ...(filter.startDate
+        ? { startDate: filter.startDate, endDate: filter.endDate }
+        : {}),
     });
-    
-  }, [searchInput,currentPage,filter.endDate,filter.startDate]);
-
+  }, [searchInput, currentPage, filter.endDate, filter.startDate]);
 
   return (
     <Layout pageTitle="Settlement History" icon="history">
       <WebPageTitle title="Settlement History | Sarepay Merchant Portal" />
-      <div className="">
-        <h2 className="text-xl font-semibold">Manage Settlement History</h2>
-        <p className="text-sm pt-3 pb-5">
-          Manage settlement history within your company
-        </p>
+      <div>
         {getSettlementHistoryLoading ? (
-          <TableSkeleton />
+          <Fragment>
+            <Card className="md:w-[477px] mb-7">
+              <div className="flex justify-start items-center">
+                <span className="block w-[130px] rounded-lg pb-1">
+                  <Skeleton className="h-2.5" />
+                </span>
+              </div>
+
+              <div className="flex justify-between mt-16">
+                <span className="block pb-1 w-[120px] rounded-lg">
+                  <Skeleton className="h-2.5" />
+                  <Skeleton className="h-2.5" width={80} />
+                </span>
+                <span className="block pb-1 w-[120px] rounded-lg">
+                  <Skeleton className="h-2.5" />
+                  <Skeleton className="h-2.5" width={80} />
+                </span>
+              </div>
+            </Card>
+            <TableSkeleton />
+          </Fragment>
         ) : settlements?.length !== 0 ? (
           <Fragment>
+            <Card className="md:w-[477px] !rounded-xl mb-5">
+              <span className="font-semibold text-sm uppercase">Bank:</span>
+              &nbsp;
+              <span className="font-normal text-sm uppercase">
+                {state.bankDetails?.bank_name}
+              </span>
+              <div className="flex justify-between mt-16">
+                <ul>
+                  <li className="uppercase text-xs font-semibold leading-8">
+                    account name:
+                  </li>
+                  <li className="font-normal text-sm">
+                    {state.bankDetails?.account_name}
+                  </li>
+                </ul>
+
+                <ul>
+                  <li className="uppercase text-xs font-semibold leading-8">
+                    account number:
+                  </li>
+                  <li className="font-normal text-sm flex items-center gap-2">
+                    {state.bankDetails?.account_number}
+                    <Icon
+                      name="copy"
+                      size="15"
+                      className="cursor-pointer"
+                      onClick={() =>
+                        copyToClipboard(state.bankDetails?.account_number)
+                      }
+                    />
+                  </li>
+                </ul>
+              </div>
+            </Card>
             <Card>
               <div className="flex justify-end pb-5">
                 {/* <div className="relative">
@@ -120,7 +197,7 @@ const SettlementHistory = () => {
                 </div> */}
 
                 <div className="flex gap-3">
-                <Button
+                  <Button
                     ariaLabel="Filter button"
                     text="Filter"
                     onClick={() => toggleFilter()}
@@ -139,9 +216,7 @@ const SettlementHistory = () => {
 
               <div className="flex justify-end">
                 <Dropdown onOpen={showFilter} onClose={toggleFilter}>
-                  <Filter
-                    filterCallback={fetchSettlementsHistory}
-                  />
+                  <Filter filterCallback={fetchSettlementsHistory} />
                 </Dropdown>
               </div>
 
@@ -156,10 +231,12 @@ const SettlementHistory = () => {
                     <td className="text-sm px-5 py-6">{item.created_at}</td>
                     <td className="text-xs px-5 py-6">
                       <div
-                        className={`text-center rounded-lg py-1 px-3 ${item.settlement_status === "Approved"
+                        className={`text-center rounded-lg py-1 px-3 ${
+                          item.settlement_status === "Approved" ||
+                          item.settlement_status === "Successful"
                             ? "text-success bg-[#E9F7EF]"
                             : "text-danger bg-[#e0440326]"
-                          }`}
+                        }`}
                       >
                         {item.settlement_status}
                       </div>
@@ -169,10 +246,11 @@ const SettlementHistory = () => {
                     </td>
                     <td className="text-xs px-5 py-6">
                       <div
-                        className={`text-center rounded-lg py-1 px-3 ${item.approval_status === "Approved"
+                        className={`text-center rounded-lg py-1 px-3 ${
+                          item.approval_status === "Approved"
                             ? "text-success bg-[#E9F7EF]"
                             : "text-danger bg-[#e0440326]"
-                          }`}
+                        }`}
                       >
                         {item.approval_status}
                       </div>
@@ -199,11 +277,11 @@ const SettlementHistory = () => {
                 ))}
               </Table>
               <Pagination
-                  lastPage={lastPage}
-                  currentPage={currentPage}
-                  totalPages={totalPages}
-                  onPageChange={handlePageChange}
-                />
+                lastPage={lastPage}
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
             </Card>
           </Fragment>
         ) : (

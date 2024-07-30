@@ -44,14 +44,15 @@ const Navbar = ({
         <div className="flex items-center cursor-pointer">
           <div className="flex gap-5 items-center">
             <Link href="/settings" className="hidden md:block">
-              <Image
-                src={avatar ? avatar : "/images/dashboard/avatar.svg"}
-                alt="Profile Picture"
-                width={30}
-                height={35}
-                className="rounded-full"
-                priority
-              />
+              <div className="relative w-11 h-11 overflow-hidden rounded-[50%]">
+                <Image
+                  src={avatar ? avatar : "/images/dashboard/avatar.svg"}
+                  alt="Profile Picture"
+                  layout="fill"
+                  objectFit="cover"
+                  className="absolute inset-0 w-full h-full"
+                />
+              </div>
             </Link>
 
             <Icon
@@ -93,7 +94,7 @@ const Navbar = ({
                     className="flex items-center gap-3 text-xs font-medium cursor-pointer hover:text-primary"
                     onClick={handleLogOut}
                   >
-                    <Icon name="logout" className="flex" />
+                    <Icon name="logout" className="flex" color="#164988" />
                     <span>Log Out</span>
                   </li>
                 </ul>
