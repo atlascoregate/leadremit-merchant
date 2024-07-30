@@ -9,10 +9,10 @@ interface KeyDisplayProps {
 
 const KeyDisplay: React.FC<KeyDisplayProps> = ({ label, value }) => {
     return (
-        <div className="flex items-center rounded-lg p-2">
-            <span className="bg-[#D3D3D3] sarepayPrimary font-semibold rounded-l-lg px-3 py-2">{label}</span>
-            <span className="bg-[#EEEEEE] text-gray-700 font-mono flex-1 px-3 py-2">{value}</span>
-            <span className="bg-[#D3D3D3] p-2 rounded-r-lg cursor-pointer" onClick={() => copyToClipboard(value)}>
+        <div className="flex flex-col sm:flex-row items-center rounded-lg p-2 gap-2">
+            <span className="bg-[#D3D3D3] sarepayPrimary font-semibold rounded-lg px-3 py-2 w-full sm:w-auto">{label}</span>
+            <span className="bg-[#EEEEEE] text-gray-700 font-mono flex-1 px-3 py-2 rounded-lg">{value}</span>
+            <span className="bg-[#D3D3D3] p-2 rounded-lg cursor-pointer" onClick={() => copyToClipboard(value)}>
                 <Image src="/images/dashboard/copy.svg" alt="Copy Icon" width={20} height={20} />
             </span>
         </div>

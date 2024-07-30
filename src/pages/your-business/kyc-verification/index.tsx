@@ -132,7 +132,6 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         <h3 className="text-[#6E6893] font-semibold text-sm">Date Of Birth</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Proof of Address</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Note</h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">NIN / Phone Number Match</h3>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 p-4">
                         <p>{getField('Date Of Birth')}</p>
@@ -148,7 +147,6 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                           )}
                         </p>
                         <p>{getField('Note')}</p>
-                        <p> {getField('NIN / Phone Number Match')}</p>
                       </div>
                     </div>
                   </div>
@@ -238,11 +236,11 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                       </div>
                     </div>
                     <div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-[#D9D5EC]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-2 bg-[#D9D5EC]">
                         <h3 className="text-[#6E6893] font-semibold text-sm">Business Description</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Note</h3>
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-2">
                         <p>
                           {userKyc.fields.find((field: Field) => field.key.trim() === 'Business Description')?.value || "N/A"}
                         </p>

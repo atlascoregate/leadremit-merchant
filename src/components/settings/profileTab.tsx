@@ -45,10 +45,10 @@ const ProfileTab = () => {
   };
 
   return (
-    <Card className="w-[600px] !rounded-xl">
+    <Card className="w-full md:w-[600px] !rounded-xl">
       <div className="flex flex-col space-y-4 p-4">
-        <div className="relative w-[100px] h-[100px]">
-          <div className="relative w-24 h-24 overflow-hidden rounded-[50%]">
+        <div className="relative w-[100px] h-[100px] mx-auto md:mx-0">
+          <div className="relative w-24 h-24 overflow-hidden rounded-full mx-auto md:mx-0">
             <Image
               src={avatar ? avatar : "/images/dashboard/avatar.svg"}
               alt="Profile Picture"
@@ -86,44 +86,44 @@ const ProfileTab = () => {
             className="hidden"
           />
         </div>
-        <div className="flex justify-between">
-          <div className="w-1/2 pr-2">
+        <div className="flex flex-col md:flex-row justify-between">
+          <div className="w-full md:w-1/2 pr-0 md:pr-2">
             <span className="block font-medium">Contact Person</span>
             <p className="font-thin">
               {capitalizeFirstLetter(firstname) || "N/A "}
             </p>
           </div>
-          <div className="w-1/2 pl-2">
+          <div className="w-full md:w-1/2 pl-0 md:pl-2">
             <span className="block font-medium">Business Name</span>
             <p className="font-thin">
               {capitalizeFirstLetter(business_name) || "N/A"}
             </p>
           </div>
         </div>
-        <div className="flex justify-between">
-          <div className="w-1/2">
+        <div className="flex flex-col md:flex-row justify-between">
+          <div className="w-full md:w-1/2 pr-0 md:pr-2">
             <span className="block font-medium">Phone Number</span>
             <p className="font-thin">{phone || "N/A"}</p>
           </div>
-          <div className="w-1/2 pl-2">
+          <div className="w-full md:w-1/2 pl-0 md:pl-2">
             <span className="block font-medium">Business Email</span>
             <p className="font-thin">{email || "N/A"}</p>
           </div>
         </div>
-        <div className="flex justify-between">
-          <div className="w-1/2 pr-2">
+        <div className="flex flex-col md:flex-row justify-between">
+          <div className="w-full md:w-1/2 pr-0 md:pr-2">
             <span className="block font-medium">Country</span>
-            <div className="flex">
+            <div className="flex items-center">
               <Image
                 src="/images/nigeria.svg"
                 width={20}
                 height={20}
                 alt="Nigeria Icon"
               />
-              <p className="font-thin">Nigeria</p>
+              <p className="font-thin ml-2">Nigeria</p>
             </div>
           </div>
-          <div className="w-1/2 pl-2">
+          <div className="w-full md:w-1/2 pl-0 md:pl-2">
             <span className="block font-medium">Business Id</span>
             <p className="font-thin">62f38ea6ad0e294bcdb795f6</p>
           </div>

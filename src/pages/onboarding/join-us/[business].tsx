@@ -15,6 +15,7 @@ import { useParams } from "next/navigation";
 import WebPageTitle from "@/components/WebPageTitle";
 import { MultiStepAnimation } from "@/animations";
 import { motion } from "framer-motion";
+import env from "@/config/env";
 
 type RegisterType = {
   firstname: string;
@@ -57,6 +58,7 @@ const RegisterPage: React.FC = () => {
   const navigateBack = () => {
     router.back();
   };
+  const { publicUrl } = env;
 
   const capitalizedBusiness =
     typeof params?.business === "string"
@@ -147,12 +149,6 @@ const RegisterPage: React.FC = () => {
       setIsLoading(false);
     }
   };
-
-  const handleClick = (e: any) => {
-    e.preventDefault();
-    window.open('/privacy-policy', '_blank');
-  };
-
 
   return (
     <>
@@ -283,10 +279,10 @@ const RegisterPage: React.FC = () => {
                 >
                   I consent to the collection and processing of my personal data
                   in line with data regulations as described in the
-                  <Link href="/privacy-policy" passHref>
-                    <span onClick={handleClick} className="ml-1 font-medium text-primary cursor-pointer">
+                  <Link href={`${publicUrl}/privacy-policy`} legacyBehavior>
+                    <a target="_blank" rel="noopener noreferrer" className="ml-1 font-medium text-primary cursor-pointer">
                       Sarepay Privacy Policy
-                    </span>
+                    </a>
                   </Link>
                 </label>
               </div>

@@ -139,7 +139,7 @@ const CollectionHistory = () => {
         <div>
           <h2 className="text-xl font-semibold">Manage Collections</h2>
           <p className="text-sm pt-3 pb-5">
-            Manage collections within your company{" "}
+            Manage collections within your company 
           </p>
           {getCollectionHistoryLoading ? (
             <Fragment>
