@@ -372,10 +372,10 @@ const PaymentLinks = () => {
                 <div className="mt-3">
                   <p className="text-3xl font-semibold py-2">Head up!</p>
                   <p className="">
-                    Are you sure you want to{" "}
+                    Are you sure you want to 
                     {sharedState?.selectedItem?.status === 1
                       ? "disable"
-                      : "enable"}{" "}
+                      : "enable"} 
                     this payment link?
                   </p>
                 </div>

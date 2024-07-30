@@ -20,7 +20,7 @@ const Footer = () => {
           <p className="text-sm md:w-[339px] font-medium leading-6 mt-5">
             SarePay redefines your business by enabling you to make and accept
             fast, seamless payments. Experience efficient and secure
-            transactions that elevate your business operations.{" "}
+            transactions that elevate your business operations. 
             <Link className="underline" href="/onboarding/join-us">
               Sign up now!
             </Link>

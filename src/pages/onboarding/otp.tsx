@@ -121,7 +121,7 @@ const OtpPage = () => {
               <div className="mb-7">
                 <h1 className="font-semibold text-2xl">OTP Verification</h1>
                 <p className="font-light text-sm mt-2 mb-2 leading-6">
-                  We sent you a one time password to this email address:{" "}
+                  We sent you a one time password to this email address: 
                   <span className="font-medium">({userEmail})</span>
                 </p>
               </div>

@@ -76,7 +76,7 @@ const PaymentLinkTransactions = () => {
             Manage Payment Link Transactions
           </h2>
           <p className="text-sm pt-3 pb-5">
-            Manage payment link transactions within your company{" "}
+            Manage payment link transactions within your company 
           </p>
         </div>
         {state.isLoading ? (
