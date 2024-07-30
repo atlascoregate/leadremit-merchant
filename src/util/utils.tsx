@@ -65,3 +65,8 @@ export const truncateText = (text:any, length = 20) => {
   if (!text) return "N/A";
   return text.length > length ? text.substring(0, length) + '...' : text;
 };
+
+export const downloadFile = (url:string) => {
+  window.location.href = url;
+}
+
