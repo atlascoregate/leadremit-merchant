@@ -130,7 +130,7 @@ const SettlementAccounts = () => {
     <Layout pageTitle="Settlement Accounts" icon="settlement-accounts">
       <WebPageTitle title="Settlement Accounts | Sarepay Merchant Portal" />
       <div className="">
-        <h2 className="text-xl font-semibold">Manage Settlements Account</h2>
+        <h2 className="text-xl font-semibold">Manage Settlement Accounts</h2>
         <p className="text-sm pt-3 pb-5">
           Manage settlement accounts within your company{" "}
         </p>
@@ -139,7 +139,7 @@ const SettlementAccounts = () => {
         ) : state.accounts.length !== 0 ? (
           <Fragment>
             <Card>
-              <div className="flex justify-end pb-5">
+              <div className="flex md:justify-end pb-5">
                 {/* <div className="relative">
                 <input
                       type="text"

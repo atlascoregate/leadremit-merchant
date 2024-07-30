@@ -20,7 +20,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, width }) => {
           animate={{ scale: 1 }}
           exit={{ scale: 0 }}
           transition={{ duration: 0.3 }}
-          className={`relative p-8 bg-white w-[549px] m-auto flex-col flex rounded-xl ${
+          className={`relative p-8 bg-white w-[549px] m-auto flex-col flex rounded-xl mx-4 md:mx-auto ${
             width ? "modal-special-class" : ""
           }`}
         >
