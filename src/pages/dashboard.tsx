@@ -254,7 +254,7 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="mt-6 grid md:grid-cols-5 gap-4 w-full">
+        <div className="hidden mt-6 md:grid md:grid-cols-5 gap-4 w-full">
           <div className="md:col-span-3">
             <LineChart
               labels={labels}

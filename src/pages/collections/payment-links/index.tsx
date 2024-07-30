@@ -128,7 +128,7 @@ const PaymentLinks = () => {
       <WebPageTitle title="Payment Links | Sarepay Merchant Portal" />
       {state.isLoading && state.isInitialLoad ? (
         <Fragment>
-          <div className="grid grid-cols-3 gap-5 mb-7">
+          <div className="grid md:grid-cols-3 gap-5 mb-7">
             {Array.from({ length: 3 }).map((_, index) => (
               <Card key={index} className="!rounded-lg">
                 <div className="flex justify-between items-center">
@@ -166,7 +166,7 @@ const PaymentLinks = () => {
         </EmptyState>
       ) : (
         <Fragment>
-          <div className="grid grid-cols-3 gap-5">
+          <div className="grid md:grid-cols-3 gap-5">
             {paymentLinksAnalytics.map((item: any, index: number) => {
               let count;
               if (item.title.includes("total")) {
@@ -200,7 +200,7 @@ const PaymentLinks = () => {
             })}
           </div>
           <Card className="mt-10">
-            <div className="flex justify-between pb-5">
+            <div className="flex flex-wrap justify-between pb-5">
               <div className="flex gap-3">
                 {/* <Button
                   ariaLabel="Filter button"
@@ -241,6 +241,7 @@ const PaymentLinks = () => {
                 <Button
                   ariaLabel="Create Link"
                   text="Create Payment Link"
+                  className="mt-5 md:mt-0"
                   primary
                   medium
                 />

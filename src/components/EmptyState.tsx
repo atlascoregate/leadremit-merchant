@@ -11,7 +11,7 @@ interface EmptyStateProps {
 }
 const EmptyState = ({ title, subTitle, image, iconName, children }: EmptyStateProps) => {
   return (
-    <div className="flex flex-col justify-center items-center py-20 bg-white m-28 shadow-sm">
+    <div className="flex flex-col justify-center items-center py-20 bg-white md:m-28 shadow-sm">
       {image ? (
         <Image src={image} width={119} height={119} alt="Empty state image" />
       ) : (

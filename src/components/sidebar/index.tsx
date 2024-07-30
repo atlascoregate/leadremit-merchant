@@ -7,6 +7,7 @@ import Icon from "../icon";
 import { useRouter } from "next/router";
 import { yourBusiness, disbursement, collections } from "@/constants";
 import { useState } from "react";
+import { handleLogOut } from "@/util/utils";
 
 interface ComponentProps {
   showSidebar: boolean;
@@ -67,7 +68,7 @@ const Sidebar = ({ showSidebar }: ComponentProps) => {
   return (
     <Fragment>
       <aside
-        className={`xl:flex flex-col fixed h-screen overflow-y-scroll overflow-x-hidden bg-sarepay pl-3 pt-2 w-[250px] ease-in-out duration-500 top-0 z-9 ${
+        className={`xl:flex flex-col fixed h-screen overflow-y-scroll overflow-x-hidden bg-sarepay pl-3 pt-2 w-[250px] ease-in-out duration-500 top-0 z-10 ${
           showSidebar ? "flex" : "hidden"
         }`}
       >
@@ -112,6 +113,14 @@ const Sidebar = ({ showSidebar }: ComponentProps) => {
                       </li>
                     );
                   })}
+                  <div className="pr-0.5 md:hidden" onClick={handleLogOut}>
+                    <li className="flex gap-3 mb-7 font-medium px-2.5 py-2.5">
+                      <Icon name="logout" color="#a4b0c3" />
+                      <span className="mt-0.5 font-semi-bold text-sm text-[#a4b0c3]">
+                        Log Out
+                      </span>
+                    </li>
+                  </div>
                 </ul>
               </div>
             </li>
