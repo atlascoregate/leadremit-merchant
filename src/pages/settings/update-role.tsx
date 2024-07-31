@@ -123,7 +123,7 @@ const UpdateRole = () => {
       <div className="flex justify-center">
         <Card className="mt-5">
           {state.isLoading && state.isInitialLoad ? (
-            <div className="grid grid-cols-3 gap-10">
+            <div className="grid md:grid-cols-3 gap-10">
               {Array.from({ length: 10 }).map((_, index) => (
                 <div key={index}>
                   {Array.from({ length: 5 }).map((_, index) => (
@@ -151,7 +151,7 @@ const UpdateRole = () => {
                 <div className="p-5">
                   {state.permissions.map((item, index) => {
                     return (
-                      <div key={index} className="grid grid-cols-3 gap-10">
+                      <div key={index} className="grid md:grid-cols-3 gap-10">
                         {Object.keys(item).map((key: any, index) => (
                           <div
                             key={key}

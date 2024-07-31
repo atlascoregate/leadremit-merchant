@@ -109,14 +109,14 @@ const PaymentLinkTransactions = () => {
         ) : (
           <Fragment>
             <Card>
-              <div className="flex justify-between pb-5">
-                <div className="relative">
+              <div className="flex flex-col md:flex-row justify-between pb-5">
+                <div className="relative mb-5 md:mb-0">
                   <input
                     type="text"
                     id="searchInput"
                     name="searchInput"
                     placeholder="Search users by name, email or date"
-                    className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
+                    className="border-0 h-[40px] w-full md:w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                   />
 
                   <Image

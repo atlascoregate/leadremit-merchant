@@ -16,7 +16,7 @@ const TableSkeleton: React.FC<{
             <Skeleton width={screenWidth < 700 ? 200 : 350} className="!rounded-lg" height={40} />
           </div>
 
-          <div className="flex gap-3">
+          <div className="flex gap-3 mt-3 md:mt-3">
             <Skeleton width={120} className="!rounded-lg" height={40} />
             {!singleButton && (
               <Skeleton width={120} className="!rounded-lg" height={40} />

@@ -200,7 +200,7 @@ const PaymentLinks = () => {
             })}
           </div>
           <Card className="mt-10">
-            <div className="flex flex-wrap justify-between pb-5">
+            <div className="flex justify-between pb-5">
               <div className="flex gap-3">
                 {/* <Button
                   ariaLabel="Filter button"
@@ -241,7 +241,6 @@ const PaymentLinks = () => {
                 <Button
                   ariaLabel="Create Link"
                   text="Create Payment Link"
-                  className="mt-5 md:mt-0"
                   primary
                   medium
                 />
