@@ -18,7 +18,7 @@ const EmptyState = ({ title, subTitle, image, iconName, children }: EmptyStatePr
         <Icon name={iconName} size="119" />
       )}
       <p className="font-semibold pt-5">{title}</p>
-      <p className="py-5 text-sm">{subTitle}</p>
+      <p className="py-5 text-center text-sm">{subTitle}</p>
       {children}
     </div>
   );

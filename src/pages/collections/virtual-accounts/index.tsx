@@ -125,7 +125,7 @@ const VirtualAccounts = () => {
         ) : virtual_accounts.length !== 0 ? (
           <Fragment>
             <Card>
-              <div className="flex justify-between pb-5">
+              <div className="flex flex-col md:flex-col justify-between pb-5">
                 <div className="relative">
                   <input
                     type="text"
@@ -133,7 +133,7 @@ const VirtualAccounts = () => {
                     name="searchInput"
                     placeholder="Search by status"
                     onChange={handleParamsChange}
-                    className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
+                    className="border-0 h-[40px] w-full md:w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                   />
                   <Image
                     src="/images/search.svg"
@@ -144,18 +144,18 @@ const VirtualAccounts = () => {
                   />
                 </div>
 
-                <div className="flex gap-3">
+                <div className="flex flex-col md:flex-row gap-3 mt-5 md:mt-0">
                   <Button
                     ariaLabel="Filter button"
                     text="Filter"
                     onClick={() => toggleFilter()}
-                    className="!w-24 !h-10"
+                    className="md:!w-24 !h-10"
                     plain
                   />
                   <Button
                     ariaLabel="Export button"
                     text="Export"
-                    className="!w-24 !h-10"
+                    className="md:!w-24 !h-10"
                     onClick={handleExport}
                     plain
                   />
