@@ -7,7 +7,7 @@ const ManageUserTab = () => {
   return (
     <div className="flex flex-col md:flex-row items-center gap-5 p-4">
       <Link href="/settings/manage-roles">
-        <Card className="cursor-pointer">
+        <Card className="cursor-pointer w-full md:w-auto">
           <div className="flex items-center gap-5">
             <Icon name="person" size="32" />
             <div>
@@ -21,7 +21,7 @@ const ManageUserTab = () => {
       </Link>
 
       <Link href="/settings/manage-users">
-        <Card className="cursor-pointer">
+        <Card className="cursor-pointer w-full md:w-auto">
           <div className="flex items-center gap-5">
             <Icon name="user" size="32" />
             <div>
