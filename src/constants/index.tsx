@@ -73,7 +73,7 @@ export const disbursement = [
   {
     href: "/disbursements/disburse",
     icon: "disbursement",
-    title: "Disbursement",
+    title: "Disbursements",
   },
 ];
 

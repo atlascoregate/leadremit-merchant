@@ -116,12 +116,12 @@ const DisbursementHistory = () => {
   }, [searchInput, currentPage, filter.endDate, filter.startDate]);
 
   return (
-    <Layout pageTitle="Disbursements History" icon="disbursement">
-      <WebPageTitle title="Disbursements History | Sarepay Merchant Portal" />
+    <Layout pageTitle="Disbursement History" icon="disbursement">
+      <WebPageTitle title="Disbursement History | Sarepay Merchant Portal" />
       <div>
         <h2 className="text-xl font-semibold">Manage Disbursement History</h2>
         <p className="text-sm pt-3 pb-5">
-          Manage disbursement accounts within your company
+          Manage disbursements within your company
         </p>
       </div>
       <div>

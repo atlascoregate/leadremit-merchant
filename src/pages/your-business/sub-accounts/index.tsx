@@ -258,7 +258,7 @@ const SubaccountHistory = () => {
       <Layout pageTitle="Subaccounts" icon="SUBACCOUNT">
         <WebPageTitle title="Subaccounts| Sarepay Merchant Portal" />
         <div>
-          <h2 className="text-xl font-semibold">Manage Subaccount</h2>
+          <h2 className="text-xl font-semibold">Manage Subaccounts</h2>
           <p className="text-sm pt-3 pb-5">
             Manage Subaccounts Within Your Company
           </p>
@@ -398,6 +398,17 @@ const SubaccountHistory = () => {
                                 />
                                 <span>Deactivate</span>
                               </li>
+                              {/* <li
+                                className="flex items-center pb-2 gap-2 hover:text-primary"
+                                onClick={() => router.push(`your-business/sub-accounts/transactions/${item.id}`)}>
+                                <IconWrapper
+                                  src="/images/dashboard/collections/edit.svg"
+                                  width={14}
+                                  height={14}
+                                  alt="Live icon"
+                                />
+                                <span>Transaction</span>
+                              </li> */}
                             </ul>
                           </Dropdown>
                         </div>
