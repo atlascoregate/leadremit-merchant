@@ -50,6 +50,10 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
     return moment(date).format("YYYY-MM-DD");
   };
 
+  const isStarterBusiness = () => {
+    return getField('Business Type') === "Starter Business";
+  };
+
   useEffect(() => {
     getKyc();
   }, [getKyc]);
@@ -70,7 +74,16 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                 : "text-danger"
                 }`}>KYC Status: {userKyc.status}</h6>
               <Link href="/your-business/kyc-verification/kyc-form">
-                <Button text="Submit New Document" ariaLabel="Submit New Document" disabled={userKyc.status !== 'Rejected'} primary medium />
+                <Button
+                  text="Submit New Document"
+                  ariaLabel="Submit New Document"
+                  disabled={
+                    !(userKyc.status === "Approved" && isStarterBusiness()) &&
+                    !(userKyc.status === "Rejected")
+                  }
+                  primary
+                  medium
+                />              
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-5 bg-[#F5F8FA] p-2 gap-2">
@@ -99,7 +112,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
             </div>
             {show && (
               <div>
-                {userKyc.fields[0].value === "Starter Business" ? (
+                {isStarterBusiness() ? (
                   <div>
                     <div>
                       <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
@@ -128,12 +141,12 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                       </div>
                     </div>
                     <div>
-                      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 p-4 bg-[#D9D5EC]">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
                         <h3 className="text-[#6E6893] font-semibold text-sm">Date Of Birth</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Proof of Address</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Note</h3>
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 p-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4">
                         <p>{getField('Date Of Birth')}</p>
                         <p>
                           {proofOfAddress !== "N/A" ? (
@@ -236,11 +249,11 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                       </div>
                     </div>
                     <div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-2 bg-[#D9D5EC]">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
                         <h3 className="text-[#6E6893] font-semibold text-sm">Business Description</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Note</h3>
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4">
                         <p>
                           {userKyc.fields.find((field: Field) => field.key.trim() === 'Business Description')?.value || "N/A"}
                         </p>

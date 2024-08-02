@@ -14,6 +14,19 @@ export async function getSubaccountHistory(params?: object) {
   }
 }
 
+export async function getSubaccountTransactions(id:any,params?: object) {
+  try {
+    const response = await api.get(
+      `/merchant/subaccounts/${id}/transactions`,
+      { params }
+    );
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+
+
 export async function postSubAccountAmount(payload: any) {
   try {
     const response = await api.post('/merchant/subaccounts/store', payload);

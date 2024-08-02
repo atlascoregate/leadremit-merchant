@@ -3,6 +3,7 @@ import {
     postSubAccountAmount,
     updateSubAccountAmount,
     getSubaccountHistory,
+    getSubaccountTransactions,
 } from "@/services/sub-account";
 import moment from "moment";
 
@@ -14,6 +15,7 @@ const initialDateDate = {
 
 const initialState = {
     getSubaccountHistoryLoading: false,
+    getSubaccountTransactionsHistoryLoading: false,
     postSubAccountAmountLoading: false,
     updateSubAccountAmountLoading: false,
     deactivateSubAccountLoading: false,
@@ -63,6 +65,36 @@ const useSubAccount = create(
                 set((state) => ({
                     ...state,
                     getSubaccountHistoryLoading: false,
+                }));
+            }
+        },
+        fetchSubaccountTransactionsHistory: async (id,searchParams) => {
+            set((state) => ({
+                ...state,
+                getSubaccountTransactionsHistoryLoading: true
+            }));
+            try {
+                let params;
+                if (searchParams) {
+                    params = searchParams;
+                } else {
+                    const { selectionRange } = get();
+                    params = {
+                        start_date: formatDate(selectionRange.startDate),
+                        end_date: formatDate(selectionRange.endDate),
+                    };
+                }
+                const { subaccount_transactions, pagination } = await getSubaccountTransactions(id,params);
+                set((state) => ({
+                    ...state,
+                    subaccount_transactions,
+                    pagination,
+                }));
+                return { subaccount_transactions };
+            } finally {
+                set((state) => ({
+                    ...state,
+                    getSubaccountTransactionsHistoryLoading: false,
                 }));
             }
         },
