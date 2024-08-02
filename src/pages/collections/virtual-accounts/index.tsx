@@ -12,7 +12,7 @@ import useClickEvent from "@/stores/useClickEvent";
 import { useRouter } from "next/router";
 import TableSkeleton from "@/components/TableSkeleton";
 import WebPageTitle from "@/components/WebPageTitle";
-import { notifyError } from "@/util/utils";
+import { downloadFile, notifyError } from "@/util/utils";
 import Dropdown from "@/components/Dropdown";
 import Filter from "@/components/Filter";
 import useFilter from "@/stores/useFilter";
@@ -44,7 +44,7 @@ interface AccountProps {
 
 const VirtualAccounts = () => {
   const { handleClick } = useClickEvent();
-  const [searchInput, setSearchInput] = useState('');
+  const [searchInput, setSearchInput] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -60,10 +60,7 @@ const VirtualAccounts = () => {
     showDisbursements: false,
   });
 
-  const {
-    showFilter,
-    toggleFilter,
-  } = useFilter();
+  const { showFilter, toggleFilter } = useFilter();
 
   const {
     fetchVirtualAccounts,
@@ -88,6 +85,7 @@ const VirtualAccounts = () => {
   const handleExport = async () => {
     try {
       const response = await getVirtualAccounts({ export: true });
+      downloadFile(response.export_link);
     } catch (error: any) {
       notifyError(error.message);
     }
@@ -104,12 +102,11 @@ const VirtualAccounts = () => {
     fetchVirtualAccounts({
       page: currentPage,
       ...(searchInput ? { search: searchInput } : {}),
-      ...(filter.startDate ? { startDate: filter.startDate, endDate: filter.endDate } : {}),
+      ...(filter.startDate
+        ? { startDate: filter.startDate, endDate: filter.endDate }
+        : {}),
     });
-
   }, [searchInput, currentPage, filter.endDate, filter.startDate]);
-
-
 
   return (
     <Layout pageTitle="Virtual Accounts" icon="virtual-accounts">
@@ -124,15 +121,31 @@ const VirtualAccounts = () => {
         ) : virtual_accounts.length !== 0 ? (
           <Fragment>
             <Card>
-              <div className="flex justify-between pb-5">
-                <div className="relative">
+              <div className="flex flex-col md:flex-row justify-between pb-5">
+                <div className="flex flex-col md:flex-row gap-3 mt-5 md:mt-0">
+                  <Button
+                    ariaLabel="Filter button"
+                    text="Filter"
+                    onClick={() => toggleFilter()}
+                    className="md:!w-24 !h-10"
+                    plain
+                  />
+                  <Button
+                    ariaLabel="Export button"
+                    text="Export"
+                    className="md:!w-24 !h-10"
+                    onClick={handleExport}
+                    plain
+                  />
+                </div>
+                <div className="relative mt-3 md:mt-0">
                   <input
                     type="text"
                     id="searchInput"
                     name="searchInput"
                     placeholder="Search by status"
                     onChange={handleParamsChange}
-                    className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
+                    className="border-0 h-[40px] w-full md:w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                   />
                   <Image
                     src="/images/search.svg"
@@ -143,28 +156,17 @@ const VirtualAccounts = () => {
                   />
                 </div>
 
-                <div className="flex gap-3">
-                  <Button
-                    ariaLabel="Filter button"
-                    text="Filter"
-                    onClick={() => toggleFilter()}
-                    className="!w-24 !h-10"
-                    plain
-                  />
-                  <Button
-                    ariaLabel="Export button"
-                    text="Export"
-                    className="!w-24 !h-10"
-                    onClick={handleExport}
-                    plain
-                  />
-                </div>
+                <Button
+                  text="Request an account"
+                  ariaLabel="Add settlement button"
+                  className="!w-44 !h-10 mt-3 md:mt-0"
+                  onClick={openModal}
+                  primary
+                />
               </div>
               <div className="relative flex justify-end -mt-4">
                 <Dropdown onOpen={showFilter} onClose={toggleFilter}>
-                  <Filter
-                    filterCallback={setFilter}
-                  />
+                  <Filter filterCallback={setFilter} />
                 </Dropdown>
               </div>
               <Table columns={columns} className="mt-7">

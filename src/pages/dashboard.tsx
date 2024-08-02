@@ -116,7 +116,7 @@ const Dashboard = () => {
       <WebPageTitle title="Dashboard | Sarepay Merchant Portal" />
       <div>
         <div>
-          <div className="grid grid-cols-4 items-center gap-28 xl:gap-44 mb-2">
+          <div className="flex justify-between md:grid md:grid-cols-4 items-center md:gap-28 xl:gap-44 mb-2">
             <div className="flex items-center gap-3">
               <span className="col-span-2">My Balances</span>
               <div>
@@ -138,13 +138,13 @@ const Dashboard = () => {
             <div className="relative">
               <Icon
                 name="refresh"
-                className={`absolute -top-4 cursor-pointer transition-transform duration-500 ease-in-out`}
+                className={`md:absolute md:-top-4 cursor-pointer transition-transform duration-500 ease-in-out`}
                 style={{ transform: `rotate(${rotation}deg)` }}
                 onClick={(e) => handleRefresh(e)}
               />
             </div>
           </div>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-3 gap-4">
             {state.isLoading ? (
               <Card className="flex flex-col justify-between h-[170px]">
                 <div className="">
@@ -209,7 +209,7 @@ const Dashboard = () => {
             )}
 
             {dashboardAnalytics.map((item: any, index: number) => (
-              <Card key={index} className="flex flex-col justify-between">
+              <Card key={index} className="flex flex-col justify-between h-[170px]">
                 {state.isLoading ? (
                   <Fragment>
                     <div className="flex justify-between items-center">
@@ -254,8 +254,8 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-5 gap-4 w-full">
-          <div className="col-span-4 md:col-span-3">
+        <div className="hidden mt-6 md:grid md:grid-cols-5 gap-4 w-full">
+          <div className="md:col-span-3">
             <LineChart
               labels={labels}
               chartData={state.transactions}
@@ -264,7 +264,7 @@ const Dashboard = () => {
             />
           </div>
 
-          <div className="col-span-4 md:col-span-2">
+          <div className="md:col-span-2">
             <BarChart
               settlementBalance={state.settlement_balance}
               settlements={state.settlements}

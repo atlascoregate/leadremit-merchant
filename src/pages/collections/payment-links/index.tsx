@@ -128,7 +128,7 @@ const PaymentLinks = () => {
       <WebPageTitle title="Payment Links | Sarepay Merchant Portal" />
       {state.isLoading && state.isInitialLoad ? (
         <Fragment>
-          <div className="grid grid-cols-3 gap-5 mb-7">
+          <div className="grid md:grid-cols-3 gap-5 mb-7">
             {Array.from({ length: 3 }).map((_, index) => (
               <Card key={index} className="!rounded-lg">
                 <div className="flex justify-between items-center">
@@ -166,7 +166,7 @@ const PaymentLinks = () => {
         </EmptyState>
       ) : (
         <Fragment>
-          <div className="grid grid-cols-3 gap-5">
+          <div className="grid md:grid-cols-3 gap-5">
             {paymentLinksAnalytics.map((item: any, index: number) => {
               let count;
               if (item.title.includes("total")) {
@@ -371,10 +371,10 @@ const PaymentLinks = () => {
                 <div className="mt-3">
                   <p className="text-3xl font-semibold py-2">Head up!</p>
                   <p className="">
-                    Are you sure you want to{" "}
+                    Are you sure you want to 
                     {sharedState?.selectedItem?.status === 1
                       ? "disable"
-                      : "enable"}{" "}
+                      : "enable"} 
                     this payment link?
                   </p>
                 </div>

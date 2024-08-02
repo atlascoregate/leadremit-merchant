@@ -43,7 +43,7 @@ const columns = [
   "s/n",
   "merchant name",
   "merchant key",
-  "notify email",
+  "notification email",
   "mode",
   "message",
   "created at",
@@ -255,10 +255,10 @@ const SubaccountHistory = () => {
 
   return (
     <>
-      <Layout pageTitle="Subaccounts History" icon="SUBACCOUNT">
-        <WebPageTitle title="Subaccounts History | Sarepay Merchant Portal" />
+      <Layout pageTitle="Subaccounts" icon="SUBACCOUNT">
+        <WebPageTitle title="Subaccounts| Sarepay Merchant Portal" />
         <div>
-          <h2 className="text-xl font-semibold">Manage Subaccount History</h2>
+          <h2 className="text-xl font-semibold">Manage Subaccounts</h2>
           <p className="text-sm pt-3 pb-5">
             Manage Subaccounts Within Your Company
           </p>
@@ -397,6 +397,17 @@ const SubaccountHistory = () => {
                                   alt="Deactivate icon"
                                 />
                                 <span>Deactivate</span>
+                              </li>
+                              <li
+                                className="mt-2 flex items-center pb-2 gap-2 hover:text-primary"
+                                onClick={() => router.push(`sub-accounts/transactions/${item.id}`)}>
+                                <IconWrapper
+                                  src="/images/dashboard/collections/edit.svg"
+                                  width={14}
+                                  height={14}
+                                  alt="Live icon"
+                                />
+                                <span>Transaction</span>
                               </li>
                             </ul>
                           </Dropdown>

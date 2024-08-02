@@ -58,7 +58,7 @@ const VirtualAccountTransaction = () => {
               Manage Virtual Accounts Transactions
             </h2>
             <p className="text-sm pt-3 pb-5">
-              Manage virtual accounts transaction within your company{" "}
+              Manage virtual accounts transaction within your company 
             </p>
             <Card>
               <div className="flex justify-between pb-5">

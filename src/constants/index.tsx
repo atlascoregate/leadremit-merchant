@@ -12,7 +12,7 @@ export const sidebarLinks = [
   {
     href: "/disbursements",
     icon: "disbursement",
-    title: "Disbursement",
+    title: "Disbursements",
   },
   {
     href: "/collections",
@@ -73,7 +73,7 @@ export const disbursement = [
   {
     href: "/disbursements/disburse",
     icon: "disbursement",
-    title: "Disbursement",
+    title: "Disbursements",
   },
 ];
 

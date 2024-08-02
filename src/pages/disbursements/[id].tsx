@@ -51,7 +51,7 @@ const DisbursementDetails = () => {
                                 <h6 className="font-bold">{disbursements_details?.created_at || "N/A"}</h6></div>
 
                             <div className="p-4"><p className="text-[#8C8C8C] text-sm">Merchant Name</p>
-                                <h6 className="font-bold">{disbursements_details?.recipient.recipient_account_number || "N/A"}</h6></div>
+                                <h6 className="font-bold">{disbursements_details?.recipient.recipient_name || "N/A"}</h6></div>
 
                             <div className="p-4"> <p className="text-[#8C8C8C] text-sm">Transaction Status</p>
                                 <h6 className="font-bold">{disbursements_details?.status || "N/A"}</h6></div>

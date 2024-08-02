@@ -13,6 +13,7 @@ import Loader from "@/components/loader";
 import CountdownTimer from "@/components/countdown-timer";
 import WebPageTitle from "@/components/WebPageTitle";
 import { Spinner } from "@/components/Spinner";
+import useScreenWidth from "@/hooks/useScreenWidth";
 
 const OtpPage = () => {
   const router = useRouter();
@@ -26,6 +27,8 @@ const OtpPage = () => {
     useAuthentication();
   const userEmail =
     typeof window !== "undefined" ? localStorage?.getItem("user-email") : "";
+
+  const screenWidth = useScreenWidth();
 
   const resendOtpSubmit = async (e: any) => {
     setResendOtpLoading(true);
@@ -79,6 +82,18 @@ const OtpPage = () => {
     }
   }, [countdown]);
 
+  const mobileStyle = {
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    gap: "12px",
+  };
+
+  const desktopStyle = {
+    display: "flex",
+    gap: "12px",
+  };
+
   return (
     <div>
       <WebPageTitle title="OTP | Sarepay Merchant Portal" />
@@ -106,7 +121,7 @@ const OtpPage = () => {
               <div className="mb-7">
                 <h1 className="font-semibold text-2xl">OTP Verification</h1>
                 <p className="font-light text-sm mt-2 mb-2 leading-6">
-                  We sent you a one time password to this email address:{" "}
+                  We sent you a one time password to this email address: 
                   <span className="font-medium">({userEmail})</span>
                 </p>
               </div>
@@ -120,10 +135,7 @@ const OtpPage = () => {
                   onComplete={(value) => {
                     setOtp(value);
                   }}
-                  style={{
-                    display: "flex",
-                    gap: "12px",
-                  }}
+                  style={screenWidth < 700 ? mobileStyle : desktopStyle}
                   inputStyle={{
                     border: "1px solid #d6d7df",
                     borderRadius: "5px",

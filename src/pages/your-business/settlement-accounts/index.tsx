@@ -130,16 +130,16 @@ const SettlementAccounts = () => {
     <Layout pageTitle="Settlement Accounts" icon="settlement-accounts">
       <WebPageTitle title="Settlement Accounts | Sarepay Merchant Portal" />
       <div className="">
-        <h2 className="text-xl font-semibold">Manage Settlements Account</h2>
+        <h2 className="text-xl font-semibold">Manage Settlement Accounts</h2>
         <p className="text-sm pt-3 pb-5">
-          Manage settlement accounts within your company{" "}
+          Manage settlement accounts within your company 
         </p>
         {state.isLoading && !state.isChangeStatusModalOpen ? (
           <TableSkeleton singleButton />
         ) : state.accounts.length !== 0 ? (
           <Fragment>
             <Card>
-              <div className="flex justify-end pb-5">
+              <div className="flex md:justify-end pb-5">
                 {/* <div className="relative">
                 <input
                       type="text"
@@ -242,8 +242,8 @@ const SettlementAccounts = () => {
               <div className="mt-3">
                 <p className="text-3xl font-semibold py-2">Head up!</p>
                 <p className="">
-                  Are you sure you want to{" "}
-                  {selectedItem?.status === "Active" ? "disable" : "enable"}{" "}
+                  Are you sure you want to 
+                  {selectedItem?.status === "Active" ? "disable" : "enable"} 
                   this account?
                 </p>
               </div>

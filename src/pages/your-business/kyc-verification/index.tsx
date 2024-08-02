@@ -10,7 +10,6 @@ import Image from "next/image";
 import moment from "moment";
 import WebPageTitle from "@/components/WebPageTitle";
 import Card from "@/components/Card";
-
 import CardSkeleton from "@/components/card-skeleton";
 
 interface BusinessProps {
@@ -43,13 +42,16 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
   const idFile = getField('ID File');
   const proofOfAddress = getField('Proof of Address');
 
-
   const toggleShow = () => {
     setShow(!show);
   };
 
   const formatDate = (date: any) => {
     return moment(date).format("YYYY-MM-DD");
+  };
+
+  const isStarterBusiness = () => {
+    return getField('Business Type') === "Starter Business";
   };
 
   useEffect(() => {
@@ -59,31 +61,40 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
   return (
     <Layout pageTitle="KYC Verification" icon="kyc">
       <WebPageTitle title="KYC | Sarepay Merchant Portal" />
-      <div>
+      <div className="p-4">
         {getKycLoading ? (
           <Fragment>
-           <CardSkeleton/>
+            <CardSkeleton />
           </Fragment>
         ) : userKyc && userKyc.fields.length !== 0 ? (
           <Card>
-            <div className="flex justify-between p-5">
+            <div className="flex flex-col sm:flex-row justify-between p-5">
               <h6 className={`text-center font-bold py-3 px-3 ${userKyc.status === "Approved"
                 ? "sarepayPrimary"
                 : "text-danger"
                 }`}>KYC Status: {userKyc.status}</h6>
               <Link href="/your-business/kyc-verification/kyc-form">
-                <Button text="Submit New Document" ariaLabel="Submit New Document" disabled={userKyc.status !== 'Rejected'} primary medium />
+                <Button
+                  text="Submit New Document"
+                  ariaLabel="Submit New Document"
+                  disabled={
+                    !(userKyc.status === "Approved" && isStarterBusiness()) &&
+                    !(userKyc.status === "Rejected")
+                  }
+                  primary
+                  medium
+                />              
               </Link>
             </div>
-            <div className="grid grid-cols-5 bg-[#F5F8FA] p-2">
+            <div className="grid grid-cols-1 sm:grid-cols-5 bg-[#F5F8FA] p-2 gap-2">
               {columns.map((item, index) => (
-                <p key={index.toString() + item} className="text-[#6E6893] font-bold uppercase">
+                <p key={index.toString() + item} className="text-[#6E6893] font-bold uppercase text-xs sm:text-sm">
                   {item}
                 </p>
               ))}
             </div>
 
-            <div className="grid grid-cols-5 p-2 items-center">
+            <div className="grid grid-cols-1 sm:grid-cols-5 p-2 items-center gap-2">
               <Image
                 src="/images/dashboard/your-business/kyc-dropdown.svg"
                 onClick={toggleShow}
@@ -101,24 +112,23 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
             </div>
             {show && (
               <div>
-                {userKyc.fields[0].value === "Starter Business" ?
+                {isStarterBusiness() ? (
                   <div>
                     <div>
-                      <div className="grid grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
                         <h3 className="text-[#6E6893] font-semibold text-sm">ID Number</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Document Type</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Document</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">BVN</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">NIN</h3>
                       </div>
-                      <div className="grid grid-cols-5 gap-4 p-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4">
                         <p>{getField('ID Number')}</p>
                         <p>{getField('ID Type')}</p>
-
                         <p>
                           {idFile !== "N/A" ? (
                             <Link href={idFile} passHref legacyBehavior>
-                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
+                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold text-sm">
                                 View Document
                               </a>
                             </Link>
@@ -131,18 +141,17 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                       </div>
                     </div>
                     <div>
-                      <div className="grid grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
                         <h3 className="text-[#6E6893] font-semibold text-sm">Date Of Birth</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Proof of Address</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Note</h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">NIN / Phone Number Match</h3>
                       </div>
-                      <div className="grid grid-cols-5 gap-4 p-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4">
                         <p>{getField('Date Of Birth')}</p>
                         <p>
                           {proofOfAddress !== "N/A" ? (
                             <Link href={proofOfAddress} passHref legacyBehavior>
-                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
+                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold text-sm">
                                 View Document
                               </a>
                             </Link>
@@ -151,28 +160,27 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                           )}
                         </p>
                         <p>{getField('Note')}</p>
-                        <p> {getField('NIN / Phone Number Match')}</p>
                       </div>
                     </div>
-
                   </div>
-                  : <div>
+                ) : (
+                  <div>
                     <div>
-                      <div className="grid grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
                         <h3 className="text-[#6E6893] font-semibold text-sm">Directors BVN</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Directors NIN</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Directors ID</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Directors Document</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Beneficiary ID</h3>
                       </div>
-                      <div className="grid grid-cols-5 gap-4 p-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4">
                         <p>{getField('Directors BVN')}</p>
                         <p>{getField('Directors NIN')}</p>
                         <p>{getField('Directors ID')}</p>
                         <p>
                           {directorsDocument !== "N/A" ? (
                             <Link href={directorsDocument} passHref legacyBehavior>
-                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
+                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold text-sm">
                                 View Document
                               </a>
                             </Link>
@@ -185,19 +193,18 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                     </div>
 
                     <div>
-                      <div className="grid grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
                         <h3 className="text-[#6E6893] font-semibold text-sm">Beneficiary Document</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Tax Identification Number</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Proof Of Business Address</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">CAC Document</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Status Of Company</h3>
                       </div>
-
-                      <div className="grid grid-cols-5 gap-4 p-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4">
                         <p>
                           {beneficiaryDocument !== "N/A" ? (
                             <Link href={beneficiaryDocument} passHref legacyBehavior>
-                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
+                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold text-sm">
                                 View Document
                               </a>
                             </Link>
@@ -209,7 +216,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         <p>
                           {proofOfBusinessAddress !== "N/A" ? (
                             <Link href={proofOfBusinessAddress} passHref legacyBehavior>
-                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
+                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold text-sm">
                                 View Document
                               </a>
                             </Link>
@@ -220,7 +227,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         <p>
                           {cacDocument !== "N/A" ? (
                             <Link href={cacDocument} passHref legacyBehavior>
-                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
+                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold text-sm">
                                 View Document
                               </a>
                             </Link>
@@ -231,7 +238,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         <p>
                           {statusOfCompany !== "N/A" ? (
                             <Link href={statusOfCompany} passHref legacyBehavior>
-                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold">
+                              <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold text-sm">
                                 View Document
                               </a>
                             </Link>
@@ -242,11 +249,11 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                       </div>
                     </div>
                     <div>
-                      <div className="grid grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
                         <h3 className="text-[#6E6893] font-semibold text-sm">Business Description</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Note</h3>
                       </div>
-                      <div className="grid grid-cols-5 gap-4 p-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4">
                         <p>
                           {userKyc.fields.find((field: Field) => field.key.trim() === 'Business Description')?.value || "N/A"}
                         </p>
@@ -256,7 +263,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                       </div>
                     </div>
                   </div>
-                }
+                )}
               </div>
             )}
           </Card>

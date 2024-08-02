@@ -94,7 +94,7 @@ const SettlementTransaction = () => {
                 Manage Settlement Transaction
               </h2>
               <p className="text-sm pt-3 pb-5">
-                Manage settlement transaction within your company{" "}
+                Manage settlement transaction within your company 
               </p>
               <Card>
                 <div className="flex justify-between pb-5">

@@ -111,7 +111,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
       )}
       <label
         htmlFor={htmlFor}
-        className={`absolute text-base text-[#49454F] peer-focus:text-black duration-300 z-10 origin-[0] bg-white start-1 hover:cursor-text ${
+        className={`absolute text-base text-[#49454F] peer-focus:text-black duration-300 z-9 origin-[0] bg-white start-1 hover:cursor-text ${
           value
             ? "top-[-0.25rem] scale-50 -translate-y-2"
             : "scale-75 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-[-0.25rem] peer-focus:scale-50 peer-focus:-translate-y-2 top-[18px]"

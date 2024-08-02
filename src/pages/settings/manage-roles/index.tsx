@@ -219,7 +219,7 @@ const ManageRoles = () => {
                 <div className="mt-3">
                   <p className="text-3xl font-semibold py-2">Head up!</p>
                   <p className="">
-                    Are you sure you want to delete this role?{" "}
+                    Are you sure you want to delete this role? 
                     <span className="font-semibold">
                       ({sharedState?.selectedItem?.name})
                     </span>

@@ -40,21 +40,20 @@ const Webhook = () => {
 
   useEffect(() => {
     const fetchWebhook = async () => {
-      setWebhookLoading(true)
+      setWebhookLoading(true);
       try {
         const response = await generateWebhookCredentials();
         updateWebhook(response);
-        setWebhookLoading(false)
+        setWebhookLoading(false);
       } catch (error: any) {
         notifyError(error.message);
-        setWebhookLoading(false)
+        setWebhookLoading(false);
       }
     };
     fetchWebhook();
   }, []);
 
-  useEffect(() => {
-  }, [webhook]);
+  useEffect(() => {}, [webhook]);
 
   const handleUpdateWebhook = async () => {
     if (webhook.enable_webhook !== "true") {
@@ -68,7 +67,7 @@ const Webhook = () => {
     };
     try {
       const response = await updateWebhookCredentials(payload);
-      notifySuccess("Webhook details updated")
+      notifySuccess("Webhook details updated");
       updateWebhook(response);
       setIsLoading(false);
     } catch (error: any) {
@@ -84,42 +83,50 @@ const Webhook = () => {
   return (
     <Layout pageTitle="Webhook" icon="webhook">
       <WebPageTitle title="Webhook | Sarepay Merchant Portal" />
-      <div className="p-36">
-          {
-            webhookLoading ? <CardSkeleton/> : <Card>
-              <div className="mt-5s">
-                <input type="checkbox" id="checkbox" checked={webhook?.enable_webhook === "true"} onChange={handleCheckboxChange} className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
-                <label htmlFor="checkbox" className="ml-2 text-gray-700 font-normal">
-                  Enable Webhook
-                </label>
-              </div>
-              <div className="flex items-center rounded-lg mt-5">
-                <span className="bg-[#D3D3D3] sarepayPrimary font-semibold rounded-l-lg px-3 py-2">URL</span>
-                <span className="bg-[#EEEEEE] text-gray-700 font-mono flex-1 px-3 py-2">
-                  <input
-                    type="text"
-                    className="bg-[#EEEEEE] border-none webhookInput w-full"
-                    value={webhook?.webhook_url}
-                    onChange={handleChange}
-                    placeholder="Enter webhook URL"
-                  />
-                </span>
-                <span className="bg-[#D3D3D3] p-2 rounded-r-lg cursor-pointer" onClick={() => copyToClipboard(webhook.webhook_url)}>
-                  <Image src="/images/dashboard/copy.svg" alt="Copy Icon" width={20} height={20} />
-                </span>
-              </div>
-              <div className="flex justify-end mt-20">
-                <Button
-                  text={isLoading ? <Loader /> : "Set Webhook"}
-                  ariaLabel="Set Webhook"
-                  onClick={handleUpdateWebhook}
-                  disabled={isLoading}
-                  small
-                  primary
+      <div className="p-4 sm:p-6 lg:p-12 xl:p-36">
+        {
+          webhookLoading ? <CardSkeleton /> : <Card>
+            <div className="mt-4 sm:mt-6">
+              <input
+                type="checkbox"
+                id="checkbox"
+                checked={webhook?.enable_webhook === "true"}
+                onChange={handleCheckboxChange}
+                className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+              />
+              <label htmlFor="checkbox" className="ml-2 text-gray-700 font-normal">
+                Enable Webhook
+              </label>
+            </div>
+            <div className="flex flex-col sm:flex-row items-center rounded-lg mt-4 sm:mt-6">
+              <span className="bg-[#D3D3D3] sarepayPrimary font-semibold rounded-t-lg sm:rounded-l-lg px-3 py-2 w-full sm:w-auto text-center">
+                URL
+              </span>
+              <span className="bg-[#EEEEEE] text-gray-700 font-mono flex-1 px-3 py-2">
+                <input
+                  type="text"
+                  className="bg-[#EEEEEE] border-none webhookInput w-full"
+                  value={webhook?.webhook_url}
+                  onChange={handleChange}
+                  placeholder="Enter webhook URL"
                 />
-              </div>
-            </Card>
-          }
+              </span>
+              <span className="bg-[#D3D3D3] p-2 rounded-b-lg sm:rounded-r-lg cursor-pointer flex justify-center items-center" onClick={() => copyToClipboard(webhook.webhook_url)}>
+                <Image src="/images/dashboard/copy.svg" alt="Copy Icon" width={20} height={20} />
+              </span>
+            </div>
+            <div className="flex justify-end mt-8 sm:mt-12">
+              <Button
+                text={isLoading ? <Loader /> : "Set Webhook"}
+                ariaLabel="Set Webhook"
+                onClick={handleUpdateWebhook}
+                disabled={isLoading}
+                small
+                primary
+              />
+            </div>
+          </Card>
+        }
       </div>
     </Layout>
   );

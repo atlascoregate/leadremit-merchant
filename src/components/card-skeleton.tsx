@@ -3,17 +3,16 @@ import Card from "./Card";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 
-const CardSkeleton: React.FC<{
-}> = () => {
+const CardSkeleton: React.FC<{}> = () => {
   return (
     <Fragment>
       <Card>
-        <div className="flex justify-between pb-5">
-          <div>
-            <Skeleton width={350} className="!rounded-lg" height={40} />
+        <div className="flex flex-col sm:flex-row justify-between pb-5">
+          <div className="w-full sm:w-[350px]">
+            <Skeleton className="!rounded-lg w-full sm:w-[350px]" height={40} />
           </div>
-          <div className="flex gap-3">
-            <Skeleton width={120} className="!rounded-lg" height={40} />
+          <div className="flex gap-3 w-full sm:w-auto mt-5 sm:mt-0">
+            <Skeleton className="!rounded-lg w-full sm:w-[120px]" height={40} />
           </div>
         </div>
         <div className="pt-5">

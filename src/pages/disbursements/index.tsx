@@ -17,7 +17,7 @@ import { useRouter } from "next/router";
 import Pagination from "@/components/pagination";
 import "react-loading-skeleton/dist/skeleton.css";
 import { getDisbursementHistory } from "@/services/disbursement";
-import { notifyError, notifySuccess } from "@/util/utils";
+import { downloadFile, notifyError, notifySuccess } from "@/util/utils";
 interface Disbursement {
   reference: string;
   amount: number;
@@ -40,8 +40,8 @@ const DisbursementHistory = () => {
   const router = useRouter();
   const [searchInput, setSearchInput] = useState('');
   const [filter, setFilter] = useState({
-    startDate:null,
-    endDate:null,
+    startDate: null,
+    endDate: null,
   });
   const [currentPage, setCurrentPage] = useState(1);
   const [state, setState] = useState<DisbursementsProps>({
@@ -95,9 +95,10 @@ const DisbursementHistory = () => {
 
   const handleExport = async () => {
     try {
-      const response = await getDisbursementHistory({export:true});
+      const response = await getDisbursementHistory({ export: true });
+      downloadFile(response.export_link);
     } catch (error: any) {
-      notifyError(error.message); 
+      notifyError(error.message);
     }
   };
 
@@ -108,19 +109,19 @@ const DisbursementHistory = () => {
   useEffect(() => {
     fetchDisbursementHistory({
       page: currentPage,
-      ...(searchInput ? {search: searchInput} : {}),
-      ...(filter.startDate ? {startDate: filter.startDate,endDate:filter.endDate} : {}),
+      ...(searchInput ? { search: searchInput } : {}),
+      ...(filter.startDate ? { startDate: filter.startDate, endDate: filter.endDate } : {}),
     });
-    
-  }, [searchInput,currentPage,filter.endDate,filter.startDate]);
+
+  }, [searchInput, currentPage, filter.endDate, filter.startDate]);
 
   return (
-    <Layout pageTitle="Disbursements History" icon="disbursement">
-      <WebPageTitle title="Disbursements History | Sarepay Merchant Portal" />
+    <Layout pageTitle="Disbursement History" icon="disbursement">
+      <WebPageTitle title="Disbursement History | Sarepay Merchant Portal" />
       <div>
         <h2 className="text-xl font-semibold">Manage Disbursement History</h2>
         <p className="text-sm pt-3 pb-5">
-          Manage disbursement accounts within your company
+          Manage disbursements within your company
         </p>
       </div>
       <div>
@@ -131,49 +132,49 @@ const DisbursementHistory = () => {
         ) : disbursements.length !== 0 ? (
           <Fragment>
             <Card className="mt-10">
-              <div className="flex justify-between pb-5">
-                <div className="relative">
+              <div className="flex flex-col md:flex-row justify-between pb-5 gap-4">
+                <div className="relative flex-1">
                   <input
                     type="text"
                     id="searchInput"
                     name="searchInput"
                     placeholder="Search by status"
                     onChange={handleParamsChange}
-                    className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
+                    className="border-0 h-[40px] w-full md:w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                   />
                   <Image
                     src="/images/search.svg"
                     width={20}
                     height={20}
                     alt="Search Icon"
-                    className="absolute top-[10px] left-3"
+                    className="absolute top-1/2 left-3 transform -translate-y-1/2"
                   />
                 </div>
 
-                <div className="flex gap-3">
+                <div className="flex flex-wrap gap-3 mt-4 md:mt-0">
                   <Button
                     ariaLabel="Filter button"
                     text="Filter"
                     onClick={() => toggleFilter()}
-                    className="!w-24 !h-10"
+                    className="!w-full md:!w-24 !h-10"
                     plain
                   />
                   <Button
                     ariaLabel="Export button"
                     text="Export"
-                    className="!w-24 !h-10"
+                    className="!w-full md:!w-24 !h-10"
                     onClick={handleExport}
                     plain
                   />
                 </div>
               </div>
-              <div className="relative flex justify-end -mt-4">
+
+              <div className="relative flex justify-end mt-4 md:mt-0">
                 <Dropdown onOpen={showFilter} onClose={toggleFilter}>
-                  <Filter
-                    filterCallback={setFilter}
-                  />
+                  <Filter filterCallback={setFilter} />
                 </Dropdown>
               </div>
+
               <Table columns={columns} className="mt-7">
                 {disbursements.map((item: any, index: number) => (
                   <tr
@@ -220,28 +221,28 @@ const DisbursementHistory = () => {
                 ))}
               </Table>
               <Pagination
-                  lastPage={lastPage}
-                  currentPage={currentPage}
-                  totalPages={totalPages}
-                  onPageChange={handlePageChange}
-                />
+                lastPage={lastPage}
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
             </Card>
           </Fragment>
         ) : (
 
           <EmptyState
-          title="No Disbursement Found"
-          subTitle="We couldn't find any Disbursement for this account"
-          image="/images/dashboard/disbursement/disbursement-empty-state.svg"
-        >
-          <Button
-            text="Create Disbursement"
-            ariaLabel="Create Disbursement button"
-            className="!w-[191px] !h-[48px]"
-            onClick={() => router.push(`/disbursements/disburse`)}
-            primary
-          />
-        </EmptyState>
+            title="No Disbursement Found"
+            subTitle="We couldn't find any Disbursement for this account"
+            image="/images/dashboard/disbursement/disbursement-empty-state.svg"
+          >
+            <Button
+              text="Initiate Disbursement"
+              ariaLabel="Initiate Disbursement button"
+              className="!w-[191px] !h-[48px]"
+              onClick={() => router.push(`/disbursements/disburse`)}
+              primary
+            />
+          </EmptyState>
         )}
       </div>
     </Layout>
