@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, Fragment } from "react";
+import React, { useLayoutEffect, useEffect, useRef, Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import ActiveLink from "../activeLink";
@@ -8,6 +8,7 @@ import { useRouter } from "next/router";
 import { yourBusiness, disbursement, collections } from "@/constants";
 import { useState } from "react";
 import { handleLogOut } from "@/util/utils";
+import { bg } from "date-fns/locale";
 
 interface ComponentProps {
   showSidebar: boolean;
@@ -24,6 +25,8 @@ const Sidebar = ({ showSidebar }: ComponentProps) => {
     subLinksTitle: "",
   });
   const router = useRouter();
+  const bgRef = useRef<HTMLDivElement>(null);
+
 
   const renderSidebarMenu = () => {
     switch (true) {
@@ -65,12 +68,19 @@ const Sidebar = ({ showSidebar }: ComponentProps) => {
     renderSidebarMenu();
   }, []);
 
+  useEffect(() => {
+    if (bgRef.current) {
+      bgRef.current.style.backgroundImage = 'url("/images/background-pattern.svg")';
+    }
+  }, []);
+
   return (
     <Fragment>
       <aside
-        className={`xl:flex flex-col fixed h-screen overflow-y-scroll overflow-x-hidden bg-sarepay pl-3 pt-2 w-[250px] ease-in-out duration-500 top-0 z-10 ${
+        className={`xl:flex flex-col fixed h-screen overflow-y-scroll bg-primary min-h-screen overflow-x-hidden pl-3 pt-2 w-[250px] ease-in-out duration-500 top-0 z-10 ${
           showSidebar ? "flex" : "hidden"
         }`}
+        ref={bgRef}
       >
         {
           <ul className="flex flex-col list-none px-0">

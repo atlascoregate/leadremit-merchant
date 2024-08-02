@@ -13,7 +13,7 @@ const KeyDisplay: React.FC<KeyDisplayProps> = ({ label, value }) => {
             <span className="bg-[#D3D3D3] sarepayPrimary font-semibold rounded-lg px-3 py-2 w-full sm:w-auto">{label}</span>
             <span className="bg-[#EEEEEE] text-gray-700 font-mono flex-1 px-3 py-2 rounded-lg">{value}</span>
             <span className="bg-[#D3D3D3] p-2 rounded-lg cursor-pointer" onClick={() => copyToClipboard(value)}>
-                <Image src="/images/dashboard/copy.svg" alt="Copy Icon" width={20} height={20} />
+                <Image src="/images/dashboard/copy.svg" alt="Copy Icon" width={22} height={26} />
             </span>
         </div>
     );

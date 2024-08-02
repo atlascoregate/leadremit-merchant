@@ -122,22 +122,14 @@ const VirtualAccounts = () => {
           <Fragment>
             <Card>
               <div className="flex flex-col md:flex-row justify-between pb-5">
-                <div className="flex flex-col md:flex-row gap-3 mt-5 md:mt-0">
-                  <Button
-                    ariaLabel="Filter button"
-                    text="Filter"
-                    onClick={() => toggleFilter()}
-                    className="md:!w-24 !h-10"
-                    plain
-                  />
-                  <Button
-                    ariaLabel="Export button"
-                    text="Export"
-                    className="md:!w-24 !h-10"
-                    onClick={handleExport}
-                    plain
-                  />
-                </div>
+                <Button
+                  text="Request an account"
+                  ariaLabel="Add settlement button"
+                  className="!w-44 !h-10 mt-3 md:mt-0"
+                  onClick={openModal}
+                  primary
+                />
+
                 <div className="relative mt-3 md:mt-0">
                   <input
                     type="text"
@@ -156,13 +148,22 @@ const VirtualAccounts = () => {
                   />
                 </div>
 
-                <Button
-                  text="Request an account"
-                  ariaLabel="Add settlement button"
-                  className="!w-44 !h-10 mt-3 md:mt-0"
-                  onClick={openModal}
-                  primary
-                />
+                <div className="flex flex-col md:flex-row gap-3 mt-5 md:mt-0">
+                  <Button
+                    ariaLabel="Filter button"
+                    text="Filter"
+                    onClick={() => toggleFilter()}
+                    className="md:!w-24 !h-10"
+                    plain
+                  />
+                  <Button
+                    ariaLabel="Export button"
+                    text="Export"
+                    className="md:!w-24 !h-10"
+                    onClick={handleExport}
+                    plain
+                  />
+                </div>
               </div>
               <div className="relative flex justify-end -mt-4">
                 <Dropdown onOpen={showFilter} onClose={toggleFilter}>
