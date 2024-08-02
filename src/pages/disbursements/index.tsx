@@ -236,8 +236,8 @@ const DisbursementHistory = () => {
             image="/images/dashboard/disbursement/disbursement-empty-state.svg"
           >
             <Button
-              text="Initiate Disbursement"
-              ariaLabel="Initiate Disbursement button"
+              text="Initiate Transfer"
+              ariaLabel="Initiate Transfer button"
               className="!w-[191px] !h-[48px]"
               onClick={() => router.push(`/disbursements/disburse`)}
               primary
