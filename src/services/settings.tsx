@@ -140,7 +140,6 @@ export async function updateProfileImage(image: File) {
     });
     return response.data;
   } catch (error) {
-    console.error("API call error:", error); 
     throw error;
   }
 }

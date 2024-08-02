@@ -398,9 +398,9 @@ const SubaccountHistory = () => {
                                 />
                                 <span>Deactivate</span>
                               </li>
-                              {/* <li
-                                className="flex items-center pb-2 gap-2 hover:text-primary"
-                                onClick={() => router.push(`your-business/sub-accounts/transactions/${item.id}`)}>
+                              <li
+                                className="mt-2 flex items-center pb-2 gap-2 hover:text-primary"
+                                onClick={() => router.push(`sub-accounts/transactions/${item.id}`)}>
                                 <IconWrapper
                                   src="/images/dashboard/collections/edit.svg"
                                   width={14}
@@ -408,7 +408,7 @@ const SubaccountHistory = () => {
                                   alt="Live icon"
                                 />
                                 <span>Transaction</span>
-                              </li> */}
+                              </li>
                             </ul>
                           </Dropdown>
                         </div>
