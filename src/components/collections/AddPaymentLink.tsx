@@ -16,6 +16,8 @@ import {
 import Loader from "../loader";
 import { getSubaccountHistory } from "@/services/sub-account";
 import { PaymentLinkPayload } from "@/services/collections";
+import useScreenWidth from "@/hooks/useScreenWidth";
+import { numberWithCommas } from "@/util/utils";
 
 interface AddPaymentLinkProps {
   createLink?: boolean;
@@ -36,6 +38,8 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
 }) => {
   const router = useRouter();
   const { selectedItem } = useClickEvent();
+  const screenWidth = useScreenWidth();
+
   const [isLoading, setIsLoading] = useState(false);
   const [state, setState] = useState<PaymentLinkState>({
     accountType: "",
@@ -73,7 +77,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
     if (!createLink) {
       formik.setValues({
         title: selectedItem.title,
-        amount: selectedItem.amount,
+        amount: numberWithCommas(selectedItem.amount)!,
         description: selectedItem.meta.description,
         redirectUrl: selectedItem.meta.redirect_url,
       });
@@ -145,8 +149,8 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
   return (
     <div className="flex justify-center">
       <Card
-        className={`mt-5 w-[648px] border-[#e2dfdf] ${
-          !createLink ? "p-8" : "py-20 px-24"
+        className={`mt-5 md:w-[648px] border-[#e2dfdf] ${
+          !createLink ? "p-8" : "py-20 md:px-24"
         }`}
       >
         <form onSubmit={formik.handleSubmit}>
@@ -179,7 +183,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
 
           <div className="relative">
             <FloatingLabelInput
-              label="Redirect URL (e.g yourbusiness.com)"
+              label={screenWidth < 700 ? "Redirect URL" : "Redirect URL (e.g yourbusiness.com)"}
               id="redirectUrl"
               type="text"
               htmlFor="redirectUrl"
