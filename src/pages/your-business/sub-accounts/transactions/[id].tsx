@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment, ChangeEvent } from "react";
+import React, { useState, useEffect, Fragment, ChangeEvent, useCallback } from "react";
 import Layout from "@/components/layout";
 import Table from "@/components/table";
 import Image from "next/image";
@@ -17,6 +17,7 @@ import { useRouter } from "next/router";
 import { capitalizeFirstLetter, downloadFile, notifyError } from "@/util/utils";
 import Pagination from "@/components/pagination";
 import { getSubaccountTransactions } from "@/services/sub-account";
+import { debounce } from "chart.js/helpers";
 interface SubaccountsTransactionsProps {
   subaccountsTransactionsHistory: any[];
   isLoading: boolean;
@@ -57,8 +58,15 @@ const SubaccountTransactions = () => {
     toggleFilter,
   } = useFilter();
 
-  const handleParamsChange = (event: any) => {
-    setSearchInput(event.target.value);
+  const debouncedHandleParamsChange = useCallback(
+    debounce((value: string) => {
+      setSearchInput(value);
+    }, 300), 
+    []
+  );
+
+  const handleParamsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    debouncedHandleParamsChange(event.target.value);
   };
 
   const handlePageChange = (page: number) => {

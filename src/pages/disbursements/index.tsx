@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from "react";
+import React, { useState, useEffect, Fragment, useCallback } from "react";
 import Layout from "@/components/layout";
 import Table from "@/components/table";
 import Image from "next/image";
@@ -18,6 +18,7 @@ import Pagination from "@/components/pagination";
 import "react-loading-skeleton/dist/skeleton.css";
 import { getDisbursementHistory } from "@/services/disbursement";
 import { downloadFile, notifyError, notifySuccess } from "@/util/utils";
+import  debounce  from "@/util/debounce";
 interface Disbursement {
   reference: string;
   amount: number;
@@ -89,8 +90,15 @@ const DisbursementHistory = () => {
     }));
   };
 
-  const handleParamsChange = (event: any) => {
-    setSearchInput(event.target.value);
+  const debouncedHandleParamsChange = useCallback(
+    debounce((value: string) => {
+      setSearchInput(value);
+    }, 300), 
+    []
+  );
+
+  const handleParamsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    debouncedHandleParamsChange(event.target.value);
   };
 
   const handleExport = async () => {
