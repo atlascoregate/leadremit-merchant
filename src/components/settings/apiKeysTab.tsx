@@ -95,7 +95,7 @@ const ApiKeysTab = () => {
                   />
                 </div>
               </div> </> : <div className="flex justify-center items-center">
-              <div>
+              <div className="flex flex-col items-center">
                 <svg
                   className={`animate-spin w-20 text-[#164988]`}
                   xmlns="http://www.w3.org/2000/svg"

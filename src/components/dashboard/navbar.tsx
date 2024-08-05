@@ -49,8 +49,8 @@ const Navbar = ({
                   src={avatar ? avatar : "/images/dashboard/avatar.svg"}
                   alt="Profile Picture"
                   layout="fill"
-                  objectFit="cover"
-                  className="absolute inset-0 w-full h-full"
+                  className="absolute inset-0 w-full h-full object-cover"
+                  sizes="(max-width: 640px) 50px, (max-width: 768px) 60px, 80px"
                 />
               </div>
             </Link>
