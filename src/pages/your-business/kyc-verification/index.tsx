@@ -11,6 +11,7 @@ import moment from "moment";
 import WebPageTitle from "@/components/WebPageTitle";
 import Card from "@/components/Card";
 import CardSkeleton from "@/components/card-skeleton";
+import env from "@/config/env";
 
 interface BusinessProps {
   title: string;
@@ -41,6 +42,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
   const proofOfBusinessAddress = getField('Proof of Business Address');
   const idFile = getField('ID File');
   const proofOfAddress = getField('Proof of Address');
+  const { imageUrl } = env;
 
   const toggleShow = () => {
     setShow(!show);
@@ -127,7 +129,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         <p>{getField('ID Type')}</p>
                         <p>
                           {idFile !== "N/A" ? (
-                            <Link href={idFile} passHref legacyBehavior>
+                            <Link href={`${imageUrl}/${idFile}`} passHref legacyBehavior>
                               <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold text-sm">
                                 View Document
                               </a>
@@ -150,7 +152,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         <p>{getField('Date Of Birth')}</p>
                         <p>
                           {proofOfAddress !== "N/A" ? (
-                            <Link href={proofOfAddress} passHref legacyBehavior>
+                            <Link href={`${imageUrl}/${proofOfAddress}`} passHref legacyBehavior>
                               <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold text-sm">
                                 View Document
                               </a>
@@ -179,7 +181,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         <p>{getField('Directors ID')}</p>
                         <p>
                           {directorsDocument !== "N/A" ? (
-                            <Link href={directorsDocument} passHref legacyBehavior>
+                            <Link href={`${imageUrl}/${directorsDocument}`} passHref legacyBehavior>
                               <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold text-sm">
                                 View Document
                               </a>
@@ -203,7 +205,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                       <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4">
                         <p>
                           {beneficiaryDocument !== "N/A" ? (
-                            <Link href={beneficiaryDocument} passHref legacyBehavior>
+                            <Link href={`${imageUrl}/${beneficiaryDocument}`} passHref legacyBehavior>
                               <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold text-sm">
                                 View Document
                               </a>
@@ -215,7 +217,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         <p>{getField('Tax Identification Number')}</p>
                         <p>
                           {proofOfBusinessAddress !== "N/A" ? (
-                            <Link href={proofOfBusinessAddress} passHref legacyBehavior>
+                            <Link href={`${imageUrl}/${proofOfBusinessAddress}`} passHref legacyBehavior>
                               <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold text-sm">
                                 View Document
                               </a>
@@ -226,7 +228,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         </p>
                         <p>
                           {cacDocument !== "N/A" ? (
-                            <Link href={cacDocument} passHref legacyBehavior>
+                            <Link href={`${imageUrl}/${cacDocument}`} passHref legacyBehavior>
                               <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold text-sm">
                                 View Document
                               </a>
@@ -237,7 +239,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         </p>
                         <p>
                           {statusOfCompany !== "N/A" ? (
-                            <Link href={statusOfCompany} passHref legacyBehavior>
+                            <Link href={`${imageUrl}/${statusOfCompany}`} passHref legacyBehavior>
                               <a target="_blank" rel="noopener noreferrer" className="sarepayPrimary underline font-bold text-sm">
                                 View Document
                               </a>

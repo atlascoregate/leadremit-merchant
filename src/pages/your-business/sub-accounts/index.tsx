@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment, ChangeEvent } from "react";
+import React, { useState, useEffect, Fragment, ChangeEvent, useCallback } from "react";
 import Layout from "@/components/layout";
 import Table from "@/components/table";
 import Image from "next/image";
@@ -26,6 +26,7 @@ import * as Yup from "yup";
 import { notifyError, notifySuccess } from "@/util/utils";
 import Link from "next/link";
 import Pagination from "@/components/pagination";
+import debounce from "@/util/debounce";
 
 interface SubaccountsProps {
   subaccountsHistory: any[];
@@ -228,8 +229,15 @@ const SubaccountHistory = () => {
     }));
   };
 
-  const handleParamsChange = (event: any) => {
-    setSearchInput(event.target.value);
+  const debouncedHandleParamsChange = useCallback(
+    debounce((value: string) => {
+      setSearchInput(value);
+    }, 300), 
+    []
+  );
+
+  const handleParamsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    debouncedHandleParamsChange(event.target.value);
   };
 
   const handlePageChange = (page: number) => {

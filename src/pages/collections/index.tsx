@@ -21,6 +21,7 @@ import WebPageTitle from "@/components/WebPageTitle";
 import useCollectionHistory from "@/stores/useCollectionHistory";
 import Pagination from "@/components/pagination";
 import { getCollectionHistory } from "@/services/collections";
+import debounce from "@/util/debounce";
 
 interface BankDetails {
   bank_name: string;
@@ -95,8 +96,15 @@ const CollectionHistory = () => {
     "action",
   ];
 
-  const handleParamsChange = (event: any) => {
-    setSearchInput(event.target.value);
+  const debouncedHandleParamsChange = useCallback(
+    debounce((value: string) => {
+      setSearchInput(value);
+    }, 300), 
+    []
+  );
+
+  const handleParamsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    debouncedHandleParamsChange(event.target.value);
   };
 
   const handleExport = async () => {
