@@ -263,7 +263,7 @@ const SubaccountHistory = () => {
 
   return (
     <>
-      <Layout pageTitle="Subaccounts" icon="SUBACCOUNT">
+      <Layout pageTitle="Subaccounts" icon="sub-accounts">
         <WebPageTitle title="Subaccounts| Sarepay Merchant Portal" />
         <div>
           <h2 className="text-xl font-semibold">Manage Subaccounts</h2>

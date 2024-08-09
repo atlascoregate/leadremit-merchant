@@ -12,6 +12,7 @@ import { bg } from "date-fns/locale";
 
 interface ComponentProps {
   showSidebar: boolean;
+  setShowSidebar: (visibility: boolean) => void;
 }
 
 interface StateProps {
@@ -19,14 +20,13 @@ interface StateProps {
   subLinksTitle: string;
 }
 
-const Sidebar = ({ showSidebar }: ComponentProps) => {
+const Sidebar = ({ showSidebar, setShowSidebar }: ComponentProps) => {
   const [state, setState] = useState<StateProps>({
     activeSidebar: sidebarLinks,
     subLinksTitle: "",
   });
   const router = useRouter();
   const bgRef = useRef<HTMLDivElement>(null);
-
 
   const renderSidebarMenu = () => {
     switch (true) {
@@ -68,16 +68,16 @@ const Sidebar = ({ showSidebar }: ComponentProps) => {
     renderSidebarMenu();
   }, []);
 
-  useEffect(() => {
-    if (bgRef.current) {
-      bgRef.current.style.backgroundImage = 'url("/images/background-pattern.svg")';
-    }
-  }, []);
-
   return (
     <Fragment>
+      {showSidebar && (
+        <div
+          className="absolute left-0 top-0 z-9 h-screen w-screen md:h-0 md:w-0"
+          onClick={() => setShowSidebar(false)}
+        ></div>
+      )}
       <aside
-        className={`xl:flex flex-col fixed h-screen overflow-y-scroll bg-primary min-h-screen overflow-x-hidden pl-3 pt-2 w-[250px] ease-in-out duration-500 top-0 z-10 ${
+        className={`xl:flex flex-col fixed h-screen overflow-y-scroll bg-[url('/images/background-pattern.png')] bg-cover bg-no-repeat bg-primary min-h-screen overflow-x-hidden pl-3 pt-2 w-[250px] ease-in-out duration-500 top-0 z-10 ${
           showSidebar ? "flex" : "hidden"
         }`}
         ref={bgRef}

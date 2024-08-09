@@ -13,6 +13,7 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["200", "300", "400", "500", "600", "700"],
   variable: "--font-plus",
+  display: 'swap',
 });
 
 export default function App({ Component, pageProps }: AppProps) {
