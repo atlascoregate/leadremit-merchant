@@ -3,6 +3,7 @@ const env = {
     publicUrl: process.env.NEXT_PUBLIC_APP_URL,
     imageUrl : process.env.NEXT_PUBLIC_IMAGE_URL,
     oldUrl : process.env.NEXT_PUBLIC_OLD_URL,
+    recaptchaSiteKey : process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY,
 };
 
 export default env;

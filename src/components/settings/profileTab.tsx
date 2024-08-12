@@ -36,6 +36,7 @@ const ProfileTab = () => {
         if (response?.avatar) {
           setAvatar(response.avatar);
         }
+        window.location.reload(); 
       } catch (error) {
         notifyError("Error uploading image");
       } finally {
