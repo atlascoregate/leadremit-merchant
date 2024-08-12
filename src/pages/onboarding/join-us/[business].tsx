@@ -58,14 +58,14 @@ const RegisterPage: React.FC = () => {
   const navigateBack = () => {
     router.back();
   };
-  const { publicUrl } = env;
+  const { publicUrl  } = env;
 
   const capitalizedBusiness =
     typeof params?.business === "string"
       ? capitalizeFirstLetter(params?.business)
       : Array.isArray(params?.business) && params?.business.length > 0
-        ? capitalizeFirstLetter(params?.business[0])
-        : "";
+      ? capitalizeFirstLetter(params?.business[0])
+      : "";
 
   const passwordValidation = Yup.string()
     .required("Password is required!")
@@ -108,8 +108,7 @@ const RegisterPage: React.FC = () => {
       registration_number: Yup.string(),
       email: Yup.string()
         .email("Enter a valid email")
-        .required("Email address is required!")
-        .matches(/\.com$/, "Email must end with .com"),
+        .required("Email address is required!"),
       password: passwordValidation,
       password_confirmation: Yup.string()
         .oneOf([Yup.ref("password")], "Passwords must match")
@@ -125,29 +124,45 @@ const RegisterPage: React.FC = () => {
     },
   });
 
-  const handleSubmit = async (values: any) => {
+  const recaptchaToken = (callback:Function) => {
+    const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+    //@ts-ignore
+    grecaptcha.ready(function () {
+      //@ts-ignore
+      grecaptcha
+        .execute(recaptchaSiteKey, { action: "submit" })
+        .then(function (token:any) {
+          callback()
+        });
+    });
+  }
+
+  const handleSubmit = (values: any) => {
     setIsLoading(true);
-    const payload = {
-      firstname: values.firstname,
-      lastname: values.lastname,
-      email: values.email,
-      phone: values.phone,
-      bvn: values.bvn,
-      password: values.password,
-      password_confirmation: values.password_confirmation,
-      business_name: values.business_name,
-      agree_to_terms: values.agree_to_terms,
-      business_type: params?.business,
-    };
-    try {
-      const response = await signUp(payload);
-      formik.resetForm();
-      setSuccessModal(true);
-    } catch (error: any) {
-      notifyError(error.message);
-    } finally {
-      setIsLoading(false);
-    }
+    recaptchaToken(async () => {
+      const payload = {
+        firstname: values.firstname,
+        lastname: values.lastname,
+        email: values.email,
+        phone: values.phone,
+        bvn: values.bvn,
+        password: values.password,
+        password_confirmation: values.password_confirmation,
+        business_name: values.business_name,
+        agree_to_terms: values.agree_to_terms,
+        business_type: params?.business,
+      };
+      try {
+        const response = await signUp(payload);
+        formik.resetForm();
+        setSuccessModal(true);
+      } catch (error: any) {
+        notifyError(error.message);
+      } finally {
+        setIsLoading(false);
+      }
+
+    });
   };
 
   return (
@@ -191,7 +206,8 @@ const RegisterPage: React.FC = () => {
                 Create {capitalizedBusiness} Business Account!
               </h1>
               <p className="font-light mt-1 mb-5">
-                For the purpose of industry regulation, your details are required.
+                For the purpose of industry regulation, your details are
+                required.
               </p>
               <div className="grid grid-cols-2 gap-5 mt-10">
                 <FloatingLabelInput
@@ -280,7 +296,11 @@ const RegisterPage: React.FC = () => {
                   I consent to the collection and processing of my personal data
                   in line with data regulations as described in the
                   <Link href={`${publicUrl}/privacy-policy`} legacyBehavior>
-                    <a target="_blank" rel="noopener noreferrer" className="ml-1 font-medium text-primary cursor-pointer">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-1 font-medium text-primary cursor-pointer"
+                    >
                       Sarepay Privacy Policy
                     </a>
                   </Link>
@@ -329,7 +349,7 @@ const RegisterPage: React.FC = () => {
         </div>
         <h6 className="text-center font-bold mt-5 text-2xl">Success</h6>
         <p className=" mt-5 text-center">
-        A Verification Link Has Been Sent To Your Email. <br />
+          A Verification Link Has Been Sent To Your Email. <br />
           <span className="sarepayPrimary">{register?.email}</span>
         </p>
         <div className="mt-5">

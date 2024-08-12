@@ -38,7 +38,7 @@ const Navbar = ({
 
   const switchToOldWebsite = () => {
     const url = `${oldUrl}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -56,14 +56,10 @@ const Navbar = ({
             </div>
           </div>
 
-          <div>
-            <Button
-              text="Switch To The Old Website"
-              ariaLabel="Switch To The Old Website"
-              onClick={openModal}
-              className="!w-[191px] !h-[48px]"
-              primary
-            />
+          <div> 
+            <p onClick={openModal} className="underline text-sm sarepayPrimary lg:text-base">
+              Switch To The Old Dashboard
+            </p>
           </div>
 
           <div className="flex items-center cursor-pointer">
@@ -134,11 +130,13 @@ const Navbar = ({
       </header>
       <Modal isOpen={isModalOpen} onClose={closeModal}>
         <div>
-          <h6 className="font-bold text-2xl sarepayPrimary">Return To Old Website</h6>
-          <p className="font-thin mt-10">
+          <h6 className="font-bold text-2xl sarepayPrimary">
+            Return To Old Website
+          </h6>
+          {/* <p className="font-thin mt-10">
             Would you like to give a feedback of your experience on our
             Beta-testing SuperApp.
-          </p>
+          </p> */}
           <Button
             text="Switch To The Old Website"
             ariaLabel="Switch To The Old Website"
