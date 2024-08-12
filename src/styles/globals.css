@@ -59,12 +59,6 @@ body,
   color: #8692a6;
 }
 
-.bg-sarepay {
-  background-image: url("/images/background-pattern.svg");
-  background-color: #164988;
-  min-height: 100vh;
-}
-
 .activeButton {
   background-color: #e6e6f2;
   color: #4a4aff;
