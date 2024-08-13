@@ -18,7 +18,6 @@ const inter = Inter({
 
 export default function App({ Component, pageProps }: AppProps) {
   const { user } = useAuthentication() || {};
-
   const [tracker, setTracker] = useState<any>(null);
 
   const logoutTimer: any = useRef(null);

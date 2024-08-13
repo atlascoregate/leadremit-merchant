@@ -79,7 +79,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
         title: selectedItem.title,
         amount: numberWithCommas(selectedItem.amount)!,
         description: selectedItem.meta.description,
-        redirectUrl: selectedItem.meta.redirect_url,
+        redirectUrl: selectedItem.meta.redirect_url.replace("https://", ""),
       });
     }
   }, []);
