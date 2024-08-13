@@ -96,7 +96,7 @@ const PaymentLinkTransactions = () => {
               subTitle="We couldn't find any transactions for this payment link"
               image="/images/dashboard/collections/payment-links-empty.svg"
             >
-              <Link href="/dashboard/collections/payment-links/create">
+              <Link href="/collections/payment-links/create">
                 <Button
                   ariaLabel="Create Link"
                   text="Create Payment Link"
