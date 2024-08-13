@@ -253,7 +253,7 @@ const PaymentLinks = () => {
 
             <Table columns={columns} className="mt-7">
               {state.paymentLinks.map((item: any, index: number) => {
-                const paymentLink = `${process.env.NEXT_PUBLIC_CHECKOUT_URL}/pay/${item.uuid}`;
+                const paymentLink = `${process.env.NEXT_PUBLIC_CHECKOUT_URL}/checkout/${item.uuid}`;
                 return (
                   <tr
                     key={index}
