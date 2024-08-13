@@ -57,7 +57,7 @@ const Navbar = ({
           </div>
 
           <div> 
-            <p onClick={openModal} className="underline text-sm sarepayPrimary lg:text-base">
+            <p onClick={openModal} className="underline text-sm sarepayPrimary lg:text-base cursor-pointer">
               Switch To The Old Dashboard
             </p>
           </div>
