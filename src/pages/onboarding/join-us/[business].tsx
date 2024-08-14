@@ -205,10 +205,10 @@ const RegisterPage: React.FC = () => {
               <h1 className="text-2xl font-semibold">
                 Create {capitalizedBusiness} Business Account!
               </h1>
-              <p className="font-light mt-1 mb-5">
+              {/* <p className="font-light mt-1 mb-5">
                 For the purpose of industry regulation, your details are
                 required.
-              </p>
+              </p> */}
               <div className="grid grid-cols-2 gap-5 mt-10">
                 <FloatingLabelInput
                   label="First Name"
