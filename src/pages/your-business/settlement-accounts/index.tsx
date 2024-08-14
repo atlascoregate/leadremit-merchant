@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from "react";
+import React, { useState, useEffect, Fragment, useCallback } from "react";
 import Layout from "@/components/layout";
 import Table from "@/components/table";
 import Image from "next/image";
@@ -16,6 +16,7 @@ import { notifyError, notifySuccess } from "@/util/utils";
 import Icon from "@/components/icon";
 import WebPageTitle from "@/components/WebPageTitle";
 import useFilter from "@/stores/useFilter";
+import debounce from "@/util/debounce";
 
 interface AccountProps {
   accounts: any[];
@@ -105,8 +106,15 @@ const SettlementAccounts = () => {
   const enableClass = "border border-success text-success";
   const disableClass = "border border-danger text-danger";
 
-  const handleParamsChange = (event: any) => {
-    setSearchInput(event.target.value);
+  const debouncedHandleParamsChange = useCallback(
+    debounce((value: string) => {
+      setSearchInput(value);
+    }, 300), 
+    []
+  );
+
+  const handleParamsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    debouncedHandleParamsChange(event.target.value);
   };
 
   const fetchSearchedSettlementAccounts = async () => {
@@ -145,7 +153,7 @@ const SettlementAccounts = () => {
                       type="text"
                       id="searchInput"
                       name="searchInput"
-                      placeholder="Search by status"
+                      placeholder="Search by reference"
                       onChange={handleParamsChange}
                       className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                     />

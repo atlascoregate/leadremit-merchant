@@ -36,6 +36,7 @@ const ProfileTab = () => {
         if (response?.avatar) {
           setAvatar(response.avatar);
         }
+        window.location.reload(); 
       } catch (error) {
         notifyError("Error uploading image");
       } finally {
@@ -52,10 +53,9 @@ const ProfileTab = () => {
             <Image
               src={avatar ? avatar : "/images/dashboard/avatar.svg"}
               alt="Profile Picture"
-              className="absolute inset-0 w-full h-full"
-              objectFit="cover"
-              width={90}
-              height={90}
+              className="absolute inset-0 w-full h-full object-cover"
+              layout="fill"
+              sizes="(max-width: 640px) 90px, (max-width: 768px) 90px, 90px"
               priority
             />
           </div>
@@ -72,8 +72,8 @@ const ProfileTab = () => {
               <Image
                 src={"/images/dashboard/update-icon.svg"}
                 alt="Update Icon"
-                width={50}
-                height={50}
+                width={58}
+                height={21}
                 priority
               />
             )}
@@ -116,8 +116,8 @@ const ProfileTab = () => {
             <div className="flex items-center">
               <Image
                 src="/images/nigeria.svg"
-                width={20}
-                height={20}
+                width={24}
+                height={14}
                 alt="Nigeria Icon"
               />
               <p className="font-thin ml-2">Nigeria</p>

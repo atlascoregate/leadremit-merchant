@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from "react";
+import React, { useState, useEffect, Fragment, useCallback } from "react";
 import Layout from "@/components/layout";
 import Table from "@/components/table";
 import Image from "next/image";
@@ -18,6 +18,7 @@ import Filter from "@/components/Filter";
 import useFilter from "@/stores/useFilter";
 import useCollectionHistory from "@/stores/useCollectionHistory";
 import Pagination from "@/components/pagination";
+import debounce from "@/util/debounce";
 
 interface VirtualAccounts {
   account_name: string;
@@ -78,9 +79,16 @@ const VirtualAccounts = () => {
     "action",
   ];
 
-  const handleParamsChange = (event: any) => {
-    setSearchInput(event.target.value);
-  };
+  const debouncedHandleParamsChange = useCallback(
+    debounce((value: string) => {
+      setSearchInput(value);
+    }, 300), 
+    []
+  );
+
+  const handleParamsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    debouncedHandleParamsChange(event.target.value);
+  };;
 
   const handleExport = async () => {
     try {
@@ -122,6 +130,32 @@ const VirtualAccounts = () => {
           <Fragment>
             <Card>
               <div className="flex flex-col md:flex-row justify-between pb-5">
+                <Button
+                  text="Request an account"
+                  ariaLabel="Add settlement button"
+                  className="!w-44 !h-10 mt-3 md:mt-0"
+                  onClick={openModal}
+                  primary
+                />
+
+                <div className="relative mt-3 md:mt-0">
+                  <input
+                    type="text"
+                    id="searchInput"
+                    name="searchInput"
+                    placeholder="Search by reference"
+                    onChange={handleParamsChange}
+                    className="border-0 h-[40px] w-full md:w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
+                  />
+                  <Image
+                    src="/images/search.svg"
+                    width={20}
+                    height={20}
+                    alt="Search Icon"
+                    className="absolute top-[10px] left-3"
+                  />
+                </div>
+
                 <div className="flex flex-col md:flex-row gap-3 mt-5 md:mt-0">
                   <Button
                     ariaLabel="Filter button"
@@ -138,31 +172,6 @@ const VirtualAccounts = () => {
                     plain
                   />
                 </div>
-                <div className="relative mt-3 md:mt-0">
-                  <input
-                    type="text"
-                    id="searchInput"
-                    name="searchInput"
-                    placeholder="Search by status"
-                    onChange={handleParamsChange}
-                    className="border-0 h-[40px] w-full md:w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
-                  />
-                  <Image
-                    src="/images/search.svg"
-                    width={20}
-                    height={20}
-                    alt="Search Icon"
-                    className="absolute top-[10px] left-3"
-                  />
-                </div>
-
-                <Button
-                  text="Request an account"
-                  ariaLabel="Add settlement button"
-                  className="!w-44 !h-10 mt-3 md:mt-0"
-                  onClick={openModal}
-                  primary
-                />
               </div>
               <div className="relative flex justify-end -mt-4">
                 <Dropdown onOpen={showFilter} onClose={toggleFilter}>

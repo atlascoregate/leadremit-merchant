@@ -1,26 +1,26 @@
+"use client";
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import { Toaster } from "sonner";
 import SharedState from "@/context/sharedState";
 import { Inter } from "next/font/google";
-import { useEffect, useRef, MutableRefObject } from "react";
+import { useState, useEffect, useRef, MutableRefObject } from "react";
 import { handleLogOut } from "@/util/utils";
 import { getToken } from "@/util/utils";
-// import dynamic from "next/dynamic";
-
-// const OpenReplayClient = dynamic(
-//   () => import("@/components/OpenReplayClient"),
-//   { ssr: false }
-// );
+import useAuthentication from "@/stores/useAuthentication";
 
 const inter = Inter({
   subsets: ["latin"],
   weight: ["200", "300", "400", "500", "600", "700"],
   variable: "--font-plus",
+  display: 'swap',
 });
 
 export default function App({ Component, pageProps }: AppProps) {
-  const logoutTimer:any = useRef(null);
+  const { user } = useAuthentication() || {};
+  const [tracker, setTracker] = useState<any>(null);
+
+  const logoutTimer: any = useRef(null);
 
   const startLogoutTimer = () => {
     const isAuthenticated = getToken();
@@ -31,6 +31,28 @@ export default function App({ Component, pageProps }: AppProps) {
       handleLogOut();
     }, 300000); // 5 minutes
   };
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const initOpenReplay = async () => {
+        const Tracker = (await import("@openreplay/tracker")).default;
+        const trackerInstance = new Tracker({
+          projectKey: process.env.NEXT_PUBLIC_OPEN_REPLAY_KEY
+        });
+        trackerInstance.start();
+        setTracker(trackerInstance);
+      };
+      initOpenReplay();
+    }
+  }, []);
+
+  useEffect(() => {
+    if (tracker && user) {
+      tracker.setUserID(user.email);
+      tracker.setMetadata('business_name', user.business_name);
+      tracker.setMetadata('business_type', user.business_type);
+    }
+  }, [tracker, user]);
 
   useEffect(() => {
     startLogoutTimer();
@@ -63,7 +85,6 @@ export default function App({ Component, pageProps }: AppProps) {
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=1"
         />
-        {/* <OpenReplayClient /> */}
         <Component {...pageProps} />
       </main>
     </SharedState>

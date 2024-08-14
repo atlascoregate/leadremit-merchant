@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from "react";
+import React, { useState, useEffect, Fragment, useCallback } from "react";
 import Layout from "@/components/layout";
 import Table from "@/components/table";
 import Image from "next/image";
@@ -18,6 +18,7 @@ import Pagination from "@/components/pagination";
 import "react-loading-skeleton/dist/skeleton.css";
 import { getDisbursementHistory } from "@/services/disbursement";
 import { downloadFile, notifyError, notifySuccess } from "@/util/utils";
+import  debounce  from "@/util/debounce";
 interface Disbursement {
   reference: string;
   amount: number;
@@ -89,8 +90,15 @@ const DisbursementHistory = () => {
     }));
   };
 
-  const handleParamsChange = (event: any) => {
-    setSearchInput(event.target.value);
+  const debouncedHandleParamsChange = useCallback(
+    debounce((value: string) => {
+      setSearchInput(value);
+    }, 300), 
+    []
+  );
+
+  const handleParamsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    debouncedHandleParamsChange(event.target.value);
   };
 
   const handleExport = async () => {
@@ -138,7 +146,7 @@ const DisbursementHistory = () => {
                     type="text"
                     id="searchInput"
                     name="searchInput"
-                    placeholder="Search by status"
+                    placeholder="Search by reference"
                     onChange={handleParamsChange}
                     className="border-0 h-[40px] w-full md:w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                   />
@@ -236,8 +244,8 @@ const DisbursementHistory = () => {
             image="/images/dashboard/disbursement/disbursement-empty-state.svg"
           >
             <Button
-              text="Initiate Disbursement"
-              ariaLabel="Initiate Disbursement button"
+              text="Initiate Transfer"
+              ariaLabel="Initiate Transfer button"
               className="!w-[191px] !h-[48px]"
               onClick={() => router.push(`/disbursements/disburse`)}
               primary

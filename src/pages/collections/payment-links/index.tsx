@@ -224,7 +224,7 @@ const PaymentLinks = () => {
                   type="text"
                   id="searchInput"
                   name="searchInput"
-                  placeholder="Search by status"
+                  placeholder="Search by reference"
                   className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                 />
 
@@ -253,7 +253,7 @@ const PaymentLinks = () => {
 
             <Table columns={columns} className="mt-7">
               {state.paymentLinks.map((item: any, index: number) => {
-                const paymentLink = `${process.env.NEXT_PUBLIC_CHECKOUT_URL}/pay/${item.uuid}`;
+                const paymentLink = `${process.env.NEXT_PUBLIC_CHECKOUT_URL}/checkout/${item.uuid}`;
                 return (
                   <tr
                     key={index}

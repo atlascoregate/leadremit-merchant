@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from "react";
+import React, { Fragment, useCallback, useEffect, useState } from "react";
 import Layout from "@/components/layout";
 import Table from "@/components/table";
 import Image from "next/image";
@@ -21,6 +21,7 @@ import Icon from "@/components/icon";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { copyToClipboard } from "@/util/utils";
+import debounce from "@/util/debounce";
 
 interface StateProps {
   isLoading: boolean;
@@ -68,8 +69,15 @@ const SettlementHistory = () => {
     "action",
   ];
 
-  const handleParamsChange = (event: any) => {
-    setSearchInput(event.target.value);
+  const debouncedHandleParamsChange = useCallback(
+    debounce((value: string) => {
+      setSearchInput(value);
+    }, 300), 
+    []
+  );
+
+  const handleParamsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    debouncedHandleParamsChange(event.target.value);
   };
 
   const handleExport = async () => {
@@ -182,7 +190,7 @@ const SettlementHistory = () => {
                     type="text"
                     id="searchInput"
                     name="searchInput"
-                    placeholder="Search by status"
+                    placeholder="Search by reference"
                     className="border-0 h-[40px] w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                     onChange={handleParamsChange}
                   />

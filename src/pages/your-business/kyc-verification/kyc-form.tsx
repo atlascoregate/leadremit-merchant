@@ -47,23 +47,32 @@ const KYCPage: React.FC = () => {
     dob: Yup.string().required("Date Of Birth is required!"),
     id_file: Yup.string().required("ID File is required!"),
     proof_of_address: Yup.string().required("Proof Of Address is required!"),
-    nin: Yup.string().required("NIN is required!"),
+    nin: Yup.string()
+    .required("NIN is required!")
+    .matches(/^\d{11}$/, "NIN must be exactly 11 digits!"),
   });
 
   const registeredSchema = Yup.object().shape({
     business_type: Yup.string().required("Business Type is required!"),
     proof_of_address: Yup.string().required("Proof Of Address is required!"),
     business_description: Yup.string().required("Business Description is required!"),
-    director_nin: Yup.string().required("NIN (of the same director) is required!"),
+    director_nin: Yup.string()
+      .required("Director NIN is required!")
+      .matches(/^\d{11}$/, "Director NIN must be exactly 11 digits!"),
     company_business_status: Yup.string().required("Company Business Status is required!"),
-    director_bvn: Yup.string().required("BVN (of one of the director) is required!"),
+    director_bvn: Yup.string().
+    required("Director BVN is required!")
+    .matches(/^\d{11}$/, "Director BVN must be exactly 11 digits!"),
     document_beneficiary_type: Yup.string().required("Document Beneficiary Type is required!"),
-    director_tin: Yup.string().required("Director TIN is required!"),
+    director_tin: Yup.string()
+      .required("Director TIN is required!")
+      .matches(/^\d{11}$/, "Director TIN must be exactly 11 digits!"),
     document_type: Yup.string().required("Document Type is required!"),
     cac_documents: Yup.string().required("CAC Documents are required!"),
     document_beneficiary_file: Yup.string().required("Document Beneficiary File is required!"),
     document_file: Yup.string().required("Document File is required!"),
   });
+  
 
 
   const validationSchema = Yup.lazy(values => {

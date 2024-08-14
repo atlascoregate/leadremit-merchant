@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, Fragment } from "react";
+import React, { useLayoutEffect, useEffect, useRef, Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import ActiveLink from "../activeLink";
@@ -8,9 +8,11 @@ import { useRouter } from "next/router";
 import { yourBusiness, disbursement, collections } from "@/constants";
 import { useState } from "react";
 import { handleLogOut } from "@/util/utils";
+import { bg } from "date-fns/locale";
 
 interface ComponentProps {
   showSidebar: boolean;
+  setShowSidebar: (visibility: boolean) => void;
 }
 
 interface StateProps {
@@ -18,12 +20,13 @@ interface StateProps {
   subLinksTitle: string;
 }
 
-const Sidebar = ({ showSidebar }: ComponentProps) => {
+const Sidebar = ({ showSidebar, setShowSidebar }: ComponentProps) => {
   const [state, setState] = useState<StateProps>({
     activeSidebar: sidebarLinks,
     subLinksTitle: "",
   });
   const router = useRouter();
+  const bgRef = useRef<HTMLDivElement>(null);
 
   const renderSidebarMenu = () => {
     switch (true) {
@@ -67,10 +70,17 @@ const Sidebar = ({ showSidebar }: ComponentProps) => {
 
   return (
     <Fragment>
+      {showSidebar && (
+        <div
+          className="absolute left-0 top-0 z-9 h-screen w-screen md:h-0 md:w-0"
+          onClick={() => setShowSidebar(false)}
+        ></div>
+      )}
       <aside
-        className={`xl:flex flex-col fixed h-screen overflow-y-scroll overflow-x-hidden bg-sarepay pl-3 pt-2 w-[250px] ease-in-out duration-500 top-0 z-10 ${
+        className={`xl:flex flex-col fixed h-screen overflow-y-scroll bg-[url('/images/background-pattern.png')] bg-cover bg-no-repeat bg-primary min-h-screen overflow-x-hidden pl-3 pt-2 w-[250px] ease-in-out duration-500 top-0 z-10 ${
           showSidebar ? "flex" : "hidden"
         }`}
+        ref={bgRef}
       >
         {
           <ul className="flex flex-col list-none px-0">

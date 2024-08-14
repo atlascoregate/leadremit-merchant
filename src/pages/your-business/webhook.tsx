@@ -112,7 +112,7 @@ const Webhook = () => {
                 />
               </span>
               <span className="bg-[#D3D3D3] p-2 rounded-b-lg sm:rounded-r-lg cursor-pointer flex justify-center items-center" onClick={() => copyToClipboard(webhook.webhook_url)}>
-                <Image src="/images/dashboard/copy.svg" alt="Copy Icon" width={20} height={20} />
+                <Image src="/images/dashboard/copy.svg" alt="Copy Icon" width={22} height={26} />
               </span>
             </div>
             <div className="flex justify-end mt-8 sm:mt-12">

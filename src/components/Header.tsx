@@ -43,7 +43,7 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="fixed left-0 right-0 top-0 bg-white z-10 xl:flex items-center gap-3 xl:gap-6 justify-between xl:justify-around py-3 pt-5 px-4 xl:px-0 shadow-sm">
+    <header className={`fixed left-0 right-0 top-0 bg-white z-10 lg:flex items-center gap-3 lg:gap-6 justify-between lg:justify-around py-3 pt-5 px-4 lg:px-0 shadow-sm ${isOpen ? "h-screen" : "h-auto"}`}>
       <div className="flex justify-between items-center">
         <Link href="/">
           <Image
@@ -56,15 +56,15 @@ const Header = () => {
         </Link>
 
         <Icon
-          name={isOpen ? "close" : "hamburger"}
-          className="cursor-pointer xl:hidden"
+          name={isOpen ? "close-menu" : "hamburger"}
+          className="cursor-pointer lg:hidden"
           onClick={() => setIsOpen(!isOpen)}
         />
       </div>
 
       <ul
-        className={`md:flex justify-center gap-10 ${
-          isOpen ? "flex flex-col pt-7" : "hidden"
+        className={`lg:flex justify-center gap-10 ${
+          isOpen ? "flex flex-col items-center pt-14" : "hidden"
         }`}
       >
         {links.map((link) => (
@@ -82,17 +82,23 @@ const Header = () => {
       </ul>
 
       <div
-        className={`flex items-center gap-3 ${
-          isOpen ? "pt-10" : "hidden xl:block"
+        className={`flex justify-center items-center gap-3 ${
+          isOpen ? "pt-10" : "hidden lg:flex"
         }`}
       >
-        <Link href="/onboarding/sign-in">
+        <Link
+          href={`${process.env.NEXT_PUBLIC_APP_URL}/onboarding/sign-in`}
+          target="_blank"
+        >
           <button className="border border-primary h-[40px] text-primary hover:bg-primary hover:text-white rounded-lg text-sm cursor-pointer px-7">
             Login
           </button>
         </Link>
 
-        <Link href="/onboarding/join-us">
+        <Link
+          href={`${process.env.NEXT_PUBLIC_APP_URL}/onboarding/join-us`}
+          target="_blank"
+        >
           <button className="bg-primary h-[40px] text-white rounded-lg text-sm cursor-pointer px-7">
             Sign Up
           </button>
