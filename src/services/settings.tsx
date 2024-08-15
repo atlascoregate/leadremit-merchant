@@ -129,10 +129,10 @@ export async function generateEncrytionKey() {
   }
 }
 
-export async function updateProfileImage(image: File) {
+export async function updateProfileImage(avatar: File) {
   try {
     const formData = new FormData();
-    formData.append("image", image);
+    formData.append("avatar", avatar);
     const response = await api.post(apiEndpoints.settings.UPDATE_PROFILE, formData, {
       headers: {
         "Content-Type": "multipart/form-data",

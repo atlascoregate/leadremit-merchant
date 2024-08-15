@@ -23,6 +23,7 @@ const useAuthentication = create(
   persist(
     (set, get) => ({
       ...initialState,
+      setUser: (user) => set((state) => ({ ...state, user })),
       signUp: async (payload) => {
         set((state) => ({
           ...state,
@@ -43,6 +44,8 @@ const useAuthentication = create(
         const { data, message } = await signIn(payload);
         set((state) => ({
           ...state,
+          user: data.user, 
+          accessToken: data.token,
           verify_reference: data.verify_reference,
           signInLoading: false,
         }));
