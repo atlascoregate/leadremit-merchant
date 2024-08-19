@@ -335,7 +335,7 @@ const KYCPage: React.FC = () => {
                       onFileUpload={onFileUpload}
                       buttonText="Select File"
                       name="company_business_status"
-                      text="Status Of Company"
+                      text="MEMART or its equivalent"
                     />
                     <FloatingLabelInput
                       label="Business Description"
