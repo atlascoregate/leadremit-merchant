@@ -2,7 +2,10 @@ import React, { useEffect, useState } from "react";
 import Card from "@/components/Card";
 import Layout from "@/components/layout";
 import { notifyError, notifySuccess } from "@/util/utils";
-import { updateWebhookCredentials, generateWebhookCredentials } from "@/services/webhook";
+import {
+  updateWebhookCredentials,
+  generateWebhookCredentials,
+} from "@/services/webhook";
 import Image from "next/image";
 import { copyToClipboard } from "@/util/utils";
 import Button from "@/components/button";
@@ -11,8 +14,8 @@ import Loader from "@/components/loader";
 import CardSkeleton from "@/components/card-skeleton";
 
 type UpdateWebhook = {
-  webhook_url: string,
-  enable_webhook: string,
+  webhook_url: string;
+  enable_webhook: string;
 };
 
 const Webhook = () => {
@@ -22,6 +25,11 @@ const Webhook = () => {
     webhook_url: "",
     enable_webhook: "",
   });
+
+  const removeHTTP = (url: string) => {
+    return url.replace(/^https?:\/\//, "");
+  };
+  const newUrl = removeHTTP(webhook?.webhook_url || "");
 
   const handleCheckboxChange = () => {
     setWebhook((prevWebhook) => ({
@@ -62,7 +70,7 @@ const Webhook = () => {
     }
     setIsLoading(true);
     const payload = {
-      webhook_url: webhook?.webhook_url,
+      webhook_url: `https://${webhook.webhook_url}`,
       enable_webhook: webhook?.enable_webhook,
     };
     try {
@@ -72,7 +80,7 @@ const Webhook = () => {
       setIsLoading(false);
     } catch (error: any) {
       setIsLoading(false);
-      notifyError(error.message);
+      notifyError("Enter a valid redirect URL!");
     }
   };
 
@@ -84,8 +92,10 @@ const Webhook = () => {
     <Layout pageTitle="Webhook" icon="webhook">
       <WebPageTitle title="Webhook | Sarepay Merchant Portal" />
       <div className="p-4 sm:p-6 lg:p-12 xl:p-36">
-        {
-          webhookLoading ? <CardSkeleton /> : <Card>
+        {webhookLoading ? (
+          <CardSkeleton />
+        ) : (
+          <Card>
             <div className="mt-4 sm:mt-6">
               <input
                 type="checkbox"
@@ -94,27 +104,44 @@ const Webhook = () => {
                 onChange={handleCheckboxChange}
                 className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
               />
-              <label htmlFor="checkbox" className="ml-2 text-gray-700 font-normal">
+              <label
+                htmlFor="checkbox"
+                className="ml-2 text-gray-700 font-normal"
+              >
                 Enable Webhook
               </label>
             </div>
+
             <div className="flex flex-col sm:flex-row items-center rounded-lg mt-4 sm:mt-6">
-              <span className="bg-[#D3D3D3] sarepayPrimary font-semibold rounded-t-lg sm:rounded-l-lg px-3 py-2 w-full sm:w-auto text-center">
+              <span className="bg-[#D3D3D3] sarepayPrimary font-semibold px-3 py-2 w-full sm:w-auto text-center">
                 URL
               </span>
-              <span className="bg-[#EEEEEE] text-gray-700 font-mono flex-1 px-3 py-2">
+              <div className="relative flex-1 px-3 py-2 bg-[#EEEEEE] text-gray-700 font-mono">
+                <span className="absolute text-base left-3 top-2 text-gray-500">
+                  Https://
+                </span>
                 <input
                   type="text"
-                  className="bg-[#EEEEEE] border-none webhookInput w-full"
-                  value={webhook?.webhook_url}
+                  className="bg-[#EEEEEE] border-none webhookInput w-full pl-20"
+                  value={newUrl || ""}
                   onChange={handleChange}
                   placeholder="Enter webhook URL"
                 />
-              </span>
-              <span className="bg-[#D3D3D3] p-2 rounded-b-lg sm:rounded-r-lg cursor-pointer flex justify-center items-center" onClick={() => copyToClipboard(webhook.webhook_url)}>
-                <Image src="/images/dashboard/copy.svg" alt="Copy Icon" width={22} height={26} />
+              </div>
+              <span
+                className="bg-[#D3D3D3] p-2 cursor-pointer flex justify-center items-center"
+                onClick={() => copyToClipboard(webhook?.webhook_url || "")}
+                aria-label="Copy URL"
+              >
+                <Image
+                  src="/images/dashboard/copy.svg"
+                  alt="Copy Icon"
+                  width={22}
+                  height={26}
+                />
               </span>
             </div>
+
             <div className="flex justify-end mt-8 sm:mt-12">
               <Button
                 text={isLoading ? <Loader /> : "Set Webhook"}
@@ -126,7 +153,7 @@ const Webhook = () => {
               />
             </div>
           </Card>
-        }
+        )}
       </div>
     </Layout>
   );

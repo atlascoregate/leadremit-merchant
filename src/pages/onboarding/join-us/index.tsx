@@ -91,7 +91,7 @@ const JoinUsPage: React.FC = () => {
                 descriptionText="For charity organisations, NGOs, Churches, Mosques and others:"
                 firstItem="A government-issued ID"
                 secondItem="Bank Verification Number (BVN)"
-                thirdItem="CAC documents"
+                thirdItem="CAC Registration Certificate"
                 fourthItem="Constitution/Memorandum of Guidance. "
                 imageUrl2="/images/next-icon.svg"
                 businessType="non-profit"
@@ -107,7 +107,7 @@ const JoinUsPage: React.FC = () => {
           <div className="w-3/12">
             <Image
               src="/images/cac.svg"
-              alt="CAC Image"
+              alt="CAC Registration Certificate Image"
               width="100"
               height="100"
               priority
@@ -152,7 +152,7 @@ const JoinUsPage: React.FC = () => {
             <div className="w-full">
               <Image
                 src="/images/nimc.svg"
-                alt="CAC Image"
+                alt="CAC Registration Certificate Image"
                 width="100"
                 height="100"
                 priority

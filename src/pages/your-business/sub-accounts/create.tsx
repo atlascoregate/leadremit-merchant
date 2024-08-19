@@ -111,6 +111,7 @@ const SubAccountForm: React.FC = () => {
       account_number: formik.values.accountNumber,
       account_name: formik.values.accountName,
       merchant_name: formik.values.merchant_name,
+      email: formik.values.contactEmail,
       mode: formik.values.mode,
       percentage: formik.values.percentage,
     };
@@ -171,8 +172,8 @@ const SubAccountForm: React.FC = () => {
                 value={formik.values.mode ? "true" : "false"}
               >
                 <option value="">--Select--</option>
-                <option value="true">True</option>
-                <option value="false">False</option>
+                <option value="true">Live</option>
+                <option value="false">Test</option>
               </select>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
