@@ -203,9 +203,12 @@ const DisbursementHistory = () => {
                   onOpen={state.showFilterStatus}
                   onClose={closeDropdown}
                 >
-                  <p onClick={() => setStatusFilter("Pending")}>Pending</p>
-                  <p onClick={() => setStatusFilter("Successful")}>
+                  <p onClick={() => setStatusFilter("Pending")} className="font-bold">Pending</p>
+                  <p onClick={() => setStatusFilter("Successful")} className="font-bold">
                     Successful
+                  </p>
+                  <p onClick={() => setStatusFilter("Failed")} className="font-bold">
+                    Failed
                   </p>
                 </Dropdown>
               </div>

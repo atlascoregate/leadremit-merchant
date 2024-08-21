@@ -59,7 +59,7 @@ const DisbursementDetails = () => {
                             <div className="p-4">  <p className="text-[#8C8C8C] text-sm">Amount Sent</p>
                                 <h6 className="font-bold">{disbursements_details?.amount || "N/A"}</h6></div>
 
-                            <div className="p-4">  <p className="text-[#8C8C8C] text-sm">Payment Destination</p>
+                            <div className="p-4">  <p className="text-[#8C8C8C] text-sm">Beneficiary</p>
                                 <h6 className="font-bold">{disbursements_details?.recipient.recipient_name || "N/A"}</h6></div>
 
                             <div className="p-4"> <p className="text-[#8C8C8C] text-sm">Fee Charged - Source</p>
