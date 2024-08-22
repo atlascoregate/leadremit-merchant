@@ -6,7 +6,7 @@ export const sidebarLinks = [
   },
   {
     href: "/wallet-history",
-    icon: "business",
+    icon: "wallet-history",
     title: "Wallet History",
   },
   {
