@@ -18,7 +18,7 @@ import Pagination from "@/components/pagination";
 import "react-loading-skeleton/dist/skeleton.css";
 import { getDisbursementHistory } from "@/services/disbursement";
 import { downloadFile, notifyError, notifySuccess } from "@/util/utils";
-import  debounce  from "@/util/debounce";
+import debounce from "@/util/debounce";
 interface Disbursement {
   reference: string;
   amount: number;
@@ -35,11 +35,13 @@ interface DisbursementsProps {
   };
   isLoading: boolean;
   showDisbursements: boolean;
+  showFilterStatus: boolean;
 }
 
 const DisbursementHistory = () => {
   const router = useRouter();
-  const [searchInput, setSearchInput] = useState('');
+  const [searchInput, setSearchInput] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
   const [filter, setFilter] = useState({
     startDate: null,
     endDate: null,
@@ -49,6 +51,7 @@ const DisbursementHistory = () => {
     disbursementsHistory: { disbursements: [] },
     isLoading: true,
     showDisbursements: false,
+    showFilterStatus: false,
   });
 
   const {
@@ -58,10 +61,7 @@ const DisbursementHistory = () => {
     getDisbursementHistoryLoading,
   } = useDisbursement();
 
-  const {
-    showFilter,
-    toggleFilter,
-  } = useFilter();
+  const { showFilter, toggleFilter } = useFilter();
 
   const columns = [
     "s/n",
@@ -93,9 +93,16 @@ const DisbursementHistory = () => {
   const debouncedHandleParamsChange = useCallback(
     debounce((value: string) => {
       setSearchInput(value);
-    }, 300), 
+    }, 300),
     []
   );
+
+  const closeDropdown = () => {
+    setState({
+      ...state,
+      showFilterStatus: false,
+    });
+  };
 
   const handleParamsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     debouncedHandleParamsChange(event.target.value);
@@ -118,10 +125,13 @@ const DisbursementHistory = () => {
     fetchDisbursementHistory({
       page: currentPage,
       ...(searchInput ? { search: searchInput } : {}),
-      ...(filter.startDate ? { startDate: filter.startDate, endDate: filter.endDate } : {}),
+      ...(statusFilter ? { status: statusFilter } : {}),
+      ...(filter.startDate
+        ? { startDate: filter.startDate, endDate: filter.endDate }
+        : {}),
     });
-
-  }, [searchInput, currentPage, filter.endDate, filter.startDate]);
+  }, [
+    searchInput,currentPage,filter.endDate,filter.startDate,statusFilter]);
 
   return (
     <Layout pageTitle="Disbursement History" icon="disbursement">
@@ -161,10 +171,22 @@ const DisbursementHistory = () => {
 
                 <div className="flex flex-wrap gap-3 mt-4 md:mt-0">
                   <Button
-                    ariaLabel="Filter button"
-                    text="Filter"
+                    ariaLabel="Filter by status button"
+                    text="Filter By Status"
+                    onClick={() =>
+                      setState({
+                        ...state,
+                        showFilterStatus: !state.showFilterStatus,
+                      })
+                    }
+                    className="!w-full md:!w-32 !h-10"
+                    plain
+                  />
+                  <Button
+                    ariaLabel="Filter by date button"
+                    text="Filter By Date"
                     onClick={() => toggleFilter()}
-                    className="!w-full md:!w-24 !h-10"
+                    className="!w-full md:!w-32 !h-10"
                     plain
                   />
                   <Button
@@ -176,7 +198,20 @@ const DisbursementHistory = () => {
                   />
                 </div>
               </div>
-
+              <div className="relative flex justify-end md:mt-0">
+                <Dropdown
+                  onOpen={state.showFilterStatus}
+                  onClose={closeDropdown}
+                >
+                  <p onClick={() => setStatusFilter("Pending")} className="font-bold">Pending</p>
+                  <p onClick={() => setStatusFilter("Successful")} className="font-bold">
+                    Successful
+                  </p>
+                  <p onClick={() => setStatusFilter("Failed")} className="font-bold">
+                    Failed
+                  </p>
+                </Dropdown>
+              </div>
               <div className="relative flex justify-end mt-4 md:mt-0">
                 <Dropdown onOpen={showFilter} onClose={toggleFilter}>
                   <Filter filterCallback={setFilter} />
@@ -194,28 +229,28 @@ const DisbursementHistory = () => {
                       {item.reference || "N/A"}
                     </td>
                     <td className="text-sm px-5 py-6">{item.amount}</td>
-                    <td className="text-sm px-5 py-6">
-                      {item.processing_fee}
-                    </td>
-                    <td className="text-sm px-5 py-6">
-                      {item.balance_before}
-                    </td>
+                    <td className="text-sm px-5 py-6">{item.processing_fee}</td>
+                    <td className="text-sm px-5 py-6">{item.balance_before}</td>
 
                     <td className="text-sm px-5 py-6">
                       {item.current_balance}
                     </td>
                     <td className="text-sm px-5 py-6">{item.created_at}</td>
                     <td className="text-sm px-5 py-6">
-                      <div className={`text-center rounded-lg py-3 px-3 ${item.status === "Successful"
-                        ? "text-[green] bg-[#E9F7EF]"
-                        : "text-danger bg-[#e0440326]"
-                        }`}>
+                      <div
+                        className={`text-center rounded-lg py-3 px-3 ${
+                          item.status === "Successful"
+                            ? "text-[green] bg-[#E9F7EF]"
+                            : "text-danger bg-[#e0440326]"
+                        }`}
+                      >
                         {item.status}
                       </div>
                     </td>
                     <td
                       className="text-sm px-5 py-6"
-                      onClick={() => router.push(`disbursements/${item.id}`)}>
+                      onClick={() => router.push(`disbursements/${item.id}`)}
+                    >
                       <IconWrapper
                         src="/images/eye-on-dark.svg"
                         className="cursor-pointer"
@@ -224,7 +259,6 @@ const DisbursementHistory = () => {
                         height={24}
                       />
                     </td>
-
                   </tr>
                 ))}
               </Table>
@@ -237,7 +271,6 @@ const DisbursementHistory = () => {
             </Card>
           </Fragment>
         ) : (
-
           <EmptyState
             title="No Disbursement Found"
             subTitle="We couldn't find any Disbursement for this account"

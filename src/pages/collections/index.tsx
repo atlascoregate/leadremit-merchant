@@ -12,11 +12,8 @@ import Filter from "@/components/Filter";
 import useClickEvent from "@/stores/useClickEvent";
 import useFilter from "@/stores/useFilter";
 import TableSkeleton from "@/components/TableSkeleton";
-import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { copyToClipboard, downloadFile, notifyError } from "@/util/utils";
-import { getBankDetails } from "@/services/user";
-import Icon from "@/components/icon";
+import { downloadFile, notifyError } from "@/util/utils";
 import WebPageTitle from "@/components/WebPageTitle";
 import useCollectionHistory from "@/stores/useCollectionHistory";
 import Pagination from "@/components/pagination";
@@ -33,6 +30,7 @@ interface CollectionsProps {
   collectionHistory: any[];
   isLoading: boolean;
   showCollections: boolean;
+  showFilterStatus: boolean;
   bankDetails: BankDetails;
 }
 
@@ -40,6 +38,7 @@ const CollectionHistory = () => {
   const { selectedItem, handleClick } = useClickEvent();
   const [searchInput, setSearchInput] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  const [statusFilter, setStatusFilter] = useState("");
   const [filter, setFilter] = useState({
     startDate: null,
     endDate: null,
@@ -57,12 +56,20 @@ const CollectionHistory = () => {
     collectionHistory: [],
     isLoading: true,
     showCollections: false,
+    showFilterStatus: false,
     bankDetails: {
       bank_name: "",
       account_name: "",
       account_number: "",
     },
   });
+
+  const closeDropdown = () => {
+    setState({
+      ...state,
+      showFilterStatus: false,
+    });
+  };
 
   const handleActionClick = (item: any) => {
     handleClick(item);
@@ -84,7 +91,7 @@ const CollectionHistory = () => {
   const debouncedHandleParamsChange = useCallback(
     debounce((value: string) => {
       setSearchInput(value);
-    }, 300), 
+    }, 300),
     []
   );
 
@@ -112,11 +119,12 @@ const CollectionHistory = () => {
     fetchCollectionHistory({
       page: currentPage,
       ...(searchInput ? { search: searchInput } : {}),
+      ...(statusFilter ? { status: statusFilter } : {}),
       ...(filter.startDate
         ? { startDate: filter.startDate, endDate: filter.endDate }
         : {}),
     });
-  }, [searchInput, currentPage, filter.endDate, filter.startDate]);
+  }, [searchInput,currentPage,filter.endDate,filter.startDate,statusFilter]);
 
   return (
     <Layout pageTitle="Collections History" icon="collection-history">
@@ -132,7 +140,7 @@ const CollectionHistory = () => {
         <div>
           <h2 className="text-xl font-semibold">Manage Collections</h2>
           <p className="text-sm pt-3 pb-5">
-            Manage collections within your company 
+            Manage collections within your company
           </p>
           {getCollectionHistoryLoading ? (
             <Fragment>
@@ -162,10 +170,22 @@ const CollectionHistory = () => {
 
                   <div className="flex flex-col md:flex-row gap-3 mt-5 md:mt-0">
                     <Button
-                      ariaLabel="Filter button"
-                      text="Filter"
+                      ariaLabel="Filter by status button"
+                      text="Filter By Status"
+                      onClick={() =>
+                        setState({
+                          ...state,
+                          showFilterStatus: !state.showFilterStatus,
+                        })
+                      }
+                      className="!w-full md:!w-32 !h-10"
+                      plain
+                    />
+                    <Button
+                      ariaLabel="Filter by date button"
+                      text="Filter By Date"
                       onClick={() => toggleFilter()}
-                      className="md:!w-24 !h-10"
+                      className="!w-full md:!w-32 !h-10"
                       plain
                     />
                     <Button
@@ -176,6 +196,18 @@ const CollectionHistory = () => {
                       plain
                     />
                   </div>
+                </div>
+                <div className="relative flex justify-end md:mt-0">
+                  <Dropdown
+                    onOpen={state.showFilterStatus}
+                    onClose={closeDropdown}
+                  >
+                    <p onClick={() => setStatusFilter("Pending")}>Pending</p>
+                    <p onClick={() => setStatusFilter("Failed")}>Failed</p>
+                    <p onClick={() => setStatusFilter("Successful")}>
+                      Successful
+                    </p>
+                  </Dropdown>
                 </div>
                 <div className="relative flex justify-end -mt-4">
                   <Dropdown onOpen={showFilter} onClose={toggleFilter}>

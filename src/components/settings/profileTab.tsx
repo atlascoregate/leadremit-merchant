@@ -7,13 +7,14 @@ import { capitalizeFirstLetter, notifyError } from "@/util/utils";
 import { updateProfileImage } from "@/services/settings";
 
 const ProfileTab = () => {
+  const { user = {}, setUser } = useAuthentication();
   const {
-    business_name,
-    firstname,
-    email,
-    phone,
-    avatar: initialAvatar,
-  } = useAuthentication().user || {};
+    business_name = "",
+    firstname = "",
+    email = "",
+    phone = "",
+    avatar: initialAvatar = "/images/dashboard/avatar.svg",
+  } = user;
   const [updatingImage, setUpdatingImage] = useState(false);
   const [avatar, setAvatar] = useState(
     initialAvatar || "/images/dashboard/avatar.svg"
@@ -33,10 +34,14 @@ const ProfileTab = () => {
       setUpdatingImage(true);
       try {
         const response = await updateProfileImage(file);
+        console.log(response.avatar);
         if (response?.avatar) {
           setAvatar(response.avatar);
+          setUser({
+            ...user,
+            avatar: response.avatar,
+          });
         }
-        window.location.reload(); 
       } catch (error) {
         notifyError("Error uploading image");
       } finally {
@@ -51,7 +56,11 @@ const ProfileTab = () => {
         <div className="relative w-[100px] h-[100px] mx-auto md:mx-0">
           <div className="relative w-24 h-24 overflow-hidden rounded-full mx-auto md:mx-0">
             <Image
-              src={avatar ? avatar : "/images/dashboard/avatar.svg"}
+              src={
+                avatar
+                  ? `${avatar}?t=${new Date().getTime()}`
+                  : "/images/dashboard/avatar.svg"
+              }
               alt="Profile Picture"
               className="absolute inset-0 w-full h-full object-cover"
               layout="fill"

@@ -68,7 +68,7 @@ const KYCPage: React.FC = () => {
       .required("Director TIN is required!")
       .matches(/^\d{11}$/, "Director TIN must be exactly 11 digits!"),
     document_type: Yup.string().required("Document Type is required!"),
-    cac_documents: Yup.string().required("CAC Documents are required!"),
+    cac_documents: Yup.string().required("CAC Registration Certificate are required!"),
     document_beneficiary_file: Yup.string().required("Document Beneficiary File is required!"),
     document_file: Yup.string().required("Document File is required!"),
   });
@@ -329,13 +329,13 @@ const KYCPage: React.FC = () => {
                       onFileUpload={onFileUpload}
                       buttonText="Select File"
                       name="cac_documents"
-                      text="CAC Document"
+                      text="CAC Registration Certificate"
                     />
                     <UploadComponent
                       onFileUpload={onFileUpload}
                       buttonText="Select File"
                       name="company_business_status"
-                      text="Status Of Company"
+                      text="MEMART or its equivalent"
                     />
                     <FloatingLabelInput
                       label="Business Description"

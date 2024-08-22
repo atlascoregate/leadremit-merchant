@@ -36,8 +36,8 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
   const columns = ["", "Business Type", "Status", "Compliance Comment", "Submitted Date"];
   const getField = (key: any) => userKyc?.fields?.find((field: Field) => field.key.trim() === key)?.value || "N/A";
   const directorsDocument = getField('Directors Document');
-  const cacDocument = getField('CAC Document');
-  const statusOfCompany = getField('Status of Company');
+  const cacDocument = getField('CAC Registration Certificate');
+  const statusOfCompany = getField('MEMART or its equivalent');
   const beneficiaryDocument = getField('Beneficiary Document');
   const proofOfBusinessAddress = getField('Proof of Business Address');
   const idFile = getField('ID File');
@@ -199,8 +199,8 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                         <h3 className="text-[#6E6893] font-semibold text-sm">Beneficiary Document</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Tax Identification Number</h3>
                         <h3 className="text-[#6E6893] font-semibold text-sm">Proof Of Business Address</h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">CAC Document</h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">Status Of Company</h3>
+                        <h3 className="text-[#6E6893] font-semibold text-sm">CAC Registration Certificate</h3>
+                        <h3 className="text-[#6E6893] font-semibold text-sm">MEMART or its equivalent</h3>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4">
                         <p>
