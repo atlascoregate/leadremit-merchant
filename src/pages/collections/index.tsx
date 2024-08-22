@@ -20,18 +20,11 @@ import Pagination from "@/components/pagination";
 import { getCollectionHistory } from "@/services/collections";
 import debounce from "@/util/debounce";
 
-interface BankDetails {
-  bank_name: string;
-  account_name: string;
-  account_number: string;
-}
-
 interface CollectionsProps {
   collectionHistory: any[];
   isLoading: boolean;
   showCollections: boolean;
   showFilterStatus: boolean;
-  bankDetails: BankDetails;
 }
 
 const CollectionHistory = () => {
@@ -57,11 +50,6 @@ const CollectionHistory = () => {
     isLoading: true,
     showCollections: false,
     showFilterStatus: false,
-    bankDetails: {
-      bank_name: "",
-      account_name: "",
-      account_number: "",
-    },
   });
 
   const closeDropdown = () => {

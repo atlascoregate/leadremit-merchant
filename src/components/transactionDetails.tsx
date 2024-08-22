@@ -1,7 +1,12 @@
-import React, { SetStateAction, Dispatch } from "react";
+import React, { SetStateAction, Dispatch, useState } from "react";
 import Image from "next/image";
 import Card from "@/components/Card";
 import CollectionDetails from "./collections/CollectionDetails";
+import Button from "./button";
+import Modal from "./modal";
+import { repushNotification } from "@/services/collections";
+import { notifyError, notifySuccess } from "@/util/utils";
+import Loader from "./loader";
 
 interface SettlementCollectionsProps {
   selectedItem: any;
@@ -29,13 +34,34 @@ const TransactionDetails: React.FC<SettlementCollectionsProps> = ({
     net_amount,
     value_date,
     processing_fee,
-    sender,
+    sender_name,
     settlement_reference,
     ip_address,
     initiated_by,
     stan,
     tag,
   } = selectedItem || {};
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
+
+  const handleRepushNotification = async () => {
+    setIsLoading(true);
+    try {
+      const response = await repushNotification(selectedItem.id);
+      console.log(response);
+      // @ts-ignore
+      notifySuccess(response.message);
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="pt-5">
       <Image
@@ -53,38 +79,58 @@ const TransactionDetails: React.FC<SettlementCollectionsProps> = ({
 
         <div className="border border-grey-200 rounded-xl mt-5 p-9">
           {forCollections ? (
-            <div className="flex justify-around gap-20">
-              <CollectionDetails
-                key1="Amount Sent"
-                value1={amount}
-                key2="Balance Before"
-                value2={balance_before}
-                key3="Value Date"
-                value3={created_at}
-                key4="Transaction Reference"
-                value4={reference || "N/A"}
-              />
+            <>
+              <div className="flex justify-around gap-20">
+                <CollectionDetails
+                  key1="Amount Sent"
+                  value1={amount}
+                  key2="Balance Before"
+                  value2={balance_before}
+                  key3="Date Created"
+                  value3={created_at}
+                  key4="Transaction Reference"
+                  value4={reference || "N/A"}
+                />
 
-              <CollectionDetails
-                key1="Merchant Name"
-                value1={sender.sender_name}
-                key2="Balance After"
-                value2={current_balance}
-                key3="Value Date"
-                value3={value_date}
-                key4="Fees Charged"
-                value4={processing_fee}
-              />
+                <CollectionDetails
+                  key1="Sender Name"
+                  value1={sender_name || "N/A"}
+                  key2="Balance After"
+                  value2={current_balance}
+                  key3="Value Date"
+                  value3={value_date}
+                  key4="Fees Charged"
+                  value4={processing_fee}
+                />
 
-              <CollectionDetails
-                key1="Transaction Status"
-                value1={status}
-                key2="Session ID"
-                value2={session_id || "N/A"}
-                key3="Transaction Time"
-                value3={created_at}
-              />
-            </div>
+                <CollectionDetails
+                  key1="Transaction Status"
+                  value1={status}
+                  key2="Session ID"
+                  value2={session_id || "N/A"}
+                  key3="Transaction Time"
+                  value3={created_at}
+                />
+              </div>
+
+              <div className="flex items-center gap-4 mt-7">
+                <Button
+                  text="View transaction meta"
+                  ariaLabel="View trx button"
+                  onClick={openModal}
+                  plain
+                  medium
+                />
+                <Button
+                  text={isLoading ? <Loader /> : "Re-push notification"}
+                  ariaLabel="Repush notification button"
+                  onClick={handleRepushNotification}
+                  disabled={isLoading}
+                  primary
+                  medium
+                />
+              </div>
+            </>
           ) : (
             <div className="flex justify-around gap-20">
               <CollectionDetails
@@ -136,6 +182,12 @@ const TransactionDetails: React.FC<SettlementCollectionsProps> = ({
           )}
         </div>
       </Card>
+
+      <Modal isOpen={isModalOpen} onClose={closeModal}>
+        <div>
+          <pre>{JSON.stringify(selectedItem.metadata, null, 2)}</pre>
+        </div>
+      </Modal>
     </div>
   );
 };
