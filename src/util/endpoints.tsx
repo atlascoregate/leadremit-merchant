@@ -19,6 +19,7 @@ export const apiEndpoints = {
     UPDATE_PAYMENT_LINK: "/merchant/payment-links/update",
     GET_VIRTUAL_ACCOUNTS: "/merchant/virtual-accounts",
     REQUEST_VIRTUAL_ACCOUNT: "/merchant/virtual-accounts/store",
+    REPUSH_NOTIFICATION: "/merchant/collections-history",
   },
   bank: {
     GET_BANKS: "/utilities/banks",

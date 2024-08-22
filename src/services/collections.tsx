@@ -14,7 +14,7 @@ export async function getCollectionHistory(params?: object) {
   try {
     const response = await api.get(
       `${apiEndpoints.collections.GET_COLLECTION_HISTORY}`,
-      {params}
+      { params }
     );
     return response.data;
   } catch (error) {
@@ -70,7 +70,7 @@ export async function getVirtualAccounts(params?: object) {
   try {
     const response = await api.get(
       `${apiEndpoints.collections.GET_VIRTUAL_ACCOUNTS}`,
-      {params}
+      { params }
     );
     return response.data;
   } catch (error) {
@@ -96,6 +96,17 @@ export async function createVirtualAccount(payload: any) {
     const response = await api.post(
       apiEndpoints.collections.REQUEST_VIRTUAL_ACCOUNT,
       payload
+    );
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function repushNotification(id: string | undefined) {
+  try {
+    const response = await api.get(
+      `${apiEndpoints.collections.REPUSH_NOTIFICATION}/${id}/re-push`
     );
     return response;
   } catch (error) {

@@ -1,8 +1,12 @@
-import React, { SetStateAction, Dispatch } from "react";
+import React, { SetStateAction, Dispatch, useState } from "react";
 import Image from "next/image";
 import Card from "@/components/Card";
 import CollectionDetails from "./collections/CollectionDetails";
 import Button from "./button";
+import Modal from "./modal";
+import { repushNotification } from "@/services/collections";
+import { notifyError, notifySuccess } from "@/util/utils";
+import Loader from "./loader";
 
 interface SettlementCollectionsProps {
   selectedItem: any;
@@ -37,6 +41,27 @@ const TransactionDetails: React.FC<SettlementCollectionsProps> = ({
     stan,
     tag,
   } = selectedItem || {};
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
+
+  const handleRepushNotification = async () => {
+    setIsLoading(true);
+    try {
+      const response = await repushNotification(selectedItem.id);
+      console.log(response);
+      // @ts-ignore
+      notifySuccess(response.message);
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="pt-5">
       <Image
@@ -92,12 +117,15 @@ const TransactionDetails: React.FC<SettlementCollectionsProps> = ({
                 <Button
                   text="View transaction meta"
                   ariaLabel="View trx button"
+                  onClick={openModal}
                   plain
                   medium
                 />
                 <Button
-                  text="Re-push notification"
+                  text={isLoading ? <Loader /> : "Re-push notification"}
                   ariaLabel="Repush notification button"
+                  onClick={handleRepushNotification}
+                  disabled={isLoading}
                   primary
                   medium
                 />
@@ -154,6 +182,12 @@ const TransactionDetails: React.FC<SettlementCollectionsProps> = ({
           )}
         </div>
       </Card>
+
+      <Modal isOpen={isModalOpen} onClose={closeModal}>
+        <div>
+          <pre>{JSON.stringify(selectedItem.metadata, null, 2)}</pre>
+        </div>
+      </Modal>
     </div>
   );
 };
