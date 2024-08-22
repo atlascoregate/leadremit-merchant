@@ -137,10 +137,13 @@ export async function EnableOrDisableAccount(id: number, targetStatus: string) {
   }
 }
 
-export async function getWalletHistory() {
+export async function getWalletHistory(params?: object) {
   try {
-    const response = await api.get(apiEndpoints.transaction.GET_WALLET_HISTORY);
-    return response.data.wallet_history;
+    const response = await api.get(
+      `${apiEndpoints.transaction.GET_WALLET_HISTORY}`,
+      { params }
+    );
+    return response.data;
   } catch (error) {
     throw error;
   }

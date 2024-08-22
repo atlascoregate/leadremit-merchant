@@ -213,7 +213,6 @@ const SubaccountHistory = () => {
   };
 
   const updateModal = async (id: any) => {
-    console.log(id,"id")
     setActiveId(id);
     fetchBanks();
     setIsUpdateOpen(true);

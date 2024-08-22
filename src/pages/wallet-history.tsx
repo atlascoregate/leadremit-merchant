@@ -6,27 +6,44 @@ import { getWalletHistory } from "@/services/transaction";
 import EmptyState from "@/components/EmptyState";
 import TableSkeleton from "@/components/TableSkeleton";
 import WebPageTitle from "@/components/WebPageTitle";
+import Button from "@/components/button";
+import Image from "next/image";
+import { downloadFile, notifyError } from "@/util/utils";
+import useFilter from "@/stores/useFilter";
+import Dropdown from "@/components/Dropdown";
+import Filter from "@/components/Filter";
+import useTransaction from "@/stores/useTransaction";
+import Pagination from "@/components/pagination";
 
 interface HistoryProps {
   history: any[];
   isLoading: boolean;
+  showFilterStatus: boolean;
 }
 const WalletHistory = () => {
+  const {
+    fetchWalletHistory,
+    wallet_history,
+    pagination,
+    getWalletHistoryLoading,
+  } = useTransaction();
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = pagination?.total;
+  const lastPage = pagination?.last_page;
   const [state, setState] = useState<HistoryProps>({
     history: [],
     isLoading: true,
+    showFilterStatus: false,
+  });
+  const { showFilter, toggleFilter } = useFilter();
+  const [filter, setFilter] = useState({
+    startDate: null,
+    endDate: null,
   });
 
-  const fetchWalletHistory = async () => {
-    const history = await getWalletHistory();
-
-    console.log(history);
-
-    setState((prevState) => ({
-      ...prevState,
-      history,
-      isLoading: false,
-    }));
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
   };
 
   const columns = [
@@ -46,9 +63,29 @@ const WalletHistory = () => {
     "description",
   ];
 
+  const closeDropdown = () => {
+    setState({
+      ...state,
+      showFilterStatus: false,
+    });
+  };
+  const handleExport = async () => {
+    try {
+      const response = await getWalletHistory({ export: true });
+      downloadFile(response.export_link);
+    } catch (error: any) {
+      notifyError(error.message);
+    }
+  };
+
   useEffect(() => {
-    fetchWalletHistory();
-  }, []);
+    fetchWalletHistory({
+      page: currentPage,
+      ...(filter.startDate
+        ? { startDate: filter.startDate, endDate: filter.endDate }
+        : {}),
+    });
+  }, [currentPage, filter.endDate, filter.startDate]);
 
   return (
     <Layout pageTitle="Wallet History" icon="wallet-history">
@@ -58,14 +95,37 @@ const WalletHistory = () => {
         <p className="text-sm pt-3 pb-5">
           Manage wallet history within your company
         </p>
-        {state.isLoading ? (
+        {getWalletHistoryLoading ? (
           <TableSkeleton singleButton />
-        ) : state.history.length !== 0 ? (
+        ) : wallet_history.length !== 0 ? (
           <Fragment>
             <Card>
+              <div className="flex flex-col md:flex-row justify-between gap-4 mt-5">
+                <div className="flex flex-wrap gap-3 mt-4 md:mt-0">
+                  <Button
+                    ariaLabel="Filter by date button"
+                    text="Filter By Date"
+                    onClick={() => toggleFilter()}
+                    className="!w-full md:!w-32 !h-10"
+                    plain
+                  />
+                  <Button
+                    ariaLabel="Export button"
+                    text="Export"
+                    className="!w-full md:!w-24 !h-10"
+                    onClick={handleExport}
+                    plain
+                  />
+                </div>
+              </div>
+              <div className="relative flex justify-end mt-4 md:mt-0">
+                <Dropdown onOpen={showFilter} onClose={toggleFilter}>
+                  <Filter filterCallback={setFilter} />
+                </Dropdown>
+              </div>
               <div className="flex md:justify-end pb-5"></div>
               <Table columns={columns} className="mt-7">
-                {state.history.map((item: any, index: number) => {
+                {wallet_history.map((item: any, index: number) => {
                   const activeItem = item.status === "Active";
                   return (
                     <tr
@@ -120,6 +180,12 @@ const WalletHistory = () => {
                   );
                 })}
               </Table>
+              <Pagination
+                lastPage={lastPage}
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
             </Card>
           </Fragment>
         ) : (
