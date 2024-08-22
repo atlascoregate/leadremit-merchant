@@ -10,6 +10,7 @@ export const apiEndpoints = {
     GET_SETTLEMENT_HISTORY: "/merchant/settlements/history",
     POPULATE_SETTLEMENT_CHARTS: "/merchant/dashboard/settlement-chart",
     CHANGE_ACCOUNT_STATUS: "/merchant/settlements/accounts",
+    GET_WALLET_HISTORY: "/merchant/wallet-history",
   },
   collections: {
     GET_COLLECTION_HISTORY: "/merchant/collections-history",
