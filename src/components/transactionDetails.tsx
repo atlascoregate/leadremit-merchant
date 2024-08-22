@@ -52,7 +52,6 @@ const TransactionDetails: React.FC<SettlementCollectionsProps> = ({
     setIsLoading(true);
     try {
       const response = await repushNotification(selectedItem.id);
-      console.log(response);
       // @ts-ignore
       notifySuccess(response.message);
     } catch (error: any) {

@@ -34,7 +34,6 @@ const ProfileTab = () => {
       setUpdatingImage(true);
       try {
         const response = await updateProfileImage(file);
-        console.log(response.avatar);
         if (response?.avatar) {
           setAvatar(response.avatar);
           setUser({
