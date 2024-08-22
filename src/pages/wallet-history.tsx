@@ -51,7 +51,7 @@ const WalletHistory = () => {
   }, []);
 
   return (
-    <Layout pageTitle="Wallet History" icon="settlement-accounts">
+    <Layout pageTitle="Wallet History" icon="wallet-history">
       <WebPageTitle title="Wallet History | Sarepay Merchant Portal" />
       <div className="">
         <h2 className="text-xl font-semibold">Manage Wallet History</h2>
