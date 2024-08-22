@@ -150,7 +150,7 @@ const SettlementAccounts = () => {
               <div className="flex md:justify-end pb-5">
                 {/* <div className="relative">
                 <input
-                      type="text"
+                      type="text" 
                       id="searchInput"
                       name="searchInput"
                       placeholder="Search by reference"
@@ -250,9 +250,9 @@ const SettlementAccounts = () => {
               <div className="mt-3">
                 <p className="text-3xl font-semibold py-2">Head up!</p>
                 <p className="">
-                  Are you sure you want to 
+                  Are you sure you want to&nbsp; 
                   {selectedItem?.status === "Active" ? "disable" : "enable"} 
-                  this account?
+                  &nbsp;this account?
                 </p>
               </div>
 

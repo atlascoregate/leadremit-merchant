@@ -12,29 +12,19 @@ import Filter from "@/components/Filter";
 import useClickEvent from "@/stores/useClickEvent";
 import useFilter from "@/stores/useFilter";
 import TableSkeleton from "@/components/TableSkeleton";
-import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { copyToClipboard, downloadFile, notifyError } from "@/util/utils";
-import { getBankDetails } from "@/services/user";
-import Icon from "@/components/icon";
+import { downloadFile, notifyError } from "@/util/utils";
 import WebPageTitle from "@/components/WebPageTitle";
 import useCollectionHistory from "@/stores/useCollectionHistory";
 import Pagination from "@/components/pagination";
 import { getCollectionHistory } from "@/services/collections";
 import debounce from "@/util/debounce";
 
-interface BankDetails {
-  bank_name: string;
-  account_name: string;
-  account_number: string;
-}
-
 interface CollectionsProps {
   collectionHistory: any[];
   isLoading: boolean;
   showCollections: boolean;
   showFilterStatus: boolean;
-  bankDetails: BankDetails;
 }
 
 const CollectionHistory = () => {
@@ -60,27 +50,7 @@ const CollectionHistory = () => {
     isLoading: true,
     showCollections: false,
     showFilterStatus: false,
-    bankDetails: {
-      bank_name: "",
-      account_name: "",
-      account_number: "",
-    },
   });
-
-  useEffect(() => {
-    fetchBankDetails();
-  }, []);
-
-  const fetchBankDetails = async () => {
-    try {
-      const bankDetails = await getBankDetails();
-      setState((prevState) => ({
-        ...prevState,
-        bankDetails,
-        isLoading: false,
-      }));
-    } catch (error) {}
-  };
 
   const closeDropdown = () => {
     setState({

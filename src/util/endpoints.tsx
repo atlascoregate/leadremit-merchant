@@ -10,6 +10,7 @@ export const apiEndpoints = {
     GET_SETTLEMENT_HISTORY: "/merchant/settlements/history",
     POPULATE_SETTLEMENT_CHARTS: "/merchant/dashboard/settlement-chart",
     CHANGE_ACCOUNT_STATUS: "/merchant/settlements/accounts",
+    GET_WALLET_HISTORY: "/merchant/wallet-history",
   },
   collections: {
     GET_COLLECTION_HISTORY: "/merchant/collections-history",
@@ -18,6 +19,7 @@ export const apiEndpoints = {
     UPDATE_PAYMENT_LINK: "/merchant/payment-links/update",
     GET_VIRTUAL_ACCOUNTS: "/merchant/virtual-accounts",
     REQUEST_VIRTUAL_ACCOUNT: "/merchant/virtual-accounts/store",
+    REPUSH_NOTIFICATION: "/merchant/collections-history",
   },
   bank: {
     GET_BANKS: "/utilities/banks",

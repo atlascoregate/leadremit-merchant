@@ -40,8 +40,8 @@ const PaymentLinkTransactions = () => {
 
   const formattedData = state.transactions.map((item: any) => ({
     reference: item.reference,
-    trx_id: item.singlecharge_id,
-    sender: item.sender,
+    sender: item.sender_name,
+    sender_email: item.sender_email,
     amount: item.amount,
     charges: item.charges,
     date: item.created_at,
@@ -51,8 +51,8 @@ const PaymentLinkTransactions = () => {
   const columns = [
     "s/n",
     "reference",
-    "trx id",
-    "from",
+    "sender name",
+    "sender email",
     "amount",
     "charges",
     "created at",

@@ -5,6 +5,11 @@ export const sidebarLinks = [
     title: "Dashboard",
   },
   {
+    href: "/wallet-history",
+    icon: "wallet-history",
+    title: "Wallet History",
+  },
+  {
     href: "/your-business/kyc-verification",
     icon: "business",
     title: "Your Business",

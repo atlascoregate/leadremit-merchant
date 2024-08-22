@@ -58,7 +58,7 @@ export async function getSettlementAccounts(params?: object) {
   try {
     const response = await api.get(
       `${apiEndpoints.transaction.GET_SETTLEMENT_ACCOUNTS}`,
-      {params}
+      { params }
     );
     return response.data.accounts;
   } catch (error) {
@@ -82,7 +82,7 @@ export async function getSettlementHistory(params?: object) {
   try {
     const response = await api.get(
       `${apiEndpoints.transaction.GET_SETTLEMENT_HISTORY}`,
-      {params}
+      { params }
     );
     return response.data;
   } catch (error) {
@@ -132,6 +132,18 @@ export async function EnableOrDisableAccount(id: number, targetStatus: string) {
       `${apiEndpoints.transaction.CHANGE_ACCOUNT_STATUS}/${id}/${targetStatus}`
     );
     return response;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function getWalletHistory(params?: object) {
+  try {
+    const response = await api.get(
+      `${apiEndpoints.transaction.GET_WALLET_HISTORY}`,
+      { params }
+    );
+    return response.data;
   } catch (error) {
     throw error;
   }
