@@ -100,7 +100,7 @@ const WalletHistory = () => {
         ) : wallet_history.length !== 0 ? (
           <Fragment>
             <Card>
-              <div className="flex flex-col md:flex-row justify-between gap-4 mt-5">
+              <div className="flex flex-col md:flex-row justify-end gap-4 mt-5">
                 <div className="flex flex-wrap gap-3 mt-4 md:mt-0">
                   <Button
                     ariaLabel="Filter by date button"
