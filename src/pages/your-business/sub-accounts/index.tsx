@@ -1,10 +1,20 @@
-import React, { useState, useEffect, Fragment, ChangeEvent, useCallback } from "react";
+import React, {
+  useState,
+  useEffect,
+  Fragment,
+  ChangeEvent,
+  useCallback,
+} from "react";
 import Layout from "@/components/layout";
 import Table from "@/components/table";
 import Image from "next/image";
 import IconWrapper from "@/components/IconWrapper";
 import Card from "@/components/Card";
-import { changeModeToLive, deactivateSubAccount, getSubaccountHistory } from "@/services/sub-account";
+import {
+  changeModeToLive,
+  deactivateSubAccount,
+  getSubaccountHistory,
+} from "@/services/sub-account";
 import EmptyState from "@/components/EmptyState";
 import Button from "@/components/button";
 import Dropdown from "@/components/Dropdown";
@@ -23,10 +33,11 @@ import Modal from "@/components/modal";
 import Loader from "@/components/loader";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { notifyError, notifySuccess } from "@/util/utils";
+import { copyToClipboard, notifyError, notifySuccess, truncateText } from "@/util/utils";
 import Link from "next/link";
 import Pagination from "@/components/pagination";
 import debounce from "@/util/debounce";
+import { Spinner } from "@/components/Spinner";
 
 interface SubaccountsProps {
   subaccountsHistory: any[];
@@ -37,7 +48,7 @@ interface SubaccountsProps {
   selectedOption: string;
   banks: [];
   accountNumber: string;
-  mode: string;
+  mode: string | undefined;
 }
 
 const columns = [
@@ -54,7 +65,7 @@ const columns = [
 const SubaccountHistory = () => {
   const router = useRouter();
   const { selectedItem, handleClick } = useClickEvent();
-  const [searchInput, setSearchInput] = useState('');
+  const [searchInput, setSearchInput] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activeId, setActiveId] = useState(0);
   const [modalType, setModalType] = useState("");
@@ -72,18 +83,15 @@ const SubaccountHistory = () => {
     getSubaccountHistoryLoading,
   } = useSubaccount();
 
-  const {
-    showFilter,
-    toggleFilter,
-  } = useFilter();
+  const { showFilter, toggleFilter } = useFilter();
 
   const formik = useFormik({
     initialValues: {
       accountNumber: "",
       accountName: "",
       merchant_name: "",
-      mode: false,
-      contactEmail: "",
+      mode: undefined,
+      email: "",
       message: "",
       percentage: "",
     },
@@ -94,10 +102,10 @@ const SubaccountHistory = () => {
       accountName: Yup.string().required("Account name is required!"),
       merchant_name: Yup.string().required("Merchant name is required!"),
       mode: Yup.boolean().required("Sub Account Mode is required!"),
-      contactEmail: Yup.string()
+      email: Yup.string()
         .email("Invalid email format")
         .required("Contact email is required!"),
-      message: Yup.string().required("Note is required!"),
+      message: Yup.string().required("Message is required!"),
       percentage: Yup.string().required("Percentage is required!"),
     }),
     validateOnMount: true,
@@ -108,17 +116,16 @@ const SubaccountHistory = () => {
 
   const [state, setState] = useState<SubaccountsProps>({
     subaccountsHistory: [],
-    isLoading: true,
+    isLoading: false,
     showSubaccounts: false,
     dropdownIndex: null,
     showFilter: false,
     banks: [],
     selectedOption: "",
     accountNumber: "",
-    mode: "",
+    mode: undefined,
   });
   const accountNumber = formik.values.accountNumber;
-
 
   const fetchBanks = async () => {
     const banks = await getBanks();
@@ -147,7 +154,11 @@ const SubaccountHistory = () => {
   };
   const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
     const { value } = e.target;
-    setState({ ...state, selectedOption: value, [e.target.name]: e.target.value });
+    setState({
+      ...state,
+      selectedOption: value,
+      [e.target.name]: e.target.value,
+    });
   };
 
   const nameCheck = async () => {
@@ -156,10 +167,13 @@ const SubaccountHistory = () => {
       account_number: accountNumber,
     };
     try {
+      setState({ ...state, isLoading: true });
       const accountName = await performNameCheck(payload);
       formik.setFieldValue("accountName", accountName);
     } catch (error: any) {
       notifyError(error.message);
+    } finally {
+      setState({ ...state, isLoading: false });
     }
   };
 
@@ -170,6 +184,7 @@ const SubaccountHistory = () => {
       account_number: formik.values.accountNumber,
       account_name: formik.values.accountName,
       merchant_name: formik.values.merchant_name,
+      email: formik.values.email,
       mode: formik.values.mode,
       message: formik.values.message,
       percentage: formik.values.percentage,
@@ -178,13 +193,16 @@ const SubaccountHistory = () => {
     try {
       const response = await updateSubAccountAmount(payload);
       notifySuccess(response.message);
+      setIsLoading(false);
       setIsUpdateOpen(false);
       fetchSubaccountHistory();
       resetForm();
     } catch (error: any) {
       notifyError(error.message);
+      setIsLoading(false);
       setIsUpdateOpen(false);
       fetchSubaccountHistory();
+      resetForm();
     }
   };
 
@@ -195,6 +213,7 @@ const SubaccountHistory = () => {
   };
 
   const updateModal = async (id: any) => {
+    console.log(id,"id")
     setActiveId(id);
     fetchBanks();
     setIsUpdateOpen(true);
@@ -232,7 +251,7 @@ const SubaccountHistory = () => {
   const debouncedHandleParamsChange = useCallback(
     debounce((value: string) => {
       setSearchInput(value);
-    }, 300), 
+    }, 300),
     []
   );
 
@@ -246,14 +265,13 @@ const SubaccountHistory = () => {
 
   const totalPages = pagination?.total;
   const lastPage = pagination?.last_page;
-  
+
   useEffect(() => {
     fetchSubaccountHistory({
       page: currentPage,
-      ...(searchInput ? {search: searchInput} : {})
+      ...(searchInput ? { search: searchInput } : {}),
     });
-  }, [searchInput,currentPage]);
-
+  }, [searchInput, currentPage]);
 
   useEffect(() => {
     if (accountNumber.length === 10) {
@@ -324,9 +342,7 @@ const SubaccountHistory = () => {
                 </div>
                 <div className="relative flex justify-end -mt-4">
                   <Dropdown onOpen={showFilter} onClose={toggleFilter}>
-                    <Filter
-                      filterCallback={fetchSubaccountHistory}
-                    />
+                    <Filter filterCallback={fetchSubaccountHistory} />
                   </Dropdown>
                 </div>
                 <Table columns={columns} className="mt-7">
@@ -336,15 +352,29 @@ const SubaccountHistory = () => {
                       className="border-b last:border-none border-grey-200"
                     >
                       <td className="text-sm px-5 py-6">{index + 1}</td>
-                      <td className="text-sm px-5 py-6">{item.merchant_name || "N/A"}</td>
-                      <td className="text-sm px-5 py-6">{item.merchant_key || "N/A"}</td>
+                      <td className="text-sm px-5 py-6">
+                        {item.merchant_name || "N/A"}
+                      </td>
+                      <td className="text-sm px-5 py-6 flex">
+                        <span className="mr-1 sarepayPrimary text-sm">
+                          XXXXXXXXXXXXXXXX
+                        </span>
+                        <Image
+                          src="/images/dashboard/copy.svg"
+                          className="cursor-pointer"
+                          onClick={() => copyToClipboard(item.merchant_key)}
+                          alt="Copy Icon"
+                          width={15}
+                          height={15}
+                        />
+                      </td>
                       <td className="text-sm px-5 py-6">
                         {item.email || "N/A"}
                       </td>
                       <td className="text-xs px-5 py-6">
-                      <div
+                        <div
                           className={`text-center rounded-lg py-1 px-3 ${
-                            item.mode === "Live" 
+                            item.mode === "Live"
                               ? "text-[green] bg-[#E9F7EF]"
                               : "text-danger bg-[#e0440326]"
                           }`}
@@ -352,8 +382,12 @@ const SubaccountHistory = () => {
                           {item.mode}
                         </div>
                       </td>
-                      <td className="text-sm px-5 py-6">{item.message || "N/A"}</td>
-                      <td className="text-sm px-5 py-6">{item.created_at || "N/A"}</td>
+                      <td className="text-sm px-5 py-6">
+                      {truncateText(item.message, 25) || "N/A"}
+                      </td>
+                      <td className="text-sm px-5 py-6">
+                        {item.created_at || "N/A"}
+                      </td>
                       <td
                         className="text-sm px-5 py-6"
                         onClick={() => handleDropdownToggle(index, item)}
@@ -371,7 +405,7 @@ const SubaccountHistory = () => {
                             onClose={closeDropdown}
                           >
                             <ul className="list-none p-0">
-                              <li
+                              {/* <li
                                 className="flex items-center pb-2 gap-2 hover:text-primary"
                                 onClick={() => changeModal(item.id, "live")}
                               >
@@ -382,10 +416,11 @@ const SubaccountHistory = () => {
                                   alt="Live icon"
                                 />
                                 <span>Live</span>
-                              </li>
+                              </li> */}
                               <li
                                 className="flex items-center pb-2 gap-2 hover:text-primary"
-                                onClick={() => updateModal(item.id)}>
+                                onClick={() => updateModal(item.id)}
+                              >
                                 <IconWrapper
                                   src="/images/dashboard/collections/transaction.svg"
                                   width={14}
@@ -408,7 +443,12 @@ const SubaccountHistory = () => {
                               </li>
                               <li
                                 className="mt-2 flex items-center pb-2 gap-2 hover:text-primary"
-                                onClick={() => router.push(`sub-accounts/transactions/${item.id}`)}>
+                                onClick={() =>
+                                  router.push(
+                                    `sub-accounts/transactions/${item.id}`
+                                  )
+                                }
+                              >
                                 <IconWrapper
                                   src="/images/dashboard/collections/edit.svg"
                                   width={14}
@@ -434,18 +474,20 @@ const SubaccountHistory = () => {
             </Fragment>
           ) : (
             <EmptyState
-            title="No Sub Account found"
-            subTitle="We couldn't find any Sub Account"
-            image="/images/dashboard/your-business/subaccount-empty.svg"
-          >
-            <Button
-              text="Add Subaccount"
-              ariaLabel="Add Subaccount button"
-              className="!w-[191px] !h-[48px]"
-              onClick={() => router.push(`/your-business/sub-accounts/create`)}
-              primary
-            />
-          </EmptyState>
+              title="No Sub Account found"
+              subTitle="We couldn't find any Sub Account"
+              image="/images/dashboard/your-business/subaccount-empty.svg"
+            >
+              <Button
+                text="Add Subaccount"
+                ariaLabel="Add Subaccount button"
+                className="!w-[191px] !h-[48px]"
+                onClick={() =>
+                  router.push(`/your-business/sub-accounts/create`)
+                }
+                primary
+              />
+            </EmptyState>
           )}
         </div>
       </Layout>
@@ -461,9 +503,7 @@ const SubaccountHistory = () => {
               />
             </div>
             <p className="text-3xl font-bold py-2">Head up!</p>
-            <p className="">
-              Are you sure you want to continue?
-            </p>
+            <p className="">Are you sure you want to continue?</p>
             <div className="flex justify-center items-center gap-3 mt-4">
               <Button
                 text="Confirm"
@@ -493,7 +533,6 @@ const SubaccountHistory = () => {
               type="text"
               htmlFor="merchant_name"
               formik={formik}
-              maxLength={10}
               {...formik.getFieldProps("merchant_name")}
             />
             <FloatingLabelInput
@@ -507,47 +546,56 @@ const SubaccountHistory = () => {
             />
           </div>
           <div>
-            <label className="text-sm">Select Sub Account Mode</label>
+            <label className="font-semibold">
+              Select Sub Account Mode Type
+            </label>
             <select
               className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
-              onChange={handleChange}
-              name="business_type"
-              value={state.mode}
+              onChange={(e) => {
+                formik.setFieldValue("mode", e.target.value === "true");
+              }}
+              name="mode"
+              value={
+                formik.values.mode === undefined
+                  ? ""
+                  : formik.values.mode
+                  ? "true"
+                  : "false"
+              }
             >
-              <option value="">--Select--</option>
-              <option value="true">True</option>
-              <option value="false">False</option>
+              {formik.values.mode === undefined && (
+                <option value="">--Select--</option>
+              )}
+              <option value="true">Live</option>
+              <option value="false">Test</option>
             </select>
           </div>
           <FloatingLabelInput
             label="Contact Email"
-            id="contactEmail"
+            id="email"
             type="text"
-            htmlFor="contactEmail"
+            htmlFor="email"
             formik={formik}
-            {...formik.getFieldProps("contactEmail")}
+            {...formik.getFieldProps("email")}
           />
           <p>
-            If provided, this email address will get transaction
-            notification
+            If provided, this email address will get transaction notification
           </p>
-          <div className="grid grid-cols-2 gap-5 mt-5">
-            <div>
-              <label className="text-sm">Select bank</label>
-              <select
-                className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
-                onChange={handleChange}
-              >
-                <option disabled defaultValue="Select bank">
-                  Select bank
+          <div className="mt-5">
+            <label className="font-semibold">Select bank</label>
+            <select
+              className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+              onChange={handleChange}
+            >
+              <option disabled defaultValue="Select bank">
+                Select bank
+              </option>
+              {state.banks.map((bank: any, index) => (
+                <option key={index} value={bank.code}>
+                  {bank.name}
                 </option>
-                {state.banks.map((bank: any, index) => (
-                  <option key={index} value={bank.code}>
-                    {bank.name}
-                  </option>
-                ))}
-              </select>
-            </div>
+              ))}
+            </select>
           </div>
           <div className="grid grid-cols-2 gap-5">
             <FloatingLabelInput
@@ -559,15 +607,24 @@ const SubaccountHistory = () => {
               maxLength={10}
               {...formik.getFieldProps("accountNumber")}
             />
-            <FloatingLabelInput
-              label="Account name"
-              id="accountName"
-              type="text"
-              htmlFor="accountName"
-              formik={formik}
-              {...formik.getFieldProps("accountName")}
-              readOnly
-            />
+            <div className="relative">
+              <FloatingLabelInput
+                label="Account name"
+                id="accountName"
+                type="text"
+                htmlFor="accountName"
+                formik={formik}
+                {...formik.getFieldProps("accountName")}
+                readOnly
+              />
+              {state.isLoading && (
+                <div className="absolute right-2 top-5">
+                  <span>
+                    <Spinner />
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
           <FloatingLabelInput
             label="Message"
@@ -575,16 +632,15 @@ const SubaccountHistory = () => {
             type="text"
             htmlFor="message"
             formik={formik}
-            maxLength={10}
             {...formik.getFieldProps("message")}
           />
           <Button
-            className="openSansLight text-white mt-2 text-xs p-2 rounded"
-            text={isLoading ? <Loader /> : "Submit"}
-            ariaLabel="Submit Button"
-            disabled={isLoading}
-            primary
-          />
+              className="text-white mt-4 text-xs sm:text-sm p-2 sm:p-3 rounded"
+              text={isLoading ? <Loader /> : "Submit"}
+              ariaLabel="Submit Button"
+              disabled={!formik.isValid || isLoading}
+              primary
+            />
         </form>
       </Modal>
     </>
