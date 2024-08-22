@@ -64,21 +64,6 @@ const CollectionHistory = () => {
     },
   });
 
-  useEffect(() => {
-    fetchBankDetails();
-  }, []);
-
-  const fetchBankDetails = async () => {
-    try {
-      const bankDetails = await getBankDetails();
-      setState((prevState) => ({
-        ...prevState,
-        bankDetails,
-        isLoading: false,
-      }));
-    } catch (error) {}
-  };
-
   const handleActionClick = (item: any) => {
     handleClick(item);
     setState({ ...state, showCollections: true });
