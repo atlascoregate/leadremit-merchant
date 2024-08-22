@@ -71,7 +71,7 @@ const ProfileTab = () => {
 
           <p
             onClick={handleFileInputClick}
-            className={`absolute bottom-0 right-0 mt-1 mr-1 text-black font-bold text-xs px-2 py-1 cursor-pointer rounded ${
+            className={`absolute -bottom-1 right-0 mt-1 mr-1 text-black font-bold text-xs px-2 py-1 cursor-pointer rounded ${
               updatingImage ? "opacity-50 pointer-events-none" : ""
             }`}
           >
@@ -81,7 +81,7 @@ const ProfileTab = () => {
               <Image
                 src={"/images/dashboard/update-icon.svg"}
                 alt="Update Icon"
-                width={58}
+                width={45}
                 height={21}
                 priority
               />

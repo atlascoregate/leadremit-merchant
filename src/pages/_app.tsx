@@ -33,7 +33,7 @@ export default function App({ Component, pageProps }: AppProps) {
   };
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    if (typeof window !== "undefined" && process.env.NEXT_PUBLIC_APPLICATION_ENV !== "local") {
       const initOpenReplay = async () => {
         const Tracker = (await import("@openreplay/tracker")).default;
         const trackerInstance = new Tracker({

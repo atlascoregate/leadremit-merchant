@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useEffect, useRef, Fragment } from "react";
+import React, { useLayoutEffect, useRef, Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import ActiveLink from "../activeLink";
@@ -8,7 +8,6 @@ import { useRouter } from "next/router";
 import { yourBusiness, disbursement, collections } from "@/constants";
 import { useState } from "react";
 import { handleLogOut } from "@/util/utils";
-import { bg } from "date-fns/locale";
 
 interface ComponentProps {
   showSidebar: boolean;
