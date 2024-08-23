@@ -99,11 +99,6 @@ export const collections = [
     title: "Payment Links",
   },
   {
-    href: "/collections/invoice",
-    icon: "invoice",
-    title: "Invoice",
-  },
-  {
     href: "/collections/payment-mandate",
     icon: "payment-mandate",
     title: "Payment Mandate",
