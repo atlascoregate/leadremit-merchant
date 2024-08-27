@@ -3,7 +3,7 @@ import { apiEndpoints } from "../util/endpoints";
 
 interface UpdateWebhook {
     webhook_url: string;
-    enable_webhook: string;
+    enable_webhook: boolean;
 }
 
 export async function generateWebhookCredentials() {

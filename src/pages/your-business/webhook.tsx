@@ -15,15 +15,15 @@ import CardSkeleton from "@/components/card-skeleton";
 
 type UpdateWebhook = {
   webhook_url: string;
-  enable_webhook: string;
+  enable_webhook: boolean;
 };
 
 const Webhook = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [webhookLoading, setWebhookLoading] = useState(false);
-  const [webhook, setWebhook] = useState({
+  const [webhook, setWebhook] = useState<UpdateWebhook>({
     webhook_url: "",
-    enable_webhook: "",
+    enable_webhook: false,
   });
 
   const removeHTTP = (url: string) => {
@@ -34,11 +34,11 @@ const Webhook = () => {
   const handleCheckboxChange = () => {
     setWebhook((prevWebhook) => ({
       ...prevWebhook,
-      enable_webhook: prevWebhook?.enable_webhook === "true" ? "false" : "true",
+      enable_webhook: !prevWebhook.enable_webhook,
     }));
   };
 
-  const handleChange = (event: any) => {
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { value } = event.target;
     setWebhook((prevWebhook) => ({
       ...prevWebhook,
@@ -64,14 +64,15 @@ const Webhook = () => {
   useEffect(() => {}, [webhook]);
 
   const handleUpdateWebhook = async () => {
-    if (webhook.enable_webhook !== "true") {
-      notifyError("Webhook is not enabled.");
-      return;
-    }
     setIsLoading(true);
+    const webhookUrl = webhook.webhook_url?.trim();
+    const cleanWebhookUrl = webhookUrl.startsWith("https://")
+      ? webhookUrl.slice(8)
+      : webhookUrl;
+
     const payload = {
-      webhook_url: `https://${webhook.webhook_url}`,
-      enable_webhook: webhook?.enable_webhook,
+      webhook_url: `https://${cleanWebhookUrl}`,
+      enable_webhook: webhook.enable_webhook,
     };
     try {
       const response = await updateWebhookCredentials(payload);
@@ -100,7 +101,7 @@ const Webhook = () => {
               <input
                 type="checkbox"
                 id="checkbox"
-                checked={webhook?.enable_webhook === "true"}
+                checked={webhook.enable_webhook}
                 onChange={handleCheckboxChange}
                 className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
               />
