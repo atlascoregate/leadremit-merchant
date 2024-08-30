@@ -41,7 +41,7 @@ const useCollectionHistory = create(
                         end_date: formatDate(searchParams.endDate),
                     };
                 }
-                const { collections, pagination } = await getCollectionHistory(params);
+                const { collections, pagination } = await getCollectionHistory(params) || {};
                 set((state) => ({
                     ...state,
                     collections,
@@ -69,7 +69,7 @@ const useCollectionHistory = create(
                         end_date: formatDate(searchParams.endDate),
                     };
                 }
-                const { virtual_accounts, pagination } = await getVirtualAccounts(params);
+                const { virtual_accounts, pagination } = await getVirtualAccounts(params) || {};
                 set((state) => ({
                     ...state,
                     virtual_accounts,
