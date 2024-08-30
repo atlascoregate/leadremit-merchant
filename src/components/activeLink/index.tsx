@@ -12,22 +12,8 @@ interface ActiveLinkProps {
 
 const ActiveLink = ({ router, href, icon, title }: ActiveLinkProps) => {
   const isActive = router.pathname === href;
-  const { kyc_verified_at } = useAuthentication().user || {};
   
   const handleLinkClick = (href: string, e: React.MouseEvent) => {
-    const restrictedRoutes = [
-      "/disbursements",
-      "/collections",
-      "/your-business/webhook",
-      "/your-business/sub-accounts",
-      "/your-business/settlement-accounts",
-      "/your-business/settlement-history",
-    ];
-
-    if (restrictedRoutes.includes(href) && !kyc_verified_at) {
-      e.preventDefault(); 
-      router.push("/your-business/kyc-verification"); 
-    }
   };
   return (
     <div className="flex items-center justify-between pr-0.5">
