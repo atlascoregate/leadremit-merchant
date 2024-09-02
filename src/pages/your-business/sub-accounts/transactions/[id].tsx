@@ -82,7 +82,7 @@ const SubaccountTransactions = () => {
     }
   };
 
-  const totalPages = pagination?.total;
+  const totalPages = pagination?.last_page;
   const lastPage = pagination?.last_page;
 
   useEffect(() => {

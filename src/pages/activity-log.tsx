@@ -47,7 +47,7 @@ const ActivityLog = () => {
     return moment(date).format("YYYY-MM-DD");
   };
   
-  const totalPages = pagination?.total;
+  const totalPages = pagination?.last_page;
   const lastPage = pagination?.last_page;
 
   useEffect(() => {

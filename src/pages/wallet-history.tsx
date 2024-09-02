@@ -29,7 +29,7 @@ const WalletHistory = () => {
   } = useTransaction();
 
   const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = pagination?.total;
+  const totalPages = pagination?.last_page;
   const lastPage = pagination?.last_page;
   const [state, setState] = useState<HistoryProps>({
     history: [],
