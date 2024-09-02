@@ -30,9 +30,9 @@ export const sidebarLinks = [
     title: "E-commerce",
   },
   {
-    href: "/loan",
-    icon: "loans",
-    title: "Loans",
+    href: "/activity-log",
+    icon: "wallet-history",
+    title: "Activity Log",
   },
   {
     href: "/settings",
