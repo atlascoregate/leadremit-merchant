@@ -15,9 +15,9 @@ export async function getWalletBalances() {
   } catch (error) {}
 }
 
-export async function populateCharts() {
+export async function populateCharts(days: string) {
   try {
-    const response = await api.get(apiEndpoints.transaction.GET_TRANSACTIONS);
+    const response = await api.get(`${apiEndpoints.transaction.GET_TRANSACTIONS}?days=${days}`);
     return response.data.transactions;
   } catch (error) {}
 }
@@ -25,7 +25,7 @@ export async function populateCharts() {
 export const handleDashboardData = async () => {
   const results = await Promise.allSettled([
     getWalletBalances(),
-    populateCharts(),
+    populateCharts("7"),
     populateSettlementCharts(),
   ]);
 

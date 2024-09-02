@@ -140,8 +140,8 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
   };
 
   const fetchSubAccounts = async () => {
-    const response = await getSubaccountHistory();
-    setState({ ...state, subAccounts: response });
+    const response = await getSubaccountHistory();    
+    setState({ ...state, subAccounts: response.subaccounts });
   };
 
   const buttonText = createLink ? "Create payment link" : "Update Payment Link";
