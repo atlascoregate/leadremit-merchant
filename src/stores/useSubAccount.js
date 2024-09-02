@@ -54,7 +54,7 @@ const useSubAccount = create(
                         end_date: formatDate(selectionRange.endDate),
                     };
                 }
-                const { subaccounts, pagination } = await getSubaccountHistory(params);
+                const { subaccounts, pagination } = await getSubaccountHistory(params) || {};
                 set((state) => ({
                     ...state,
                     subaccounts,

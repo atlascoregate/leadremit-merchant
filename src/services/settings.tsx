@@ -21,7 +21,7 @@ export async function getAPICredentials() {
 export async function getUsers() {
   try {
     const response = await api.get(apiEndpoints.settings.GET_USERS);
-    return response.data.users;
+    return response.data?.users;
   } catch (error) {
     throw error;
   }
@@ -44,7 +44,7 @@ export async function addUser(payload: AddUser, id: number, isUpdate: boolean) {
 export async function getRoles() {
   try {
     const response = await api.get(apiEndpoints.settings.GET_ROLES);
-    return response.data[0].roles;
+    return response.data?.[0].roles ;
   } catch (error) {
     throw error;
   }

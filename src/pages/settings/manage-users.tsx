@@ -151,7 +151,7 @@ const ManageUsers = () => {
       <p className="text-sm pt-3 pb-5">Manage users within your company</p>
       {state.isLoading && state.isInitialLoad ? (
         <TableSkeleton singleButton />
-      ) : state.users?.length !== 0 ? (
+      ) : state?.users?.length !== 0 ? (
         <Fragment>
           <Card>
             <div className="pb-5">
@@ -164,7 +164,7 @@ const ManageUsers = () => {
               />
             </div>
             <Table columns={columns} className="mt-7">
-              {state.users?.map((item: any, index: number) => (
+              {state?.users?.map((item: any, index: number) => (
                 <tr
                   key={index}
                   className="border-b last:border-none border-grey-200"
