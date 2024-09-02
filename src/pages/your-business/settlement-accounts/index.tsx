@@ -4,7 +4,10 @@ import Table from "@/components/table";
 import Image from "next/image";
 import Button from "@/components/button";
 import Card from "@/components/Card";
-import { getSettlementAccounts, getSettlementHistory } from "@/services/transaction";
+import {
+  getSettlementAccounts,
+  getSettlementHistory,
+} from "@/services/transaction";
 import AddSettlementAccount from "./add-account";
 import EmptyState from "@/components/EmptyState";
 import TableSkeleton from "@/components/TableSkeleton";
@@ -25,7 +28,7 @@ interface AccountProps {
   isChangeStatusModalOpen: boolean;
 }
 const SettlementAccounts = () => {
-  const [searchInput, setSearchInput] = useState('');
+  const [searchInput, setSearchInput] = useState("");
   const [state, setState] = useState<AccountProps>({
     accounts: [],
     isLoading: true,
@@ -36,13 +39,21 @@ const SettlementAccounts = () => {
   const { handleClick, selectedItem } = useClickEvent();
 
   const fetchSettlementAccounts = async () => {
-    const accounts = await getSettlementAccounts();
-
-    setState((prevState) => ({
-      ...prevState,
-      accounts,
-      isLoading: false,
-    }));
+    try {
+      const accounts = await getSettlementAccounts();
+      setState((prevState) => ({
+        ...prevState,
+        accounts,
+        isLoading: false,
+      }));
+    } catch (error){
+      
+    } finally {
+      setState((prevState) => ({
+        ...prevState,
+        isLoading: false,
+      }));
+    }
   };
 
   const columns = [
@@ -109,7 +120,7 @@ const SettlementAccounts = () => {
   const debouncedHandleParamsChange = useCallback(
     debounce((value: string) => {
       setSearchInput(value);
-    }, 300), 
+    }, 300),
     []
   );
 
@@ -140,7 +151,7 @@ const SettlementAccounts = () => {
       <div className="">
         <h2 className="text-xl font-semibold">Manage Settlement Accounts</h2>
         <p className="text-sm pt-3 pb-5">
-          Manage settlement accounts within your company 
+          Manage settlement accounts within your company
         </p>
         {state.isLoading && !state.isChangeStatusModalOpen ? (
           <TableSkeleton singleButton />
@@ -250,8 +261,8 @@ const SettlementAccounts = () => {
               <div className="mt-3">
                 <p className="text-3xl font-semibold py-2">Head up!</p>
                 <p className="">
-                  Are you sure you want to&nbsp; 
-                  {selectedItem?.status === "Active" ? "disable" : "enable"} 
+                  Are you sure you want to&nbsp;
+                  {selectedItem?.status === "Active" ? "disable" : "enable"}
                   &nbsp;this account?
                 </p>
               </div>

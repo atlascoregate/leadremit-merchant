@@ -65,8 +65,8 @@ const ApiKeysTab = () => {
         <div className="mt-12">
           {
             isLoading ? <><div>
-              <KeyDisplay label="PUBLIC KEY" value={apiCredentials.public_key} keyValue={apiCredentials.public_key}/>
-              <KeyDisplay label="SECRET KEY" value={apiCredentials.secret_key} keyValue={apiCredentials.secret_key}/>
+              <KeyDisplay label="PUBLIC KEY" value={apiCredentials?.public_key} keyValue={apiCredentials?.public_key}/>
+              <KeyDisplay label="SECRET KEY" value={apiCredentials?.secret_key} keyValue={apiCredentials?.secret_key}/>
               <div className="flex justify-end mt-5">
                 <Button
                   text={keyLoading ? <Loader /> : "Generate New Keys"}
@@ -80,8 +80,8 @@ const ApiKeysTab = () => {
               </div>
             </div>
               <div className="mt-10">
-                <KeyDisplay label="ENCRYPTION KEY" value="xxxxxxxxxxxxxxx" keyValue={apiCredentials.encryption_key}/>
-                <KeyDisplay label="IV" value="xxxxxxxxxxxxxxx" keyValue={apiCredentials.encryption_iv}/>
+                <KeyDisplay label="ENCRYPTION KEY" value="xxxxxxxxxxxxxxx" keyValue={apiCredentials?.encryption_key}/>
+                <KeyDisplay label="IV" value="xxxxxxxxxxxxxxx" keyValue={apiCredentials?.encryption_iv}/>
                 <div className="flex justify-end mt-5">
                   <Button
                     text={encryptionLoading ? <Loader /> : "Generate New Encryption Keys"}

@@ -126,7 +126,7 @@ const VirtualAccounts = () => {
         </p>
         {getVirtualAccountsHistoryLoading ? (
           <TableSkeleton singleButton />
-        ) : virtual_accounts.length !== 0 ? (
+        ) : virtual_accounts?.length !== 0 ? (
           <Fragment>
             <Card>
               <div className="flex flex-col md:flex-row justify-between pb-5">
@@ -179,7 +179,7 @@ const VirtualAccounts = () => {
                 </Dropdown>
               </div>
               <Table columns={columns} className="mt-7">
-                {virtual_accounts.map((item: any, index: number) => (
+                {virtual_accounts?.map((item: any, index: number) => (
                   <tr
                     key={index}
                     className="border-b last:border-none border-grey-200"

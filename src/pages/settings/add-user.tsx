@@ -230,7 +230,7 @@ const AddUser: React.FC<AddUserProps> = ({
               {isUpdateUser ? selectedItem.role : "--Select Role--"}
             </option>
 
-            {state.roles.map((option: any) => (
+            {state.roles?.map((option: any) => (
               <option key={option.id} value={option.id}>
                 {option.name}
               </option>

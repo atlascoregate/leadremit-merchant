@@ -37,9 +37,11 @@ const useKyc = create(
           const { data } = await getKyc();
           set((state) => ({
             ...state,
-            userKyc: data[0][0],
+            userKyc: data?.[0][0],
           }));
-          return { userKyc: data[0][0] };
+          return { 
+            userKyc: data?.[0][0] 
+          };
         } finally {
           set((state) => ({
             ...state,

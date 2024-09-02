@@ -86,7 +86,7 @@ const useDisbursement = create(
                         end_date: formatDate(searchParams.endDate),
                     };
                 }
-                const { disbursements, pagination } = await getDisbursementHistory(params);
+                const { disbursements, pagination } = await getDisbursementHistory(params) || {};
                 set((state) => ({
                     ...state,
                     disbursements,

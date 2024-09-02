@@ -2,6 +2,8 @@ import Axios from "axios";
 import useNetworkLoaderStore from "@/stores/useNetworkLoaderStore";
 import { CustomHttpError } from "./errors/CustomHttpError";
 import env from "@/config/env";
+import { notifyError } from "./utils";
+import router, { useRouter } from "next/router";
 
 const { baseUrl } = env;
 
@@ -66,6 +68,30 @@ api.interceptors.response.use(
         )
       );
     }
+
+
+    const { status, data } = err.response;
+
+    if (status === 401) {
+      notifyError("Kyc not verified");
+      router.push("/your-business/kyc-verification"); 
+      return Promise.reject(
+        new CustomHttpError("Unauthorized access", {
+          statusCode: 401,
+          responseText: "Unauthorized access",
+        })
+      );
+    }
+
+    if (status === 403) {
+      notifyError("User does not have the right permissions.");
+      return {
+        success: false,
+        message: "User does not have the right permissions.",
+      };
+    }
+
+
     if (err.response.data && err.response.data.message) {
       return Promise.reject(
         new CustomHttpError(err.response.data.message, {

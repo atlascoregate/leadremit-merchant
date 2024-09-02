@@ -67,11 +67,11 @@ const PaymentLinks = () => {
   const fetchPaymentLinks = async () => {
     try {
       const response = await getPaymentLinks(false);
-      const { total_links, active_links, paused_links } = response;
+      const { total_links, active_links, paused_links } = response || {};
 
       setState((prevState) => ({
         ...prevState,
-        paymentLinks: response.payment_links,
+        paymentLinks: response?.payment_links,
         totalLinks: total_links,
         activeLinks: active_links,
         pausedLinks: paused_links,
@@ -149,7 +149,7 @@ const PaymentLinks = () => {
 
           <TableSkeleton />
         </Fragment>
-      ) : state.paymentLinks.length === 0 ? (
+      ) : state.paymentLinks?.length === 0 ? (
         <EmptyState
           title="No Payment Links found"
           subTitle="We couldn't find any payment links to this account"
@@ -252,7 +252,7 @@ const PaymentLinks = () => {
             </Dropdown> */}
 
             <Table columns={columns} className="mt-7">
-              {state.paymentLinks.map((item: any, index: number) => {
+              {state.paymentLinks?.map((item: any, index: number) => {
                 const paymentLink = `${process.env.NEXT_PUBLIC_CHECKOUT_URL}/checkout/${item.uuid}`;
                 return (
                   <tr
