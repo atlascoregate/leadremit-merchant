@@ -11,14 +11,11 @@ import useClickEvent from "@/stores/useClickEvent";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import WebPageTitle from "@/components/WebPageTitle";
-// import Tracker from "@openreplay/tracker";
-
-// const tracker = new Tracker({
-//   projectKey: "spQK1KfrcqwFBNnY6T3g",
-// });
+import { populateCharts } from "@/services/transaction";
 
 interface stateProps {
   isLoading: boolean;
+  refreshChart: boolean;
   available_balance: string;
   ledger_balance: string;
   locked_balance: string;
@@ -29,22 +26,20 @@ interface stateProps {
   settlements: any[];
 }
 
-const options = [
-  { value: "ngn", label: "NGN" },
-  { value: "usd", label: "USD" },
-  { value: "cad", label: "CAD" },
-];
+// const options = [
+//   { value: "ngn", label: "NGN" },
+//   { value: "usd", label: "USD" },
+//   { value: "cad", label: "CAD" },
+// ];
 
 const secondOptions = [
-  { value: "7days", label: "Last 7 Days" },
-  { value: "10days", label: "Last 10 Days" },
-  { value: "15days", label: "Last 15 Days" },
+  { value: "7", label: "Last 7 Days" },
+  { value: "30", label: "Last One Month" },
+  { value: "366", label: "Last One Year" },
 ];
 
 const Dashboard = () => {
-  const [selectedOption, setSelectedOption] = useState<string>(
-    options[0].value
-  );
+  const [selectedOption, setSelectedOption] = useState<string>("");
 
   const { isVisible, handleToggle } = useClickEvent();
 
@@ -56,6 +51,7 @@ const Dashboard = () => {
   };
   const [state, setState] = useState<stateProps>({
     isLoading: true,
+    refreshChart: false,
     available_balance: "",
     ledger_balance: "",
     locked_balance: "",
@@ -66,8 +62,27 @@ const Dashboard = () => {
     settlements: [],
   });
 
-  const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    setSelectedOption(event.target.value);
+  const handleChange = async (event: ChangeEvent<HTMLSelectElement>) => {
+    const { value } = event.target;
+    setSelectedOption(value);
+
+    try {
+      setState((prevState) => ({
+        ...prevState,
+        refreshChart: true,
+      }));
+      const response = await populateCharts(value);
+      setState((prevState) => ({
+        ...prevState,
+        transactions: response,
+      }));
+    } catch (error) {
+    } finally {
+      setState((prevState) => ({
+        ...prevState,
+        refreshChart: false,
+      }));
+    }
   };
 
   useEffect(() => {
@@ -105,7 +120,6 @@ const Dashboard = () => {
 
   const lineChartProps = {
     secondOptions,
-    options,
     selectedOption,
     handleChange,
   };
@@ -209,7 +223,10 @@ const Dashboard = () => {
             )}
 
             {dashboardAnalytics.map((item: any, index: number) => (
-              <Card key={index} className="flex flex-col justify-between h-[170px]">
+              <Card
+                key={index}
+                className="flex flex-col justify-between h-[170px]"
+              >
                 {state.isLoading ? (
                   <Fragment>
                     <div className="flex justify-between items-center">
@@ -261,6 +278,7 @@ const Dashboard = () => {
               chartData={state.transactions}
               lineChartProps={lineChartProps}
               isLoading={state.isLoading}
+              isChartRefresh={state.refreshChart}
             />
           </div>
 
