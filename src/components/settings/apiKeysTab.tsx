@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from "react";
 import Card from "@/components/Card";
 import { notifyError } from "@/util/utils";
-import { getAPICredentials, generateAccessKey, generateEncrytionKey } from "@/services/settings";
+import {
+  getAPICredentials,
+  generateAccessKey,
+  generateEncrytionKey,
+} from "@/services/settings";
 import KeyDisplay from "../key-display";
 import Loader from "../loader";
 import Button from "../button";
@@ -22,7 +26,7 @@ const ApiKeysTab = () => {
       try {
         const response = await getAPICredentials();
         setApiCredentials(response);
-        setIsLoading(true)
+        setIsLoading(true);
       } catch (error: any) {
         notifyError(error.message);
       }
@@ -35,26 +39,26 @@ const ApiKeysTab = () => {
   };
 
   const handleGenerateNewKeys = async () => {
-    setKeyLoading(true)
+    setKeyLoading(true);
     try {
       const response = await generateAccessKey();
       updateApiCredentials(response);
-      setKeyLoading(false)
+      setKeyLoading(false);
     } catch (error: any) {
       notifyError(error.message);
-      setKeyLoading(false)
+      setKeyLoading(false);
     }
   };
 
   const handleGenerateNewEncryptionKey = async () => {
-    setEncryptionLoading(true)
+    setEncryptionLoading(true);
     try {
       const response = await generateEncrytionKey();
       updateApiCredentials(response);
-      setEncryptionLoading(false)
+      setEncryptionLoading(false);
     } catch (error: any) {
       notifyError(error.message);
-      setEncryptionLoading(false)
+      setEncryptionLoading(false);
     }
   };
 
@@ -63,37 +67,63 @@ const ApiKeysTab = () => {
       <Card>
         <h2 className="font-bold text-2xl mt-2">API Keys</h2>
         <div className="mt-12">
-          {
-            isLoading ? <><div>
-              <KeyDisplay label="PUBLIC KEY" value={apiCredentials?.public_key} keyValue={apiCredentials?.public_key}/>
-              <KeyDisplay label="SECRET KEY" value={apiCredentials?.secret_key} keyValue={apiCredentials?.secret_key}/>
-              <div className="flex justify-end mt-5">
-                <Button
-                  text={keyLoading ? <Loader /> : "Generate New Keys"}
-                  className="w-[30%]"
-                  ariaLabel="Generate New Keys button"
-                  onClick={handleGenerateNewKeys}
-                  disabled={keyLoading}
-                  primary
-                  medium
+          {isLoading ? (
+            <>
+              <div>
+                <KeyDisplay
+                  label="PUBLIC KEY"
+                  value={apiCredentials?.public_key}
+                  keyValue={apiCredentials?.public_key}
                 />
-              </div>
-            </div>
-              <div className="mt-10">
-                <KeyDisplay label="ENCRYPTION KEY" value="xxxxxxxxxxxxxxx" keyValue={apiCredentials?.encryption_key}/>
-                <KeyDisplay label="IV" value="xxxxxxxxxxxxxxx" keyValue={apiCredentials?.encryption_iv}/>
+                <KeyDisplay
+                  label="SECRET KEY"
+                  value={apiCredentials?.secret_key}
+                  keyValue={apiCredentials?.secret_key}
+                />
                 <div className="flex justify-end mt-5">
                   <Button
-                    text={encryptionLoading ? <Loader /> : "Generate New Encryption Keys"}
+                    text={keyLoading ? <Loader /> : "Generate New Keys"}
+                    className="w-full sm:w-[30%]"
+                    ariaLabel="Generate New Keys button"
+                    onClick={handleGenerateNewKeys}
+                    disabled={keyLoading}
+                    primary
+                    medium
+                  />
+                </div>
+              </div>
+              <div className="mt-10">
+                <KeyDisplay
+                  label="ENCRYPTION KEY"
+                  value="xxxxxxxxxxxxxxx"
+                  keyValue={apiCredentials?.encryption_key}
+                />
+                <KeyDisplay
+                  label="IV"
+                  value="xxxxxxxxxxxxxxx"
+                  keyValue={apiCredentials?.encryption_iv}
+                />
+                <div className="flex justify-end mt-5">
+                  <Button
+                    text={
+                      encryptionLoading ? (
+                        <Loader />
+                      ) : (
+                        "Generate New Encryption Keys"
+                      )
+                    }
                     ariaLabel="Generate New Encryption Keys button"
-                    className="w-[30%]"
+                    className="w-full sm:w-[30%]"
                     onClick={handleGenerateNewEncryptionKey}
                     disabled={encryptionLoading}
                     primary
                     medium
                   />
                 </div>
-              </div> </> : <div className="flex justify-center items-center">
+              </div>{" "}
+            </>
+          ) : (
+            <div className="flex justify-center items-center">
               <div className="flex flex-col items-center">
                 <svg
                   className={`animate-spin w-20 text-[#164988]`}
@@ -115,10 +145,12 @@ const ApiKeysTab = () => {
                     d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                   />
                 </svg>
-                <p className="text-primary font-medium mt-5">Generating API Keys...</p>
+                <p className="text-primary font-medium mt-5">
+                  Generating API Keys...
+                </p>
               </div>
             </div>
-          }
+          )}
         </div>
       </Card>
     </div>
