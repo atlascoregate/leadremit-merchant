@@ -147,7 +147,7 @@ const DisbursementHistory = () => {
           <Fragment>
             <TableSkeleton />
           </Fragment>
-        ) : disbursements.length !== 0 ? (
+        ) : disbursements?.length !== 0 ? (
           <Fragment>
             <Card className="mt-10">
               <div className="flex flex-col md:flex-row justify-between pb-5 gap-4">
@@ -219,7 +219,7 @@ const DisbursementHistory = () => {
               </div>
 
               <Table columns={columns} className="mt-7">
-                {disbursements.map((item: any, index: number) => (
+                {disbursements?.map((item: any, index: number) => (
                   <tr
                     key={index}
                     className="border-b last:border-none border-grey-200"
