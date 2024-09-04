@@ -39,7 +39,7 @@ const useSettlementHistory = create(
                         end_date: formatDate(searchParams.endDate),
                     };
                 }
-                const { settlements, pagination } = await getSettlementHistory(params);
+                const { settlements, pagination } = await getSettlementHistory(params) || {};
                 set((state) => ({
                     ...state,
                     settlements,
