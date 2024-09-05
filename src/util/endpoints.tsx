@@ -1,4 +1,15 @@
 export const apiEndpoints = {
+  auth: {
+    LOGIN: "/auth/login",
+    VERIFY_OTP: "/auth/otp/process",
+    FORGOT_PASSWORD: "/auth/forgot-password",
+    FORGOT_PASSWORD_OTP: "/auth/password/otp/process",
+    RESET_PASSWORD: "/auth/reset-password",
+    RESEND_OTP: "/auth/otp/resend",
+    REGISTER: "/auth/register",
+    LOGOUT: "/auth/logout",
+    VERIFY_EMAIL: "/auth/verify",
+  },
   user: {
     GET_BANK_DETAILS: "/merchant/settlements/accounts/default-account",
   },
