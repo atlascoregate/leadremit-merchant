@@ -146,7 +146,7 @@ const ApiKeysTab = () => {
                   />
                 </svg>
                 <p className="text-primary font-medium mt-5">
-                  Generating API Keys...
+                  Fetching API Keys...
                 </p>
               </div>
             </div>
