@@ -43,8 +43,15 @@ export const apiEndpoints = {
     UPDATE_SUBACCOUNT_MODE: "/merchant/subaccounts/",
     DEACTIVATE_SUBACCOUNT: "/merchant/subaccounts/",
   },
+  kyc: {
+    GET_KYC_METHODS: "/merchant/kyc/methods",
+    CREATE_KYC: "/merchant/kyc/requests/store",
+    GET_KYC: "/merchant/kyc/request",
+  },
   disbursements: {
     GET_DISBURSEMENT_HISTORY: "/merchant/disbursements",
+    ADD_DISBURSEMENT: "/merchant/disbursements/interbank",
+    VERIFY_DISBURSEMENT_OTP: "/merchant/disbursements/interbank/complete",
   },
   webhooks: {
     GET_WEBHOOK: "/merchant/webhook",
@@ -66,5 +73,8 @@ export const apiEndpoints = {
     GENERATE_ENCRYPTION_KEY: "/api-credentials/rotate-encryption-keys",
     UPDATE_PROFILE: "/merchant/profile/update",
     GET_USER_LOG: "/merchant/profile/logs",
+  },
+  utilities: {
+    UPLOAD_FILE: "/utilities/upload",
   },
 };
