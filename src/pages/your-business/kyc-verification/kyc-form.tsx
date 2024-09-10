@@ -234,6 +234,7 @@ const KYCPage: React.FC = () => {
                     buttonText="Select File"
                     name="id_file"
                     text="Upload ID FILE"
+                    folderName="kyc"
                   />
                   <div className="flex">
                     <FloatingLabelInput
@@ -259,6 +260,7 @@ const KYCPage: React.FC = () => {
                     buttonText="Select File"
                     name="proof_of_address"
                     text="Proof of Address (e.g Utility Bill)"
+                    folderName="kyc"
                   />
                   <FloatingLabelInput
                     label="Note"
@@ -311,6 +313,7 @@ const KYCPage: React.FC = () => {
                     buttonText="Select File"
                     name="document_file"
                     text="Document Upload(of the same director)"
+                    folderName="kyc"
                   />
                   <select
                     className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5 mr-2"
@@ -335,6 +338,7 @@ const KYCPage: React.FC = () => {
                     buttonText="Select File"
                     name="document_beneficiary_file"
                     text="Document Upload(Ultimate Beneficial Owner)"
+                    folderName="kyc"
                   />
                   <FloatingLabelInput
                     label="Tax Identification Number"
@@ -349,18 +353,21 @@ const KYCPage: React.FC = () => {
                     buttonText="Select File"
                     name="proof_of_address"
                     text="Proof Of Business Address(e.g Utility Bill)"
+                    folderName="kyc"
                   />
                   <UploadComponent
                     onFileUpload={onFileUpload}
                     buttonText="Select File"
                     name="cac_documents"
                     text="CAC Registration Certificate"
+                    folderName="kyc"
                   />
                   <UploadComponent
                     onFileUpload={onFileUpload}
                     buttonText="Select File"
                     name="company_business_status"
                     text="MEMART or its equivalent"
+                    folderName="kyc"
                   />
                   <FloatingLabelInput
                     label="Business Description"
