@@ -14,7 +14,7 @@ const KeyDisplay: React.FC<KeyDisplayProps> = ({ label, value, keyValue }) => {
             <span className="bg-[#D3D3D3] sarepayPrimary font-semibold rounded-lg px-3 py-2 w-full sm:w-auto">
                 {label}
             </span>
-            <div className="flex items-center gap-2 w-full sm:w-auto">
+            <div className="flex items-center gap-2 w-full">
                 <span className="bg-[#EEEEEE] text-gray-700 font-mono flex-1 px-3 py-2 rounded-lg truncate">
                     {value}
                 </span>

@@ -12,7 +12,7 @@ import WebPageTitle from "@/components/WebPageTitle";
 import Card from "@/components/Card";
 import CardSkeleton from "@/components/card-skeleton";
 import env from "@/config/env";
-import { capitalizeFirstLetter } from "@/util/utils";
+import { capitalizeFirstLetter, formatDate } from "@/util/utils";
 
 interface BusinessProps {
   title: string;
@@ -48,10 +48,6 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
 
   const toggleShow = () => {
     setShow(!show);
-  };
-
-  const formatDate = (date: any) => {
-    return moment(date).format("YYYY-MM-DD");
   };
 
   const isStarterBusiness = () => {

@@ -31,10 +31,6 @@ const initialState = {
     showFilter: false
 };
 
-const formatDate = (date) => {
-    return moment(date).format("YYYY-MM-DD");
-}
-
 const useSubAccount = create(
     (set, get) => ({
         ...initialState,
@@ -74,16 +70,7 @@ const useSubAccount = create(
                 getSubaccountTransactionsHistoryLoading: true
             }));
             try {
-                let params;
-                if (searchParams) {
-                    params = searchParams;
-                } else {
-                    const { selectionRange } = get();
-                    params = {
-                        start_date: formatDate(selectionRange.startDate),
-                        end_date: formatDate(selectionRange.endDate),
-                    };
-                }
+                let params = searchParams;
                 const { subaccount_transactions, pagination } = await getSubaccountTransactions(id,params);
                 set((state) => ({
                     ...state,

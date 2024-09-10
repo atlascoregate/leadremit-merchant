@@ -5,7 +5,6 @@ import {
     viewDisbursement,
     getDisbursementHistory
 } from "@/services/disbursement";
-import moment from "moment";
 
 const initialState = {
     postDisbursementAmountLoading: false,
@@ -20,10 +19,6 @@ const initialState = {
         "last_page": 1,
     },
 };
-
-const formatDate = (date) => {
-    return moment(date).format("YYYY-MM-DD");
-}
 
 const useDisbursement = create(
     (set, get) => ({
@@ -79,13 +74,6 @@ const useDisbursement = create(
             }));
             try {
                 let params = searchParams;
-                if (searchParams.startDate && searchParams.endDate) {
-                    params = { 
-                        ...params,
-                        start_date: formatDate(searchParams.startDate),
-                        end_date: formatDate(searchParams.endDate),
-                    };
-                }
                 const { disbursements, pagination } = await getDisbursementHistory(params) || {};
                 set((state) => ({
                     ...state,
