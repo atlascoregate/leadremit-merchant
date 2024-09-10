@@ -18,10 +18,6 @@ const initialState = {
     showFilter: false
 };
 
-const formatDate = (date) => {
-    return moment(date).format("YYYY-MM-DD");
-}
-
 const useSettlementHistory = create(
     (set, get) => ({
         ...initialState,
@@ -32,13 +28,6 @@ const useSettlementHistory = create(
             }));
             try {
                 let params = searchParams;
-                if (searchParams.startDate && searchParams.endDate) {
-                    params = { 
-                        ...params,
-                        start_date: formatDate(searchParams.startDate),
-                        end_date: formatDate(searchParams.endDate),
-                    };
-                }
                 const { settlements, pagination } = await getSettlementHistory(params) || {};
                 set((state) => ({
                     ...state,

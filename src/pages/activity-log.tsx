@@ -1,19 +1,13 @@
 import { Fragment, useEffect, useState } from "react";
-import router from "next/router";
 import Layout from "@/components/layout";
 import WebPageTitle from "@/components/WebPageTitle";
 import Card from "@/components/Card";
-import Button from "@/components/button";
 import Table from "@/components/table";
 import Pagination from "@/components/pagination";
 import EmptyState from "@/components/EmptyState";
-import IconWrapper from "@/components/IconWrapper";
 import TableSkeleton from "@/components/TableSkeleton";
-import { getUserLog } from "@/services/settings";
-import { downloadFile, notifyError } from "@/util/utils";
+import {  formatDate, formatDateTime } from "@/util/utils";
 import useSetting from "@/stores/useSetting";
-import moment from "moment";
-
 interface UserLog {
   action: string;
   ip_address: string;
@@ -41,10 +35,6 @@ const ActivityLog = () => {
  
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
-  };
-
-  const formatDate = (date: any) => {
-    return moment(date).format("YYYY-MM-DD");
   };
   
   const totalPages = pagination?.last_page;
@@ -84,7 +74,7 @@ const ActivityLog = () => {
                     <td className="text-sm px-5 py-6">{index + 1}</td>
                     <td className="text-sm px-5 py-6">{item.action || "N/A"}</td>
                     <td className="text-sm px-5 py-6">{item.ip_address}</td>
-                    <td className="text-sm px-5 py-6">{formatDate(item.created_at)}</td>
+                    <td className="text-sm px-5 py-6">{formatDateTime(item.created_at)}</td>
                     <td className="text-sm px-5 py-6">{item.user_agent}</td>
                   </tr>
                 ))}

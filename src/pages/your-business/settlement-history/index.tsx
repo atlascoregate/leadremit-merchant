@@ -14,7 +14,7 @@ import WebPageTitle from "@/components/WebPageTitle";
 import useFilter from "@/stores/useFilter";
 import useSettlementHistory from "@/stores/useSettlementHistory";
 import Pagination from "@/components/pagination";
-import { downloadFile, notifyError } from "@/util/utils";
+import { downloadFile, formatDate, notifyError } from "@/util/utils";
 import { getSettlementHistory } from "@/services/transaction";
 import { getBankDetails } from "@/services/user";
 import Icon from "@/components/icon";
@@ -116,10 +116,10 @@ const SettlementHistory = () => {
       page: currentPage,
       ...(searchInput ? { search: searchInput } : {}),
       ...(filter.startDate
-        ? { startDate: filter.startDate, endDate: filter.endDate }
+        ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
         : {}),
     });
-  }, [searchInput, currentPage, filter.endDate, filter.startDate]);
+  }, [searchInput,currentPage,filter.endDate,filter.startDate]);
 
   return (
     <Layout pageTitle="Settlement History" icon="history">

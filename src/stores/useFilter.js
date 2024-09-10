@@ -19,10 +19,6 @@ const initialState = {
     showFilter: false
 };
 
-const formatDate = (date) => {
-    return moment(date).format("YYYY-MM-DD");
-}
-
 const useFilter = create(
     (set, get) => ({
         ...initialState,
