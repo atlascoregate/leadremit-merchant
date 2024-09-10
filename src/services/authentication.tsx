@@ -1,11 +1,9 @@
-import env from "@/config/env";
 import api from "@/util/api";
-
-const { baseUrl } = env;
+import { apiEndpoints } from "@/util/endpoints";
 
 export async function signIn(payload: any) {
   try {
-    const response = await api.post('/auth/login', payload);
+    const response = await api.post(apiEndpoints.auth.LOGIN,payload);
     return response;
   } catch (error) {
     throw error;
@@ -14,7 +12,10 @@ export async function signIn(payload: any) {
 
 export async function verifyOtp(payload: any) {
   try {
-    const response = await api.post(`/auth/otp/process/${payload.verify_reference}`, payload);
+    const response = await api.post(
+       `${apiEndpoints.auth.VERIFY_OTP}/${payload.verify_reference}`,
+       payload
+    );
     return response;
   } catch (error) {
     throw error;
@@ -23,7 +24,7 @@ export async function verifyOtp(payload: any) {
 
 export async function forgotPassword(payload: any) {
   try {
-    const response = await api.post('/auth/forgot-password', payload);
+    const response = await api.post(apiEndpoints.auth.FORGOT_PASSWORD,payload);
     return response;
   } catch (error) {
     throw error;
@@ -32,8 +33,11 @@ export async function forgotPassword(payload: any) {
 
 export async function forgotPasswordOtp(payload: any) {
   try {
-    const response = await api.post(`/auth/password/otp/process/${payload.verify_reference}`, payload);
-    return response;
+    const response = await api.post(
+      `${apiEndpoints.auth.FORGOT_PASSWORD_OTP}/${payload.verify_reference}`,
+      payload
+   );
+   return response;
   } catch (error) {
     throw error;
   }
@@ -41,7 +45,7 @@ export async function forgotPasswordOtp(payload: any) {
 
 export async function newPassword(payload: any) {
   try {
-    const response = await api.post('/auth/reset-password', payload);
+    const response = await api.post(apiEndpoints.auth.RESET_PASSWORD,payload);
     return response;
   } catch (error) {
     throw error;
@@ -50,7 +54,9 @@ export async function newPassword(payload: any) {
 
 export async function resendOtp(verify_reference: any) {
   try {
-    const response = await api.get(`/auth/otp/resend/${verify_reference}`);
+    const response = await api.get(
+      `${apiEndpoints.auth.RESEND_OTP}/${verify_reference}`
+    );
     return response;
   } catch (error) {
     throw error;
@@ -59,7 +65,7 @@ export async function resendOtp(verify_reference: any) {
 
 export async function signUp(payload: any) {
   try {
-    const response = await api.post('/auth/register', payload);
+    const response = await api.post(apiEndpoints.auth.REGISTER,payload);
     return response;
   } catch (error) {
     throw error;
@@ -68,7 +74,7 @@ export async function signUp(payload: any) {
 
 export async function logout() {
   try {
-    const response = await api.get('/auth/logout');
+    const response = await api.get(apiEndpoints.auth.LOGOUT);
     return response;
   } catch (error) {
     throw error;
@@ -77,13 +83,11 @@ export async function logout() {
 
 export async function verifyEmail(token: any) {
   try {
-    const response = await api.get(`/auth/verify/${token}`);
+    const response = await api.get(
+      `${apiEndpoints.auth.VERIFY_EMAIL}/${token}`
+    );
     return response;
   } catch (error) {
     throw error;
   }
 }
-
-
-
-

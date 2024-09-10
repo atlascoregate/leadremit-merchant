@@ -8,7 +8,7 @@ import TableSkeleton from "@/components/TableSkeleton";
 import WebPageTitle from "@/components/WebPageTitle";
 import Button from "@/components/button";
 import Image from "next/image";
-import { downloadFile, notifyError } from "@/util/utils";
+import { downloadFile, formatDate, notifyError } from "@/util/utils";
 import useFilter from "@/stores/useFilter";
 import Dropdown from "@/components/Dropdown";
 import Filter from "@/components/Filter";
@@ -82,7 +82,7 @@ const WalletHistory = () => {
     fetchWalletHistory({
       page: currentPage,
       ...(filter.startDate
-        ? { startDate: filter.startDate, endDate: filter.endDate }
+        ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
         : {}),
     });
   }, [currentPage, filter.endDate, filter.startDate]);

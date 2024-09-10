@@ -15,10 +15,6 @@ const initialState = {
     },
 };
 
-const formatDate = (date) => {
-    return moment(date).format("YYYY-MM-DD");
-}
-
 const useSetting = create(
     (set, get) => ({
         ...initialState,
@@ -29,13 +25,6 @@ const useSetting = create(
             }));
             try {
                 let params = searchParams;
-                if (searchParams.startDate && searchParams.endDate) {
-                    params = { 
-                        ...params,
-                        start_date: formatDate(searchParams.startDate),
-                        end_date: formatDate(searchParams.endDate),
-                    };
-                }
                 const { logs, pagination } = await getUserLog(params) || {};
                 set((state) => ({
                     ...state,

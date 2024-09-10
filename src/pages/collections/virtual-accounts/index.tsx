@@ -12,7 +12,7 @@ import useClickEvent from "@/stores/useClickEvent";
 import { useRouter } from "next/router";
 import TableSkeleton from "@/components/TableSkeleton";
 import WebPageTitle from "@/components/WebPageTitle";
-import { downloadFile, notifyError } from "@/util/utils";
+import { downloadFile, formatDate, notifyError } from "@/util/utils";
 import Dropdown from "@/components/Dropdown";
 import Filter from "@/components/Filter";
 import useFilter from "@/stores/useFilter";
@@ -111,7 +111,7 @@ const VirtualAccounts = () => {
       page: currentPage,
       ...(searchInput ? { search: searchInput } : {}),
       ...(filter.startDate
-        ? { startDate: filter.startDate, endDate: filter.endDate }
+        ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
         : {}),
     });
   }, [searchInput, currentPage, filter.endDate, filter.startDate]);

@@ -17,7 +17,7 @@ import { useRouter } from "next/router";
 import Pagination from "@/components/pagination";
 import "react-loading-skeleton/dist/skeleton.css";
 import { getDisbursementHistory } from "@/services/disbursement";
-import { downloadFile, notifyError, notifySuccess } from "@/util/utils";
+import { downloadFile, notifyError,formatDate } from "@/util/utils";
 import debounce from "@/util/debounce";
 interface Disbursement {
   reference: string;
@@ -121,17 +121,17 @@ const DisbursementHistory = () => {
     fetchBankDetails();
   }, []);
 
+
   useEffect(() => {
     fetchDisbursementHistory({
       page: currentPage,
       ...(searchInput ? { search: searchInput } : {}),
       ...(statusFilter ? { status: statusFilter } : {}),
       ...(filter.startDate
-        ? { startDate: filter.startDate, endDate: filter.endDate }
+        ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
         : {}),
     });
-  }, [
-    searchInput,currentPage,filter.endDate,filter.startDate,statusFilter]);
+  }, [searchInput,currentPage,filter.endDate,filter.startDate,statusFilter]);
 
   return (
     <Layout pageTitle="Disbursement History" icon="disbursement">
@@ -147,7 +147,7 @@ const DisbursementHistory = () => {
           <Fragment>
             <TableSkeleton />
           </Fragment>
-        ) : disbursements.length !== 0 ? (
+        ) : disbursements?.length !== 0 ? (
           <Fragment>
             <Card className="mt-10">
               <div className="flex flex-col md:flex-row justify-between pb-5 gap-4">
@@ -219,7 +219,7 @@ const DisbursementHistory = () => {
               </div>
 
               <Table columns={columns} className="mt-7">
-                {disbursements.map((item: any, index: number) => (
+                {disbursements?.map((item: any, index: number) => (
                   <tr
                     key={index}
                     className="border-b last:border-none border-grey-200"

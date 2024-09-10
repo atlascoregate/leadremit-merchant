@@ -1,4 +1,10 @@
-import React, { useState, useEffect, Fragment, ChangeEvent, useCallback } from "react";
+import React, {
+  useState,
+  useEffect,
+  Fragment,
+  ChangeEvent,
+  useCallback,
+} from "react";
 import Layout from "@/components/layout";
 import Table from "@/components/table";
 import Image from "next/image";
@@ -14,7 +20,12 @@ import "react-loading-skeleton/dist/skeleton.css";
 import WebPageTitle from "@/components/WebPageTitle";
 import useSubaccount from "@/stores/useSubAccount";
 import { useRouter } from "next/router";
-import { capitalizeFirstLetter, downloadFile, notifyError } from "@/util/utils";
+import {
+  capitalizeFirstLetter,
+  downloadFile,
+  formatDate,
+  notifyError,
+} from "@/util/utils";
 import Pagination from "@/components/pagination";
 import { getSubaccountTransactions } from "@/services/sub-account";
 import { debounce } from "chart.js/helpers";
@@ -38,7 +49,7 @@ const columns = [
 
 const SubaccountTransactions = () => {
   const router = useRouter();
-  const [searchInput, setSearchInput] = useState('');
+  const [searchInput, setSearchInput] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const { id } = router.query;
   const [filter, setFilter] = useState({
@@ -53,15 +64,12 @@ const SubaccountTransactions = () => {
     getSubaccountTransactionsHistoryLoading,
   } = useSubaccount();
 
-  const {
-    showFilter,
-    toggleFilter,
-  } = useFilter();
+  const { showFilter, toggleFilter } = useFilter();
 
   const debouncedHandleParamsChange = useCallback(
     debounce((value: string) => {
       setSearchInput(value);
-    }, 300), 
+    }, 300),
     []
   );
 
@@ -86,20 +94,27 @@ const SubaccountTransactions = () => {
   const lastPage = pagination?.last_page;
 
   useEffect(() => {
-    fetchSubaccountTransactionsHistory(id,{
+    fetchSubaccountTransactionsHistory(id, {
       page: currentPage,
       ...(searchInput ? { search: searchInput } : {}),
-      ...(filter.startDate ? { startDate: filter.startDate, endDate: filter.endDate } : {}),
+
+      ...(filter.startDate
+        ? {
+            start_date: formatDate(filter.startDate),
+            end_date: formatDate(filter.endDate),
+          }
+        : {}),
     });
   }, [searchInput, currentPage, filter.endDate, filter.startDate]);
-
 
   return (
     <>
       <Layout pageTitle="Subaccount Transactions" icon="SUBACCOUNT">
         <WebPageTitle title="Subaccount Transactions| Sarepay Merchant Portal" />
         <div>
-          <h2 className="text-xl font-semibold">Manage Subaccount Transactions</h2>
+          <h2 className="text-xl font-semibold">
+            Manage Subaccount Transactions
+          </h2>
           <p className="text-sm pt-3 pb-5">
             Manage Subaccount Transactions Within Your Company
           </p>
@@ -122,48 +137,48 @@ const SubaccountTransactions = () => {
           ) : subaccount_transactions?.length !== 0 ? (
             <Fragment>
               <Card className="mt-10">
-              <div className="flex flex-col md:flex-row justify-between pb-5 gap-4">
-                <div className="relative flex-1">
-                  <input
-                    type="text"
-                    id="searchInput"
-                    name="searchInput"
-                    placeholder="Search by reference"
-                    onChange={handleParamsChange}
-                    className="border-0 h-[40px] w-full md:w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
-                  />
-                  <Image
-                    src="/images/search.svg"
-                    width={20}
-                    height={20}
-                    alt="Search Icon"
-                    className="absolute top-1/2 left-3 transform -translate-y-1/2"
-                  />
+                <div className="flex flex-col md:flex-row justify-between pb-5 gap-4">
+                  <div className="relative flex-1">
+                    <input
+                      type="text"
+                      id="searchInput"
+                      name="searchInput"
+                      placeholder="Search by reference"
+                      onChange={handleParamsChange}
+                      className="border-0 h-[40px] w-full md:w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
+                    />
+                    <Image
+                      src="/images/search.svg"
+                      width={20}
+                      height={20}
+                      alt="Search Icon"
+                      className="absolute top-1/2 left-3 transform -translate-y-1/2"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap gap-3 mt-4 md:mt-0">
+                    <Button
+                      ariaLabel="Filter button"
+                      text="Filter"
+                      onClick={() => toggleFilter()}
+                      className="!w-full md:!w-24 !h-10"
+                      plain
+                    />
+                    <Button
+                      ariaLabel="Export button"
+                      text="Export"
+                      className="!w-full md:!w-24 !h-10"
+                      onClick={handleExport}
+                      plain
+                    />
+                  </div>
                 </div>
 
-                <div className="flex flex-wrap gap-3 mt-4 md:mt-0">
-                  <Button
-                    ariaLabel="Filter button"
-                    text="Filter"
-                    onClick={() => toggleFilter()}
-                    className="!w-full md:!w-24 !h-10"
-                    plain
-                  />
-                  <Button
-                    ariaLabel="Export button"
-                    text="Export"
-                    className="!w-full md:!w-24 !h-10"
-                    onClick={handleExport}
-                    plain
-                  />
+                <div className="relative flex justify-end mt-4 md:mt-0">
+                  <Dropdown onOpen={showFilter} onClose={toggleFilter}>
+                    <Filter filterCallback={setFilter} />
+                  </Dropdown>
                 </div>
-              </div>
-
-              <div className="relative flex justify-end mt-4 md:mt-0">
-                <Dropdown onOpen={showFilter} onClose={toggleFilter}>
-                  <Filter filterCallback={setFilter} />
-                </Dropdown>
-              </div>
                 <Table columns={columns} className="mt-7">
                   {subaccount_transactions?.map((item: any, index: number) => (
                     <tr
@@ -171,23 +186,32 @@ const SubaccountTransactions = () => {
                       className="border-b last:border-none border-grey-200"
                     >
                       <td className="text-sm px-5 py-6">{index + 1}</td>
-                      <td className="text-sm px-5 py-6">{capitalizeFirstLetter(item.merchant_name) || "N/A"}</td>
-                      <td className="text-sm px-5 py-6">{item.amount || "N/A"}</td>
+                      <td className="text-sm px-5 py-6">
+                        {capitalizeFirstLetter(item.merchant_name) || "N/A"}
+                      </td>
+                      <td className="text-sm px-5 py-6">
+                        {item.amount || "N/A"}
+                      </td>
                       <td className="text-sm px-5 py-6">
                         {item.charge || "N/A"}
                       </td>
                       <td className="text-xs px-5 py-6">
                         <div
-                          className={`text-center rounded-lg py-1 px-3 ${item.status === "Active"
-                            ? "text-success bg-[#E9F7EF]"
-                            : "text-danger bg-[#e0440326]"
-                            }`}
+                          className={`text-center rounded-lg py-1 px-3 ${
+                            item.status === "Active"
+                              ? "text-success bg-[#E9F7EF]"
+                              : "text-danger bg-[#e0440326]"
+                          }`}
                         >
                           {item.status}
                         </div>
                       </td>
-                      <td className="text-sm px-5 py-6">{item.total || "N/A"}</td>
-                      <td className="text-sm px-5 py-6">{item.created_at || "N/A"}</td>
+                      <td className="text-sm px-5 py-6">
+                        {item.total || "N/A"}
+                      </td>
+                      <td className="text-sm px-5 py-6">
+                        {item.created_at || "N/A"}
+                      </td>
                     </tr>
                   ))}
                 </Table>
@@ -209,7 +233,9 @@ const SubaccountTransactions = () => {
                 text="Add Subaccount"
                 ariaLabel="Add Subaccount button"
                 className="!w-[191px] !h-[48px]"
-                onClick={() => router.push(`/your-business/sub-accounts/create`)}
+                onClick={() =>
+                  router.push(`/your-business/sub-accounts/create`)
+                }
                 primary
               />
             </EmptyState>

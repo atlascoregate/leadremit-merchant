@@ -1,11 +1,9 @@
-import env from "@/config/env";
 import api from "@/util/api";
-
-const { baseUrl } = env;
+import { apiEndpoints } from "@/util/endpoints";
 
 export async function getKycMethods() {
   try {
-    const response = await api.get(`${baseUrl}/merchant/kyc/methods`);
+    const response = await api.get(apiEndpoints.kyc.GET_KYC_METHODS);
     return response;
   } catch (error) {
     throw error;
@@ -14,9 +12,9 @@ export async function getKycMethods() {
 
 export async function createKyc(payload: any) {
   try {
-    const response = await api.post(`${baseUrl}/merchant/kyc/requests/store`, payload,
-      { headers: { "Content-Type": "multipart/form-data" } }
-    );
+    const response = await api.post(apiEndpoints.kyc.CREATE_KYC, payload, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
     return response;
   } catch (error) {
     throw error;
@@ -25,27 +23,20 @@ export async function createKyc(payload: any) {
 
 export async function getKyc() {
   try {
-    const response = await api.get(`${baseUrl}/merchant/kyc/request`);
+    const response = await api.get(apiEndpoints.kyc.GET_KYC);
     return response;
   } catch (error) {
     throw error;
   }
 }
 
-export async function uploadKycFile(payload: any) {
+export async function uploadFile(payload: any) {
   try {
-    const response = await api.post(`${baseUrl}/utilities/upload`, payload,
-    { headers: { "Content-Type": "multipart/form-data" } }
-  );
+    const response = await api.post(apiEndpoints.utilities.UPLOAD_FILE, payload,{
+      headers: { "Content-Type": "multipart/form-data" },
+    });
     return response;
   } catch (error) {
     throw error;
   }
 }
-
-
-
-
-
-
-
