@@ -48,37 +48,49 @@ const KYCPage: React.FC = () => {
     id_file: Yup.string().required("ID File is required!"),
     proof_of_address: Yup.string().required("Proof Of Address is required!"),
     nin: Yup.string()
-    .required("NIN is required!")
-    .matches(/^\d{11}$/, "NIN must be exactly 11 digits!"),
+      .required("NIN is required!")
+      .matches(/^\d{11}$/, "NIN must be exactly 11 digits!"),
   });
 
   const registeredSchema = Yup.object().shape({
     business_type: Yup.string().required("Business Type is required!"),
     proof_of_address: Yup.string().required("Proof Of Address is required!"),
-    business_description: Yup.string().required("Business Description is required!"),
+    business_description: Yup.string().required(
+      "Business Description is required!"
+    ),
     director_nin: Yup.string()
       .required("Director NIN is required!")
       .matches(/^\d{11}$/, "Director NIN must be exactly 11 digits!"),
-    company_business_status: Yup.string().required("Company Business Status is required!"),
-    director_bvn: Yup.string().
-    required("Director BVN is required!")
-    .matches(/^\d{11}$/, "Director BVN must be exactly 11 digits!"),
-    document_beneficiary_type: Yup.string().required("Document Beneficiary Type is required!"),
+    company_business_status: Yup.string().required(
+      "Company Business Status is required!"
+    ),
+    director_bvn: Yup.string()
+      .required("Director BVN is required!")
+      .matches(/^\d{11}$/, "Director BVN must be exactly 11 digits!"),
+    document_beneficiary_type: Yup.string().required(
+      "Document Beneficiary Type is required!"
+    ),
     director_tin: Yup.string()
       .required("Director TIN is required!")
-      .matches(/^\d{11}$/, "Director TIN must be exactly 11 digits!"),
+      .matches(
+        /^\d{8}-\d{4}$/,
+        "Director TIN must be exactly 8 digits, a hyphen, followed by 4 digits (e.g., 20000049-0001)"
+      ),
     document_type: Yup.string().required("Document Type is required!"),
-    cac_documents: Yup.string().required("CAC Registration Certificate are required!"),
-    document_beneficiary_file: Yup.string().required("Document Beneficiary File is required!"),
+    cac_documents: Yup.string().required(
+      "CAC Registration Certificate are required!"
+    ),
+    document_beneficiary_file: Yup.string().required(
+      "Document Beneficiary File is required!"
+    ),
     document_file: Yup.string().required("Document File is required!"),
   });
-  
 
-
-  const validationSchema = Yup.lazy(values => {
-    return values.business_type === 'starter' ? starterSchema : registeredSchema;
+  const validationSchema = Yup.lazy((values) => {
+    return values.business_type === "starter"
+      ? starterSchema
+      : registeredSchema;
   });
-
 
   const formik = useFormik<FormValues>({
     initialValues: {
@@ -150,7 +162,7 @@ const KYCPage: React.FC = () => {
       notifySuccess(response.message);
       setIsLoading(false);
       router.push({
-        pathname: "/your-business/kyc-verification"
+        pathname: "/your-business/kyc-verification",
       });
     } catch (error: any) {
       notifyError(error.message);
@@ -188,173 +200,193 @@ const KYCPage: React.FC = () => {
                   <option value="registered">Registered</option>
                 </select>
               </div>
-              {
-                formik.values.business_type === "starter" ?
-                  <div>
-                    <div className="flex">
-                      <select
-                        className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5 mr-2"
-                        onChange={formik.handleChange}
-                        name="id_type"
-                        value={formik.values.id_type}>
-                        <option value="">Select ID Type</option>
-                        <option value="Driver License">Driver License</option>
-                        <option value="International Passport">International Passport</option>
-                        <option value="Permanent Voters Card">Permanent Voters Card</option>
-                        <option value="National ID">National ID</option>
-
-                      </select>
-                      <FloatingLabelInput
-                        label="Identification Number"
-                        id="id_number"
-                        type="text"
-                        htmlFor="id_number"
-                        formik={formik}
-                        {...formik.getFieldProps("id_number")}
-                        numberOnly
-                      />
-                    </div>
-                    <UploadComponent
-                      onFileUpload={onFileUpload}
-                      buttonText="Select File"
-                      name="id_file"
-                      text="Upload ID FILE"
-                    />
-                    <div className="flex">
-                      <FloatingLabelInput
-                        label="NIN"
-                        id="nin"
-                        type="text"
-                        htmlFor="nin"
-                        formik={formik}
-                        {...formik.getFieldProps("nin")}
-                        numberOnly
-                      />
-                      <FloatingLabelInput
-                        label="DOB"
-                        id="dob"
-                        type="date"
-                        htmlFor="dob"
-                        formik={formik}
-                        {...formik.getFieldProps("dob")}
-                      />
-                    </div>
-                    <UploadComponent
-                      onFileUpload={onFileUpload}
-                      buttonText="Select File"
-                      name="proof_of_address"
-                      text="Proof of Address (e.g Utility Bill)"
-                    />
-                    <FloatingLabelInput
-                      label="Note"
-                      id="note"
-                      type="text"
-                      htmlFor="note"
-                      formik={formik}
-                      {...formik.getFieldProps("note")}
-                    />
-                  </div> : null
-              }
-              {
-                formik.values.business_type === "registered" ?
-                  <div>
-                    <FloatingLabelInput
-                      label="BVN (of one of the director)"
-                      id="director_bvn"
-                      type="text"
-                      htmlFor="director_bvn"
-                      formik={formik}
-                      {...formik.getFieldProps("director_bvn")}
-                      numberOnly
-                    />
-                    <FloatingLabelInput
-                      label="NIN (of the same director)"
-                      id="director_nin"
-                      type="text"
-                      htmlFor="director_nin"
-                      formik={formik}
-                      {...formik.getFieldProps("director_nin")}
-                      numberOnly
-                    />
+              {formik.values.business_type === "starter" ? (
+                <div>
+                  <div className="flex">
                     <select
                       className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5 mr-2"
                       onChange={formik.handleChange}
-                      name="document_type"
-                      value={formik.values.document_type}>
-                      <option value="">Select Document Type</option>
+                      name="id_type"
+                      value={formik.values.id_type}
+                    >
+                      <option value="">Select ID Type</option>
                       <option value="Driver License">Driver License</option>
-                      <option value="International Passport">International Passport</option>
-                      <option value="Permanent Voters Card">Permanent Voters Card</option>
+                      <option value="International Passport">
+                        International Passport
+                      </option>
+                      <option value="Permanent Voters Card">
+                        Permanent Voters Card
+                      </option>
                       <option value="National ID">National ID</option>
                     </select>
-                    <UploadComponent
-                      onFileUpload={onFileUpload}
-                      buttonText="Select File"
-                      name="document_file"
-                      text="Document Upload(of the same director)"
-                    />
-                    <select
-                      className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5 mr-2"
-                      onChange={formik.handleChange}
-                      name="document_beneficiary_type"
-                      value={formik.values.document_beneficiary_type}>
-                      <option value="">Select Document Type(Ultimate Beneficial Owner)</option>
-                      <option value="Driver License">Driver License</option>
-                      <option value="International Passport">International Passport</option>
-                      <option value="Permanent Voters Card">Permanent Voters Card</option>
-                      <option value="National ID">National ID</option>
-                    </select>
-                    <UploadComponent
-                      onFileUpload={onFileUpload}
-                      buttonText="Select File"
-                      name="document_beneficiary_file"
-                      text="Document Upload(Ultimate Beneficial Owner)"
-                    />
                     <FloatingLabelInput
-                      label="Tax Identification Number"
-                      id="director_tin"
+                      label="Identification Number"
+                      id="id_number"
                       type="text"
-                      htmlFor="director_tin"
+                      htmlFor="id_number"
                       formik={formik}
-                      {...formik.getFieldProps("director_tin")}
+                      {...formik.getFieldProps("id_number")}
                       numberOnly
                     />
-                    <UploadComponent
-                      onFileUpload={onFileUpload}
-                      buttonText="Select File"
-                      name="proof_of_address"
-                      text="Proof Of Business Address(e.g Utility Bill)"
-                    />
-                    <UploadComponent
-                      onFileUpload={onFileUpload}
-                      buttonText="Select File"
-                      name="cac_documents"
-                      text="CAC Registration Certificate"
-                    />
-                    <UploadComponent
-                      onFileUpload={onFileUpload}
-                      buttonText="Select File"
-                      name="company_business_status"
-                      text="MEMART or its equivalent"
+                  </div>
+                  <UploadComponent
+                    onFileUpload={onFileUpload}
+                    buttonText="Select File"
+                    name="id_file"
+                    text="Upload ID FILE"
+                    folderName="kyc"
+                  />
+                  <div className="flex">
+                    <FloatingLabelInput
+                      label="NIN"
+                      id="nin"
+                      type="text"
+                      htmlFor="nin"
+                      formik={formik}
+                      {...formik.getFieldProps("nin")}
+                      numberOnly
                     />
                     <FloatingLabelInput
-                      label="Business Description"
-                      id="business_description"
-                      type="text"
-                      htmlFor="business_description"
+                      label="DOB"
+                      id="dob"
+                      type="date"
+                      htmlFor="dob"
                       formik={formik}
-                      {...formik.getFieldProps("business_description")}
+                      {...formik.getFieldProps("dob")}
                     />
-                    <FloatingLabelInput
-                      label="Note"
-                      id="note"
-                      type="text"
-                      htmlFor="note"
-                      formik={formik}
-                      {...formik.getFieldProps("note")}
-                    />
-                  </div> : null
-              }
+                  </div>
+                  <UploadComponent
+                    onFileUpload={onFileUpload}
+                    buttonText="Select File"
+                    name="proof_of_address"
+                    text="Proof of Address (e.g Utility Bill)"
+                    folderName="kyc"
+                  />
+                  <FloatingLabelInput
+                    label="Note"
+                    id="note"
+                    type="text"
+                    htmlFor="note"
+                    formik={formik}
+                    {...formik.getFieldProps("note")}
+                  />
+                </div>
+              ) : null}
+              {formik.values.business_type === "registered" ? (
+                <div>
+                  <FloatingLabelInput
+                    label="BVN (of one of the director)"
+                    id="director_bvn"
+                    type="text"
+                    htmlFor="director_bvn"
+                    formik={formik}
+                    {...formik.getFieldProps("director_bvn")}
+                    numberOnly
+                  />
+                  <FloatingLabelInput
+                    label="NIN (of the same director)"
+                    id="director_nin"
+                    type="text"
+                    htmlFor="director_nin"
+                    formik={formik}
+                    {...formik.getFieldProps("director_nin")}
+                    numberOnly
+                  />
+                  <select
+                    className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5 mr-2"
+                    onChange={formik.handleChange}
+                    name="document_type"
+                    value={formik.values.document_type}
+                  >
+                    <option value="">Select Document Type</option>
+                    <option value="Driver License">Driver License</option>
+                    <option value="International Passport">
+                      International Passport
+                    </option>
+                    <option value="Permanent Voters Card">
+                      Permanent Voters Card
+                    </option>
+                    <option value="National ID">National ID</option>
+                  </select>
+                  <UploadComponent
+                    onFileUpload={onFileUpload}
+                    buttonText="Select File"
+                    name="document_file"
+                    text="Document Upload(of the same director)"
+                    folderName="kyc"
+                  />
+                  <select
+                    className="h-[60px] px-2 w-full rounded-lg border-[1px] border-[#CAC4D0] focus:border-[#6750A4] focus:outline-none text-sm mb-5 mr-2"
+                    onChange={formik.handleChange}
+                    name="document_beneficiary_type"
+                    value={formik.values.document_beneficiary_type}
+                  >
+                    <option value="">
+                      Select Document Type(Ultimate Beneficial Owner)
+                    </option>
+                    <option value="Driver License">Driver License</option>
+                    <option value="International Passport">
+                      International Passport
+                    </option>
+                    <option value="Permanent Voters Card">
+                      Permanent Voters Card
+                    </option>
+                    <option value="National ID">National ID</option>
+                  </select>
+                  <UploadComponent
+                    onFileUpload={onFileUpload}
+                    buttonText="Select File"
+                    name="document_beneficiary_file"
+                    text="Document Upload(Ultimate Beneficial Owner)"
+                    folderName="kyc"
+                  />
+                  <FloatingLabelInput
+                    label="Tax Identification Number"
+                    id="director_tin"
+                    type="text"
+                    htmlFor="director_tin"
+                    formik={formik}
+                    {...formik.getFieldProps("director_tin")}
+                  />
+                  <UploadComponent
+                    onFileUpload={onFileUpload}
+                    buttonText="Select File"
+                    name="proof_of_address"
+                    text="Proof Of Business Address(e.g Utility Bill)"
+                    folderName="kyc"
+                  />
+                  <UploadComponent
+                    onFileUpload={onFileUpload}
+                    buttonText="Select File"
+                    name="cac_documents"
+                    text="CAC Registration Certificate"
+                    folderName="kyc"
+                  />
+                  <UploadComponent
+                    onFileUpload={onFileUpload}
+                    buttonText="Select File"
+                    name="company_business_status"
+                    text="MEMART or its equivalent"
+                    folderName="kyc"
+                  />
+                  <FloatingLabelInput
+                    label="Business Description"
+                    id="business_description"
+                    type="text"
+                    htmlFor="business_description"
+                    formik={formik}
+                    {...formik.getFieldProps("business_description")}
+                  />
+                  <FloatingLabelInput
+                    label="Note"
+                    id="note"
+                    type="text"
+                    htmlFor="note"
+                    formik={formik}
+                    {...formik.getFieldProps("note")}
+                  />
+                </div>
+              ) : null}
               <div className="flex justify-center mt-12">
                 <Button
                   text={isLoading ? <Loader /> : "Submit"}

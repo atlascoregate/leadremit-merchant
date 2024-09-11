@@ -75,12 +75,10 @@ api.interceptors.response.use(
     if (status === 401) {
       notifyError("Kyc not verified");
       router.push("/your-business/kyc-verification"); 
-      return Promise.reject(
-        new CustomHttpError("Unauthorized access", {
-          statusCode: 401,
-          responseText: "Unauthorized access",
-        })
-      );
+      return {
+        success: false,
+        message: "Kyc not verified",
+      };
     }
 
     if (status === 403) {

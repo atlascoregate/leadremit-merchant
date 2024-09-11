@@ -114,38 +114,41 @@ const Webhook = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row items-center rounded-lg mt-4 sm:mt-6">
-              <span className="bg-[#D3D3D3] sarepayPrimary font-semibold px-3 py-2 w-full sm:w-auto text-center">
-                URL
-              </span>
-              <div className="relative flex-1 px-3 py-2 bg-[#EEEEEE] text-gray-700 font-mono">
-                <span className="absolute text-base left-3 top-2 text-gray-500">
-                  Https://
-                </span>
-                <input
-                  type="text"
-                  className="bg-[#EEEEEE] border-none webhookInput w-full pl-20"
-                  value={newUrl || ""}
-                  onChange={handleChange}
-                  placeholder="Enter webhook URL"
-                />
-              </div>
-              <span
-                className="bg-[#D3D3D3] p-2 cursor-pointer flex justify-center items-center"
-                onClick={() => copyToClipboard(webhook?.webhook_url || "")}
-                aria-label="Copy URL"
-              >
-                <Image
-                  src="/images/dashboard/copy.svg"
-                  alt="Copy Icon"
-                  width={22}
-                  height={26}
-                />
-              </span>
-            </div>
+  <span className="bg-[#D3D3D3] sarepayPrimary font-semibold px-3 py-2 w-full sm:w-auto text-center">
+    URL
+  </span>
+  <div className="relative flex-1 bg-[#EEEEEE] text-gray-700 font-mono flex items-center">
+    <span className="absolute text-base left-3 text-gray-500 top-1/2 transform -translate-y-1/2">
+      Https://
+    </span>
+    <input
+      type="text"
+      className="bg-[#EEEEEE] border-none webhookInput w-full pl-24 py-3 text-base h-full rounded-lg"
+      value={newUrl || ""}
+      onChange={handleChange}
+      placeholder="Enter webhook URL"
+      style={{ lineHeight: "1.5" }}
+    />
+    <span
+      className="bg-[#D3D3D3] p-2 cursor-pointer ml-2 flex justify-center items-center rounded-lg"
+      onClick={() => copyToClipboard(webhook?.webhook_url || "")}
+      aria-label="Copy URL"
+    >
+      <Image
+        src="/images/dashboard/copy.svg"
+        alt="Copy Icon"
+        width={22}
+        height={26}
+      />
+    </span>
+  </div>
+</div>
+         
 
             <div className="flex justify-end mt-8 sm:mt-12">
               <Button
                 text={isLoading ? <Loader /> : "Set Webhook"}
+                className="w-full sm:w-[30%]"
                 ariaLabel="Set Webhook"
                 onClick={handleUpdateWebhook}
                 disabled={isLoading}

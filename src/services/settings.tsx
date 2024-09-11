@@ -144,4 +144,16 @@ export async function updateProfileImage(avatar: File) {
   }
 }
 
+export async function getUserLog(params?: object) {
+  try {
+    const response = await api.get(
+      `${apiEndpoints.settings.GET_USER_LOG}`,
+      {params}
+    );
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+
 

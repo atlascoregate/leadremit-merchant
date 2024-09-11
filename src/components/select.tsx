@@ -1,6 +1,4 @@
-// components/Select.tsx
-
-import React, { ChangeEvent } from 'react';
+import { ChangeEvent } from "react";
 
 interface Option {
   value: string;
@@ -11,14 +9,22 @@ interface SelectProps {
   options: Option[];
   value?: string;
   onChange?: (event: ChangeEvent<HTMLSelectElement>) => void;
+  forCharts?: boolean;
 }
 
-const Select: React.FC<SelectProps> = ({ options, value, onChange }) => {
+const Select: React.FC<SelectProps> = ({
+  options,
+  value,
+  onChange,
+  forCharts,
+}) => {
   return (
     <select
       value={value}
       onChange={onChange}
-      className="px-4 py-2 border border-grey-100	rounded-[5px] text-xs focus:border-black outline-none"
+      className={`py-2 border-grey-100 rounded-[5px] text-xs focus:border-black outline-none ${
+        forCharts ? "cursor-pointer" : "px-4 border"
+      }`}
     >
       {options.map((option) => (
         <option key={option.value} value={option.value}>
