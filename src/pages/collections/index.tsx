@@ -13,7 +13,7 @@ import useClickEvent from "@/stores/useClickEvent";
 import useFilter from "@/stores/useFilter";
 import TableSkeleton from "@/components/TableSkeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { downloadFile, notifyError } from "@/util/utils";
+import { downloadFile, formatDate, notifyError } from "@/util/utils";
 import WebPageTitle from "@/components/WebPageTitle";
 import useCollectionHistory from "@/stores/useCollectionHistory";
 import Pagination from "@/components/pagination";
@@ -100,7 +100,7 @@ const CollectionHistory = () => {
     setCurrentPage(page);
   };
 
-  const totalPages = pagination?.total;
+  const totalPages = pagination?.last_page;
   const lastPage = pagination?.last_page;
 
   useEffect(() => {
@@ -109,7 +109,7 @@ const CollectionHistory = () => {
       ...(searchInput ? { search: searchInput } : {}),
       ...(statusFilter ? { status: statusFilter } : {}),
       ...(filter.startDate
-        ? { startDate: filter.startDate, endDate: filter.endDate }
+        ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
         : {}),
     });
   }, [searchInput,currentPage,filter.endDate,filter.startDate,statusFilter]);

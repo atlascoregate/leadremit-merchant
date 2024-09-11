@@ -12,7 +12,7 @@ import WebPageTitle from "@/components/WebPageTitle";
 import Card from "@/components/Card";
 import CardSkeleton from "@/components/card-skeleton";
 import env from "@/config/env";
-import { capitalizeFirstLetter } from "@/util/utils";
+import { capitalizeFirstLetter, formatDate } from "@/util/utils";
 
 interface BusinessProps {
   title: string;
@@ -34,13 +34,6 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
   const { getKyc, userKyc, getKycLoading } = useKyc();
   const [show, setShow] = useState(false);
   const router = useRouter();
-  const columns = [
-    "",
-    "Business Type",
-    "Status",
-    "Compliance Comment",
-    "Submitted Date",
-  ];
   const getField = (key: any) =>
     userKyc?.fields?.find((field: Field) => field.key.trim() === key)?.value ||
     "N/A";
@@ -57,15 +50,10 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
     setShow(!show);
   };
 
-  const formatDate = (date: any) => {
-    return moment(date).format("YYYY-MM-DD");
-  };
-
   const isStarterBusiness = () => {
     const businessType = getField("Business Type").toLowerCase();
     return businessType === "starter business";
   };
-  
 
   useEffect(() => {
     getKyc();
@@ -104,100 +92,121 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                 />
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-5 bg-[#F5F8FA] p-2 gap-2">
-              {columns.map((item, index) => (
-                <p
-                  key={index.toString() + item}
-                  className="text-[#6E6893] font-bold uppercase text-xs sm:text-sm"
-                >
-                  {item}
-                </p>
-              ))}
+            <div className="p-4 bg-[#F5F8FA]">
+              <div className="flex flex-col sm:grid sm:grid-cols-5 gap-4">
+                <div className="flex flex-col space-y-1 sm:space-y-0">
+                  <h3 className="text-[#6E6893] font-semibold text-sm">  </h3>
+                  <Image
+                    src="/images/dashboard/your-business/kyc-dropdown.svg"
+                    onClick={toggleShow}
+                    width={20}
+                    height={20}
+                    alt="KYC Dropdown"
+                  />
+                </div>
+                <div className="flex flex-col space-y-1 sm:space-y-0">
+                  <h3 className="text-[#6E6893] font-bold text-sm">
+                    BUSINESS TYPE
+                  </h3>
+                  <p> {capitalizeFirstLetter(userKyc.fields[0].value)}</p>
+                </div>
+                <div className="flex flex-col space-y-1 sm:space-y-0">
+                  <h3 className="text-[#6E6893] font-bold text-sm">
+                    STATUS
+                  </h3>
+                  <p
+                    className={`font-bold ${
+                      userKyc.status === "Approved"
+                        ? "sarepayPrimary"
+                        : "text-danger"
+                    }`}
+                  >
+                    {userKyc.status}
+                  </p>
+                </div>
+                <div className="flex flex-col space-y-1 sm:space-y-0">
+                  <h3 className="text-[#6E6893] font-bold text-sm">
+                    COMPLIANCE COMMENT
+                  </h3>
+                  <p>{userKyc.comment || "N/A"}</p>
+                </div>
+                <div className="flex flex-col space-y-1 sm:space-y-0">
+                  <h3 className="text-[#6E6893] font-bold text-sm">
+                    SUBMITTED DATE
+                  </h3>
+                  <p>{formatDate(userKyc.created_at)}</p>
+                </div>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-5 p-2 items-center gap-2">
-              <Image
-                src="/images/dashboard/your-business/kyc-dropdown.svg"
-                onClick={toggleShow}
-                width={20}
-                height={20}
-                alt="KYC Dropdown"
-              />
-              <p> {capitalizeFirstLetter(userKyc.fields[0].value)}</p>
-              <p
-                className={`font-bold ${
-                  userKyc.status === "Approved"
-                    ? "sarepayPrimary"
-                    : "text-danger"
-                }`}
-              >
-                {userKyc.status}
-              </p>
-              <p>{userKyc.comment || "N/A"}</p>
-              <p>{formatDate(userKyc.created_at)}</p>
-            </div>
             {show && (
               <div>
                 {isStarterBusiness() ? (
                   <div>
-                    <div>
-                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          ID Number
-                        </h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          Document Type
-                        </h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          Document
-                        </h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          BVN
-                        </h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          NIN
-                        </h3>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4">
-                        <p>{getField("ID number")}</p>
-                        <p>{getField("Document Type")}</p>
-                        <p>
-                          {idFile !== "N/A" ? (
-                            <Link
-                              href={`${imageUrl}/${idFile}`}
-                              passHref
-                              legacyBehavior
-                            >
-                              <a
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="sarepayPrimary underline font-bold text-sm"
+                    <div className="p-4 bg-[#D9D5EC]">
+                      <div className="flex flex-col sm:grid sm:grid-cols-5 gap-4">
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            ID Number
+                          </h3>
+                          <p>{getField("ID number")}</p>
+                        </div>
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            Document Type
+                          </h3>
+                          <p>{getField("Document Type")}</p>
+                        </div>
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            Document
+                          </h3>
+                          <p>
+                            {idFile !== "N/A" ? (
+                              <Link
+                                href={`${imageUrl}/${idFile}`}
+                                passHref
+                                legacyBehavior
                               >
-                                View Document
-                              </a>
-                            </Link>
-                          ) : (
-                            "N/A"
-                          )}
-                        </p>
-                        <p>{getField("BVN")}</p>
-                        <p>{getField("NIN")}</p>
+                                <a
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="sarepayPrimary underline font-bold text-sm"
+                                >
+                                  View Document
+                                </a>
+                              </Link>
+                            ) : (
+                              "N/A"
+                            )}
+                          </p>
+                        </div>
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            BVN
+                          </h3>
+                          <p>{getField("BVN")}</p>
+                        </div>
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            NIN
+                          </h3>
+                          <p>{getField("NIN")}</p>
+                        </div>
                       </div>
                     </div>
-                    <div>
-                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
+
+                    <div className="flex flex-col sm:grid sm:grid-cols-5 gap-4">
+                      <div className="flex flex-col space-y-1 sm:space-y-0">
                         <h3 className="text-[#6E6893] font-semibold text-sm">
                           Date Of Birth
                         </h3>
+                        <p>{getField("Date of Birth")}</p>
+                      </div>
+                      <div className="flex flex-col space-y-1 sm:space-y-0">
                         <h3 className="text-[#6E6893] font-semibold text-sm">
                           Proof of Address
                         </h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          Note
-                        </h3>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4">
-                        <p>{getField("Date of Birth")}</p>
                         <p>
                           {proofOfAddress !== "N/A" ? (
                             <Link
@@ -217,176 +226,204 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                             "N/A"
                           )}
                         </p>
+                      </div>
+                      <div className="flex flex-col space-y-1 sm:space-y-0">
+                        <h3 className="text-[#6E6893] font-semibold text-sm">
+                          Note
+                        </h3>
                         <p>{getField("Note")}</p>
                       </div>
                     </div>
                   </div>
                 ) : (
                   <div>
-                    <div>
-                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          Directors BVN
-                        </h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          Directors NIN
-                        </h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          Directors ID
-                        </h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          Directors Document
-                        </h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          Beneficiary ID
-                        </h3>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4">
-                        <p>{getField("Directors BVN")}</p>
-                        <p>{getField("Directors NIN")}</p>
-                        <p>{getField("Directors ID")}</p>
-                        <p>
-                          {directorsDocument !== "N/A" ? (
-                            <Link
-                              href={`${imageUrl}/${directorsDocument}`}
-                              passHref
-                              legacyBehavior
-                            >
-                              <a
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="sarepayPrimary underline font-bold text-sm"
+                    <div className="p-4 bg-[#D9D5EC]">
+                      <div className="flex flex-col sm:grid sm:grid-cols-5 gap-4">
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            Directors BVN
+                          </h3>
+                          <p>
+                            <p>{getField("Directors BVN")}</p>
+                          </p>
+                        </div>
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            Directors NIN
+                          </h3>
+                          <p>{getField("Directors NIN")}</p>
+                        </div>
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            Directors ID
+                          </h3>
+                          <p>{getField("Directors ID")}</p>
+                        </div>
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            Directors Document
+                          </h3>
+                          <p>
+                            {directorsDocument !== "N/A" ? (
+                              <Link
+                                href={`${imageUrl}/${directorsDocument}`}
+                                passHref
+                                legacyBehavior
                               >
-                                View Document
-                              </a>
-                            </Link>
-                          ) : (
-                            "N/A"
-                          )}
-                        </p>
-                        <p>{getField("Beneficiary ID")}</p>
+                                <a
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="sarepayPrimary underline font-bold text-sm"
+                                >
+                                  View Document
+                                </a>
+                              </Link>
+                            ) : (
+                              "N/A"
+                            )}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            Beneficiary ID
+                          </h3>
+                          <p>{getField("Beneficiary ID")}</p>
+                        </div>
                       </div>
                     </div>
 
-                    <div>
-                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          Beneficiary Document
-                        </h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          Tax Identification Number
-                        </h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          Proof Of Business Address
-                        </h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          CAC Registration Certificate
-                        </h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          MEMART or its equivalent
-                        </h3>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4">
-                        <p>
-                          {beneficiaryDocument !== "N/A" ? (
-                            <Link
-                              href={`${imageUrl}/${beneficiaryDocument}`}
-                              passHref
-                              legacyBehavior
-                            >
-                              <a
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="sarepayPrimary underline font-bold text-sm"
+                    <div className="p-4 bg-[#D9D5EC]">
+                      <div className="flex flex-col sm:grid sm:grid-cols-5 gap-4">
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            Beneficiary Document
+                          </h3>
+                          <p>
+                            {beneficiaryDocument !== "N/A" ? (
+                              <Link
+                                href={`${imageUrl}/${beneficiaryDocument}`}
+                                passHref
+                                legacyBehavior
                               >
-                                View Document
-                              </a>
-                            </Link>
-                          ) : (
-                            "N/A"
-                          )}
-                        </p>
-                        <p>{getField("Tax Identification Number")}</p>
-                        <p>
-                          {proofOfBusinessAddress !== "N/A" ? (
-                            <Link
-                              href={`${imageUrl}/${proofOfBusinessAddress}`}
-                              passHref
-                              legacyBehavior
-                            >
-                              <a
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="sarepayPrimary underline font-bold text-sm"
+                                <a
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="sarepayPrimary underline font-bold text-sm"
+                                >
+                                  View Document
+                                </a>
+                              </Link>
+                            ) : (
+                              "N/A"
+                            )}
+                          </p>
+                        </div>
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            Tax Identification Number
+                          </h3>
+                          <p>{getField("Tax Identification Number")}</p>
+                        </div>
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            Proof Of Business Address
+                          </h3>
+                          <p>
+                            {proofOfBusinessAddress !== "N/A" ? (
+                              <Link
+                                href={`${imageUrl}/${proofOfBusinessAddress}`}
+                                passHref
+                                legacyBehavior
                               >
-                                View Document
-                              </a>
-                            </Link>
-                          ) : (
-                            "N/A"
-                          )}
-                        </p>
-                        <p>
-                          {cacDocument !== "N/A" ? (
-                            <Link
-                              href={`${imageUrl}/${cacDocument}`}
-                              passHref
-                              legacyBehavior
-                            >
-                              <a
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="sarepayPrimary underline font-bold text-sm"
+                                <a
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="sarepayPrimary underline font-bold text-sm"
+                                >
+                                  View Document
+                                </a>
+                              </Link>
+                            ) : (
+                              "N/A"
+                            )}
+                          </p>
+                        </div>
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            CAC Registration Certificate
+                          </h3>
+                          <p>
+                            {cacDocument !== "N/A" ? (
+                              <Link
+                                href={`${imageUrl}/${cacDocument}`}
+                                passHref
+                                legacyBehavior
                               >
-                                View Document
-                              </a>
-                            </Link>
-                          ) : (
-                            "N/A"
-                          )}
-                        </p>
-                        <p>
-                          {statusOfCompany !== "N/A" ? (
-                            <Link
-                              href={`${imageUrl}/${statusOfCompany}`}
-                              passHref
-                              legacyBehavior
-                            >
-                              <a
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="sarepayPrimary underline font-bold text-sm"
+                                <a
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="sarepayPrimary underline font-bold text-sm"
+                                >
+                                  View Document
+                                </a>
+                              </Link>
+                            ) : (
+                              "N/A"
+                            )}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            MEMART or its equivalent
+                          </h3>
+                          <p>
+                            {statusOfCompany !== "N/A" ? (
+                              <Link
+                                href={`${imageUrl}/${statusOfCompany}`}
+                                passHref
+                                legacyBehavior
                               >
-                                View Document
-                              </a>
-                            </Link>
-                          ) : (
-                            "N/A"
-                          )}
-                        </p>
+                                <a
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="sarepayPrimary underline font-bold text-sm"
+                                >
+                                  View Document
+                                </a>
+                              </Link>
+                            ) : (
+                              "N/A"
+                            )}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                    <div>
-                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4 bg-[#D9D5EC]">
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          Business Description
-                        </h3>
-                        <h3 className="text-[#6E6893] font-semibold text-sm">
-                          Note
-                        </h3>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 p-4">
-                        <p>
-                          {userKyc.fields.find(
-                            (field: Field) =>
-                              field.key.trim() === "Business Description"
-                          )?.value || "N/A"}
-                        </p>
-                        <p>
-                          {userKyc.fields.find(
-                            (field: Field) => field.key.trim() === "Note"
-                          )?.value || "N/A"}
-                        </p>
+
+                    <div className="p-4 bg-[#D9D5EC]">
+                      <div className="flex flex-col sm:grid sm:grid-cols-5 gap-4">
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            Business Description
+                          </h3>
+                          <p>
+                            {userKyc.fields.find(
+                              (field: Field) =>
+                                field.key.trim() === "Business Description"
+                            )?.value || "N/A"}
+                          </p>
+                        </div>
+                        <div className="flex flex-col space-y-1 sm:space-y-0">
+                          <h3 className="text-[#6E6893] font-semibold text-sm">
+                            Note
+                          </h3>
+                          <p>
+                            {userKyc.fields.find(
+                              (field: Field) => field.key.trim() === "Note"
+                            )?.value || "N/A"}
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>

@@ -1,6 +1,6 @@
 import React, { ChangeEvent, useRef, useState } from "react";
 import Image from "next/image";
-import { uploadKycFile } from "@/services/kyc";
+import { uploadFile } from "@/services/kyc";
 import { notifyError } from "@/util/utils";
 import { Spinner } from "./Spinner";
 
@@ -9,6 +9,7 @@ interface UploadComponentProps {
   buttonText?: string;
   name: string;
   text: string;
+  folderName: string;
 }
 
 const UploadComponent: React.FC<UploadComponentProps> = ({
@@ -16,6 +17,7 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
   buttonText = "Browse",
   name,
   text,
+  folderName,
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -31,7 +33,7 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
     const file = event.target.files && event.target.files[0];
     if (file) {
       const validFormats = ["image/jpeg", "image/jpg", "image/png", "application/pdf"];
-      const maxSize = 3 * 1024 * 1024; // 3MB
+      const maxSize = 3 * 1024 * 1024; 
 
       if (!validFormats.includes(file.type)) {
         notifyError("Unsupported file format. Please upload a JPG, PNG, or PDF file.");
@@ -45,14 +47,14 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
 
       const formData = new FormData();
       formData.append("file", file);
-      formData.append("folder", "kyc");
+      formData.append("folder", folderName); 
       const fileUrl = URL.createObjectURL(file);
       setPreviewUrl(fileUrl);
       setUploadedFile(file);
       setIsUploading(true);
 
       try {
-        const response = await uploadKycFile(formData);
+        const response = await uploadFile(formData);
         onFileUpload(response.data.file, name);
         setUploadedFileName(file.name);
       } catch (error: any) {

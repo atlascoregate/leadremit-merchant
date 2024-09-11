@@ -13,7 +13,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, width }) => {
   if (!isOpen) return null;
   return (
     <Fragment>
-      <div className="overlay fixed top-0 left-0 z-10 w-full h-full"></div>
+      <div className="overlay fixed top-0 left-0 z-50 w-full h-full"></div>
       <div className="fixed inset-0 z-50 overflow-auto flex">
         <motion.div
           initial={{ scale: 0.6 }}

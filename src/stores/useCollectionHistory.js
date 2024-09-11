@@ -20,10 +20,6 @@ const initialState = {
     showFilter: false
 };
 
-const formatDate = (date) => {
-    return moment(date).format("YYYY-MM-DD");
-}
-
 const useCollectionHistory = create(
     (set, get) => ({
         ...initialState,
@@ -34,13 +30,6 @@ const useCollectionHistory = create(
             }));
             try {
                 let params = searchParams;
-                if (searchParams.startDate && searchParams.endDate) {
-                    params = { 
-                        ...params,
-                        start_date: formatDate(searchParams.startDate),
-                        end_date: formatDate(searchParams.endDate),
-                    };
-                }
                 const { collections, pagination } = await getCollectionHistory(params) || {};
                 set((state) => ({
                     ...state,
@@ -62,13 +51,6 @@ const useCollectionHistory = create(
             }));
             try {
                 let params = searchParams;
-                if (searchParams.startDate && searchParams.endDate) {
-                    params = { 
-                        ...params,
-                        start_date: formatDate(searchParams.startDate),
-                        end_date: formatDate(searchParams.endDate),
-                    };
-                }
                 const { virtual_accounts, pagination } = await getVirtualAccounts(params) || {};
                 set((state) => ({
                     ...state,

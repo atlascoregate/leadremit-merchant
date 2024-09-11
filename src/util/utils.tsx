@@ -1,5 +1,6 @@
 import { toast } from "sonner";
 import Cookies from "js-cookie";
+import moment from "moment";
 
 export const capitalizeFirstLetter = (word: string) => {
   if (word?.length === 0) {
@@ -68,5 +69,13 @@ export const truncateText = (text:any, length = 20) => {
 
 export const downloadFile = (url:string) => {
   window.location.href = url;
+}
+
+export const formatDate = (date:any) => {
+  return moment(date).format("YYYY-MM-DD");
+}
+
+export const formatDateTime = (dateTimeString:any) => {
+  return moment(dateTimeString).format('MMMM Do, YYYY, h:mm:ss A'); 
 }
 
