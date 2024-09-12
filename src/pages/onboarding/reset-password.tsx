@@ -37,8 +37,7 @@ const ResetPasswordPage: React.FC = () => {
     validationSchema: Yup.object().shape({
       email: Yup.string()
         .email("Enter a valid email")
-        .required("Email address is required!")
-        .matches(/\.com$/, 'Email must end with .com'),
+        .required("Email address is required!"),
       password: passwordValidation,
       password_confirmation: Yup.string()
         .oneOf([Yup.ref('password')], 'Passwords must match')
