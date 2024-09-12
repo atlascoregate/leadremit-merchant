@@ -69,7 +69,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
           </Fragment>
         ) : userKyc && userKyc.fields.length !== 0 ? (
           <Card>
-            <div className="flex flex-col sm:flex-row justify-between p-5">
+            <div className="flex flex-col sm:flex-row justify-center items-center sm:justify-between p-5">
               <h6
                 className={`text-center font-bold py-3 px-3 ${
                   userKyc.status === "Approved"
@@ -95,7 +95,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
             <div className="p-4 bg-[#F5F8FA]">
               <div className="flex flex-col sm:grid sm:grid-cols-5 gap-4">
                 <div className="flex flex-col space-y-1 sm:space-y-0">
-                  <h3 className="text-[#6E6893] font-semibold text-sm">  </h3>
+                  <h3 className="text-[#6E6893] font-semibold text-sm"> </h3>
                   <Image
                     src="/images/dashboard/your-business/kyc-dropdown.svg"
                     onClick={toggleShow}
@@ -111,9 +111,7 @@ const Business: React.FC<BusinessProps> = ({ title }) => {
                   <p> {capitalizeFirstLetter(userKyc.fields[0].value)}</p>
                 </div>
                 <div className="flex flex-col space-y-1 sm:space-y-0">
-                  <h3 className="text-[#6E6893] font-bold text-sm">
-                    STATUS
-                  </h3>
+                  <h3 className="text-[#6E6893] font-bold text-sm">STATUS</h3>
                   <p
                     className={`font-bold ${
                       userKyc.status === "Approved"
