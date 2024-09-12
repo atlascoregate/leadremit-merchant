@@ -31,6 +31,9 @@ export const apiEndpoints = {
     GET_VIRTUAL_ACCOUNTS: "/merchant/virtual-accounts",
     REQUEST_VIRTUAL_ACCOUNT: "/merchant/virtual-accounts/store",
     REPUSH_NOTIFICATION: "/merchant/collections-history",
+    GET_PAYMENT_MANDATES: "/merchant/mandates",
+    CREATE_PAYMENT_MANDATE: "/merchant/mandates/store",
+    REFRESH_STATUS: "/merchant/mandates"
   },
   bank: {
     GET_BANKS: "/utilities/banks",

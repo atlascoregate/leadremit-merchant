@@ -47,7 +47,7 @@ const Navbar = ({
 
   return (
     <>
-      <header className="fixed md:right-0 xl:left-[250px] z-10 bg-white w-full xl:w-auto">
+      <header className="fixed md:right-0 lg:left-[250px] z-10 bg-white w-full lg:w-auto">
         <div className="h-auto flex px-6 py-4 md:py-3 items-center justify-between">
           <div className="flex items-center gap-3">
             <Icon name={icon} color="#164988" size="20" />
@@ -78,12 +78,12 @@ const Navbar = ({
 
               <Icon
                 name={showSidebar ? "close-menu" : "hamburger"}
-                className="md:hidden"
+                className="lg:hidden"
                 onClick={() => setShowSidebar(!showSidebar)}
               />
 
               <div
-                className="hidden md:flex items-center gap-5"
+                className="hidden lg:flex items-center gap-5"
                 onClick={() =>
                   setState({
                     ...state,
