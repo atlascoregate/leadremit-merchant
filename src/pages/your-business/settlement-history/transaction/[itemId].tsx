@@ -75,6 +75,7 @@ const SettlementTransaction = () => {
           selectedItem={state.selectedItem}
           setState={setState}
           state={state}
+          selectedModule="settlements"
         />
       ) : (
         <div className="pt-5">

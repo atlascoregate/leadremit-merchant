@@ -113,3 +113,38 @@ export async function repushNotification(id: string | undefined) {
     throw error;
   }
 }
+
+export async function getPaymentMandates(params?: object) {
+  try {
+    const response = await api.get(
+      apiEndpoints.collections.GET_PAYMENT_MANDATES,
+      { params }
+    );
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function refreshStatus(id: string) {
+  try {
+    const response = await api.get(
+      `${apiEndpoints.collections.REFRESH_STATUS}/${id}/status`
+    );
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function createPaymentMandate(payload: any) {
+  try {
+    const response = await api.post(
+      apiEndpoints.collections.CREATE_PAYMENT_MANDATE,
+      payload
+    );
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
