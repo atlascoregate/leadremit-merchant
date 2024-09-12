@@ -76,7 +76,7 @@ const Sidebar = ({ showSidebar, setShowSidebar }: ComponentProps) => {
         ></div>
       )}
       <aside
-        className={`xl:flex flex-col fixed h-screen overflow-y-scroll bg-[url('/images/background-pattern.png')] bg-cover bg-no-repeat bg-primary min-h-screen overflow-x-hidden pl-3 pt-2 w-[250px] ease-in-out duration-500 top-0 z-10 ${
+        className={`lg:flex flex-col fixed h-screen overflow-y-scroll bg-[url('/images/background-pattern.png')] bg-cover bg-no-repeat bg-primary min-h-screen overflow-x-hidden pl-3 pt-2 w-[250px] ease-in-out duration-500 top-0 z-10 ${
           showSidebar ? "flex" : "hidden"
         }`}
         ref={bgRef}

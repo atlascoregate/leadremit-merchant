@@ -112,7 +112,14 @@ const CollectionHistory = () => {
         ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
         : {}),
     });
-  }, [searchInput,currentPage,filter.endDate,filter.startDate,statusFilter]);
+  }, [
+    searchInput,
+    currentPage,
+    filter.endDate,
+    filter.startDate,
+    statusFilter,
+    fetchCollectionHistory,
+  ]);
 
   return (
     <Layout pageTitle="Collections History" icon="collection-history">
@@ -122,7 +129,7 @@ const CollectionHistory = () => {
           selectedItem={selectedItem}
           setState={setState}
           state={state}
-          forCollections
+          selectedModule="collections"
         />
       ) : (
         <div>
