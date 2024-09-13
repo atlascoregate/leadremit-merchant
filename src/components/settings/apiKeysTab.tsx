@@ -9,11 +9,13 @@ import {
 import KeyDisplay from "../key-display";
 import Loader from "../loader";
 import Button from "../button";
+import EmptyState from "../EmptyState";
 
 const ApiKeysTab = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [keyLoading, setKeyLoading] = useState(false);
   const [encryptionLoading, setEncryptionLoading] = useState(false);
+  const [hasError, setHasError] = useState(false); // Track if there's an error
   const [apiCredentials, setApiCredentials] = useState({
     public_key: "",
     secret_key: "",
@@ -29,6 +31,7 @@ const ApiKeysTab = () => {
         setIsLoading(true);
       } catch (error: any) {
         notifyError(error.message);
+        setHasError(true); // Set error state when API call fails
       }
     };
     fetchAPICredentials();
@@ -66,8 +69,14 @@ const ApiKeysTab = () => {
     <div>
       <Card>
         <h2 className="font-bold text-2xl mt-2">API Keys</h2>
-        <div className="mt-12">
-          {isLoading ? (
+        <div>
+          {hasError ? (
+            <EmptyState
+              title="User does not have the right permissions."
+              subTitle="User does not have the right permissions."
+              image="/images/history.svg"
+            ></EmptyState>
+          ) : isLoading ? (
             <>
               <div>
                 <KeyDisplay
@@ -120,7 +129,7 @@ const ApiKeysTab = () => {
                     medium
                   />
                 </div>
-              </div>{" "}
+              </div>
             </>
           ) : (
             <div className="flex justify-center items-center">
