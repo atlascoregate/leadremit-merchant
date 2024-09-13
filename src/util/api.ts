@@ -81,13 +81,13 @@ api.interceptors.response.use(
       };
     }
 
-    if (status === 403) {
-      notifyError("User does not have the right permissions.");
-      return {
-        success: false,
-        message: "User does not have the right permissions.",
-      };
-    }
+    // if (status === 403) {
+    //   notifyError("User does not have the right permissions.");
+    //   return {
+    //     success: false,
+    //     message: "User does not have the right permissions.",
+    //   };
+    // }
 
 
     if (err.response.data && err.response.data.message) {
