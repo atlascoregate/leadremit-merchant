@@ -123,7 +123,6 @@ const CreatePaymentMandate = () => {
 
       try {
         const response = await createPaymentMandate(payload);
-        console.log("Response okayy----->", response);
         // @ts-ignore
         notifySuccess(response.message);
         //   closeModal && closeModal();

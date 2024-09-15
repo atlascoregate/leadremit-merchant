@@ -8,6 +8,7 @@ import EmptyState from "@/components/EmptyState";
 import TableSkeleton from "@/components/TableSkeleton";
 import {  formatDate, formatDateTime } from "@/util/utils";
 import useSetting from "@/stores/useSetting";
+
 interface UserLog {
   action: string;
   ip_address: string;
@@ -46,8 +47,7 @@ const ActivityLog = () => {
     });
   }, [currentPage]);
 
-  const columns = ["s/n","action taken", "ip_address", "created_at","user_agent"];
-
+  const columns = ["s/n","name","action taken", "ip_address", "created_at","user_agent"];
   return (
     <Layout pageTitle="Activity Log" icon="wallet-history">
       <WebPageTitle title="Activity Log | Sarepay Merchant Portal" />
@@ -62,16 +62,17 @@ const ActivityLog = () => {
           <Fragment>
             <TableSkeleton />
           </Fragment>
-        ) : logs.data?.length !== 0 ? (
+        ) : logs.length !== 0 ? (
           <Fragment>
             <Card className="mt-10">
               <Table columns={columns} className="mt-7">
-                {logs.data?.map((item: any, index: number) => (
+                {logs.map((item: any, index: number) => (
                   <tr
                     key={index}
                     className="border-b last:border-none border-grey-200"
                   >
                     <td className="text-sm px-5 py-6">{index + 1}</td>
+                    <td className="text-sm px-5 py-6">{item.name || "N/A"}</td>
                     <td className="text-sm px-5 py-6">{item.action || "N/A"}</td>
                     <td className="text-sm px-5 py-6">{item.ip_address}</td>
                     <td className="text-sm px-5 py-6">{formatDateTime(item.created_at)}</td>
