@@ -8,7 +8,6 @@ import EmptyState from "@/components/EmptyState";
 import TableSkeleton from "@/components/TableSkeleton";
 import {  formatDate, formatDateTime } from "@/util/utils";
 import useSetting from "@/stores/useSetting";
-
 interface UserLog {
   action: string;
   ip_address: string;
