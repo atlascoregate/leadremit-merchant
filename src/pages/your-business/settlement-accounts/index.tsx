@@ -46,8 +46,7 @@ const SettlementAccounts = () => {
         accounts,
         isLoading: false,
       }));
-    } catch (error){
-      
+    } catch (error) {
     } finally {
       setState((prevState) => ({
         ...prevState,
@@ -113,9 +112,6 @@ const SettlementAccounts = () => {
       closeChangeStatusModal();
     }
   };
-
-  const enableClass = "border border-success text-success";
-  const disableClass = "border border-danger text-danger";
 
   const debouncedHandleParamsChange = useCallback(
     debounce((value: string) => {
@@ -212,23 +208,21 @@ const SettlementAccounts = () => {
                         </div>
                       </td>
                       <td className="text-sm px-5 py-6">{item.created_at}</td>
-                      <td
-                        className="text-xs px-5 py-6"
-                        onClick={() => {
-                          handleStatusChange(item);
-                        }}
-                      >
-                        <div
-                          className={`text-center flex gap-1 items-center rounded-lg py-1 px-3 ${
-                            activeItem ? disableClass : enableClass
-                          }`}
+                      {!activeItem ? (
+                        <td
+                          className="text-xs px-5 py-6"
+                          onClick={() => {
+                            handleStatusChange(item);
+                          }}
                         >
-                          <Icon
-                            name={activeItem ? "red-cross" : "green-check"}
-                          />
-                          {activeItem ? "Disable" : "Enable"}
-                        </div>
-                      </td>
+                          <div className="text-center flex gap-1 items-center rounded-lg py-1 px-3 border border-success text-success">
+                            <Icon name="green-check" />
+                            Enable
+                          </div>
+                        </td>
+                      ) : (
+                        <td className="text-sm px-5 py-6">--</td>
+                      )}
                     </tr>
                   );
                 })}
@@ -261,9 +255,7 @@ const SettlementAccounts = () => {
               <div className="mt-3">
                 <p className="text-3xl font-semibold py-2">Head up!</p>
                 <p className="">
-                  Are you sure you want to&nbsp;
-                  {selectedItem?.status === "Active" ? "disable" : "enable"}
-                  &nbsp;this account?
+                  Are you sure you want to enable this account?
                 </p>
               </div>
 

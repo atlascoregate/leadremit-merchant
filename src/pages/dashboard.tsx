@@ -130,7 +130,7 @@ const Dashboard = () => {
       <WebPageTitle title="Dashboard | Sarepay Merchant Portal" />
       <div>
         <div>
-          <div className="flex justify-between md:grid md:grid-cols-4 items-center md:gap-28 xl:gap-44 mb-2">
+          <div className="flex xl:justify-between xl:grid xl:grid-cols-4 items-center gap-44 mb-2">
             <div className="flex items-center gap-3">
               <span className="col-span-2">My Balances</span>
               <div>
@@ -158,7 +158,7 @@ const Dashboard = () => {
               />
             </div>
           </div>
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
             {state.isLoading ? (
               <Card className="flex flex-col justify-between h-[170px]">
                 <div className="">
@@ -271,8 +271,8 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="hidden mt-6 md:grid md:grid-cols-5 gap-4 w-full">
-          <div className="md:col-span-3">
+        <div className="hidden mt-6 md:grid md:grid-cols-1 xl:grid-cols-5 gap-4 w-full">
+          <div className="xl:col-span-3">
             <LineChart
               labels={labels}
               chartData={state.transactions}

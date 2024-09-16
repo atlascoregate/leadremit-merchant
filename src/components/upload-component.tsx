@@ -5,11 +5,11 @@ import { notifyError } from "@/util/utils";
 import { Spinner } from "./Spinner";
 
 interface UploadComponentProps {
-  onFileUpload: (file: string, name: string) => void;
+  onFileUpload?: (file: string, name: string) => void;
   buttonText?: string;
   name: string;
   text: string;
-  folderName: string;
+  folderName?: string;
 }
 
 const UploadComponent: React.FC<UploadComponentProps> = ({
@@ -32,11 +32,18 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
   const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files && event.target.files[0];
     if (file) {
-      const validFormats = ["image/jpeg", "image/jpg", "image/png", "application/pdf"];
-      const maxSize = 3 * 1024 * 1024; 
+      const validFormats = [
+        "image/jpeg",
+        "image/jpg",
+        "image/png",
+        "application/pdf",
+      ];
+      const maxSize = 3 * 1024 * 1024;
 
       if (!validFormats.includes(file.type)) {
-        notifyError("Unsupported file format. Please upload a JPG, PNG, or PDF file.");
+        notifyError(
+          "Unsupported file format. Please upload a JPG, PNG, or PDF file."
+        );
         return;
       }
 
@@ -47,24 +54,26 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
 
       const formData = new FormData();
       formData.append("file", file);
-      formData.append("folder", folderName); 
+      folderName && formData.append("folder", folderName);
       const fileUrl = URL.createObjectURL(file);
       setPreviewUrl(fileUrl);
       setUploadedFile(file);
-      setIsUploading(true);
 
-      try {
-        const response = await uploadFile(formData);
-        onFileUpload(response.data.file, name);
-        setUploadedFileName(file.name);
-      } catch (error: any) {
-        notifyError(error.message);
-        URL.revokeObjectURL(fileUrl);
-        setPreviewUrl(null);
-        setUploadedFile(null);
-      } finally {
-        setIsUploading(false);
+      if (folderName) {
+        try {
+          setIsUploading(true);
+          const response = await uploadFile(formData);
+          onFileUpload && onFileUpload(response.data.file, name);
+        } catch (error: any) {
+          notifyError(error.message);
+          URL.revokeObjectURL(fileUrl);
+          setPreviewUrl(null);
+          setUploadedFile(null);
+        } finally {
+          setIsUploading(false);
+        }
       }
+      setUploadedFileName(file.name);
     }
   };
 
@@ -133,12 +142,7 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
       {previewUrl && (
         <div className="mt-4">
           <div className="relative">
-            <Image
-              src={previewUrl}
-              alt={"Preview"}
-              width={100}
-              height={100}
-            />
+            <Image src={previewUrl} alt={"Preview"} width={100} height={100} />
             <button
               onClick={handleDelete}
               className="absolute top-0 right-0 bg-red-500 rounded-full p-1"
