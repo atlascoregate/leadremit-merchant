@@ -111,6 +111,8 @@ const AddDisbursementAccount: React.FC = () => {
       });
     } catch (error: any) {
       notifyError(error.message);
+    }finally {
+      setState({ ...state, isSubmitting: false});
     }
   };
 

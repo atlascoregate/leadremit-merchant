@@ -3,7 +3,7 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['sarepay-kyc.s3.amazonaws.com'],
+    domains: ['sarepay-kyc.s3.amazonaws.com','sarepay-kyc-production.s3.amazonaws.com'],
   },
 };
 
