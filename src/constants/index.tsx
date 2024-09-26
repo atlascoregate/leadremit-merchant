@@ -31,7 +31,7 @@ export const sidebarLinks = [
   // },
   {
     href: "/activity-log",
-    icon: "wallet-history",
+    icon: "activity-log",
     title: "Activity Log",
   },
   {
@@ -77,17 +77,17 @@ export const eCommerce = [
   },
   {
     href: "/e-commerce/product",
-    icon: "ecommerce",
+    icon: "product",
     title: "Product",
   },
   {
     href: "/e-commerce/shipping-settings",
-    icon: "ecommerce",
+    icon: "shipping",
     title: "Shipping Settings",
   },
   {
     href: "/e-commerce/order",
-    icon: "ecommerce",
+    icon: "order",
     title: "Order",
   },
 ];
@@ -95,7 +95,7 @@ export const eCommerce = [
 export const product = [
   {
     href: "/product/product-categories",
-    icon: "ecommerce",
+    icon: "product-categories",
     title: "Product Categories",
   },
 ];
