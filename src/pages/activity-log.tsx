@@ -48,7 +48,7 @@ const ActivityLog = () => {
 
   const columns = ["s/n","name","action taken", "ip_address", "created_at","user_agent"];
   return (
-    <Layout pageTitle="Activity Log" icon="wallet-history">
+    <Layout pageTitle="Activity Log" icon="activity-log">
       <WebPageTitle title="Activity Log | Sarepay Merchant Portal" />
       <div>
         <h2 className="text-xl font-semibold">Manage User Log</h2>
@@ -91,7 +91,7 @@ const ActivityLog = () => {
           <EmptyState
             title="No Activity Log Found"
             subTitle="We couldn't find any Activity Log for this account"
-            image="/images/dashboard/disbursement/disbursement-empty-state.svg"
+            image="/images/activity-log.svg"
           />
         )}
       </div>
