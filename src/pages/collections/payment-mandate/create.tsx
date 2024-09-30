@@ -15,11 +15,14 @@ import Loader from "@/components/loader";
 import UploadComponent from "@/components/upload-component";
 import { getBanks } from "@/services/bank";
 import { createPaymentMandate } from "@/services/collections";
+import { performNameCheck } from "@/services/bank";
+import { Spinner } from "@/components/Spinner";
 
 interface StateProps {
   banks: any[];
-  selectedBank: "";
-  frequency: "";
+  selectedBank: string;
+  frequency: string;
+  isLoading: boolean;
 }
 
 interface FrequencyTypeProp {
@@ -37,11 +40,13 @@ interface FrequencyTypeProp {
 const CreatePaymentMandate = () => {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const [mandateFile, setMandateFile] = useState<File | null>(null);
 
   const [state, setState] = useState<StateProps>({
     banks: [],
     selectedBank: "",
     frequency: "",
+    isLoading: false,
   });
 
   const frequencyType: FrequencyTypeProp = {
@@ -65,7 +70,6 @@ const CreatePaymentMandate = () => {
       payerAddress: "",
       narration: "",
       mustSubmit: false,
-      mandateFile: "",
     },
     validationSchema: Yup.object().shape({
       startDate: Yup.string().required("Start date is required!"),
@@ -80,7 +84,6 @@ const CreatePaymentMandate = () => {
       phoneNumber: Yup.string().required("Phone number is required!"),
       payerAddress: Yup.string().required("Payer address is required!"),
       narration: Yup.string().required("Narration is required!"),
-      mandateFile: Yup.string().required("Mandate file is required!"),
       mustSubmit: Yup.boolean().isFalse(),
     }),
 
@@ -111,13 +114,13 @@ const CreatePaymentMandate = () => {
         frequency_type: selectedFrequencyType,
         account_name: accountName,
         narration,
-        amount,
+        amount: removeCommasFromValue(amount),
         email,
         bank_code: state.selectedBank,
         payer_name: payerName,
         phone_number: phoneNumber,
         type: "physical",
-        mandate_file: "",
+        mandate_file: mandateFile,
         must_submit: mustSubmit,
       };
 
@@ -139,9 +142,33 @@ const CreatePaymentMandate = () => {
     },
   });
 
+  const nameCheck = async () => {
+    const payload = {
+      bank_code: state.selectedBank,
+      account_number: accountNumber,
+    };
+    try {
+      setState({ ...state, isLoading: true });
+      const accountName = await performNameCheck(payload);
+      formik.setFieldValue("accountName", accountName);
+    } catch (error: any) {
+      notifyError(error.message);
+    } finally {
+      setState({ ...state, isLoading: false });
+    }
+  };
+
+  const { accountNumber } = formik.values;
+
   useEffect(() => {
     fetchBanks();
   }, []);
+
+  useEffect(() => {
+    if (accountNumber.length === 10) {
+      nameCheck();
+    }
+  }, [accountNumber]);
 
   const fetchBanks = async () => {
     const banks = await getBanks();
@@ -173,7 +200,7 @@ const CreatePaymentMandate = () => {
       <div className="flex justify-center">
         <Card className="mt-5 md:w-[648px] border-[#e2dfdf] py-20 px-10">
           <form onSubmit={formik.handleSubmit}>
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid md:grid-cols-2 md:gap-5">
               <FloatingLabelInput
                 label="Start Date"
                 id="startDate"
@@ -193,7 +220,7 @@ const CreatePaymentMandate = () => {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid md:grid-cols-2 md:gap-5">
               <FloatingLabelInput
                 label="Amount"
                 id="amount"
@@ -217,7 +244,7 @@ const CreatePaymentMandate = () => {
               </select>
             </div>
 
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid md:grid-cols-2 md:gap-5">
               <select
                 className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
                 name="selectedBank"
@@ -243,7 +270,7 @@ const CreatePaymentMandate = () => {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-5">
+            <div className="relative grid md:grid-cols-2 md:gap-5">
               <FloatingLabelInput
                 label="Account Name"
                 id="accountName"
@@ -251,6 +278,7 @@ const CreatePaymentMandate = () => {
                 htmlFor="accountName"
                 formik={formik}
                 {...formik.getFieldProps("accountName")}
+                readOnly
               />
 
               <FloatingLabelInput
@@ -261,9 +289,17 @@ const CreatePaymentMandate = () => {
                 formik={formik}
                 {...formik.getFieldProps("payerName")}
               />
+
+              {state.isLoading && (
+                <div className="absolute left-56 top-5">
+                  <span>
+                    <Spinner />
+                  </span>
+                </div>
+              )}
             </div>
 
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid md:grid-cols-2 md:gap-5">
               <FloatingLabelInput
                 label="Email"
                 id="email"
@@ -297,6 +333,7 @@ const CreatePaymentMandate = () => {
               buttonText="Select File"
               name="mandateFile"
               text="Mandate document"
+              setMandateFile={setMandateFile}
             />
 
             <TextArea
