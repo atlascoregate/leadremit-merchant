@@ -230,7 +230,7 @@ const CollectionHistory = () => {
                       <td className="text-sm px-5 py-6">
                         {item.current_balance}
                       </td>
-                      <td className="text-sm px-5 py-6">{item.created_at}</td>
+                      <td className="text-sm px-5 py-6">{item.created_at} </td>
                       <td className="text-xs px-5 py-6">
                         <div
                           className={`text-center rounded-lg py-1 px-3 ${

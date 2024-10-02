@@ -6,7 +6,7 @@ import WebPageTitle from "@/components/WebPageTitle";
 import Card from "@/components/Card";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { removeCommasFromValue } from "@/util/utils";
+import { nigerianPhoneNumberSchema, removeCommasFromValue } from "@/util/utils";
 import { notifyError } from "@/util/utils";
 import FloatingLabelInput from "@/components/floating-input";
 import Button from "@/components/button";
@@ -77,7 +77,7 @@ const CreatePaymentMandate = () => {
       email: Yup.string()
         .required("Email address is required!")
         .email("Email address is invalid"),
-      phoneNumber: Yup.string().required("Phone number is required!"),
+      phoneNumber: nigerianPhoneNumberSchema,
       payerAddress: Yup.string().required("Payer address is required!"),
       narration: Yup.string().required("Narration is required!"),
       mandateFile: Yup.string().required("Mandate file is required!"),

@@ -4,7 +4,11 @@ import Modal from "@/components/modal";
 import FloatingLabelInput from "@/components/floating-input";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { notifyError, notifySuccess } from "@/util/utils";
+import {
+  nigerianPhoneNumberSchema,
+  notifyError,
+  notifySuccess,
+} from "@/util/utils";
 import Loader from "@/components/loader";
 import { addUser } from "@/services/settings";
 import { getRoles } from "@/services/settings";
@@ -62,9 +66,7 @@ const AddUser: React.FC<AddUserProps> = ({
               "Password must have at least: 1 upper case, 1 digit, 1 special character and minimum eight characters"
             ),
 
-      phone: Yup.string()
-        .required("Phone number is required!")
-        .min(11, "Phone should contain 11 digits"),
+      phone: nigerianPhoneNumberSchema,
     }),
 
     validateOnMount: true,
