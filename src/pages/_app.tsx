@@ -54,28 +54,28 @@ export default function App({ Component, pageProps }: AppProps) {
     }
   }, [tracker, user]);
 
-  useEffect(() => {
-    startLogoutTimer();
+  // useEffect(() => {
+  //   startLogoutTimer();
 
-    const handleUserActivity = () => {
-      startLogoutTimer();
-    };
+  //   const handleUserActivity = () => {
+  //     startLogoutTimer();
+  //   };
 
-    // Set up event listeners for user activity
-    window.addEventListener("mousemove", handleUserActivity);
-    window.addEventListener("keydown", handleUserActivity);
-    window.addEventListener("scroll", handleUserActivity);
-    window.addEventListener("click", handleUserActivity);
+  //   // Set up event listeners for user activity
+  //   window.addEventListener("mousemove", handleUserActivity);
+  //   window.addEventListener("keydown", handleUserActivity);
+  //   window.addEventListener("scroll", handleUserActivity);
+  //   window.addEventListener("click", handleUserActivity);
 
-    return () => {
-      if (logoutTimer.current) clearTimeout(logoutTimer.current);
-      // Clean up event listeners
-      window.removeEventListener("mousemove", handleUserActivity);
-      window.removeEventListener("keydown", handleUserActivity);
-      window.removeEventListener("scroll", handleUserActivity);
-      window.removeEventListener("click", handleUserActivity);
-    };
-  }, []);
+  //   return () => {
+  //     if (logoutTimer.current) clearTimeout(logoutTimer.current);
+  //     // Clean up event listeners
+  //     window.removeEventListener("mousemove", handleUserActivity);
+  //     window.removeEventListener("keydown", handleUserActivity);
+  //     window.removeEventListener("scroll", handleUserActivity);
+  //     window.removeEventListener("click", handleUserActivity);
+  //   };
+  // }, []);
 
   return (
     <SharedState>
