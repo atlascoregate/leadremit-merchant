@@ -5,7 +5,11 @@ import useAuthentication from "@/stores/useAuthentication";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import * as Yup from "yup";
-import { capitalizeFirstLetter, notifyError } from "@/util/utils";
+import {
+  capitalizeFirstLetter,
+  nigerianPhoneNumberSchema,
+  notifyError,
+} from "@/util/utils";
 import { useFormik } from "formik";
 import { useState } from "react";
 import FloatingLabelInput from "@/components/floating-input";
@@ -58,7 +62,7 @@ const RegisterPage: React.FC = () => {
   const navigateBack = () => {
     router.back();
   };
-  const { publicUrl  } = env;
+  const { publicUrl } = env;
 
   const capitalizedBusiness =
     typeof params?.business === "string"
@@ -97,9 +101,7 @@ const RegisterPage: React.FC = () => {
     validationSchema: Yup.object().shape({
       firstname: Yup.string().required("First Name is required!"),
       lastname: Yup.string().required("Last Name is required!"),
-      phone: Yup.string()
-        .required("Phone number is required!")
-        .matches(/^\d{11}$/, "Phone number must be exactly 11 digits"),
+      phone: nigerianPhoneNumberSchema,
       bvn: Yup.string()
         .required("BVN is required!")
         .matches(/^\d{11}$/, "BVN must be exactly 11 digits"),
@@ -124,18 +126,18 @@ const RegisterPage: React.FC = () => {
     },
   });
 
-  const recaptchaToken = (callback:Function) => {
+  const recaptchaToken = (callback: Function) => {
     const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
     //@ts-ignore
     grecaptcha.ready(function () {
       //@ts-ignore
       grecaptcha
         .execute(recaptchaSiteKey, { action: "submit" })
-        .then(function (token:any) {
-          callback()
+        .then(function (token: any) {
+          callback();
         });
     });
-  }
+  };
 
   const handleSubmit = (values: any) => {
     setIsLoading(true);
@@ -161,7 +163,6 @@ const RegisterPage: React.FC = () => {
       } finally {
         setIsLoading(false);
       }
-
     });
   };
 
