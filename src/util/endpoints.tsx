@@ -33,7 +33,7 @@ export const apiEndpoints = {
     REPUSH_NOTIFICATION: "/merchant/collections-history",
     GET_PAYMENT_MANDATES: "/merchant/mandates",
     CREATE_PAYMENT_MANDATE: "/merchant/mandates/store",
-    REFRESH_STATUS: "/merchant/mandates"
+    REFRESH_STATUS: "/merchant/mandates",
   },
   bank: {
     GET_BANKS: "/utilities/banks",
@@ -79,5 +79,9 @@ export const apiEndpoints = {
   },
   utilities: {
     UPLOAD_FILE: "/utilities/upload",
+  },
+  ecommerce: {
+    GET_SHIPPING_SETTINGS: "/merchant/ecommerce/shippings",
+    ADD_SHIPPING_FEE: "/merchant/ecommerce/shippings/store",
   },
 };

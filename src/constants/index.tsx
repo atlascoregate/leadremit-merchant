@@ -88,7 +88,7 @@ export const eCommerce = [
   {
     href: "/e-commerce/order",
     icon: "order",
-    title: "Order",
+    title: "Order"
   },
 ];
 
