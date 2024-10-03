@@ -42,23 +42,23 @@ const Sidebar = ({ showSidebar, setShowSidebar }: ComponentProps) => {
           subLinksTitle: "Your Business",
         });
         break;
-
-      case router.pathname.includes("/e-commerce"):
+  
+      case router.pathname === "/e-commerce": 
         setState({
           ...state,
           activeSidebar: eCommerce,
           subLinksTitle: "E-Commerce",
         });
         break;
-
-      case router.pathname.includes("/e-commerce/product"):
+  
+      case router.pathname.includes("/e-commerce/product"): 
         setState({
           ...state,
           activeSidebar: product,
           subLinksTitle: "Product",
         });
         break;
-
+  
       case router.pathname.includes("/disbursements"):
         setState({
           ...state,
@@ -66,7 +66,7 @@ const Sidebar = ({ showSidebar, setShowSidebar }: ComponentProps) => {
           subLinksTitle: "Disbursement History",
         });
         break;
-
+  
       case router.pathname.includes("/collections"):
         setState({
           ...state,
@@ -74,7 +74,7 @@ const Sidebar = ({ showSidebar, setShowSidebar }: ComponentProps) => {
           subLinksTitle: "Collections",
         });
         break;
-
+  
       default:
         setState({
           ...state,
@@ -84,8 +84,10 @@ const Sidebar = ({ showSidebar, setShowSidebar }: ComponentProps) => {
         break;
     }
   };
+  
 
   useLayoutEffect(() => {
+    console.log("Current path:", router.pathname);
     renderSidebarMenu();
   }, []);
 

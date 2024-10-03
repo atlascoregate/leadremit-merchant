@@ -3,16 +3,24 @@ import Cookies from "js-cookie";
 import moment from "moment";
 import * as Yup from 'yup';
 
-export const capitalizeFirstLetter = (word: string) => {
-  if (word?.length === 0) {
-    return word;
+export const capitalizeFirstLetter = (sentence: string) => {
+  if (!sentence) {
+    return sentence;
   }
 
-  const firstLetter = word?.[0].toUpperCase();
-  const restOfString = word?.slice(1);
-
-  return `${firstLetter}${restOfString}`;
+  return sentence
+    .split(" ") 
+    .map((word) => {
+      if (word.length === 0) {
+        return word;
+      }
+      const firstLetter = word[0].toUpperCase();
+      const restOfString = word.slice(1).toLowerCase(); 
+      return `${firstLetter}${restOfString}`;
+    })
+    .join(" "); 
 };
+
 
 export const formattedBalance = {
   style: "decimal",
