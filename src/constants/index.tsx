@@ -88,13 +88,18 @@ export const eCommerce = [
   {
     href: "/e-commerce/order",
     icon: "order",
-    title: "Order"
+    title: "Order",
   },
 ];
 
 export const product = [
   {
-    href: "/product/product-categories",
+    href: "/e-commerce/product",
+    icon: "product",
+    title: "Product",
+  },
+  {
+    href: "/e-commerce/product/product-categories",
     icon: "product-categories",
     title: "Product Categories",
   },

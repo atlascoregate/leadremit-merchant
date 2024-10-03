@@ -12,7 +12,7 @@ import useClickEvent from "@/stores/useClickEvent";
 import { useRouter } from "next/router";
 import TableSkeleton from "@/components/TableSkeleton";
 import WebPageTitle from "@/components/WebPageTitle";
-import { downloadFile, formatDate, notifyError } from "@/util/utils";
+import { capitalizeFirstLetter, downloadFile, formatDate, notifyError } from "@/util/utils";
 import Dropdown from "@/components/Dropdown";
 import Filter from "@/components/Filter";
 import useFilter from "@/stores/useFilter";
@@ -186,10 +186,10 @@ const VirtualAccounts = () => {
                   >
                     <td className="text-sm px-5 py-6">{index + 1}</td>
                     <td className="text-sm px-5 py-6">
-                      {item.account_name || "Nil"}
+                      {capitalizeFirstLetter(item.account_name || "N/A")}
                     </td>
 
-                    <td className="text-sm px-5 py-6">{item.account_number}</td>
+                    <td className="text-sm px-5 py-6">  {item.account_number}  </td>
                     <td className="text-sm px-5 py-6">{item.bank}</td>
                     <td className="text-sm px-5 py-6">{item.account_type}</td>
 

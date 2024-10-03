@@ -258,3 +258,9 @@ body,
 .Roboto-Bold {
   font-family: "Roboto-Bold", Fallback, sans-serif;
 }
+
+input {
+  text-transform: capitalize;
+}
+
+
