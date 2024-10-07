@@ -7,6 +7,7 @@ import { getSubaccountHistory } from "@/services/sub-account";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import {
+  nigerianPhoneNumberSchema,
   notifyError,
   notifySuccess,
   removeCommasFromValue,
@@ -85,9 +86,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
               "Personal",
               "Other name is required!"
             ),
-            phoneNumber: Yup.string()
-              .required("Phone number is required!")
-              .min(11, "Phone should contain 11 digits"),
+            phoneNumber: nigerianPhoneNumberSchema,
             businessName: notRequiredValidation(
               "Personal",
               "Business name is required!"

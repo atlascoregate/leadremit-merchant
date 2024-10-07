@@ -12,7 +12,7 @@ import useClickEvent from "@/stores/useClickEvent";
 import { useRouter } from "next/router";
 import TableSkeleton from "@/components/TableSkeleton";
 import WebPageTitle from "@/components/WebPageTitle";
-import { downloadFile, formatDate, notifyError } from "@/util/utils";
+import { capitalizeFirstLetter, downloadFile, formatDate, notifyError } from "@/util/utils";
 import Dropdown from "@/components/Dropdown";
 import Filter from "@/components/Filter";
 import useFilter from "@/stores/useFilter";
@@ -143,7 +143,7 @@ const VirtualAccounts = () => {
                     type="text"
                     id="searchInput"
                     name="searchInput"
-                    placeholder="Search by reference"
+                    placeholder="Search by account number or name"
                     onChange={handleParamsChange}
                     className="border-0 h-[40px] w-full md:w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                   />
@@ -186,10 +186,10 @@ const VirtualAccounts = () => {
                   >
                     <td className="text-sm px-5 py-6">{index + 1}</td>
                     <td className="text-sm px-5 py-6">
-                      {item.account_name || "Nil"}
+                      {capitalizeFirstLetter(item.account_name || "N/A")}
                     </td>
 
-                    <td className="text-sm px-5 py-6">{item.account_number}</td>
+                    <td className="text-sm px-5 py-6">  {item.account_number}  </td>
                     <td className="text-sm px-5 py-6">{item.bank}</td>
                     <td className="text-sm px-5 py-6">{item.account_type}</td>
 

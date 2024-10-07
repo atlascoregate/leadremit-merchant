@@ -24,14 +24,14 @@ export const sidebarLinks = [
     icon: "collections",
     title: "Collections",
   },
-  {
-    href: "/ecommerce",
-    icon: "ecommerce",
-    title: "E-commerce",
-  },
+  // {
+  //   href: "/e-commerce",
+  //   icon: "ecommerce",
+  //   title: "E-commerce",
+  // },
   {
     href: "/activity-log",
-    icon: "wallet-history",
+    icon: "activity-log",
     title: "Activity Log",
   },
   {
@@ -66,6 +66,42 @@ export const yourBusiness = [
     href: "/your-business/settlement-history",
     icon: "history",
     title: "Settlement History",
+  },
+];
+
+export const eCommerce = [
+  {
+    href: "/e-commerce/online-store",
+    icon: "ecommerce",
+    title: "Online Store",
+  },
+  {
+    href: "/e-commerce/product",
+    icon: "product",
+    title: "Product",
+  },
+  {
+    href: "/e-commerce/shipping-settings",
+    icon: "shipping",
+    title: "Shipping Settings",
+  },
+  {
+    href: "/e-commerce/order",
+    icon: "order",
+    title: "Order",
+  },
+];
+
+export const product = [
+  {
+    href: "/e-commerce/product",
+    icon: "product",
+    title: "Product",
+  },
+  {
+    href: "/e-commerce/product/product-categories",
+    icon: "product-categories",
+    title: "Product Categories",
   },
 ];
 

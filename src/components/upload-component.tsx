@@ -10,6 +10,7 @@ interface UploadComponentProps {
   name: string;
   text: string;
   folderName?: string;
+  setMandateFile?: (value: File) => void;
 }
 
 const UploadComponent: React.FC<UploadComponentProps> = ({
@@ -18,6 +19,7 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
   name,
   text,
   folderName,
+  setMandateFile,
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -74,6 +76,7 @@ const UploadComponent: React.FC<UploadComponentProps> = ({
         }
       }
       setUploadedFileName(file.name);
+      setMandateFile && setMandateFile(file);
     }
   };
 

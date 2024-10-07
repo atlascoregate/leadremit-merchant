@@ -5,7 +5,13 @@ import ActiveLink from "../activeLink";
 import { sidebarLinks } from "@/constants";
 import Icon from "../icon";
 import { useRouter } from "next/router";
-import { yourBusiness, disbursement, collections } from "@/constants";
+import {
+  yourBusiness,
+  disbursement,
+  collections,
+  eCommerce,
+  product,
+} from "@/constants";
 import { useState } from "react";
 import { handleLogOut } from "@/util/utils";
 
@@ -36,7 +42,23 @@ const Sidebar = ({ showSidebar, setShowSidebar }: ComponentProps) => {
           subLinksTitle: "Your Business",
         });
         break;
-
+  
+      case router.pathname === "/e-commerce": 
+        setState({
+          ...state,
+          activeSidebar: eCommerce,
+          subLinksTitle: "E-Commerce",
+        });
+        break;
+  
+      case router.pathname.includes("/e-commerce/product"): 
+        setState({
+          ...state,
+          activeSidebar: product,
+          subLinksTitle: "Product",
+        });
+        break;
+  
       case router.pathname.includes("/disbursements"):
         setState({
           ...state,
@@ -44,7 +66,7 @@ const Sidebar = ({ showSidebar, setShowSidebar }: ComponentProps) => {
           subLinksTitle: "Disbursement History",
         });
         break;
-
+  
       case router.pathname.includes("/collections"):
         setState({
           ...state,
@@ -52,7 +74,7 @@ const Sidebar = ({ showSidebar, setShowSidebar }: ComponentProps) => {
           subLinksTitle: "Collections",
         });
         break;
-
+  
       default:
         setState({
           ...state,
@@ -62,8 +84,10 @@ const Sidebar = ({ showSidebar, setShowSidebar }: ComponentProps) => {
         break;
     }
   };
+  
 
   useLayoutEffect(() => {
+    console.log("Current path:", router.pathname);
     renderSidebarMenu();
   }, []);
 
