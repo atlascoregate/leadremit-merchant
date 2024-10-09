@@ -43,7 +43,7 @@ const Sidebar = ({ showSidebar, setShowSidebar }: ComponentProps) => {
         });
         break;
   
-      case router.pathname === "/e-commerce": 
+      case router.pathname.includes("/e-commerce"): 
         setState({
           ...state,
           activeSidebar: eCommerce,
@@ -84,10 +84,8 @@ const Sidebar = ({ showSidebar, setShowSidebar }: ComponentProps) => {
         break;
     }
   };
-  
 
   useLayoutEffect(() => {
-    console.log("Current path:", router.pathname);
     renderSidebarMenu();
   }, []);
 

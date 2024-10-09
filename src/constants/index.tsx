@@ -25,7 +25,7 @@ export const sidebarLinks = [
     title: "Collections",
   },
   // {
-  //   href: "/e-commerce",
+  //   href: "/e-commerce/online-store",
   //   icon: "ecommerce",
   //   title: "E-commerce",
   // },
