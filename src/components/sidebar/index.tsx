@@ -85,9 +85,7 @@ const Sidebar = ({ showSidebar, setShowSidebar }: ComponentProps) => {
     }
   };
   
-
   useLayoutEffect(() => {
-    console.log("Current path:", router.pathname);
     renderSidebarMenu();
   }, []);
 
