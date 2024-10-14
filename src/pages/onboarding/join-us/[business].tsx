@@ -210,7 +210,7 @@ const RegisterPage: React.FC = () => {
                 For the purpose of industry regulation, your details are
                 required.
               </p> */}
-              <div className="grid grid-cols-2 gap-5 mt-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-10">
                 <FloatingLabelInput
                   label="First Name"
                   id="firstname"
@@ -228,7 +228,8 @@ const RegisterPage: React.FC = () => {
                   {...formik.getFieldProps("lastname")}
                 />
               </div>
-              <div className="grid grid-cols-2 gap-5">
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-10">
                 <FloatingLabelInput
                   label="Business Name"
                   id="business_name"
@@ -237,16 +238,26 @@ const RegisterPage: React.FC = () => {
                   formik={formik}
                   {...formik.getFieldProps("business_name")}
                 />
-                <FloatingLabelInput
-                  label="Phone"
-                  id="phone"
-                  type="text"
-                  htmlFor="phone"
-                  formik={formik}
-                  {...formik.getFieldProps("phone")}
-                  maxLength={11}
-                  numberOnly
-                />
+                <div className="flex">
+                  <div className="border-[1px] border-[#dcdcdc] rounded-md h-[60px] flex justify-center items-center px-2 mr-2">
+                    <span role="img" aria-label="Nigeria Flag">
+                      🇳🇬
+                    </span>
+                    <span className="text-[#49454F] ml-2 text-[12px]">
+                      +234
+                    </span>
+                  </div>
+                  <FloatingLabelInput
+                    label="Phone Number"
+                    id="phone"
+                    type="text"
+                    htmlFor="phone"
+                    formik={formik}
+                    {...formik.getFieldProps("phone")}
+                    maxLength={10}
+                    numberOnly
+                  />
+                </div>
               </div>
               <FloatingLabelInput
                 label="BVN"
