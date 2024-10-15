@@ -229,7 +229,7 @@ const RegisterPage: React.FC = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <FloatingLabelInput
                   label="Business Name"
                   id="business_name"
@@ -240,10 +240,13 @@ const RegisterPage: React.FC = () => {
                 />
                 <div className="flex">
                   <div className="border-[1px] border-[#dcdcdc] rounded-md h-[60px] flex justify-center items-center px-2 mr-2">
-                    <span role="img" aria-label="Nigeria Flag">
-                      🇳🇬
-                    </span>
-                    <span className="text-[#49454F] ml-2 text-[12px]">
+                    <Image
+                      src="/images/nigeria.svg"
+                      width={14}
+                      height={14}
+                      alt="Nigeria Icon"
+                    />
+                    <span className="text-[#49454F] ml-1 text-[12px]">
                       +234
                     </span>
                   </div>
