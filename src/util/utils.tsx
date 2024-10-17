@@ -1,7 +1,7 @@
 import { toast } from "sonner";
 import Cookies from "js-cookie";
 import moment from "moment";
-import * as Yup from 'yup';
+import * as Yup from "yup";
 
 export const capitalizeFirstLetter = (sentence: string) => {
   if (!sentence) {
@@ -9,18 +9,17 @@ export const capitalizeFirstLetter = (sentence: string) => {
   }
 
   return sentence
-    .split(" ") 
+    .split(" ")
     .map((word) => {
       if (word.length === 0) {
         return word;
       }
       const firstLetter = word[0].toUpperCase();
-      const restOfString = word.slice(1).toLowerCase(); 
+      const restOfString = word.slice(1).toLowerCase();
       return `${firstLetter}${restOfString}`;
     })
-    .join(" "); 
+    .join(" ");
 };
-
 
 export const formattedBalance = {
   style: "decimal",
@@ -71,45 +70,91 @@ export const handleLogOut = async () => {
   }
 };
 
-export const truncateText = (text:any, length = 20) => {
+export const truncateText = (text: any, length = 20) => {
   if (!text) return "N/A";
-  return text.length > length ? text.substring(0, length) + '...' : text;
+  return text.length > length ? text.substring(0, length) + "..." : text;
 };
 
-export const downloadFile = (url:string) => {
+export const downloadFile = (url: string) => {
   window.location.href = url;
-}
+};
 
-export const formatDate = (date:any) => {
+export const formatDate = (date: any) => {
   return moment(date).format("YYYY-MM-DD");
-}
+};
 
-export const formatDateTime = (dateTimeString:any) => {
-  return moment(dateTimeString).format('MMMM Do, YYYY, h:mm:ss A'); 
-}
+export const formatDateTime = (dateTimeString: any) => {
+  return moment(dateTimeString).format("MMMM Do, YYYY, h:mm:ss A");
+};
 
-// Define the list of Nigerian phone number prefixes
+// Define the list of Nigerian phone number prefixes (without the leading zero)
 const nigerianPhonePrefixes = [
   // MTN prefixes
-  '0703', '0706', '0803', '0806', '0810', '0813', '0814', '0816', '0903', '0906', '0913',
+  "703",
+  "706",
+  "803",
+  "806",
+  "810",
+  "813",
+  "814",
+  "816",
+  "903",
+  "906",
+  "913",
+  "916",
   // Airtel prefixes
-  '0701', '0708', '0802', '0808', '0812', '0901', '0902', '0904', '0907', '0912',
+  "701",
+  "708",
+  "802",
+  "808",
+  "812",
+  "901",
+  "902",
+  "904",
+  "907",
+  "912",
   // 9mobile prefixes
-  '0809', '0817', '0818', '0908', '0909',
+  "809",
+  "817",
+  "818",
+  "908",
+  "909",
   // Glo prefixes
-  '0705', '0805', '0807', '0811', '0815', '0905',
+  "705",
+  "805",
+  "807",
+  "811",
+  "815",
+  "905",
+  "915",
   // Other Nigerian numbers can also be added here
 ];
 
 const nigerianPhoneNumberRegex = new RegExp(
-  `^(\\+234|234|0)?(${nigerianPhonePrefixes.join('|')})\\d{7}$`
+  `^(\\+234)?(${nigerianPhonePrefixes.join("|")})\\d{7}$`
 );
 
 // Create a reusable Yup validation schema for Nigerian phone numbers
 export const nigerianPhoneNumberSchema = Yup.string()
-  .required('Phone number is required!')
+  .required("Phone number is required!")
+  .transform(function (value) {
+    // Remove spaces or dashes if any
+    let normalizedValue = value.replace(/\s|-/g, "");
+
+    // If the number does not start with '+234', add the prefix
+    if (!normalizedValue.startsWith("+234")) {
+      // If the number starts with '0', remove the '0' and add '+234'
+      if (normalizedValue.startsWith("0")) {
+        normalizedValue = `+234${normalizedValue.slice(1)}`;
+      } else {
+        // Add '+234' to numbers starting directly with the prefix
+        normalizedValue = `+234${normalizedValue}`;
+      }
+    }
+
+    return normalizedValue;
+  })
   .matches(
     nigerianPhoneNumberRegex,
-    'Please enter a valid Nigerian phone number.'
+    "Please enter a valid Nigerian phone number."
   );
-

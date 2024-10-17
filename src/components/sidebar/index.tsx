@@ -84,7 +84,7 @@ const Sidebar = ({ showSidebar, setShowSidebar }: ComponentProps) => {
         break;
     }
   };
-
+  
   useLayoutEffect(() => {
     renderSidebarMenu();
   }, []);
