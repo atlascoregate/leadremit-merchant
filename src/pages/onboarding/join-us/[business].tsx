@@ -74,11 +74,11 @@ const RegisterPage: React.FC = () => {
   const passwordValidation = Yup.string()
     .required("Password is required!")
     .matches(
-      /[!@#$%^&*(),.?":{}|<>]/,
-      "Password must contain at least one symbol."
+      /[!@#$%^&*(),.?":{}|<>=-]/,
+      "Password must contain at least one symbol ."
     )
     .matches(/\d/, "Password must contain at least one number.")
-    .min(12, "Password must be at least 12 characters long")
+    .min(8, "Password must be at least 8 characters long")
     .matches(/[a-z]/, "Password must contain at least one lowercase letter")
     .matches(/[A-Z]/, "Password must contain at least one uppercase letter");
 
@@ -289,9 +289,20 @@ const RegisterPage: React.FC = () => {
                 id="password"
                 type="password"
                 htmlFor="password"
+                divClassname="customPassword"
                 formik={formik}
                 {...formik.getFieldProps("password")}
               />
+              <ol className="mb-6 font-bold text-[12px] list-disc list-inside">
+                <li>Password must contain at least one symbol.</li>
+                <li>Password must contain at least one number.</li>
+                <li>Password must be at least 8 characters long.</li>
+                <li>
+                  Password must contain at least one lowercase and one uppercase
+                  letter.
+                </li>
+              </ol>
+
               <FloatingLabelInput
                 label="Password Confirmation"
                 id="password_confirmation"

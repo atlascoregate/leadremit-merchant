@@ -10,6 +10,7 @@ type FloatingLabelInputProps = {
   onBlur?: (e: FocusEvent<HTMLInputElement, Element>) => void;
   id: string;
   className?: string;
+  divClassname?: string;
   type: string;
   htmlFor: string;
   value?: string;
@@ -36,6 +37,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   tooltip,
   numberOnly,
   hasLink,
+  divClassname,
 }) => {
   const errorMessage = formik && name && formik.errors[name];
   const hasError = errorMessage && formik.touched[name];
@@ -48,7 +50,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   };
 
   const handleNumberInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    const key:string | number = e.key;
+    const key: string | number = e.key;
     const isCmdOrCtrlV = (e.metaKey || e.ctrlKey) && key === "v";
 
     if (numberOnly && !isCmdOrCtrlV) {
@@ -75,7 +77,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   };
 
   return (
-    <div className="relative w-full mr-2 pb-6">
+    <div className={`relative w-full mr-2 pb-6 ${divClassname}`}>
       <input
         name={name}
         type={showPassword && type === "password" ? "text" : type}
