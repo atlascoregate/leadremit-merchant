@@ -109,8 +109,12 @@ const RegisterPage: React.FC = () => {
       cac_document: Yup.string(),
       registration_number: Yup.string(),
       email: Yup.string()
-        .email("Enter a valid email")
-        .required("Email address is required!"),
+      .email("Enter a valid email")
+      .matches(
+        /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+        "Email must have a valid provider"
+      )
+      .required("Email address is required!"),
       password: passwordValidation,
       password_confirmation: Yup.string()
         .oneOf([Yup.ref("password")], "Passwords must match")
@@ -239,7 +243,7 @@ const RegisterPage: React.FC = () => {
                   {...formik.getFieldProps("business_name")}
                 />
                 <div className="flex">
-                  <div className="border-[1px] border-[#dcdcdc] rounded-md h-[60px] flex justify-center items-center px-2 mr-2">
+                  <div className="border-[1px] border-[#dcdcdc] rounded-md h-[60px] flex justify-center items-center px-[0.8rem] mr-2">
                     <Image
                       src="/images/nigeria.svg"
                       width={14}

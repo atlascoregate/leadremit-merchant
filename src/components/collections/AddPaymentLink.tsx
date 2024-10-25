@@ -102,7 +102,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
       payload["subaccount_id"] = state.selectedSubAccount;
     }
     if (redirectUrl) {
-      payload["redirect_url"] = `https://${redirectUrl}`
+      payload["redirect_url"] = `https://${redirectUrl}`;
     }
     if (createLink) {
       updateStatus = false;
@@ -140,7 +140,7 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
   };
 
   const fetchSubAccounts = async () => {
-    const response = await getSubaccountHistory();    
+    const response = await getSubaccountHistory();
     setState({ ...state, subAccounts: response.subaccounts });
   };
 
@@ -172,18 +172,24 @@ const AddPaymentLink: React.FC<AddPaymentLinkProps> = ({
             {...formik.getFieldProps("amount")}
           />
 
-          <FloatingLabelInput
-            label="Description"
-            id="description"
-            type="text"
-            htmlFor="description"
-            formik={formik}
-            {...formik.getFieldProps("description")}
-          />
+          <div className="description">
+            <FloatingLabelInput
+              label="Description"
+              id="description"
+              type="text"
+              htmlFor="description"
+              formik={formik}
+              {...formik.getFieldProps("description")}
+            />
+          </div>
 
           <div className="relative">
             <FloatingLabelInput
-              label={screenWidth < 700 ? "Redirect URL" : "Redirect URL (e.g yourbusiness.com)"}
+              label={
+                screenWidth < 700
+                  ? "Redirect URL"
+                  : "Redirect URL (e.g yourbusiness.com)"
+              }
               id="redirectUrl"
               type="text"
               htmlFor="redirectUrl"

@@ -259,7 +259,7 @@ const PaymentLinks = () => {
                     key={index}
                     className="border-b last:border-none border-grey-200"
                   >
-                    <td className="text-sm px-5 py-6">{item.title}</td>
+                    <td className="text-sm px-5 py-6 capitalize">{item.title}</td>
                     <td className="text-sm px-5 py-6">
                       &#8358;&nbsp;{numberWithCommas(item.amount)}
                     </td>
