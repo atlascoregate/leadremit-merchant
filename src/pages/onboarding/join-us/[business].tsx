@@ -74,11 +74,11 @@ const RegisterPage: React.FC = () => {
   const passwordValidation = Yup.string()
     .required("Password is required!")
     .matches(
-      /[!@#$%^&*(),.?":{}|<>]/,
-      "Password must contain at least one symbol."
+      /[!@#$%^&*(),.?":{}|<>=-]/,
+      "Password must contain at least one symbol ."
     )
     .matches(/\d/, "Password must contain at least one number.")
-    .min(12, "Password must be at least 12 characters long")
+    .min(8, "Password must be at least 8 characters long")
     .matches(/[a-z]/, "Password must contain at least one lowercase letter")
     .matches(/[A-Z]/, "Password must contain at least one uppercase letter");
 
@@ -109,8 +109,12 @@ const RegisterPage: React.FC = () => {
       cac_document: Yup.string(),
       registration_number: Yup.string(),
       email: Yup.string()
-        .email("Enter a valid email")
-        .required("Email address is required!"),
+      .email("Enter a valid email")
+      .matches(
+        /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+        "Email must have a valid provider"
+      )
+      .required("Email address is required!"),
       password: passwordValidation,
       password_confirmation: Yup.string()
         .oneOf([Yup.ref("password")], "Passwords must match")
@@ -239,7 +243,7 @@ const RegisterPage: React.FC = () => {
                   {...formik.getFieldProps("business_name")}
                 />
                 <div className="flex">
-                  <div className="border-[1px] border-[#dcdcdc] rounded-md h-[60px] flex justify-center items-center px-2 mr-2">
+                  <div className="border-[1px] border-[#dcdcdc] rounded-md h-[60px] flex justify-center items-center px-[0.8rem] mr-2">
                     <Image
                       src="/images/nigeria.svg"
                       width={14}
@@ -285,9 +289,20 @@ const RegisterPage: React.FC = () => {
                 id="password"
                 type="password"
                 htmlFor="password"
+                divClassname="customPassword"
                 formik={formik}
                 {...formik.getFieldProps("password")}
               />
+              <ol className="mb-6 font-bold text-[12px] list-disc list-inside">
+                <li>Password must contain at least one symbol.</li>
+                <li>Password must contain at least one number.</li>
+                <li>Password must be at least 8 characters long.</li>
+                <li>
+                  Password must contain at least one lowercase and one uppercase
+                  letter.
+                </li>
+              </ol>
+
               <FloatingLabelInput
                 label="Password Confirmation"
                 id="password_confirmation"

@@ -259,8 +259,12 @@ body,
   font-family: "Roboto-Bold", Fallback, sans-serif;
 }
 
-/* input {
+.description input{
   text-transform: capitalize;
-} */
+}
+.customPassword{
+  margin: 0;
+  padding: 0;
+}
 
 
