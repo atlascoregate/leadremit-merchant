@@ -177,7 +177,7 @@ const Dashboard = () => {
                   <span className="block w-[120px] rounded-lg pb-1">
                     <Skeleton className="h-2.5" />
                   </span>
-                  <span className="block w-[100px] rounded-lg pb-1">
+                <span className="block w-[100px] rounded-lg pb-1">
                     <Skeleton className="h-2.5" />
                   </span>
                 </div>
