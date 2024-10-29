@@ -89,7 +89,7 @@ const ForgotPassword: React.FC = () => {
               <FloatingLabelInput
                 label="Email"
                 id="email"
-                type="text"
+                type="email"
                 htmlFor="email"
                 formik={formik}
                 {...formik.getFieldProps("email")}
