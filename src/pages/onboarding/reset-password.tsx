@@ -94,7 +94,7 @@ const ResetPasswordPage: React.FC = () => {
               <FloatingLabelInput
                 label="Email Address"
                 id="email"
-                type="text"
+                type="email"
                 htmlFor="email"
                 formik={formik}
                 {...formik.getFieldProps("email")}

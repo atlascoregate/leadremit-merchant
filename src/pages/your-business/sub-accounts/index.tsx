@@ -572,7 +572,7 @@ const SubaccountHistory = () => {
           <FloatingLabelInput
             label="Contact Email"
             id="email"
-            type="text"
+            type="email"
             htmlFor="email"
             formik={formik}
             {...formik.getFieldProps("email")}
