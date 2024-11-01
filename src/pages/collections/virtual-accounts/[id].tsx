@@ -29,9 +29,9 @@ const VirtualAccountTransaction = () => {
     fetchVirtualAccountTransactions();
   }, [rehydrated, selectedItem]);
 
-  const fetchVirtualAccountTransactions = async () => {
+  const fetchVirtualAccountTransactions = async () => {    
     if (rehydrated) {
-      const transactions = await getVirtualAccountTransactions(selectedItem.id);
+      const transactions = await getVirtualAccountTransactions(selectedItem.account_number);
       setState({ ...state, transactions, isLoading: false });
     }
   };

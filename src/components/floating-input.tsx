@@ -10,6 +10,7 @@ type FloatingLabelInputProps = {
   onBlur?: (e: FocusEvent<HTMLInputElement, Element>) => void;
   id: string;
   className?: string;
+  divClassname?: string;
   type: string;
   htmlFor: string;
   value?: string;
@@ -19,6 +20,8 @@ type FloatingLabelInputProps = {
   tooltip?: string | undefined;
   numberOnly?: boolean;
   hasLink?: boolean;
+  showError?: boolean;
+  onFocus?: (e: FocusEvent<HTMLInputElement, Element>) => void;
 };
 
 const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
@@ -30,12 +33,15 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   value,
   onChange,
   onBlur,
+  onFocus,
   readOnly,
   formik,
   maxLength,
   tooltip,
   numberOnly,
   hasLink,
+  divClassname,
+  showError = true,
 }) => {
   const errorMessage = formik && name && formik.errors[name];
   const hasError = errorMessage && formik.touched[name];
@@ -48,7 +54,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   };
 
   const handleNumberInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    const key:string | number = e.key;
+    const key: string | number = e.key;
     const isCmdOrCtrlV = (e.metaKey || e.ctrlKey) && key === "v";
 
     if (numberOnly && !isCmdOrCtrlV) {
@@ -75,7 +81,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
   };
 
   return (
-    <div className="relative w-full mr-2 pb-6">
+    <div className={`relative w-full mr-2 pb-6 ${divClassname}`}>
       <input
         name={name}
         type={showPassword && type === "password" ? "text" : type}
@@ -83,6 +89,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
         value={value}
         onChange={handleChange}
         onBlur={onBlur}
+        onFocus={onFocus}
         onKeyDown={handleNumberInput}
         className={`tracking-body-large w-full h-[60px] text-sm text-gray-900 bg-transparent rounded-md border-[1px] focus:outline-none focus:border-black peer ${
           hasError ? "border-danger" : "border-[#dcdcdc]"
@@ -126,7 +133,7 @@ const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
         </span>
       )}
       <div>
-        {hasError && (
+        {showError && hasError && (
           <span className="text-danger inline-block text-sm font-medium pt-1">
             {typeof errorMessage === "string" && errorMessage}
           </span>

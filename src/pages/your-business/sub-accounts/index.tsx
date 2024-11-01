@@ -351,7 +351,7 @@ const SubaccountHistory = () => {
                       className="border-b last:border-none border-grey-200"
                     >
                       <td className="text-sm px-5 py-6">{index + 1}</td>
-                      <td className="text-sm px-5 py-6">
+                      <td className="text-sm px-5 py-6 capitalize">
                         {item.merchant_name || "N/A"}
                       </td>
                       <td className="text-sm px-5 py-6 flex">
@@ -572,7 +572,7 @@ const SubaccountHistory = () => {
           <FloatingLabelInput
             label="Contact Email"
             id="email"
-            type="text"
+            type="email"
             htmlFor="email"
             formik={formik}
             {...formik.getFieldProps("email")}

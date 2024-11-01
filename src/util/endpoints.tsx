@@ -83,5 +83,6 @@ export const apiEndpoints = {
   ecommerce: {
     GET_SHIPPING_SETTINGS: "/merchant/ecommerce/shippings",
     ADD_SHIPPING_FEE: "/merchant/ecommerce/shippings/store",
+    GET_SHIPPING_ORDERS: "/merchant/ecommerce/orders"
   },
 };

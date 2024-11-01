@@ -13,13 +13,10 @@ interface ActiveLinkProps {
 const ActiveLink = ({ router, href, icon, title }: ActiveLinkProps) => {
   const isActive = router.pathname === href;
   
-  const handleLinkClick = (href: string, e: React.MouseEvent) => {
-  };
   return (
     <div className="flex items-center justify-between pr-0.5">
       <Link
         href={href}
-        onClick={(e) => handleLinkClick(href, e)}
         className={`flex items-center gap-3 px-2.5 py-2.5 ${
           isActive
             ? "bg-white text-primary w-[89%] rounded-lg"
