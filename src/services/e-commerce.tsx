@@ -28,3 +28,14 @@ export async function addShippingFee(payload: AddShippingPayload) {
     throw error;
   }
 }
+
+export async function getShippingOrders() {
+  try {
+    const response = await api.get(
+      `${apiEndpoints.ecommerce.GET_SHIPPING_ORDERS}`
+    );
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
