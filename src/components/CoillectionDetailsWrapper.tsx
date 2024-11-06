@@ -72,10 +72,8 @@ const CollectionDetailsWrapper: React.FC<CollectionsProps> = ({
                 value1={amount}
                 key2="Balance Before"
                 value2={balance_before}
-                key3="Date Created"
-                value3={created_at}
-                key4="Transaction Reference"
-                value4={reference || "N/A"}
+                key3="Transaction Reference"
+                value3={reference || "N/A"}
               />
 
               <CollectionDetails
@@ -83,10 +81,8 @@ const CollectionDetailsWrapper: React.FC<CollectionsProps> = ({
                 value1={sender_name || "N/A"}
                 key2="Balance After"
                 value2={current_balance}
-                key3="Value Date"
-                value3={value_date}
-                key4="Fees Charged"
-                value4={processing_fee}
+                key3="Fees Charged"
+                value3={processing_fee}
               />
 
               <CollectionDetails
