@@ -52,7 +52,7 @@ api.interceptors.response.use(
         })
       );
     }
-    return response.data ;
+    return response.data;
   },
   function (err) {
     hideLoadingBar();
@@ -69,15 +69,34 @@ api.interceptors.response.use(
       );
     }
 
-
     const { status, data } = err.response;
-
-    if (status === 401) {
+    if (data.data.error_code === "kyc_01") {
       notifyError("Kyc not verified");
-      router.push("/your-business/kyc-verification"); 
+      router.push("/your-business/kyc-verification");
       return {
         success: false,
         message: "Kyc not verified",
+      };
+    }
+
+    if (data.data.error_code === "virtual_account_01") {
+      notifyError(
+        "Upgrade to KYC for registered businesses to access a virtual account."
+      );
+      router.push("/your-business/kyc-verification");
+      return {
+        success: false,
+        message:
+          "Upgrade to KYC for registered businesses to access a virtual account.",
+      };
+    }
+
+    if (data.data.error_code === "bank_01") {
+      notifyError("Create a Settlement Account.");
+      router.push("/your-business/settlement-accounts");
+      return {
+        success: false,
+        message: "Create a Settlement Account",
       };
     }
 
@@ -88,7 +107,6 @@ api.interceptors.response.use(
     //     message: "User does not have the right permissions.",
     //   };
     // }
-
 
     if (err.response.data && err.response.data.message) {
       return Promise.reject(

@@ -186,7 +186,7 @@ const KYCPage: React.FC = () => {
         />
         <div className="flex justify-center">
           <Card extraPadding>
-            <form onSubmit={formik.handleSubmit} className="mt-10">
+            <form onSubmit={formik.handleSubmit} className="mt-10 p-4">
               <div>
                 <label className="font-semibold">Select Business Type</label>
                 <select
@@ -275,7 +275,7 @@ const KYCPage: React.FC = () => {
               {formik.values.business_type === "registered" ? (
                 <div>
                   <FloatingLabelInput
-                    label="BVN (of one of the director)"
+                    label="BVN (of one of the director's)"
                     id="director_bvn"
                     type="text"
                     htmlFor="director_bvn"

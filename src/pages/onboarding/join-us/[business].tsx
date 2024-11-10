@@ -11,7 +11,7 @@ import {
   notifyError,
 } from "@/util/utils";
 import { useFormik } from "formik";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import FloatingLabelInput from "@/components/floating-input";
 import Loader from "@/components/loader";
 import Modal from "@/components/modal";
@@ -43,6 +43,14 @@ const RegisterPage: React.FC = () => {
   const { signUp } = useAuthentication();
   const [isLoading, setIsLoading] = useState(false);
   const [successModal, setSuccessModal] = useState(false);
+  const [isPasswordFocused, setIsPasswordFocused] = useState(false);
+  const [passwordRequirements, setPasswordRequirements] = useState({
+    hasSymbol: false,
+    hasNumber: false,
+    hasMinLength: false,
+    hasLowercase: false,
+    hasUppercase: false,
+  });
   const [register, setRegister] = useState<RegisterType>({
     firstname: "",
     lastname: "",
@@ -109,12 +117,12 @@ const RegisterPage: React.FC = () => {
       cac_document: Yup.string(),
       registration_number: Yup.string(),
       email: Yup.string()
-      .email("Enter a valid email")
-      .matches(
-        /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-        "Email must have a valid provider"
-      )
-      .required("Email address is required!"),
+        .email("Enter a valid email")
+        .matches(
+          /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+          "Email must have a valid provider"
+        )
+        .required("Email address is required!"),
       password: passwordValidation,
       password_confirmation: Yup.string()
         .oneOf([Yup.ref("password")], "Passwords must match")
@@ -170,6 +178,20 @@ const RegisterPage: React.FC = () => {
     });
   };
 
+  // Function to update password requirements
+  const checkPasswordRequirements = (password: string) => {
+    setPasswordRequirements({
+      hasSymbol: /[!@#$%^&*(),.?":{}|<>=-]/.test(password),
+      hasNumber: /\d/.test(password),
+      hasMinLength: password.length >= 8,
+      hasLowercase: /[a-z]/.test(password),
+      hasUppercase: /[A-Z]/.test(password),
+    });
+  };
+
+  useEffect(() => {
+    checkPasswordRequirements(formik.values.password);
+  }, [formik.values.password]);
   return (
     <>
       <div className="flex w-full">
@@ -279,7 +301,7 @@ const RegisterPage: React.FC = () => {
               <FloatingLabelInput
                 label="Email Address"
                 id="email"
-                type="text"
+                type="email"
                 htmlFor="email"
                 formik={formik}
                 {...formik.getFieldProps("email")}
@@ -289,19 +311,61 @@ const RegisterPage: React.FC = () => {
                 id="password"
                 type="password"
                 htmlFor="password"
-                divClassname="customPassword"
                 formik={formik}
                 {...formik.getFieldProps("password")}
+                showError={false}
+                onFocus={() => setIsPasswordFocused(true)}
+                onBlur={() => setIsPasswordFocused(false)}
               />
-              <ol className="mb-6 font-bold text-[12px] list-disc list-inside">
-                <li>Password must contain at least one symbol.</li>
-                <li>Password must contain at least one number.</li>
-                <li>Password must be at least 8 characters long.</li>
-                <li>
-                  Password must contain at least one lowercase and one uppercase
-                  letter.
-                </li>
-              </ol>
+              {isPasswordFocused && (
+                <ul className="mb-4 font-bold text-[12px] list-disc list-inside">
+                  <li
+                    className={
+                      passwordRequirements.hasSymbol
+                        ? "text-[green] text-[10px]"
+                        : "text-[10px] text-[red]"
+                    }
+                  >
+                    Password must contain at least one symbol.
+                  </li>
+                  <li
+                    className={
+                      passwordRequirements.hasNumber
+                        ? "text-[green] text-[10px]"
+                        : "text-[10px] text-[red]"
+                    }
+                  >
+                    Password must contain at least one number.
+                  </li>
+                  <li
+                    className={
+                      passwordRequirements.hasMinLength
+                        ? "text-[green] text-[10px]"
+                        : "text-[10px] text-[red]"
+                    }
+                  >
+                    Password must be at least 8 characters long.
+                  </li>
+                  <li
+                    className={
+                      passwordRequirements.hasLowercase
+                        ? "text-[green] text-[10px]"
+                        : "text-[10px] text-[red]"
+                    }
+                  >
+                    Password must contain at least one lowercase letter.
+                  </li>
+                  <li
+                    className={
+                      passwordRequirements.hasUppercase
+                        ? "text-[green] text-[10px]"
+                        : "text-[10px] text-[red]"
+                    }
+                  >
+                    Password must contain at least one uppercase letter.
+                  </li>
+                </ul>
+              )}
 
               <FloatingLabelInput
                 label="Password Confirmation"
