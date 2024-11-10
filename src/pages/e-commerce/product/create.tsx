@@ -273,7 +273,7 @@ const CreateProduct: React.FC = () => {
 
               <div>
                 <FloatingLabelInput
-                  label="BVN (of one of the director)"
+                  label="BVN (of one of the director's)"
                   id="director_bvn"
                   type="text"
                   htmlFor="director_bvn"
