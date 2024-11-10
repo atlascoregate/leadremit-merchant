@@ -79,8 +79,12 @@ const CreatePaymentMandate = () => {
       accountName: Yup.string().required("Account name is required!"),
       payerName: Yup.string().required("Payer name is required!"),
       email: Yup.string()
-        .required("Email address is required!")
-        .email("Email address is invalid"),
+        .email("Enter a valid email")
+        .matches(
+          /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+          "Email must have a valid provider"
+        )
+        .required("Email address is required!"),
       phoneNumber: nigerianPhoneNumberSchema,
       payerAddress: Yup.string().required("Payer address is required!"),
       narration: Yup.string().required("Narration is required!"),

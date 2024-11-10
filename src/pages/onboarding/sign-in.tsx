@@ -28,6 +28,10 @@ const SignInPage: React.FC = () => {
     validationSchema: Yup.object().shape({
       email: Yup.string()
         .email("Enter a valid email")
+        .matches(
+          /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+          "Email must have a valid provider"
+        )
         .required("Email address is required!"),
       password: Yup.string().required("Password is required!"),
     }),
