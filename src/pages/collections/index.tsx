@@ -71,6 +71,7 @@ const CollectionHistory = () => {
     "charge",
     "balance before",
     "balance after",
+    "payment method",
     "date",
     "status",
     "action",
@@ -229,6 +230,9 @@ const CollectionHistory = () => {
 
                       <td className="text-sm px-5 py-6">
                         {item.current_balance}
+                      </td>
+                      <td className="text-sm px-5 py-6">
+                        {item.channel}
                       </td>
                       <td className="text-sm px-5 py-6">{item.created_at} </td>
                       <td className="text-xs px-5 py-6">
