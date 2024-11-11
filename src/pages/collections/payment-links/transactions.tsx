@@ -76,21 +76,13 @@ const PaymentLinkTransactions = () => {
             Manage Payment Link Transactions
           </h2>
           <p className="text-sm pt-3 pb-5">
-            Manage payment link transactions within your company 
+            Manage payment link transactions within your company
           </p>
         </div>
         {state.isLoading ? (
           <TableSkeleton />
         ) : formattedData.length === 0 ? (
           <Fragment>
-            <Image
-              src="/images/arrow-back.svg"
-              className="cursor-pointer"
-              width={36}
-              height={36}
-              onClick={() => router.back()}
-              alt="back icon"
-            />
             <EmptyState
               title="No Transactions found"
               subTitle="We couldn't find any transactions for this payment link"

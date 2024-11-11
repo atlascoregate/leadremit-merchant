@@ -55,27 +55,25 @@ const CollectionDetailsWrapper: React.FC<CollectionsProps> = ({
     <div className="pt-5">
       <Image
         src="/images/arrow-back.svg"
-        className="cursor-pointer pb-10"
+        className="cursor-pointer pb-6 md:pb-10"
         width={36}
         height={36}
         onClick={() => setState({ ...state, showCollections: false })}
         alt="back icon"
       />
-      <Card className="!px-7 !pb-20">
-        <h2 className="text-2xl">Collection Info</h2>
+      <Card className="!px-5 md:!px-7 !pb-10 md:!pb-20">
+        <h2 className="text-xl md:text-2xl">Collection Info</h2>
 
-        <div className="border border-grey-200 rounded-xl mt-5 p-9">
+        <div className="border border-grey-200 rounded-xl mt-5 p-4 md:p-9">
           <>
-            <div className="flex justify-around gap-20">
+            <div className="flex flex-col md:flex-row justify-around gap-5 md:gap-20">
               <CollectionDetails
                 key1="Amount Sent"
                 value1={amount}
                 key2="Balance Before"
                 value2={balance_before}
-                key3="Date Created"
-                value3={created_at}
-                key4="Transaction Reference"
-                value4={reference || "N/A"}
+                key3="Transaction Reference"
+                value3={reference || "N/A"}
               />
 
               <CollectionDetails
@@ -83,10 +81,8 @@ const CollectionDetailsWrapper: React.FC<CollectionsProps> = ({
                 value1={sender_name || "N/A"}
                 key2="Balance After"
                 value2={current_balance}
-                key3="Value Date"
-                value3={value_date}
-                key4="Fees Charged"
-                value4={processing_fee}
+                key3="Fees Charged"
+                value3={processing_fee}
               />
 
               <CollectionDetails
@@ -99,7 +95,7 @@ const CollectionDetailsWrapper: React.FC<CollectionsProps> = ({
               />
             </div>
 
-            <div className="flex items-center gap-4 mt-7">
+            <div className="flex flex-col md:flex-row items-center gap-4 mt-5 md:mt-7">
               <Button
                 text="View transaction meta"
                 ariaLabel="View trx button"
