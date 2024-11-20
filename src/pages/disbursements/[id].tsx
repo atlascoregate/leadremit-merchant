@@ -151,6 +151,14 @@ const DisbursementDetails = () => {
                   />
                 </div>
               </div>
+
+              <div className="p-4">
+                {" "}
+                <p className="text-[#8C8C8C] text-sm">Reason for failure</p>
+                <h6 className="font-bold">
+                  {disbursements_details?.failure_reason || "N/A"}
+                </h6>
+              </div>
             </div>
           )}
         </div>
