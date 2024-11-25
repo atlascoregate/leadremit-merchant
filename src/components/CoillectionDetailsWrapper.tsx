@@ -25,6 +25,7 @@ const CollectionDetailsWrapper: React.FC<CollectionsProps> = ({
     balance_before,
     created_at,
     reference,
+    customer_reference,
     session_id,
     current_balance,
     value_date,
@@ -75,6 +76,8 @@ const CollectionDetailsWrapper: React.FC<CollectionsProps> = ({
                 value2={balance_before}
                 key3="Transaction Reference"
                 value3={reference || "N/A"}
+                key4="Customer Reference"
+                value4={customer_reference || "N/A"}
               />
 
               <CollectionDetails

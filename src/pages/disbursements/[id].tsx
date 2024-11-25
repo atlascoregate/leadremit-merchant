@@ -82,6 +82,14 @@ const DisbursementDetails = () => {
 
               <div className="p-4">
                 {" "}
+                <p className="text-[#8C8C8C] text-sm">Customer reference</p>
+                <h6 className="font-bold">
+                  {disbursements_details?.customer_reference || "N/A"}
+                </h6>
+              </div>
+
+              <div className="p-4">
+                {" "}
                 <p className="text-[#8C8C8C] text-sm">Beneficiary Bank</p>
                 <h6 className="font-bold">
                   {disbursements_details?.recipient_bank || "N/A"}
