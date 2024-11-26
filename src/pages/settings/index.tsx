@@ -1,10 +1,11 @@
-import { ReactElement, useState } from "react";
+import { ReactElement, useEffect } from "react";
 import Layout from "@/components/layout";
 import ProfileTab from "@/components/settings/profileTab";
 import SecurityTab from "@/components/settings/securityTab";
 import ApiKeysTab from "@/components/settings/apiKeysTab";
 import ManageUserTab from "@/components/settings/manageUserTab";
 import WebPageTitle from "@/components/WebPageTitle";
+import useTabs from "@/stores/useTabs";
 
 const tabs = [
   {
@@ -30,7 +31,15 @@ interface TabMapping {
 }
 
 const Settings = () => {
-  const [activeTab, setActiveTab] = useState(1);
+  const { selectedTab, handleTabClick } = useTabs();
+
+  useEffect(() => {
+    if (selectedTab === 4) {
+      handleTabClick(4);
+    } else {
+      handleTabClick(selectedTab);
+    }
+  }, []);
 
   const settingsTabMap: TabMapping = {
     1: <ProfileTab />,
@@ -39,7 +48,7 @@ const Settings = () => {
     4: <ManageUserTab />,
   };
 
-  const selectedTab = settingsTabMap[activeTab];
+  const selectedSettingsTab = settingsTabMap[selectedTab];
 
   return (
     <Layout pageTitle="Settings" icon="settings">
@@ -53,19 +62,17 @@ const Settings = () => {
             <div
               key={tab.id}
               className={`text-sm sm:text-base ${
-                activeTab === tab.id &&
+                selectedTab === tab.id &&
                 "border-b-[3px] border-solid border-primary"
               } pb-2`}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => handleTabClick(tab.id)}
             >
               {tab.title}
             </div>
           ))}
         </div>
 
-        <div className="mt-7">
-          {selectedTab}
-        </div>
+        <div className="mt-7">{selectedSettingsTab}</div>
       </div>
     </Layout>
   );

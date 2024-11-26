@@ -68,8 +68,7 @@ const DisbursementHistory = () => {
     "ref",
     "amount",
     "charge",
-    "balance before",
-    "balance after",
+    "session id",
     "date",
     "status",
     "action",
@@ -156,7 +155,7 @@ const DisbursementHistory = () => {
                     type="text"
                     id="searchInput"
                     name="searchInput"
-                    placeholder="Search by reference"
+                    placeholder="Search by reference or session ID"
                     onChange={handleParamsChange}
                     className="border-0 h-[40px] w-full md:w-[392px] outline-none bg-[#F5F8FA] text-sm px-12 rounded-md"
                   />
@@ -230,11 +229,7 @@ const DisbursementHistory = () => {
                     </td>
                     <td className="text-sm px-5 py-6">{item.amount}</td>
                     <td className="text-sm px-5 py-6">{item.processing_fee}</td>
-                    <td className="text-sm px-5 py-6">{item.balance_before}</td>
-
-                    <td className="text-sm px-5 py-6">
-                      {item.current_balance}
-                    </td>
+                    <td className="text-sm px-5 py-6">{item.session_id}</td>
                     <td className="text-sm px-5 py-6">{item.created_at}</td>
                     <td className="text-sm px-5 py-6">
                       <div

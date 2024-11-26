@@ -25,11 +25,13 @@ const CollectionDetailsWrapper: React.FC<CollectionsProps> = ({
     balance_before,
     created_at,
     reference,
+    customer_reference,
     session_id,
     current_balance,
     value_date,
     processing_fee,
     sender_name,
+    failure_reason,
   } = selectedItem || {};
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -74,6 +76,8 @@ const CollectionDetailsWrapper: React.FC<CollectionsProps> = ({
                 value2={balance_before}
                 key3="Transaction Reference"
                 value3={reference || "N/A"}
+                key4="Customer Reference"
+                value4={customer_reference || "N/A"}
               />
 
               <CollectionDetails
@@ -92,6 +96,8 @@ const CollectionDetailsWrapper: React.FC<CollectionsProps> = ({
                 value2={session_id || "N/A"}
                 key3="Transaction Time"
                 value3={created_at}
+                key4="Reason for Failure"
+                value4={failure_reason}
               />
             </div>
 
