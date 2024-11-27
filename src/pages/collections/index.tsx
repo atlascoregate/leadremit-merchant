@@ -69,8 +69,7 @@ const CollectionHistory = () => {
     "ref",
     "amount",
     "charge",
-    "balance before",
-    "balance after",
+    "session id",
     "payment method",
     "date",
     "status",
@@ -110,7 +109,10 @@ const CollectionHistory = () => {
       ...(searchInput ? { search: searchInput } : {}),
       ...(statusFilter ? { status: statusFilter } : {}),
       ...(filter.startDate
-        ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
+        ? {
+            start_date: formatDate(filter.startDate),
+            end_date: formatDate(filter.endDate),
+          }
         : {}),
     });
   }, [
@@ -224,16 +226,8 @@ const CollectionHistory = () => {
                       <td className="text-sm px-5 py-6">
                         {item.processing_fee}
                       </td>
-                      <td className="text-sm px-5 py-6">
-                        {item.balance_before}
-                      </td>
-
-                      <td className="text-sm px-5 py-6">
-                        {item.current_balance}
-                      </td>
-                      <td className="text-sm px-5 py-6">
-                        {item.channel}
-                      </td>
+                      <td className="text-sm px-5 py-6">{item.session_id}</td>
+                      <td className="text-sm px-5 py-6">{item.channel}</td>
                       <td className="text-sm px-5 py-6">{item.created_at} </td>
                       <td className="text-xs px-5 py-6">
                         <div
