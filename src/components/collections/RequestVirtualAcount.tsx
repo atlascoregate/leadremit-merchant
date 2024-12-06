@@ -14,6 +14,44 @@ import {
 } from "@/util/utils";
 import Loader from "../loader";
 
+const CorporateAccountTypes = [
+  {
+    key: "COMPANY",
+    value: "Company",
+  },
+  {
+    key: "BUSINESS_NAME",
+    value: "Business Name",
+  },
+  {
+    key: "INCORPORATED_TRUSTEES",
+    value: "Incorporated Trustees",
+  },
+  {
+    key: "LIMITED_PARTNERSHIP",
+    value: "Limited Partnership",
+  },
+  {
+    key: "LIMITED_LIABILITY_PARTNERSHIP",
+    value: "Limited Liability Partnership",
+  },
+];
+
+const Channels = [
+  {
+    key: "Globus",
+    value: "Globus",
+  },
+  {
+    key: "Wema",
+    value: "Wema",
+  },
+  {
+    key: "Mozfin",
+    value: "Mozfin",
+  },
+];
+
 interface AddAccountProps {
   isModalOpen: boolean;
   closeModal: () => void;
@@ -27,6 +65,8 @@ interface StateProps {
   businessType: string;
   subAccounts: any[];
   selectedSubAccount: string;
+  selectedCorporateAccountType: string;
+  selectedChannel: string;
   isLoading: boolean;
 }
 
@@ -42,6 +82,8 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
     businessType: "",
     subAccounts: [],
     selectedSubAccount: "",
+    selectedCorporateAccountType: "",
+    selectedChannel: "",
     isLoading: false,
   });
 
@@ -156,7 +198,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
 
   const fetchSubAccounts = async () => {
     const response = await getSubaccountHistory();
-    setState({ ...state, subAccounts: response });
+    setState({ ...state, subAccounts: response.subaccounts });
   };
 
   const requestVirtualAccount = async () => {
@@ -183,6 +225,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
       subaccount_id: state.selectedSubAccount
         ? state.selectedSubAccount
         : undefined,
+      channel: state.selectedChannel,
     };
     const personalAccountPayload = {
       ...commonPayload,
@@ -196,6 +239,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
       ...commonPayload,
       rc_number: rcNumber,
       business_name: businessName,
+      corporate_account_type: state.selectedCorporateAccountType,
     };
 
     try {
@@ -206,6 +250,7 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
         payloadDecider = {
           virtual_account_type: state.virtualType,
           amount: removeCommasFromValue(amount),
+          channel: state.selectedChannel,
         };
       } else if (state.accountType === "Personal") {
         payloadDecider = personalAccountPayload;
@@ -247,14 +292,26 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
           {state.virtualType && (
             <Fragment>
               {state.virtualType === "Onetime" ? (
-                <FloatingLabelInput
-                  label="Amount"
-                  id="amount"
-                  type="text"
-                  htmlFor="amount"
-                  formik={formik}
-                  {...formik.getFieldProps("amount")}
-                />
+                <Fragment>
+                  <FloatingLabelInput
+                    label="Amount"
+                    id="amount"
+                    type="text"
+                    htmlFor="amount"
+                    formik={formik}
+                    {...formik.getFieldProps("amount")}
+                  />
+                  <select
+                    className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+                    onChange={handleChange}
+                    name="selectedChannel"
+                    value={state.selectedChannel}
+                  >
+                    <option value="Channel">--Select channel--</option>
+                    <option value="Globus">Globus</option>
+                    <option value="Wema">Wema</option>
+                  </select>
+                </Fragment>
               ) : (
                 <Fragment>
                   <label className="text-sm">Select Type</label>
@@ -363,6 +420,23 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
                             </select>
                           </div>
 
+                          <select
+                            className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+                            onChange={handleChange}
+                            name="selectedChannel"
+                            value={state.selectedChannel}
+                          >
+                            <option value="Corporate account type">
+                              --Select channel--
+                            </option>
+
+                            {Channels.map(({ key, value }, index) => (
+                              <option value={key} key={index}>
+                                {value}
+                              </option>
+                            ))}
+                          </select>
+
                           <div className="grid gris-cols-2 gap-4">
                             {state.businessType === "subaccount" && (
                               <select
@@ -454,6 +528,45 @@ const RequestVirtualAccount: React.FC<AddAccountProps> = ({
                               <option value="subaccount">Sub-account</option>
                             </select>
                           </div>
+
+                          <div className="grid grid-cols-2 gap-4">
+                            <select
+                              className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+                              onChange={handleChange}
+                              name="selectedCorporateAccountType"
+                              value={state.selectedCorporateAccountType}
+                            >
+                              <option value="Corporate account type">
+                                --Select corporate account type--
+                              </option>
+
+                              {CorporateAccountTypes.map(
+                                ({ key, value }, index) => (
+                                  <option value={key} key={index}>
+                                    {value}
+                                  </option>
+                                )
+                              )}
+                            </select>
+
+                            <select
+                              className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
+                              onChange={handleChange}
+                              name="selectedChannel"
+                              value={state.selectedChannel}
+                            >
+                              <option value="Corporate account type">
+                                --Select channel--
+                              </option>
+
+                              {Channels.map(({ key, value }, index) => (
+                                <option value={value} key={index}>
+                                  {key}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+
                           {state.businessType === "subaccount" && (
                             <select
                               className="h-[60px] px-2 w-full rounded-md border-[1px] border-[#dcdcdc] focus:border-[#6750A4] focus:outline-none text-sm mb-5"
