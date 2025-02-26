@@ -109,7 +109,14 @@ const DisbursementHistory = () => {
 
   const handleExport = async () => {
     try {
-      const response = await getDisbursementHistory({ export: true });
+      const exportParams = {
+        ...(statusFilter ? { status: statusFilter } : {}),
+        ...(filter.startDate
+          ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
+          : {}),
+          export: true,
+      }
+      const response = await getDisbursementHistory( exportParams);
       downloadFile(response.export_link);
     } catch (error: any) {
       notifyError(error.message);

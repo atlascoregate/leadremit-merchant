@@ -13,13 +13,12 @@ import useClickEvent from "@/stores/useClickEvent";
 import useFilter from "@/stores/useFilter";
 import TableSkeleton from "@/components/TableSkeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { downloadFile, notifyError, notifySuccess } from "@/util/utils";
+import { downloadFile, formatDate, notifyError, notifySuccess } from "@/util/utils";
 import WebPageTitle from "@/components/WebPageTitle";
 import useCollectionHistory from "@/stores/useCollectionHistory";
 import Pagination from "@/components/pagination";
 import { getPaymentMandates, refreshStatus } from "@/services/collections";
 import debounce from "@/util/debounce";
-import Icon from "@/components/icon";
 import Link from "next/link";
 
 interface CollectionsProps {
@@ -111,8 +110,8 @@ const PaymentMandate = () => {
       ...(searchInput ? { search: searchInput } : {}),
       ...(statusFilter ? { status: statusFilter } : {}),
       ...(filter.startDate
-        ? { startDate: filter.startDate, endDate: filter.endDate }
-        : {}),
+              ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
+              : {}),
     });
   }, [
     searchInput,
@@ -220,13 +219,13 @@ const PaymentMandate = () => {
                       className="!w-full md:!w-32 !h-10"
                       plain
                     />
-                    <Button
+                    {/* <Button
                       ariaLabel="Export button"
                       text="Export"
                       className="md:!w-24 !h-10"
                       onClick={handleExport}
                       plain
-                    />
+                    /> */}
                   </div>
                 </div>
                 <div className="relative flex justify-end md:mt-0">
