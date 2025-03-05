@@ -92,7 +92,13 @@ const VirtualAccounts = () => {
 
   const handleExport = async () => {
     try {
-      const response = await getVirtualAccounts({ export: true });
+      const exportParams = {
+        ...(filter.startDate
+          ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
+          : {}),
+          export: true,
+      }
+      const response = await getVirtualAccounts(exportParams);
       downloadFile(response.export_link);
     } catch (error: any) {
       notifyError(error.message);
@@ -164,13 +170,13 @@ const VirtualAccounts = () => {
                     className="md:!w-24 !h-10"
                     plain
                   />
-                  <Button
+                  {/* <Button
                     ariaLabel="Export button"
                     text="Export"
                     className="md:!w-24 !h-10"
                     onClick={handleExport}
                     plain
-                  />
+                  /> */}
                 </div>
               </div>
               <div className="relative flex justify-end -mt-4">

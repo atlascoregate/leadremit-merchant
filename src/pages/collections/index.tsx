@@ -86,10 +86,21 @@ const CollectionHistory = () => {
   const handleParamsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     debouncedHandleParamsChange(event.target.value);
   };
-
+  
   const handleExport = async () => {
     try {
-      const response = await getCollectionHistory({ export: true });
+      const exportParams = {
+        ...(filter.startDate
+          ? {
+              start_date: formatDate(filter.startDate),
+              end_date: formatDate(filter.endDate),
+            }
+          : {}),
+        ...(statusFilter ? { status: statusFilter } : {}),
+        export: true, 
+      };
+  
+      const response = await getCollectionHistory(exportParams);
       downloadFile(response.export_link);
     } catch (error: any) {
       notifyError(error.message);
