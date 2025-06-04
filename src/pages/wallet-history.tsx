@@ -71,7 +71,13 @@ const WalletHistory = () => {
   };
   const handleExport = async () => {
     try {
-      const response = await getWalletHistory({ export: true });
+      const exportParams = {
+        ...(filter.startDate
+          ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
+          : {}),
+          export: true
+      }
+      const response = await getWalletHistory(exportParams);
       downloadFile(response.export_link);
     } catch (error: any) {
       notifyError(error.message);
