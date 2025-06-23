@@ -19,6 +19,7 @@ import "react-loading-skeleton/dist/skeleton.css";
 import { getDisbursementHistory } from "@/services/disbursement";
 import { downloadFile, notifyError,formatDate } from "@/util/utils";
 import debounce from "@/util/debounce";
+
 interface Disbursement {
   reference: string;
   amount: number;
@@ -47,6 +48,7 @@ const DisbursementHistory = () => {
     endDate: null,
   });
   const [currentPage, setCurrentPage] = useState(1);
+  const [isExporting, setIsExporting] = useState(false);
   const [state, setState] = useState<DisbursementsProps>({
     disbursementsHistory: { disbursements: [] },
     isLoading: true,
@@ -108,18 +110,39 @@ const DisbursementHistory = () => {
   };
 
   const handleExport = async () => {
+    if (isExporting) return; 
+    
+    setIsExporting(true);
     try {
       const exportParams = {
+        ...(searchInput ? { search: searchInput } : {}),
         ...(statusFilter ? { status: statusFilter } : {}),
         ...(filter.startDate
           ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
           : {}),
-          export: true,
+        export: true,
+        _t: Date.now(),
+      };
+
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
+      const response = await getDisbursementHistory(exportParams);
+      
+      if (response?.export_link) {
+        const link = document.createElement('a');
+        link.href = response.export_link + `?_cache_bust=${Date.now()}`;
+        link.download = '';
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } else {
+        downloadFile(response.export_link);
       }
-      const response = await getDisbursementHistory( exportParams);
-      downloadFile(response.export_link);
     } catch (error: any) {
       notifyError(error.message);
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -197,9 +220,10 @@ const DisbursementHistory = () => {
                   />
                   <Button
                     ariaLabel="Export button"
-                    text="Export"
+                    text={isExporting ? "Exporting..." : "Export"}
                     className="!w-full md:!w-24 !h-10"
                     onClick={handleExport}
+                    disabled={isExporting}
                     plain
                   />
                 </div>
