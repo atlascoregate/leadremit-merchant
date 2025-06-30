@@ -87,67 +87,32 @@ export const formatDateTime = (dateTimeString: any) => {
   return moment(dateTimeString).format("MMMM Do, YYYY, h:mm:ss A");
 };
 
-// Define the list of Nigerian phone number prefixes (without the leading zero)
 const nigerianPhonePrefixes = [
   // MTN prefixes
-  "703",
-  "706",
-  "803",
-  "806",
-  "810",
-  "813",
-  "814",
-  "816",
-  "903",
-  "906",
-  "913",
-  "916",
+  "703", "706", "803", "806", "810", "813", "814", "816", "903", "906", "913", "916",
   // Airtel prefixes
-  "701",
-  "708",
-  "802",
-  "808",
-  "812",
-  "901",
-  "902",
-  "904",
-  "907",
-  "912",
+  "701", "708", "802", "808", "812", "901", "902", "904", "907", "912",
   // 9mobile prefixes
-  "809",
-  "817",
-  "818",
-  "908",
-  "909",
+  "809", "817", "818", "908", "909",
   // Glo prefixes
-  "705",
-  "805",
-  "807",
-  "811",
-  "815",
-  "905",
-  "915",
-  // Other Nigerian numbers can also be added here
+  "705", "805", "807", "811", "815", "905", "915",
+ // Other prefixes
+  "702", "704", "705", "706", "707", "709",
 ];
 
 const nigerianPhoneNumberRegex = new RegExp(
-  `^(\\+234)?(${nigerianPhonePrefixes.join("|")})\\d{7}$`
+  `^\\+234(${nigerianPhonePrefixes.join("|")})\\d{7}$`
 );
 
-// Create a reusable Yup validation schema for Nigerian phone numbers
 export const nigerianPhoneNumberSchema = Yup.string()
   .required("Phone number is required!")
   .transform(function (value) {
-    // Remove spaces or dashes if any
     let normalizedValue = value.replace(/\s|-/g, "");
 
-    // If the number does not start with '+234', add the prefix
     if (!normalizedValue.startsWith("+234")) {
-      // If the number starts with '0', remove the '0' and add '+234'
       if (normalizedValue.startsWith("0")) {
         normalizedValue = `+234${normalizedValue.slice(1)}`;
       } else {
-        // Add '+234' to numbers starting directly with the prefix
         normalizedValue = `+234${normalizedValue}`;
       }
     }

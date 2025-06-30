@@ -29,6 +29,7 @@ const WalletHistory = () => {
   } = useTransaction();
 
   const [currentPage, setCurrentPage] = useState(1);
+  const [isExporting, setIsExporting] = useState(false);
   const totalPages = pagination?.last_page;
   const lastPage = pagination?.last_page;
   const [state, setState] = useState<HistoryProps>({
@@ -70,17 +71,36 @@ const WalletHistory = () => {
     });
   };
   const handleExport = async () => {
+    if (isExporting) return;
+
+    setIsExporting(true);
     try {
       const exportParams = {
         ...(filter.startDate
           ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
           : {}),
-          export: true
+        export: true,
+        _t: Date.now(),
       }
+
+      await new Promise(resolve => setTimeout(resolve, 100));
+
       const response = await getWalletHistory(exportParams);
-      downloadFile(response.export_link);
+      if (response?.export_link) {
+        const link = document.createElement('a');
+        link.href = response.export_link + `?_cache_bust=${Date.now()}`;
+        link.download = '';
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } else {
+        downloadFile(response.export_link);
+      }
     } catch (error: any) {
       notifyError(error.message);
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -172,11 +192,10 @@ const WalletHistory = () => {
                       </td>
                       <td className="text-xs px-5 py-6">
                         <div
-                          className={`text-center rounded-lg py-1 px-3 ${
-                            item.status === "Successful"
-                              ? "text-success bg-[#E9F7EF]"
-                              : "text-danger bg-[#e0440326]"
-                          }`}
+                          className={`text-center rounded-lg py-1 px-3 ${item.status === "Successful"
+                            ? "text-success bg-[#E9F7EF]"
+                            : "text-danger bg-[#e0440326]"
+                            }`}
                         >
                           {item.status}
                         </div>
