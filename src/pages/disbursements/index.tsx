@@ -17,8 +17,9 @@ import { useRouter } from "next/router";
 import Pagination from "@/components/pagination";
 import "react-loading-skeleton/dist/skeleton.css";
 import { getDisbursementHistory } from "@/services/disbursement";
-import { downloadFile, notifyError,formatDate } from "@/util/utils";
+import { downloadFile, notifyError, formatDate } from "@/util/utils";
 import debounce from "@/util/debounce";
+
 interface Disbursement {
   reference: string;
   amount: number;
@@ -47,6 +48,7 @@ const DisbursementHistory = () => {
     endDate: null,
   });
   const [currentPage, setCurrentPage] = useState(1);
+  const [isExporting, setIsExporting] = useState(false);
   const [state, setState] = useState<DisbursementsProps>({
     disbursementsHistory: { disbursements: [] },
     isLoading: true,
@@ -108,18 +110,39 @@ const DisbursementHistory = () => {
   };
 
   const handleExport = async () => {
+    if (isExporting) return;
+
+    setIsExporting(true);
     try {
       const exportParams = {
+        ...(searchInput ? { search: searchInput } : {}),
         ...(statusFilter ? { status: statusFilter } : {}),
         ...(filter.startDate
           ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
           : {}),
-          export: true,
+        export: true,
+        _t: Date.now(),
+      };
+
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      const response = await getDisbursementHistory(exportParams);
+
+      if (response?.export_link) {
+        const link = document.createElement('a');
+        link.href = response.export_link + `?_cache_bust=${Date.now()}`;
+        link.download = '';
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } else {
+        downloadFile(response.export_link);
       }
-      const response = await getDisbursementHistory( exportParams);
-      downloadFile(response.export_link);
     } catch (error: any) {
       notifyError(error.message);
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -137,7 +160,7 @@ const DisbursementHistory = () => {
         ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
         : {}),
     });
-  }, [searchInput,currentPage,filter.endDate,filter.startDate,statusFilter]);
+  }, [searchInput, currentPage, filter.endDate, filter.startDate, statusFilter]);
 
   return (
     <Layout pageTitle="Disbursement History" icon="disbursement">
@@ -197,9 +220,10 @@ const DisbursementHistory = () => {
                   />
                   <Button
                     ariaLabel="Export button"
-                    text="Export"
+                    text={isExporting ? "Exporting..." : "Export"}
                     className="!w-full md:!w-24 !h-10"
                     onClick={handleExport}
+                    disabled={isExporting}
                     plain
                   />
                 </div>
@@ -240,11 +264,10 @@ const DisbursementHistory = () => {
                     <td className="text-sm px-5 py-6">{item.created_at}</td>
                     <td className="text-sm px-5 py-6">
                       <div
-                        className={`text-center rounded-lg py-3 px-3 ${
-                          item.status === "Successful"
+                        className={`text-center rounded-lg py-3 px-3 ${item.status === "Successful"
                             ? "text-[green] bg-[#E9F7EF]"
                             : "text-danger bg-[#e0440326]"
-                        }`}
+                          }`}
                       >
                         {item.status}
                       </div>

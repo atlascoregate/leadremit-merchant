@@ -31,6 +31,7 @@ const CollectionHistory = () => {
   const { selectedItem, handleClick } = useClickEvent();
   const [searchInput, setSearchInput] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  const [isExporting, setIsExporting] = useState(false);
   const [statusFilter, setStatusFilter] = useState("");
   const [filter, setFilter] = useState({
     startDate: null,
@@ -86,24 +87,43 @@ const CollectionHistory = () => {
   const handleParamsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     debouncedHandleParamsChange(event.target.value);
   };
-  
+
   const handleExport = async () => {
+    if (isExporting) return;
+
+    setIsExporting(true);
     try {
       const exportParams = {
+        ...(searchInput ? { search: searchInput } : {}),
+        ...(statusFilter ? { status: statusFilter } : {}),
         ...(filter.startDate
           ? {
-              start_date: formatDate(filter.startDate),
-              end_date: formatDate(filter.endDate),
-            }
+            start_date: formatDate(filter.startDate),
+            end_date: formatDate(filter.endDate),
+          }
           : {}),
-        ...(statusFilter ? { status: statusFilter } : {}),
-        export: true, 
+        export: true,
+        _t: Date.now(),
       };
-  
+
+      await new Promise(resolve => setTimeout(resolve, 100));
+
       const response = await getCollectionHistory(exportParams);
-      downloadFile(response.export_link);
+      if (response?.export_link) {
+        const link = document.createElement('a');
+        link.href = response.export_link + `?_cache_bust=${Date.now()}`;
+        link.download = '';
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } else {
+        downloadFile(response.export_link);
+      }
     } catch (error: any) {
       notifyError(error.message);
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -121,9 +141,9 @@ const CollectionHistory = () => {
       ...(statusFilter ? { status: statusFilter } : {}),
       ...(filter.startDate
         ? {
-            start_date: formatDate(filter.startDate),
-            end_date: formatDate(filter.endDate),
-          }
+          start_date: formatDate(filter.startDate),
+          end_date: formatDate(filter.endDate),
+        }
         : {}),
     });
   }, [
@@ -199,9 +219,10 @@ const CollectionHistory = () => {
                     />
                     <Button
                       ariaLabel="Export button"
-                      text="Export"
-                      className="md:!w-24 !h-10"
+                      text={isExporting ? "Exporting..." : "Export"}
+                      className="!w-full md:!w-24 !h-10"
                       onClick={handleExport}
+                      disabled={isExporting}
                       plain
                     />
                   </div>
@@ -242,11 +263,10 @@ const CollectionHistory = () => {
                       <td className="text-sm px-5 py-6">{item.created_at} </td>
                       <td className="text-xs px-5 py-6">
                         <div
-                          className={`text-center rounded-lg py-1 px-3 ${
-                            item.status === "Successful"
-                              ? "text-success bg-[#E9F7EF]"
-                              : "text-danger bg-[#e0440326]"
-                          }`}
+                          className={`text-center rounded-lg py-1 px-3 ${item.status === "Successful"
+                            ? "text-success bg-[#E9F7EF]"
+                            : "text-danger bg-[#e0440326]"
+                            }`}
                         >
                           {item.status}
                         </div>
