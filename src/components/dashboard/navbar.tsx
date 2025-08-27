@@ -61,13 +61,13 @@ const Navbar = ({
             <div className="flex gap-5 items-center">
               <Link href="/settings" className="hidden md:block">
                 <div className="relative w-11 h-11 overflow-hidden rounded-[50%]">
-                  <Image
+                  {/* <Image
                     src={avatar ? avatar : "/images/dashboard/avatar.svg"}
                     alt="Profile Picture"
                     layout="fill"
                     className="absolute inset-0 w-full h-full object-cover"
                     sizes="(max-width: 640px) 50px, (max-width: 768px) 60px, 80px"
-                  />
+                  /> */}
                 </div>
               </Link>
 
