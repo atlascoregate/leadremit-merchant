@@ -98,22 +98,22 @@ const CollectionHistory = () => {
         ...(statusFilter ? { status: statusFilter } : {}),
         ...(filter.startDate
           ? {
-            start_date: formatDate(filter.startDate),
-            end_date: formatDate(filter.endDate),
-          }
+              start_date: formatDate(filter.startDate),
+              end_date: formatDate(filter.endDate),
+            }
           : {}),
         export: true,
         _t: Date.now(),
       };
 
-      await new Promise(resolve => setTimeout(resolve, 100));
+      await new Promise((resolve) => setTimeout(resolve, 100));
 
       const response = await getCollectionHistory(exportParams);
       if (response?.export_link) {
-        const link = document.createElement('a');
+        const link = document.createElement("a");
         link.href = response.export_link + `?_cache_bust=${Date.now()}`;
-        link.download = '';
-        link.style.display = 'none';
+        link.download = "";
+        link.style.display = "none";
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -141,9 +141,9 @@ const CollectionHistory = () => {
       ...(statusFilter ? { status: statusFilter } : {}),
       ...(filter.startDate
         ? {
-          start_date: formatDate(filter.startDate),
-          end_date: formatDate(filter.endDate),
-        }
+            start_date: formatDate(filter.startDate),
+            end_date: formatDate(filter.endDate),
+          }
         : {}),
     });
   }, [
@@ -259,14 +259,20 @@ const CollectionHistory = () => {
                         {item.processing_fee}
                       </td>
                       <td className="text-sm px-5 py-6">{item.session_id}</td>
-                      <td className="text-sm px-5 py-6">{item.channel}</td>
+                      <td className="text-sm px-5 py-6">
+                        {item.channel
+                          ? item.channel.charAt(0).toUpperCase() +
+                            item.channel.slice(1)
+                          : "N/A"}
+                      </td>
                       <td className="text-sm px-5 py-6">{item.created_at} </td>
                       <td className="text-xs px-5 py-6">
                         <div
-                          className={`text-center rounded-lg py-1 px-3 ${item.status === "Successful"
-                            ? "text-success bg-[#E9F7EF]"
-                            : "text-danger bg-[#e0440326]"
-                            }`}
+                          className={`text-center rounded-lg py-1 px-3 ${
+                            item.status === "Successful"
+                              ? "text-success bg-[#E9F7EF]"
+                              : "text-danger bg-[#e0440326]"
+                          }`}
                         >
                           {item.status}
                         </div>
