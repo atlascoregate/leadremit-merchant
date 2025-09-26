@@ -137,6 +137,17 @@ export async function refreshStatus(id: string) {
   }
 }
 
+export async function getMandateHistory(id: number) {
+  try {
+    const response = await api.get(
+      `${apiEndpoints.collections.GET_SINGLE_MANDATE}/${id}/transactions`
+    );
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
+
 export async function createPaymentMandate(payload: any) {
   try {
     const response = await api.post(

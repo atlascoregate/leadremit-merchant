@@ -34,6 +34,7 @@ export const apiEndpoints = {
     GET_PAYMENT_MANDATES: "/merchant/mandates",
     CREATE_PAYMENT_MANDATE: "/merchant/mandates/store",
     REFRESH_STATUS: "/merchant/mandates",
+    GET_SINGLE_MANDATE: "/merchant/mandates",
   },
   bank: {
     GET_BANKS: "/utilities/banks",

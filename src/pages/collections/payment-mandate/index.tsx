@@ -13,13 +13,23 @@ import useClickEvent from "@/stores/useClickEvent";
 import useFilter from "@/stores/useFilter";
 import TableSkeleton from "@/components/TableSkeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { downloadFile, formatDate, notifyError, notifySuccess } from "@/util/utils";
+import {
+  downloadFile,
+  formatDate,
+  notifyError,
+  notifySuccess,
+} from "@/util/utils";
 import WebPageTitle from "@/components/WebPageTitle";
 import useCollectionHistory from "@/stores/useCollectionHistory";
 import Pagination from "@/components/pagination";
-import { getPaymentMandates, refreshStatus } from "@/services/collections";
+import {
+  getMandateHistory,
+  getPaymentMandates,
+  refreshStatus,
+} from "@/services/collections";
 import debounce from "@/util/debounce";
 import Link from "next/link";
+import { useRouter } from "next/router";
 
 interface CollectionsProps {
   paymentMandates: any[];
@@ -46,6 +56,8 @@ const PaymentMandate = () => {
   } = useCollectionHistory();
 
   const { showFilter, toggleFilter } = useFilter();
+
+  const router = useRouter();
 
   const [state, setState] = useState<CollectionsProps>({
     paymentMandates: [],
@@ -110,8 +122,11 @@ const PaymentMandate = () => {
       ...(searchInput ? { search: searchInput } : {}),
       ...(statusFilter ? { status: statusFilter } : {}),
       ...(filter.startDate
-              ? { start_date: formatDate(filter.startDate), end_date: formatDate(filter.endDate) }
-              : {}),
+        ? {
+            start_date: formatDate(filter.startDate),
+            end_date: formatDate(filter.endDate),
+          }
+        : {}),
     });
   }, [
     searchInput,
@@ -148,6 +163,10 @@ const PaymentMandate = () => {
     }
   };
 
+  const handleViewMandate = (id: number) => {
+    router.push(`/collections/payment-mandate/mandates/${id}`);
+  };
+
   return (
     <Layout pageTitle="Payment Mandate" icon="payment-mandate">
       <WebPageTitle title="Payment Mandate | Sarepay Merchant Portal" />
@@ -163,7 +182,7 @@ const PaymentMandate = () => {
         <div>
           <h2 className="text-xl font-semibold">Manage Payment Mandates</h2>
           <p className="text-sm pt-3 pb-5">
-            Manage Payment mandates within your company
+            Manage Payment Mandates within your company
           </p>
           {getPaymentMandateLoading ? (
             <Fragment>
@@ -293,7 +312,7 @@ const PaymentMandate = () => {
                             onOpen={state.dropdownIndex === index}
                             onClose={closeDropdown}
                           >
-                            <ul className="list-none p-0">
+                            <ul className="list-none p-0 px-2">
                               <li
                                 className="flex items-center gap-2 pb-5 hover:text-primary"
                                 onClick={() => setShowMandates(true)}
@@ -308,7 +327,7 @@ const PaymentMandate = () => {
                                 <span>View</span>
                               </li>
                               <li
-                                className="flex items-center gap-2 ml-1 hover:text-primary"
+                                className="flex items-center gap-2 ml-1 hover:text-primary pb-5"
                                 onClick={handleRefresh}
                               >
                                 <IconWrapper
@@ -318,6 +337,18 @@ const PaymentMandate = () => {
                                   alt="reload icon"
                                 />
                                 <span>Refresh</span>
+                              </li>
+                              <li
+                                className="flex items-center gap-2 ml-1 hover:text-primary"
+                                onClick={() => handleViewMandate(item.id)}
+                              >
+                                <IconWrapper
+                                  src="/images/viewer.svg"
+                                  width={14}
+                                  height={14}
+                                  alt="reload icon"
+                                />
+                                <span>Mandate History</span>
                               </li>
                             </ul>
                           </Dropdown>
